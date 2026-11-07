@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+<head>
+    <title>选项卡拖动排序与滚轮浏览</title>
+</head>
+<body>
+<th:block layout:fragment="body">
+    <f:tab-strip id="TabStrip1" width="360" height="160" enable-tab-move="true">
+        <f:tabs>
+            <f:tab id="tabHome" title="工作首页" body-padding="12">
+                <f:items>
+                    <f:text-box id="tbxDraft" label="工作草稿" />
+                </f:items>
+            </f:tab>
+            <f:tab id="tabOrders" title="销售订单" body-padding="12">
+                <f:items>
+                    <f:label text="销售订单页面" />
+                </f:items>
+            </f:tab>
+            <f:tab id="tabCustomers" title="客户档案" body-padding="12">
+                <f:items>
+                    <f:label text="客户档案页面" />
+                </f:items>
+            </f:tab>
+            <f:tab id="tabShipments" title="发货记录" body-padding="12">
+                <f:items>
+                    <f:label text="发货记录页面" />
+                </f:items>
+            </f:tab>
+            <f:tab id="tabInvoices" title="发票管理" body-padding="12">
+                <f:items>
+                    <f:label text="发票管理页面" />
+                </f:items>
+            </f:tab>
+            <f:tab id="tabReturns" title="售后退货" body-padding="12">
+                <f:items>
+                    <f:label text="售后退货页面" />
+                </f:items>
+            </f:tab>
+            <f:tab id="tabReports" title="经营报表" body-padding="12">
+                <f:items>
+                    <f:label text="经营报表页面" />
+                </f:items>
+            </f:tab>
+            <f:tab id="tabSettings" title="业务设置" body-padding="12">
+                <f:items>
+                    <f:label text="业务设置页面" />
+                </f:items>
+            </f:tab>
+        </f:tabs>
+    </f:tab-strip>
+    <br />
+    <f:button id="btnFirst" text="打开排序后的第一项" css-class="marginr" on-click="OpenFirst" />
+    <f:button id="btnHome" text="回到工作首页" on-click="OpenHome" />
+    <br />
+    <f:label id="labResult" />
+    <p>在首页填写草稿，将“客户档案”拖到“工作首页”前，再点击“打开排序后的第一项”。点击“回到工作首页”可继续编辑草稿。把鼠标放在标题上滚动可浏览后面的页签，点击标题才会切页。</p>
+</th:block>
+</body>
+</html>

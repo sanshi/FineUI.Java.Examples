@@ -1798,6 +1798,8 @@
 		<TreeNode Text="选项卡控件">
 			<TreeNode Text="基本用法" NavigateUrl="/tab-strip/tab-strip">
 			</TreeNode>
+			<TreeNode Text="选项卡拖动排序与滚轮浏览" NavigateUrl="/tab-strip/reorder">
+			</TreeNode>
 			<TreeNode Text="选项卡改变事件" NavigateUrl="/tab-strip/tab-index-changed">
 			</TreeNode>
 			<TreeNode Text="关闭图标与右键菜单" NavigateUrl="/tab-strip/enable-close">
