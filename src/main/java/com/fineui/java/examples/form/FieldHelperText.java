@@ -21,6 +21,6 @@ public class FieldHelperText extends PageBase {
     }
 
     public void btnRead_Click(Object sender, EventArgs e) {
-        labResult.setText(tbxEmail.getHelperText());
+        labResult.setText("当前填写说明：" + tbxEmail.getHelperText());
     }
 }
