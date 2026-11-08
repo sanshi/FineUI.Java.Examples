@@ -51,10 +51,9 @@
                                 <f:items>
                                     <!--/* 菜单点击只负责打开示例，搜索通过 Cookie 后重新请求整页，服务器无需在控件回发时恢复菜单节点。
                                            因此设置 persist-nodes="false"，避免每次回发上传整棵菜单。 */-->
-                                    <f:tree id="treeMenu" show-border="false" show-header="false"
-                                        enable-single-click-expand="true" persist-nodes="false"
-                                        hide-h-scrollbar="true" hide-v-scrollbar="true" expander-to-right="true"
-                                        header-style="true" all-header-style="true"></f:tree>
+                                    <f:tree id="treeMenu" show-border="false" show-header="false" enable-single-click-expand="true" persist-nodes="false"
+                                        hide-h-scrollbar="true" hide-v-scrollbar="true" expander-to-right="true" header-style="true" all-header-style="true">
+                                    </f:tree>
                                 </f:items>
                             </f:panel>
                         </f:items>
@@ -188,7 +187,7 @@
                                 </div>
                             </f:content-panel>
                             <f:tab-strip id="mainTabStrip" css-class="centerregion" show-ink-bar="true" ink-bar-position="Bottom" box-flex="1"
-                                show-border="true" enable-tab-close-menu="true">
+                                show-border="true" enable-tab-close-menu="true" enable-tab-move="true" enable-tab-wheel-scroll="true">
                                 <f:tabs>
                                     <f:tab id="tabHomepage" title="首页" icon-font="_Home" enable-iframe="true" iframe-url="/basic/main"></f:tab>
                                 </f:tabs>
