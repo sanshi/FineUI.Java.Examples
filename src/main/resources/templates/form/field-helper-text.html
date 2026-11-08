@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+<head><title>字段帮助与下方错误提示</title></head>
+<body>
+<th:block layout:fragment="body">
+<f:simple-form id="Form1" is-fluid="true" body-padding="10" title="联系信息">
+    <f:items>
+        <f:text-box message-target="Under" id="tbxEmail" label="联系邮箱" required="true" helper-text="用于接收审批结果，请填写常用邮箱。" ></f:text-box>
+        <f:text-area message-target="Under" id="txaNotes" label="申请说明" auto-grow-height="true" helper-text="请说明申请用途，内容较多时文本框自动增高。" ></f:text-area>
+        <f:file-upload message-target="Under" id="fuAttachment" label="附件" multiple="true" helper-text="可选择多份附件。" ></f:file-upload>
+        <f:button id="btnValidate" css-class="marginr" text="验证表单" click-handler="onValidateFields" ></f:button>
+        <f:button id="btnClear" css-class="marginr" text="清除错误" click-handler="onClearErrors" ></f:button>
+        <f:button id="btnUpdate" css-class="marginr" text="修改填写说明" on-click="btnUpdate_Click" ></f:button>
+        <f:button id="btnClearHelper" css-class="marginr" text="清空填写说明" on-click="btnClearHelper_Click" ></f:button>
+        <f:button id="btnRead" text="读取填写说明" on-click="btnRead_Click" ></f:button>
+    </f:items>
+</f:simple-form>
+<br />
+<f:label id="labResult" show-label="false" ></f:label>
+<p>填写说明始终显示，校验失败时错误显示在其下方。更新或清空说明会重新布局，并保留当前输入和文件选择。</p>
+</th:block>
+<th:block layout:fragment="script">
+<script>
+function onValidateFields(event) {
+    F('Form1').isValid();
+}
+
+function onClearErrors(event) {
+    F('tbxEmail').clearInvalid();
+}
+
+function getHelperText() {
+    return F('tbxEmail').getHelperText();
+}
+</script>
+</th:block>
+</body>
+</html>
