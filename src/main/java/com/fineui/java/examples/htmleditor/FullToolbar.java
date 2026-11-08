@@ -6,9 +6,9 @@ import com.fineui.java.core.controls.HtmlEditor;
 import com.fineui.java.core.controls.TextArea;
 import com.fineui.java.examples.code.PageBase;
 
-/** HTML 源码与粘贴：展示内置编辑器与普通后台事件的配合。 */
-@FineUIPage("html-editor/source")
-public class Source extends PageBase {
+/** 完整工具栏：展示内置编辑器与普通后台事件的配合。 */
+@FineUIPage("html-editor/full-toolbar")
+public class FullToolbar extends PageBase {
     protected HtmlEditor HtmlEditor1;
     protected TextArea TextArea1;
 
