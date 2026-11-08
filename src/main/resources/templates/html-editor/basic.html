@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+<head><title>基础编辑与后台交互</title></head>
+<body>
+<th:block layout:fragment="body">
+    <f:simple-form id="SimpleForm1" is-fluid="true" body-padding="10" label-align="Top" title="基础编辑与后台交互">
+        <f:items>
+            <f:html-editor id="HtmlEditor1" label="正文" height="320" text="&lt;p&gt;FineUI 富文本编辑器&lt;/p&gt;&lt;p&gt;选择文字，试试&lt;strong&gt;加粗&lt;/strong&gt;、&lt;em&gt;斜体&lt;/em&gt;和列表。&lt;/p&gt;" readonly="false" toolbar-set="Basic"></f:html-editor>
+            
+            <f:text-area id="TextArea1" label="HTML 内容" height="120" text="&lt;p&gt;FineUI 富文本编辑器&lt;/p&gt;&lt;p&gt;选择文字，试试&lt;strong&gt;加粗&lt;/strong&gt;、&lt;em&gt;斜体&lt;/em&gt;和列表。&lt;/p&gt;"></f:text-area>
+            <f:button id="Button1" text="获取编辑器内容" css-class="marginr" on-click="Button1_Click"></f:button>
+            <f:button id="Button2" text="设置编辑器内容" on-click="Button2_Click"></f:button>
+            
+        </f:items>
+    </f:simple-form>
+    <p>编辑正文后，获取内容到下方文本框，也可以修改 HTML 后重新设置。</p>
+    <p>内置编辑器默认启用，使用 Text 读写 HTML；旧编辑器仍可显式设置 editor。</p>
+</th:block>
+<th:block layout:fragment="script"><script>
+function toggleHtmlEditorReadonly() {
+    var editor = F.ui.HtmlEditor1;
+    editor.setReadonly(!editor.readonly);
+}
+function getHtmlEditorContent() {
+    return F.ui.HtmlEditor1.getValue();
+}
+function getSourceContent() {
+    return F.ui.TextArea1.getValue();
+}
+
+</script></th:block>
+</body>
+</html>
