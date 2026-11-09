@@ -940,6 +940,16 @@
     },
     {
       "control": "Button",
+      "property": "ClickHandler",
+      "method": "setClickHandler",
+      "owner": "Button",
+      "type": "void (String)",
+      "description": "设置客户端 click 事件的处理函数名称：等价于在模板里写 ，函数名为空则移除该绑定。 该函数是 事件回调 ，首个参数恒为事件对象：function (event) { ... }； 返回 false 可取消后续动作（服务端回发等）。 声明期属性 ：回发中修改会推送到已渲染的页面（客户端 setClickHandler，只下发函数名、不需 eval）。",
+      "effect": "interaction",
+      "note": "本次响应替换点击时使用的具名客户端函数；下一次点击执行新函数。回调返回 false 可阻止后续点击行为，传空字符串或 null 移除回调。只传可信函数名；服务器下次回发不从浏览器恢复该名字。"
+    },
+    {
+      "control": "Button",
       "property": "ColumnWidth",
       "method": "setColumnWidth",
       "owner": "BoxComponent",
@@ -2420,6 +2430,16 @@
     },
     {
       "control": "CheckBox",
+      "property": "ValidatorFunction",
+      "method": "setValidatorFunction",
+      "owner": "Field",
+      "type": "void (String)",
+      "description": "设置自定义校验函数名（客户端函数引用；映射到 F.js validator）。",
+      "effect": "validation",
+      "note": "本次响应替换具名客户端校验函数，参与校验的字段在下一次校验时使用新函数。传 null 清除自定义规则。只传可信函数名。"
+    },
+    {
+      "control": "CheckBox",
       "property": "Width",
       "method": "setWidth",
       "owner": "BoxComponent",
@@ -2877,6 +2897,16 @@
       "description": "设置开关样式下是否显示文本（映射到 F.js switchTextVisible；仅 displayType=Switch 时生效）。",
       "effect": "response",
       "note": "仅适用于创建时已设置 DisplayType=Switch 的控件；隐藏时清除开关上的文字，恢复时按当前选中状态显示最新文案，并同步列表已有子项。不会改变勾选值、禁用状态或显示模式。"
+    },
+    {
+      "control": "CheckBoxList",
+      "property": "ValidatorFunction",
+      "method": "setValidatorFunction",
+      "owner": "Field",
+      "type": "void (String)",
+      "description": "设置自定义校验函数名（客户端函数引用；映射到 F.js validator）。",
+      "effect": "validation",
+      "note": "本次响应替换具名客户端校验函数，参与校验的字段在下一次校验时使用新函数。传 null 清除自定义规则。只传可信函数名。"
     },
     {
       "control": "CheckBoxList",
@@ -4370,6 +4400,16 @@
     },
     {
       "control": "DatePicker",
+      "property": "ValidatorFunction",
+      "method": "setValidatorFunction",
+      "owner": "Field",
+      "type": "void (String)",
+      "description": "设置自定义校验函数名（客户端函数引用；映射到 F.js validator）。",
+      "effect": "validation",
+      "note": "本次响应替换具名客户端校验函数，参与校验的字段在下一次校验时使用新函数。传 null 清除自定义规则。只传可信函数名。"
+    },
+    {
+      "control": "DatePicker",
       "property": "Value",
       "method": "setValue",
       "owner": "RealTextField",
@@ -4990,6 +5030,16 @@
     },
     {
       "control": "DropDownBox",
+      "property": "ValidatorFunction",
+      "method": "setValidatorFunction",
+      "owner": "Field",
+      "type": "void (String)",
+      "description": "设置自定义校验函数名（客户端函数引用；映射到 F.js validator）。",
+      "effect": "validation",
+      "note": "本次响应替换具名客户端校验函数，参与校验的字段在下一次校验时使用新函数。传 null 清除自定义规则。只传可信函数名。"
+    },
+    {
+      "control": "DropDownBox",
       "property": "Value",
       "method": "setValue",
       "owner": "DropDownBox",
@@ -5440,6 +5490,16 @@
     },
     {
       "control": "DropDownList",
+      "property": "FilterFunction",
+      "method": "setFilterFunction",
+      "owner": "DropDownList",
+      "type": "void (String)",
+      "description": "设置自定义过滤器函数名（仅 editable=true 时有效；客户端函数引用，映射到 F.js filter）。",
+      "effect": "interaction",
+      "note": "本次响应替换具名筛选函数，允许编辑的下拉列表在下一次输入时使用新规则。传 null 移除自定义筛选，恢复默认匹配。只传可信函数名。"
+    },
+    {
+      "control": "DropDownList",
       "property": "ForceSelection",
       "method": "setForceSelection",
       "owner": "DropDownList",
@@ -5797,6 +5857,16 @@
       "description": "设置必填、长度和正则校验是否检查实际值；false 检查显示文本，true 检查实际值（映射到 F.js validateForValue）。",
       "effect": "validation",
       "note": "下一次必填、长度和正则校验按新值选择显示文本或实际值，默认 false（显示文本）；实际值沿用既有字符串转换，多选值以逗号连接。设置不修改输入或选择；不改变比较校验及日期、数值自身的类型校验。HiddenField 不参与校验。"
+    },
+    {
+      "control": "DropDownList",
+      "property": "ValidatorFunction",
+      "method": "setValidatorFunction",
+      "owner": "Field",
+      "type": "void (String)",
+      "description": "设置自定义校验函数名（客户端函数引用；映射到 F.js validator）。",
+      "effect": "validation",
+      "note": "本次响应替换具名客户端校验函数，参与校验的字段在下一次校验时使用新函数。传 null 清除自定义规则。只传可信函数名。"
     },
     {
       "control": "DropDownList",
@@ -6437,6 +6507,16 @@
       "description": "设置必填、长度和正则校验是否检查实际值；false 检查显示文本，true 检查实际值（映射到 F.js validateForValue）。",
       "effect": "validation",
       "note": "下一次必填、长度和正则校验按新值选择显示文本或实际值，默认 false（显示文本）；实际值沿用既有字符串转换，多选值以逗号连接。设置不修改输入或选择；不改变比较校验及日期、数值自身的类型校验。HiddenField 不参与校验。"
+    },
+    {
+      "control": "FileUpload",
+      "property": "ValidatorFunction",
+      "method": "setValidatorFunction",
+      "owner": "Field",
+      "type": "void (String)",
+      "description": "设置自定义校验函数名（客户端函数引用；映射到 F.js validator）。",
+      "effect": "validation",
+      "note": "本次响应替换具名客户端校验函数，参与校验的字段在下一次校验时使用新函数。传 null 清除自定义规则。只传可信函数名。"
     },
     {
       "control": "FileUpload",
@@ -8360,6 +8440,16 @@
     },
     {
       "control": "Grid",
+      "property": "SelectionMessageRendererFunction",
+      "method": "setSelectionMessageRendererFunction",
+      "owner": "Grid",
+      "type": "void (String)",
+      "description": "设置选中信息渲染函数名（映射到 F.js selectionMessageRenderer；入参当前选中行数、返回分页栏显示的自定义统计文本）。",
+      "effect": "interaction",
+      "note": "本次响应替换分页栏的选中信息函数。启用了选中信息的分页栏在下一次选择变化时显示新统计文字。传 null 恢复默认统计文字。只传可信函数名。"
+    },
+    {
+      "control": "Grid",
       "property": "ShowAjaxLoadingMaskText",
       "method": "setShowAjaxLoadingMaskText",
       "owner": "Component",
@@ -9860,6 +9950,16 @@
     },
     {
       "control": "HtmlEditor",
+      "property": "ValidatorFunction",
+      "method": "setValidatorFunction",
+      "owner": "Field",
+      "type": "void (String)",
+      "description": "设置自定义校验函数名（客户端函数引用；映射到 F.js validator）。",
+      "effect": "validation",
+      "note": "本次响应替换具名客户端校验函数，参与校验的字段在下一次校验时使用新函数。传 null 清除自定义规则。只传可信函数名。"
+    },
+    {
+      "control": "HtmlEditor",
       "property": "Width",
       "method": "setWidth",
       "owner": "BoxComponent",
@@ -9987,6 +10087,16 @@
       "description": "设置小屏（SM）占用的块数（映射到 F.js blockSM）。",
       "effect": "response",
       "note": "块布局按当前屏幕档位重新分配宽度并换行，其他档位在切到相应屏宽时生效。"
+    },
+    {
+      "control": "HyperLink",
+      "property": "ClickHandler",
+      "method": "setClickHandler",
+      "owner": "HyperLink",
+      "type": "void (String)",
+      "description": "设置客户端 click 事件的处理函数名（等价于模板里的 ，回调首参为 event）。 超链接有真实地址，回调返回 false 可阻止默认导航。 仅接受开发者可信的函数名 ，绝不能拼入用户输入。 声明期属性 ：回发中修改会推送到已渲染的页面（客户端 setClickHandler，只下发函数名、不需 eval）。",
+      "effect": "interaction",
+      "note": "本次响应替换点击时使用的具名客户端函数；下一次点击执行新函数。回调返回 false 可阻止后续点击行为，传空字符串或 null 移除回调。只传可信函数名；服务器下次回发不从浏览器恢复该名字。"
     },
     {
       "control": "HyperLink",
@@ -10277,6 +10387,16 @@
       "description": "提示类型；Qtip 是默认值，Title 使用浏览器原生标题。",
       "effect": "response",
       "note": "可在回发中切换原生 Title 与增强 Qtip 提示，保留提示原文、Raw 标记及已有增强提示配置。"
+    },
+    {
+      "control": "HyperLink",
+      "property": "ValidatorFunction",
+      "method": "setValidatorFunction",
+      "owner": "Field",
+      "type": "void (String)",
+      "description": "设置自定义校验函数名（客户端函数引用；映射到 F.js validator）。",
+      "effect": "validation",
+      "note": "本次响应替换具名客户端校验函数，参与校验的字段在下一次校验时使用新函数。传 null 清除自定义规则。只传可信函数名。"
     },
     {
       "control": "HyperLink",
@@ -10720,6 +10840,16 @@
     },
     {
       "control": "Image",
+      "property": "ValidatorFunction",
+      "method": "setValidatorFunction",
+      "owner": "Field",
+      "type": "void (String)",
+      "description": "设置自定义校验函数名（客户端函数引用；映射到 F.js validator）。",
+      "effect": "validation",
+      "note": "本次响应替换具名客户端校验函数，参与校验的字段在下一次校验时使用新函数。传 null 清除自定义规则。只传可信函数名。"
+    },
+    {
+      "control": "Image",
       "property": "Width",
       "method": "setWidth",
       "owner": "BoxComponent",
@@ -11120,6 +11250,16 @@
     },
     {
       "control": "Label",
+      "property": "ValidatorFunction",
+      "method": "setValidatorFunction",
+      "owner": "Field",
+      "type": "void (String)",
+      "description": "设置自定义校验函数名（客户端函数引用；映射到 F.js validator）。",
+      "effect": "validation",
+      "note": "本次响应替换具名客户端校验函数，参与校验的字段在下一次校验时使用新函数。传 null 清除自定义规则。只传可信函数名。"
+    },
+    {
+      "control": "Label",
       "property": "Value",
       "method": "setValue",
       "owner": "Label",
@@ -11257,6 +11397,16 @@
       "description": "设置小屏（SM）占用的块数（映射到 F.js blockSM）。",
       "effect": "response",
       "note": "块布局按当前屏幕档位重新分配宽度并换行，其他档位在切到相应屏宽时生效。"
+    },
+    {
+      "control": "LinkButton",
+      "property": "ClickHandler",
+      "method": "setClickHandler",
+      "owner": "LinkButton",
+      "type": "void (String)",
+      "description": "设置客户端 click 事件的处理函数名称：等价于在模板里写 ，函数名为空则移除该绑定。 该函数是 事件回调 ，首个参数恒为事件对象：function (event) { ... }； 返回 false 可取消后续动作（服务端回发等）。 声明期属性 ：回发中修改会推送到已渲染的页面（客户端 setClickHandler，只下发函数名、不需 eval）。",
+      "effect": "interaction",
+      "note": "本次响应替换点击时使用的具名客户端函数；下一次点击执行新函数。回调返回 false 可阻止后续点击行为，传空字符串或 null 移除回调。只传可信函数名；服务器下次回发不从浏览器恢复该名字。"
     },
     {
       "control": "LinkButton",
@@ -11640,6 +11790,16 @@
     },
     {
       "control": "LinkButton",
+      "property": "ValidatorFunction",
+      "method": "setValidatorFunction",
+      "owner": "Field",
+      "type": "void (String)",
+      "description": "设置自定义校验函数名（客户端函数引用；映射到 F.js validator）。",
+      "effect": "validation",
+      "note": "本次响应替换具名客户端校验函数，参与校验的字段在下一次校验时使用新函数。传 null 清除自定义规则。只传可信函数名。"
+    },
+    {
+      "control": "LinkButton",
       "property": "Width",
       "method": "setWidth",
       "owner": "BoxComponent",
@@ -11807,6 +11967,16 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "MenuButton",
+      "property": "ClickHandler",
+      "method": "setClickHandler",
+      "owner": "MenuItem",
+      "type": "void (String)",
+      "description": "设置客户端 click 事件的处理函数名称：等价于在模板里写 ，函数名为空则移除该绑定。 该函数是 事件回调 ，首个参数恒为事件对象：function (event) { ... }； 返回 false 可取消后续动作（服务端回发等）。 声明期属性 ：回发中修改会推送到已渲染的页面（客户端 setClickHandler，只下发函数名、不需 eval）。",
+      "effect": "interaction",
+      "note": "本次响应替换点击时使用的具名客户端函数；下一次点击执行新函数。回调返回 false 可阻止后续点击行为，传空字符串或 null 移除回调。只传可信函数名；服务器下次回发不从浏览器恢复该名字。"
     },
     {
       "control": "MenuButton",
@@ -12120,6 +12290,16 @@
     },
     {
       "control": "MenuCheckBox",
+      "property": "ClickHandler",
+      "method": "setClickHandler",
+      "owner": "MenuItem",
+      "type": "void (String)",
+      "description": "设置客户端 click 事件的处理函数名称：等价于在模板里写 ，函数名为空则移除该绑定。 该函数是 事件回调 ，首个参数恒为事件对象：function (event) { ... }； 返回 false 可取消后续动作（服务端回发等）。 声明期属性 ：回发中修改会推送到已渲染的页面（客户端 setClickHandler，只下发函数名、不需 eval）。",
+      "effect": "interaction",
+      "note": "本次响应替换点击时使用的具名客户端函数；下一次点击执行新函数。回调返回 false 可阻止后续点击行为，传空字符串或 null 移除回调。只传可信函数名；服务器下次回发不从浏览器恢复该名字。"
+    },
+    {
+      "control": "MenuCheckBox",
       "property": "CssClass",
       "method": "setCssClass",
       "owner": "Component",
@@ -12307,6 +12487,16 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "MenuHyperLink",
+      "property": "ClickHandler",
+      "method": "setClickHandler",
+      "owner": "MenuItem",
+      "type": "void (String)",
+      "description": "设置客户端 click 事件的处理函数名称：等价于在模板里写 ，函数名为空则移除该绑定。 该函数是 事件回调 ，首个参数恒为事件对象：function (event) { ... }； 返回 false 可取消后续动作（服务端回发等）。 声明期属性 ：回发中修改会推送到已渲染的页面（客户端 setClickHandler，只下发函数名、不需 eval）。",
+      "effect": "interaction",
+      "note": "本次响应替换点击时使用的具名客户端函数；下一次点击执行新函数。回调返回 false 可阻止后续点击行为，传空字符串或 null 移除回调。只传可信函数名；服务器下次回发不从浏览器恢复该名字。"
     },
     {
       "control": "MenuHyperLink",
@@ -12627,6 +12817,16 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "MenuText",
+      "property": "ClickHandler",
+      "method": "setClickHandler",
+      "owner": "MenuItem",
+      "type": "void (String)",
+      "description": "设置客户端 click 事件的处理函数名称：等价于在模板里写 ，函数名为空则移除该绑定。 该函数是 事件回调 ，首个参数恒为事件对象：function (event) { ... }； 返回 false 可取消后续动作（服务端回发等）。 声明期属性 ：回发中修改会推送到已渲染的页面（客户端 setClickHandler，只下发函数名、不需 eval）。",
+      "effect": "interaction",
+      "note": "本次响应替换点击时使用的具名客户端函数；下一次点击执行新函数。回调返回 false 可阻止后续点击行为，传空字符串或 null 移除回调。只传可信函数名；服务器下次回发不从浏览器恢复该名字。"
     },
     {
       "control": "MenuText",
@@ -13537,6 +13737,16 @@
       "description": "设置必填、长度和正则校验是否检查实际值；false 检查显示文本，true 检查实际值（映射到 F.js validateForValue）。",
       "effect": "validation",
       "note": "下一次必填、长度和正则校验按新值选择显示文本或实际值，默认 false（显示文本）；实际值沿用既有字符串转换，多选值以逗号连接。设置不修改输入或选择；不改变比较校验及日期、数值自身的类型校验。HiddenField 不参与校验。"
+    },
+    {
+      "control": "NumberBox",
+      "property": "ValidatorFunction",
+      "method": "setValidatorFunction",
+      "owner": "Field",
+      "type": "void (String)",
+      "description": "设置自定义校验函数名（客户端函数引用；映射到 F.js validator）。",
+      "effect": "validation",
+      "note": "本次响应替换具名客户端校验函数，参与校验的字段在下一次校验时使用新函数。传 null 清除自定义规则。只传可信函数名。"
     },
     {
       "control": "NumberBox",
@@ -14530,6 +14740,16 @@
     },
     {
       "control": "RadioButton",
+      "property": "ValidatorFunction",
+      "method": "setValidatorFunction",
+      "owner": "Field",
+      "type": "void (String)",
+      "description": "设置自定义校验函数名（客户端函数引用；映射到 F.js validator）。",
+      "effect": "validation",
+      "note": "本次响应替换具名客户端校验函数，参与校验的字段在下一次校验时使用新函数。传 null 清除自定义规则。只传可信函数名。"
+    },
+    {
+      "control": "RadioButton",
       "property": "Width",
       "method": "setWidth",
       "owner": "BoxComponent",
@@ -14947,6 +15167,16 @@
       "description": "设置是否显示必填红星（映射到 F.js redStar）。",
       "effect": "response",
       "note": "更新已有标签的红色星号，沿用创建时的星号位置；后续设置非空标签时使用当前星号设置。不自动开启隐藏标签、不改变必填规则，HiddenField 不生成可见标签。"
+    },
+    {
+      "control": "RadioButtonList",
+      "property": "ValidatorFunction",
+      "method": "setValidatorFunction",
+      "owner": "Field",
+      "type": "void (String)",
+      "description": "设置自定义校验函数名（客户端函数引用；映射到 F.js validator）。",
+      "effect": "validation",
+      "note": "本次响应替换具名客户端校验函数，参与校验的字段在下一次校验时使用新函数。传 null 清除自定义规则。只传可信函数名。"
     },
     {
       "control": "RadioButtonList",
@@ -17760,6 +17990,16 @@
     },
     {
       "control": "TextArea",
+      "property": "ValidatorFunction",
+      "method": "setValidatorFunction",
+      "owner": "Field",
+      "type": "void (String)",
+      "description": "设置自定义校验函数名（客户端函数引用；映射到 F.js validator）。",
+      "effect": "validation",
+      "note": "本次响应替换具名客户端校验函数，参与校验的字段在下一次校验时使用新函数。传 null 清除自定义规则。只传可信函数名。"
+    },
+    {
+      "control": "TextArea",
       "property": "Width",
       "method": "setWidth",
       "owner": "BoxComponent",
@@ -18337,6 +18577,16 @@
       "description": "设置必填、长度和正则校验是否检查实际值；false 检查显示文本，true 检查实际值（映射到 F.js validateForValue）。",
       "effect": "validation",
       "note": "下一次必填、长度和正则校验按新值选择显示文本或实际值，默认 false（显示文本）；实际值沿用既有字符串转换，多选值以逗号连接。设置不修改输入或选择；不改变比较校验及日期、数值自身的类型校验。HiddenField 不参与校验。"
+    },
+    {
+      "control": "TextBox",
+      "property": "ValidatorFunction",
+      "method": "setValidatorFunction",
+      "owner": "Field",
+      "type": "void (String)",
+      "description": "设置自定义校验函数名（客户端函数引用；映射到 F.js validator）。",
+      "effect": "validation",
+      "note": "本次响应替换具名客户端校验函数，参与校验的字段在下一次校验时使用新函数。传 null 清除自定义规则。只传可信函数名。"
     },
     {
       "control": "TextBox",
@@ -18970,6 +19220,16 @@
     },
     {
       "control": "TimePicker",
+      "property": "ValidatorFunction",
+      "method": "setValidatorFunction",
+      "owner": "Field",
+      "type": "void (String)",
+      "description": "设置自定义校验函数名（客户端函数引用；映射到 F.js validator）。",
+      "effect": "validation",
+      "note": "本次响应替换具名客户端校验函数，参与校验的字段在下一次校验时使用新函数。传 null 清除自定义规则。只传可信函数名。"
+    },
+    {
+      "control": "TimePicker",
       "property": "Value",
       "method": "setValue",
       "owner": "RealTextField",
@@ -19037,6 +19297,16 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "Tool",
+      "property": "ClickHandler",
+      "method": "setClickHandler",
+      "owner": "Tool",
+      "type": "void (String)",
+      "description": "设置客户端 click 事件的处理函数名称：等价于在模板里写 ，函数名为空则移除该绑定。 该函数是 事件回调 ，首个参数恒为事件对象：function (event) { ... }； 返回 false 可取消后续动作（服务端回发等）。 声明期属性 ：回发中修改会推送到已渲染的页面（客户端 setClickHandler，只下发函数名、不需 eval）。",
+      "effect": "interaction",
+      "note": "本次响应替换点击时使用的具名客户端函数；下一次点击执行新函数。回调返回 false 可阻止后续点击行为，传空字符串或 null 移除回调。只传可信函数名；服务器下次回发不从浏览器恢复该名字。"
     },
     {
       "control": "Tool",
@@ -21220,6 +21490,16 @@
     },
     {
       "control": "TriggerBox",
+      "property": "ValidatorFunction",
+      "method": "setValidatorFunction",
+      "owner": "Field",
+      "type": "void (String)",
+      "description": "设置自定义校验函数名（客户端函数引用；映射到 F.js validator）。",
+      "effect": "validation",
+      "note": "本次响应替换具名客户端校验函数，参与校验的字段在下一次校验时使用新函数。传 null 清除自定义规则。只传可信函数名。"
+    },
+    {
+      "control": "TriggerBox",
       "property": "Width",
       "method": "setWidth",
       "owner": "BoxComponent",
@@ -21847,6 +22127,16 @@
       "description": "设置必填、长度和正则校验是否检查实际值；false 检查显示文本，true 检查实际值（映射到 F.js validateForValue）。",
       "effect": "validation",
       "note": "下一次必填、长度和正则校验按新值选择显示文本或实际值，默认 false（显示文本）；实际值沿用既有字符串转换，多选值以逗号连接。设置不修改输入或选择；不改变比较校验及日期、数值自身的类型校验。HiddenField 不参与校验。"
+    },
+    {
+      "control": "TwinTriggerBox",
+      "property": "ValidatorFunction",
+      "method": "setValidatorFunction",
+      "owner": "Field",
+      "type": "void (String)",
+      "description": "设置自定义校验函数名（客户端函数引用；映射到 F.js validator）。",
+      "effect": "validation",
+      "note": "本次响应替换具名客户端校验函数，参与校验的字段在下一次校验时使用新函数。传 null 清除自定义规则。只传可信函数名。"
     },
     {
       "control": "TwinTriggerBox",
