@@ -1810,6 +1810,16 @@
     },
     {
       "control": "Calendar",
+      "property": "RangeEndDate",
+      "method": "setRangeEndDate",
+      "owner": "Calendar",
+      "type": "void (LocalDateTime)",
+      "description": "设置范围结束日期，保留当前开始日期；null 清空整个范围。两端完整且开始 ≤ 结束时写入 value（形如 开始 - 结束）。",
+      "effect": "response",
+      "note": "已有完整范围时可在本次响应单独修改结束日期，例如把 11 月 10 日至 15 日改成 10 日至 17 日。缺少另一端或新范围暂时无效时，只在当前请求保留草稿。传 null 清空整个范围。"
+    },
+    {
+      "control": "Calendar",
       "property": "RangeSeparator",
       "method": "setRangeSeparator",
       "owner": "Calendar",
@@ -1817,6 +1827,26 @@
       "description": "设置日期范围分隔符（映射 F.js rangeSeparator，默认 \" - \"）。",
       "effect": "response",
       "note": "范围模式下重新显示两端日期，已打开的弹出日历与输入框使用相同分隔符。"
+    },
+    {
+      "control": "Calendar",
+      "property": "RangeStartDate",
+      "method": "setRangeStartDate",
+      "owner": "Calendar",
+      "type": "void (LocalDateTime)",
+      "description": "设置范围开始日期，保留当前结束日期；null 清空整个范围。两端完整且开始 ≤ 结束时写入 value（形如 开始 - 结束）。 与 #setRangeEndDate 配合使用：先设开始（此时结束为空、只暂存），再设结束时才产出完整范围文本。",
+      "effect": "response",
+      "note": "已有完整范围时可在本次响应单独修改起始日期，例如把 11 月 10 日至 15 日改成 11 日至 15 日。缺少另一端或新范围暂时无效时，只在当前请求保留草稿。传 null 清空整个范围。"
+    },
+    {
+      "control": "Calendar",
+      "property": "SelectedDate",
+      "method": "setSelectedDate",
+      "owner": "Calendar",
+      "type": "void (LocalDateTime)",
+      "description": "设置选中日期（按当前 format 格式化为字符串写入 F.js value；null 清空）。",
+      "effect": "response",
+      "note": "本次响应更新当前单值。Calendar 和 DatePicker 按控件格式保留支持的精度。TimePicker 只保留时分，例如赋 09:30:45 后显示 09:30。传 null 清空当前值。"
     },
     {
       "control": "Calendar",
@@ -3910,6 +3940,16 @@
     },
     {
       "control": "DatePicker",
+      "property": "RangeEndDate",
+      "method": "setRangeEndDate",
+      "owner": "DatePicker",
+      "type": "void (LocalDateTime)",
+      "description": "设置范围结束日期，保留当前开始日期；null 清空整个范围。两端完整且开始 ≤ 结束时写入 value。",
+      "effect": "response",
+      "note": "已有完整范围时可在本次响应单独修改结束日期，例如把 11 月 10 日至 15 日改成 10 日至 17 日。缺少另一端或新范围暂时无效时，只在当前请求保留草稿。传 null 清空整个范围。"
+    },
+    {
+      "control": "DatePicker",
       "property": "RangeSeparator",
       "method": "setRangeSeparator",
       "owner": "DatePicker",
@@ -3917,6 +3957,16 @@
       "description": "设置日期范围分隔符（映射 F.js rangeSeparator，默认 \" - \"）。",
       "effect": "response",
       "note": "范围模式下重新显示两端日期，已打开的弹出日历与输入框使用相同分隔符。"
+    },
+    {
+      "control": "DatePicker",
+      "property": "RangeStartDate",
+      "method": "setRangeStartDate",
+      "owner": "DatePicker",
+      "type": "void (LocalDateTime)",
+      "description": "设置范围开始日期，保留当前结束日期；null 清空整个范围。两端完整且开始 ≤ 结束时写入 value。 与 #setRangeEndDate 配合：先设开始（结束为空、只暂存），再设结束才产出完整范围文本。",
+      "effect": "response",
+      "note": "已有完整范围时可在本次响应单独修改起始日期，例如把 11 月 10 日至 15 日改成 11 日至 15 日。缺少另一端或新范围暂时无效时，只在当前请求保留草稿。传 null 清空整个范围。"
     },
     {
       "control": "DatePicker",
@@ -3987,6 +4037,16 @@
       "description": "设置必填校验失败提示（映射到 F.js requiredText）。",
       "effect": "validation",
       "note": "下一次必填或必选校验失败时使用新提示；回发 null/空串清空文字，必填或必选规则继续有效，不立即刷新已有错误。HiddenField 不参与校验。"
+    },
+    {
+      "control": "DatePicker",
+      "property": "SelectedDate",
+      "method": "setSelectedDate",
+      "owner": "DatePicker",
+      "type": "void (LocalDateTime)",
+      "description": "设置选中日期（按当前 format 格式化写入 F.js value；null 清空）。",
+      "effect": "response",
+      "note": "本次响应更新当前单值。Calendar 和 DatePicker 按控件格式保留支持的精度。TimePicker 只保留时分，例如赋 09:30:45 后显示 09:30。传 null 清空当前值。"
     },
     {
       "control": "DatePicker",
@@ -18197,6 +18257,16 @@
       "description": "设置必填校验失败提示（映射到 F.js requiredText）。",
       "effect": "validation",
       "note": "下一次必填或必选校验失败时使用新提示；回发 null/空串清空文字，必填或必选规则继续有效，不立即刷新已有错误。HiddenField 不参与校验。"
+    },
+    {
+      "control": "TimePicker",
+      "property": "SelectedDate",
+      "method": "setSelectedDate",
+      "owner": "TimePicker",
+      "type": "void (LocalDateTime)",
+      "description": "设置选中时间，只有时和分写入浏览器的 value；传 null 清空为字符串 \"\"。 例如传入 2030-01-02 09:30 后，文本为 \"09:30\"，原日期和秒数不会保留。",
+      "effect": "response",
+      "note": "本次响应更新当前单值。Calendar 和 DatePicker 按控件格式保留支持的精度。TimePicker 只保留时分，例如赋 09:30:45 后显示 09:30。传 null 清空当前值。"
     },
     {
       "control": "TimePicker",
