@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+    <head>
+        <title>图表绑定与 Grid 联动</title>
+    </head>
+    <body>
+        <th:block layout:fragment="body">
+            <f:panel layout="Block" block-config-space="16" is-fluid="true" show-header="false" show-border="false">
+                <f:items>
+                    <f:panel block-lg="7" show-header="true" show-border="true" title="月度销售额（元）" body-padding="8">
+                        <f:toolbars>
+                            <f:toolbar position="Top">
+                                <f:items>
+                                    <f:button id="btnRecent" text="最近两个月" css-class="marginr" on-click="btnRecent_Click" />
+                                    <f:button id="btnReset" text="显示全部" on-click="btnReset_Click" />
+                                </f:items>
+                            </f:toolbar>
+                        </f:toolbars>
+                        <f:items>
+                            <f:chart id="ChartSales" height="286" data-key-field="month" on-point-click="ChartSales_PointClick">
+                                <f:chart-series key="sales" type="Bar" name="销售额" value-field="amount" />
+                            </f:chart>
+                        </f:items>
+                    </f:panel>
+                    <f:grid id="GridOrders" block-lg="5" height="386" title="订单明细" show-header="true" show-border="true">
+                        <f:toolbars>
+                            <f:toolbar position="Top">
+                                <f:items>
+                                    <f:toolbar-text id="ToolbarTextOrderScope" />
+                                </f:items>
+                            </f:toolbar>
+                        </f:toolbars>
+                        <f:columns>
+                            <f:render-field column-id="number" data-field="number" header-text="订单号" width="80" />
+                            <f:render-field column-id="customer" data-field="customer" header-text="客户" width="78" expand-unused-space="true" />
+                            <f:render-field column-id="month" data-field="month" header-text="月份" width="80" />
+                            <f:render-field column-id="amount" data-field="amount" header-text="金额" width="84" text-align="Right" />
+                        </f:columns>
+                    </f:grid>
+                </f:items>
+            </f:panel>
+            <p>点击月份柱可查看当月订单。「最近两个月」同时缩小图表和明细的范围，「显示全部」恢复六个月。页面使用演示订单数据。</p>
+        </th:block>
+    </body>
+</html>

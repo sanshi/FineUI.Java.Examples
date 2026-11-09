@@ -5,7 +5,7 @@
         <title>FineUI.Java · Block 仪表盘</title>
         <!--/* 声明本页引用的其它源文件（分号分隔，每项写成 前缀:值，前缀有 route/template/class/res 四种，见 SourceFiles）：首页"查看源代码"把它们也渲染为选项卡 */-->
         <meta name="sourcefiles"
-            content="res:static/res/css/dashboard.css;res:static/res/css/responsive-card.css;res:static/res/js/dashboard-chart.js;res:static/res/js/grid.js;res:static/res/js/responsive-card.js" />
+            content="res:static/res/css/dashboard.css;res:static/res/css/responsive-card.css;res:static/res/js/grid.js;res:static/res/js/responsive-card.js" />
 
         <link th:href="@{/res/css/dashboard.css}" rel="stylesheet" />
         <link th:href="@{/res/css/responsive-card.css}" rel="stylesheet" />
@@ -22,7 +22,11 @@
                                 <i class="f-icon f-iconfont f-iconfont-info infoicon"></i>
                             </div>
                             <div class="number">12,000</div>
-                            <div class="chart chart1"></div>
+                            <div class="chart">
+                                <f:chart id="ChartCardViews" height="60" compact="true">
+                                    <f:chart-series key="views" type="Bar" name="浏览量" value-field="views" />
+                                </f:chart>
+                            </div>
                             <div class="footer f-widget-content">日均浏览量 15,000</div>
                         </div>
                         <div class="mycard" style="display: none">
@@ -42,7 +46,11 @@
                                 <i class="f-icon f-iconfont f-iconfont-info infoicon"></i>
                             </div>
                             <div class="number">800</div>
-                            <div class="chart chart2"></div>
+                            <div class="chart">
+                                <f:chart id="ChartCardTrend" height="60" compact="true">
+                                    <f:chart-series key="views" type="Area" name="独立 IP" value-field="views" smooth="true" show-symbol="true" />
+                                </f:chart>
+                            </div>
                             <div class="footer f-widget-content">日均独立IP 900</div>
                         </div>
                         <div class="mycard" style="display: none">
@@ -62,7 +70,12 @@
                                 <i class="f-icon f-iconfont f-iconfont-info infoicon"></i>
                             </div>
                             <div class="number">900</div>
-                            <div class="chart chart3"></div>
+                            <div class="chart">
+                                <f:chart id="ChartCardUsers" height="60" compact="true">
+                                    <f:chart-series key="users" type="Bar" name="用户数" value-field="users" />
+                                    <f:chart-series key="views" type="Line" name="浏览量" value-field="views" smooth="true" show-symbol="true" />
+                                </f:chart>
+                            </div>
                             <div class="footer f-widget-content">
                                 周同比 10%
                                 <i class="f-icon f-iconfont f-iconfont-triangle-down"></i>&nbsp;日环比 20%
@@ -114,9 +127,13 @@
                         <f:tabs>
                             <f:tab title="浏览量" layout="Block" block-config-space="0">
                                 <f:items>
-                                    <f:content-panel block-md="6" block-lg="8" show-border="false" show-header="false">
-                                        <div class="tabstrip-chart chart1"></div>
-                                    </f:content-panel>
+                                    <f:panel block-md="6" block-lg="8" show-border="false" show-header="false">
+                                        <f:items>
+                                            <f:chart id="ChartTabViews" height="350" title="浏览量趋势">
+                                                <f:chart-series key="views" type="Area" name="浏览量" value-field="views" smooth="true" />
+                                            </f:chart>
+                                        </f:items>
+                                    </f:panel>
                                     <f:content-panel block-md="6" block-lg="4" body-padding="20" show-border="false" show-header="false">
                                         <table class="mytable">
                                             <thead>
@@ -184,9 +201,14 @@
                             </f:tab>
                             <f:tab title="用户量" layout="Block" block-config-space="0">
                                 <f:items>
-                                    <f:content-panel block-md="6" block-lg="8" show-border="false" show-header="false">
-                                        <div class="tabstrip-chart chart2"></div>
-                                    </f:content-panel>
+                                    <f:panel block-md="6" block-lg="8" show-border="false" show-header="false">
+                                        <f:items>
+                                            <f:chart id="ChartTabUsers" height="350" title="用户数与浏览量" show-legend="true">
+                                                <f:chart-series key="users" type="Bar" name="用户数" value-field="users" />
+                                                <f:chart-series key="views" type="Line" name="浏览量" value-field="views" smooth="true" />
+                                            </f:chart>
+                                        </f:items>
+                                    </f:panel>
                                     <f:content-panel block-md="6" block-lg="4" body-padding="20" show-border="false" show-header="false">
                                         <table class="mytable">
                                             <thead>
@@ -307,9 +329,15 @@
                                 title="本站统计">
                                 <ul class="mysitestats"></ul>
                             </f:content-panel>
-                            <f:content-panel block-md="12" body-padding="20" show-border="true" show-border-shadow="true" show-header="true" title="访问来源">
-                                <ul class="mychart-pie"></ul>
-                            </f:content-panel>
+                            <f:panel block-md="12" body-padding="20" show-border="true" show-border-shadow="true" show-header="true" title="访问来源">
+                                <f:items>
+                                    <f:chart id="ChartTrafficSources" height="300"
+                                        title="用户访问来源" subtitle="这是说明文字" title-align="Center"
+                                        show-legend="true" legend-position="Left" pie-center="50%,60%">
+                                        <f:chart-series key="source" type="Pie" name="访问来源" value-field="value" />
+                                    </f:chart>
+                                </f:items>
+                            </f:panel>
                         </f:items>
                     </f:panel>
                 </f:items>
@@ -317,8 +345,6 @@
             <div class="f-widget-content" id="emptycontent"></div>
         </th:block>
         <th:block layout:fragment="script">
-            <script th:src="@{/res/third-party/echarts/echarts.min.js}"></script>
-            <script th:src="@{/res/js/dashboard-chart.js}"></script>
             <script th:src="@{/res/js/grid.js}"></script>
             <script th:src="@{/res/js/responsive-card.js}"></script>
             <script th:inline="javascript">

@@ -2207,6 +2207,14 @@
 			<TreeNode Text="Region（多个侧边区域）" NavigateUrl="/layout/region-multi-regions">
 			</TreeNode>
 		</TreeNode>
+		<TreeNode Text="图表">
+			<TreeNode Text="基础柱状图" NavigateUrl="/chart/bar" />
+			<TreeNode Text="基础折线图" NavigateUrl="/chart/line" />
+			<TreeNode Text="基础面积图" NavigateUrl="/chart/area" />
+			<TreeNode Text="基础饼图" NavigateUrl="/chart/pie" />
+			<TreeNode Text="折柱混合图" NavigateUrl="/chart/combination" />
+			<TreeNode Text="图表绑定与 Grid 联动" NavigateUrl="/chart/sales" />
+		</TreeNode>
 		<TreeNode Text="Block">
 			<TreeNode Text="响应式首页" IconFont="_Responsive" NavigateUrl="/block/dashboard">
 			</TreeNode>

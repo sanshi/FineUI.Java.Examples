@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+    <head>
+        <title>折柱混合图</title>
+    </head>
+    <body>
+        <th:block layout:fragment="body">
+            <f:chart id="ChartCombo" height="350" show-legend="true">
+                <f:chart-series key="evaporation" type="Bar" name="Evaporation" value-field="evaporation" />
+                <f:chart-series key="precipitation" type="Bar" name="Precipitation" value-field="precipitation" />
+                <f:chart-series key="temperature" type="Line" name="Temperature" value-field="temperature" />
+            </f:chart>
+            <p>月份和三组数值沿用官网的多 Y 轴示例。FineUI 当前把两个柱状系列与折线系列画在同一条数值轴上。<a href="https://echarts.apache.org/examples/zh/editor.html?c=multiple-y-axis" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>。</p>
+        </th:block>
+    </body>
+</html>
