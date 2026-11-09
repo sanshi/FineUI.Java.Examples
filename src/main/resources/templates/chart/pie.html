@@ -5,8 +5,8 @@
     </head>
     <body>
         <th:block layout:fragment="body">
-            <f:chart id="ChartPie" height="350" title="Referer of a Website" subtitle="Fake Data" title-align="Center"
-                show-legend="true" legend-position="Left"
+            <f:chart id="ChartPie" height="550" title="Referer of a Website" subtitle="Fake Data" title-align="Center"
+                show-legend="true" legend-position="Left" pie-emphasis-shadow="true"
                 pie-radius="50%" palette="#5070dd,#b6d634,#505372,#ff994d,#0ca8df">
                 <f:chart-series key="value" type="Pie" name="Access From" value-field="value" />
             </f:chart>

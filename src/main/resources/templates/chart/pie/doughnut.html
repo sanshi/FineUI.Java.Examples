@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+    <head>
+        <title>环形图</title>
+    </head>
+    <body>
+        <th:block layout:fragment="body">
+            <f:chart id="ChartPieDoughnut" height="550"
+                show-legend="true" legend-top="5%" pie-radius="40%,70%"
+                pie-show-label="false" pie-label-position="center" pie-emphasis-label-size="40"
+                pie-emphasis-label-font-weight="bold">
+                <f:chart-series key="source" type="Pie" name="Access From" value-field="value" />
+            </f:chart>
+            <p>内半径留出圆心空间，指向扇区可在中央显示分类名称。<a href="https://echarts.apache.org/examples/zh/editor.html?c=pie-doughnut" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>。</p>
+        </th:block>
+    </body>
+</html>

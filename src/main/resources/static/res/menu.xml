@@ -2207,14 +2207,6 @@
 			<TreeNode Text="Region（多个侧边区域）" NavigateUrl="/layout/region-multi-regions">
 			</TreeNode>
 		</TreeNode>
-		<TreeNode Text="图表">
-			<TreeNode Text="基础柱状图" NavigateUrl="/chart/bar" />
-			<TreeNode Text="基础折线图" NavigateUrl="/chart/line" />
-			<TreeNode Text="基础面积图" NavigateUrl="/chart/area" />
-			<TreeNode Text="基础饼图" NavigateUrl="/chart/pie" />
-			<TreeNode Text="折柱混合图" NavigateUrl="/chart/combination" />
-			<TreeNode Text="图表绑定与 Grid 联动" NavigateUrl="/chart/sales" />
-		</TreeNode>
 		<TreeNode Text="Block">
 			<TreeNode Text="响应式首页" IconFont="_Responsive" NavigateUrl="/block/dashboard">
 			</TreeNode>
@@ -2295,6 +2287,28 @@
 			<TreeNode Text="面板高度随IFrame的高度变化" NavigateUrl="/iframe/iframe-auto-height">
 			</TreeNode>
 		</TreeNode>
+	</TreeNode>
+	<TreeNode Text="图表" IconFont="BarChart">
+		<TreeNode Text="柱状图">
+			<TreeNode Text="基础柱状图" NavigateUrl="/chart/bar" />
+			<TreeNode Text="带背景色的柱状图" NavigateUrl="/chart/bar/background" />
+			<TreeNode Text="单柱配色" NavigateUrl="/chart/bar/point-color" />
+		</TreeNode>
+		<TreeNode Text="折线图">
+			<TreeNode Text="基础折线图" NavigateUrl="/chart/line" />
+			<TreeNode Text="平滑折线图" NavigateUrl="/chart/line/smooth" />
+		</TreeNode>
+		<TreeNode Text="面积图">
+			<TreeNode Text="基础面积图" NavigateUrl="/chart/area" />
+			<TreeNode Text="堆叠面积图" NavigateUrl="/chart/area/stacked" />
+		</TreeNode>
+		<TreeNode Text="饼图">
+			<TreeNode Text="基础饼图" NavigateUrl="/chart/pie" />
+			<TreeNode Text="环形图" NavigateUrl="/chart/pie/doughnut" />
+			<TreeNode Text="半环形图" NavigateUrl="/chart/pie/half-doughnut" />
+		</TreeNode>
+		<TreeNode Text="折柱混合图" NavigateUrl="/chart/combination" />
+		<TreeNode Text="图表绑定与 Grid 联动" NavigateUrl="/chart/sales" />
 	</TreeNode>
 	<TreeNode Text="其他" IconFont="_More">
 		<TreeNode Text="数据模型">
