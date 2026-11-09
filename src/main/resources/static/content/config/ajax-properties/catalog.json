@@ -80,6 +80,16 @@
     },
     {
       "control": "Accordion",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "Accordion",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -437,6 +447,16 @@
       "description": "设置 Anchor 布局的锚定串（如 \"60% 30%\"；映射到 F.js anchor）。",
       "effect": "response",
       "note": "父容器使用 Anchor 布局时按新锚点重新定位尺寸。撤销某个方向的锚点后恢复该方向最近显式设置的尺寸。"
+    },
+    {
+      "control": "AccordionPane",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
       "control": "AccordionPane",
@@ -807,6 +827,16 @@
       "description": "设置 Anchor 布局的锚定串（如 \"60% 30%\"；映射到 F.js anchor）。",
       "effect": "response",
       "note": "父容器使用 Anchor 布局时按新锚点重新定位尺寸。撤销某个方向的锚点后恢复该方向最近显式设置的尺寸。"
+    },
+    {
+      "control": "Button",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
       "control": "Button",
@@ -1400,6 +1430,16 @@
     },
     {
       "control": "ButtonGroup",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "ButtonGroup",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -1637,6 +1677,16 @@
       "description": "设置 Anchor 布局的锚定串（如 \"60% 30%\"；映射到 F.js anchor）。",
       "effect": "response",
       "note": "父容器使用 Anchor 布局时按新锚点重新定位尺寸。撤销某个方向的锚点后恢复该方向最近显式设置的尺寸。"
+    },
+    {
+      "control": "Calendar",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
       "control": "Calendar",
@@ -1997,6 +2047,16 @@
       "description": "设置 Anchor 布局的锚定串（如 \"60% 30%\"；映射到 F.js anchor）。",
       "effect": "response",
       "note": "父容器使用 Anchor 布局时按新锚点重新定位尺寸。撤销某个方向的锚点后恢复该方向最近显式设置的尺寸。"
+    },
+    {
+      "control": "CheckBox",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
       "control": "CheckBox",
@@ -2430,6 +2490,16 @@
     },
     {
       "control": "CheckBoxList",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "CheckBoxList",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -2547,6 +2617,16 @@
       "description": "设置取「是否可选」的字段名；未设置或字段值为空时，列表项默认可选。",
       "effect": "binding",
       "note": "先改属性，再提供数据源并重新绑定后生效；仅赋值不更新已有项目。指定复选列表中表示项目是否可选的布尔字段；null 或空字符串撤销字段映射，未指定时项目默认可选。"
+    },
+    {
+      "control": "CheckBoxList",
+      "property": "DataSource",
+      "method": "setDataSource",
+      "owner": "CheckBoxList",
+      "type": "void (Iterable<?>)",
+      "description": "设置数据源；字符串项的文本和值相同，对象或 Map 项按字段映射文本、值和可选状态。",
+      "effect": "binding",
+      "note": "提供当前请求的数据源后调用 dataBind()，即可替换已有表格行或列表项目。仅设置数据源不会刷新浏览器；空集合绑定为空结果。"
     },
     {
       "control": "CheckBoxList",
@@ -3260,6 +3340,16 @@
     },
     {
       "control": "DataList",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "DataList",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -3377,6 +3467,16 @@
       "description": "绑定分组名称的格式串；默认不格式化，null 或空串撤销。使用 String.format，例如“区域：%s”；须先启用分组。",
       "effect": "binding",
       "note": "先修改属性，再重新绑定数据后生效；只修改属性不会更新已有项目。Core 格式串使用 {0}，Java 使用 String.format 的 %s；null 或空串表示不格式化。仅在启用分组且指定分组字段时消费。格式串和显示字段不跨请求保存；每次绑定前由服务器模板或后台代码重新提供，不从浏览器上传。"
+    },
+    {
+      "control": "DataList",
+      "property": "DataSource",
+      "method": "setDataSource",
+      "owner": "DataList",
+      "type": "void (Iterable<?>)",
+      "description": "设置本次绑定的数据源；Map 按键、JavaBean 按属性取值，字符串直接作为文字和值。数据源不跨请求保留。",
+      "effect": "binding",
+      "note": "提供当前请求的数据源后，重新绑定即可替换已有项目。Core 回发渲染时会补做绑定，Java 须调用 dataBind()。空数据源绑定后清空项目。"
     },
     {
       "control": "DataList",
@@ -3597,6 +3697,16 @@
       "description": "设置 Anchor 布局的锚定串（如 \"60% 30%\"；映射到 F.js anchor）。",
       "effect": "response",
       "note": "父容器使用 Anchor 布局时按新锚点重新定位尺寸。撤销某个方向的锚点后恢复该方向最近显式设置的尺寸。"
+    },
+    {
+      "control": "DatePicker",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
       "control": "DatePicker",
@@ -4260,6 +4370,16 @@
     },
     {
       "control": "DatePicker",
+      "property": "Value",
+      "method": "setValue",
+      "owner": "RealTextField",
+      "type": "void (String)",
+      "description": "设置字段的值（映射到 F.js value，回发由客户端 getValue 收集）；null 保留为「明确清空」（对齐 Core 的 Text setter：仅 getter 归一，setter 不归一）。",
+      "effect": "response",
+      "note": "写入当前文字，沿用控件的 Text/value 规则。日期和时间传入控件格式允许的文本；隐藏字段更新提交值，标签按原有文字或可信 HTML 方式显示。传 null 清空。"
+    },
+    {
+      "control": "DatePicker",
       "property": "Width",
       "method": "setWidth",
       "owner": "BoxComponent",
@@ -4327,6 +4447,16 @@
       "description": "设置 Anchor 布局的锚定串（如 \"60% 30%\"；映射到 F.js anchor）。",
       "effect": "response",
       "note": "父容器使用 Anchor 布局时按新锚点重新定位尺寸。撤销某个方向的锚点后恢复该方向最近显式设置的尺寸。"
+    },
+    {
+      "control": "DropDownBox",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
       "control": "DropDownBox",
@@ -4950,6 +5080,16 @@
     },
     {
       "control": "DropDownList",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "DropDownList",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -5177,6 +5317,16 @@
       "description": "设置取「树层级」的字段名（配合 #setEnableSimulateTree(boolean)；各项以该字段值作缩进层级）。",
       "effect": "binding",
       "note": "先改属性，再提供数据源并重新绑定后生效；仅赋值不更新已有项目。在初始已启用模拟树的下拉列表中，按新字段生成项目缩进；null 或空字符串撤销层级字段，恢复同级显示，不改变模拟树开关。"
+    },
+    {
+      "control": "DropDownList",
+      "property": "DataSource",
+      "method": "setDataSource",
+      "owner": "DropDownList",
+      "type": "void (Iterable<?>)",
+      "description": "设置数据源（字符串列表 → 文本==值；对象/Map 列表 → 按 dataTextField/dataValueField 取文本/值）。",
+      "effect": "binding",
+      "note": "提供当前请求的数据源后调用 dataBind()，即可替换已有表格行或列表项目。仅设置数据源不会刷新浏览器；空集合绑定为空结果。"
     },
     {
       "control": "DropDownList",
@@ -5727,6 +5877,16 @@
       "description": "设置 Anchor 布局的锚定串（如 \"60% 30%\"；映射到 F.js anchor）。",
       "effect": "response",
       "note": "父容器使用 Anchor 布局时按新锚点重新定位尺寸。撤销某个方向的锚点后恢复该方向最近显式设置的尺寸。"
+    },
+    {
+      "control": "FileUpload",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
       "control": "FileUpload",
@@ -6350,6 +6510,16 @@
     },
     {
       "control": "Form",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "Form",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -6710,6 +6880,16 @@
     },
     {
       "control": "FormRow",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "FormRow",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -6967,6 +7147,16 @@
       "description": "设置方向键是否联动选中行（映射到 F.js arrowKeySelection；默认 true，设 false 让单元格内输入框自行处理方向键）。",
       "effect": "interaction",
       "note": "下一次按方向键时使用新的行选择设置；修改属性本身不改变当前选择。"
+    },
+    {
+      "control": "Grid",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
       "control": "Grid",
@@ -7287,6 +7477,16 @@
       "description": "设置分组字段（映射到 F.js rowGroupField）。",
       "effect": "binding",
       "note": "须在同一次回发中先修改分组属性，再重新绑定数据；启用时必须指定非空且存在于新数据中的分组字段。不支持含编辑器、过滤器、树、大数据、模拟树、卡片、列锁定、行扩展或内存分页的表格。关闭分组也须重新绑定数据。"
+    },
+    {
+      "control": "Grid",
+      "property": "DataSource",
+      "method": "setDataSource",
+      "owner": "Grid",
+      "type": "void (Iterable<?>)",
+      "description": "设置数据源（对象/Map 列表；按各列的绑定字段 + idField/textField 取值）。",
+      "effect": "binding",
+      "note": "提供当前请求的数据源后调用 dataBind()，即可替换已有表格行或列表项目。仅设置数据源不会刷新浏览器；空集合绑定为空结果。"
     },
     {
       "control": "Grid",
@@ -8610,6 +8810,16 @@
     },
     {
       "control": "GroupPanel",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "GroupPanel",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -8990,6 +9200,16 @@
     },
     {
       "control": "HiddenField",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "HiddenField",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -9320,6 +9540,16 @@
     },
     {
       "control": "HiddenField",
+      "property": "Value",
+      "method": "setValue",
+      "owner": "RealTextField",
+      "type": "void (String)",
+      "description": "设置字段的值（映射到 F.js value，回发由客户端 getValue 收集）；null 保留为「明确清空」（对齐 Core 的 Text setter：仅 getter 归一，setter 不归一）。",
+      "effect": "response",
+      "note": "写入当前文字，沿用控件的 Text/value 规则。日期和时间传入控件格式允许的文本；隐藏字段更新提交值，标签按原有文字或可信 HTML 方式显示。传 null 清空。"
+    },
+    {
+      "control": "HiddenField",
       "property": "Width",
       "method": "setWidth",
       "owner": "BoxComponent",
@@ -9387,6 +9617,16 @@
       "description": "设置 Anchor 布局的锚定串（如 \"60% 30%\"；映射到 F.js anchor）。",
       "effect": "response",
       "note": "父容器使用 Anchor 布局时按新锚点重新定位尺寸。撤销某个方向的锚点后恢复该方向最近显式设置的尺寸。"
+    },
+    {
+      "control": "HtmlEditor",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
       "control": "HtmlEditor",
@@ -9687,6 +9927,16 @@
       "description": "设置 Anchor 布局的锚定串（如 \"60% 30%\"；映射到 F.js anchor）。",
       "effect": "response",
       "note": "父容器使用 Anchor 布局时按新锚点重新定位尺寸。撤销某个方向的锚点后恢复该方向最近显式设置的尺寸。"
+    },
+    {
+      "control": "HyperLink",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
       "control": "HyperLink",
@@ -10097,6 +10347,16 @@
       "description": "设置 Anchor 布局的锚定串（如 \"60% 30%\"；映射到 F.js anchor）。",
       "effect": "response",
       "note": "父容器使用 Anchor 布局时按新锚点重新定位尺寸。撤销某个方向的锚点后恢复该方向最近显式设置的尺寸。"
+    },
+    {
+      "control": "Image",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
       "control": "Image",
@@ -10530,6 +10790,16 @@
     },
     {
       "control": "Label",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "Label",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -10850,6 +11120,16 @@
     },
     {
       "control": "Label",
+      "property": "Value",
+      "method": "setValue",
+      "owner": "Label",
+      "type": "void (String)",
+      "description": "设置标签内容值（等价于 #setText，均写入 F.js value 键）；null 保留为「明确清空」。",
+      "effect": "response",
+      "note": "写入当前文字，沿用控件的 Text/value 规则。日期和时间传入控件格式允许的文本；隐藏字段更新提交值，标签按原有文字或可信 HTML 方式显示。传 null 清空。"
+    },
+    {
+      "control": "Label",
       "property": "Width",
       "method": "setWidth",
       "owner": "BoxComponent",
@@ -10917,6 +11197,16 @@
       "description": "设置 Anchor 布局的锚定串（如 \"60% 30%\"；映射到 F.js anchor）。",
       "effect": "response",
       "note": "父容器使用 Anchor 布局时按新锚点重新定位尺寸。撤销某个方向的锚点后恢复该方向最近显式设置的尺寸。"
+    },
+    {
+      "control": "LinkButton",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
       "control": "LinkButton",
@@ -11390,6 +11680,16 @@
     },
     {
       "control": "Menu",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "Menu",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -11487,6 +11787,16 @@
       "description": "设置加载提示类型；null 取消本控件的类型覆盖。",
       "effect": "request",
       "note": "从本控件下一次请求起使用新的 Default 普通提示或 Mask 页面遮罩；须启用加载提示，不改变正在进行的请求。"
+    },
+    {
+      "control": "MenuButton",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
       "control": "MenuButton",
@@ -11780,6 +12090,16 @@
     },
     {
       "control": "MenuCheckBox",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "MenuCheckBox",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -11967,6 +12287,16 @@
       "description": "设置加载提示类型；null 取消本控件的类型覆盖。",
       "effect": "request",
       "note": "从本控件下一次请求起使用新的 Default 普通提示或 Mask 页面遮罩；须启用加载提示，不改变正在进行的请求。"
+    },
+    {
+      "control": "MenuHyperLink",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
       "control": "MenuHyperLink",
@@ -12170,6 +12500,16 @@
     },
     {
       "control": "MenuSeparator",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "MenuSeparator",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -12267,6 +12607,16 @@
       "description": "设置加载提示类型；null 取消本控件的类型覆盖。",
       "effect": "request",
       "note": "从本控件下一次请求起使用新的 Default 普通提示或 Mask 页面遮罩；须启用加载提示，不改变正在进行的请求。"
+    },
+    {
+      "control": "MenuText",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
       "control": "MenuText",
@@ -12477,6 +12827,16 @@
       "description": "设置 Anchor 布局的锚定串（如 \"60% 30%\"；映射到 F.js anchor）。",
       "effect": "response",
       "note": "父容器使用 Anchor 布局时按新锚点重新定位尺寸。撤销某个方向的锚点后恢复该方向最近显式设置的尺寸。"
+    },
+    {
+      "control": "NumberBox",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
       "control": "NumberBox",
@@ -13480,6 +13840,16 @@
     },
     {
       "control": "Panel",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "Panel",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -13860,6 +14230,16 @@
     },
     {
       "control": "RadioButton",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "RadioButton",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -14220,6 +14600,16 @@
     },
     {
       "control": "RadioButtonList",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "RadioButtonList",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -14337,6 +14727,16 @@
       "description": "设置取“是否可选”的数据字段；空字段或字段值为空时，绑定出的单选项默认可选。",
       "effect": "binding",
       "note": "先改属性，再提供数据源并重新绑定后生效；仅赋值不更新已有项目。指定单选列表中表示项目是否可选的布尔字段；null 或空字符串撤销字段映射，未指定时项目默认可选。"
+    },
+    {
+      "control": "RadioButtonList",
+      "property": "DataSource",
+      "method": "setDataSource",
+      "owner": "RadioButtonList",
+      "type": "void (Iterable<?>)",
+      "description": "设置数据源（字符串列表 → 文本==值；对象/Map 列表 → 按字段取值）。",
+      "effect": "binding",
+      "note": "提供当前请求的数据源后调用 dataBind()，即可替换已有表格行或列表项目。仅设置数据源不会刷新浏览器；空集合绑定为空结果。"
     },
     {
       "control": "RadioButtonList",
@@ -14617,6 +15017,16 @@
       "description": "设置 Anchor 布局的锚定串（如 \"60% 30%\"；映射到 F.js anchor）。",
       "effect": "response",
       "note": "父容器使用 Anchor 布局时按新锚点重新定位尺寸。撤销某个方向的锚点后恢复该方向最近显式设置的尺寸。"
+    },
+    {
+      "control": "Region",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
       "control": "Region",
@@ -14997,6 +15407,16 @@
       "description": "设置 Anchor 布局的锚定串（如 \"60% 30%\"；映射到 F.js anchor）。",
       "effect": "response",
       "note": "父容器使用 Anchor 布局时按新锚点重新定位尺寸。撤销某个方向的锚点后恢复该方向最近显式设置的尺寸。"
+    },
+    {
+      "control": "RegionPanel",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
       "control": "RegionPanel",
@@ -15770,6 +16190,16 @@
     },
     {
       "control": "SimpleForm",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "SimpleForm",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -16127,6 +16557,16 @@
       "description": "设置 Anchor 布局的锚定串（如 \"60% 30%\"；映射到 F.js anchor）。",
       "effect": "response",
       "note": "父容器使用 Anchor 布局时按新锚点重新定位尺寸。撤销某个方向的锚点后恢复该方向最近显式设置的尺寸。"
+    },
+    {
+      "control": "Tab",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
       "control": "Tab",
@@ -16520,6 +16960,16 @@
     },
     {
       "control": "TabStrip",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "TabStrip",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -16787,6 +17237,16 @@
       "description": "设置 Anchor 布局的锚定串（如 \"60% 30%\"；映射到 F.js anchor）。",
       "effect": "response",
       "note": "父容器使用 Anchor 布局时按新锚点重新定位尺寸。撤销某个方向的锚点后恢复该方向最近显式设置的尺寸。"
+    },
+    {
+      "control": "TextArea",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
       "control": "TextArea",
@@ -17370,6 +17830,16 @@
     },
     {
       "control": "TextBox",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "TextBox",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -17940,6 +18410,16 @@
     },
     {
       "control": "TimePicker",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "TimePicker",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -18490,6 +18970,16 @@
     },
     {
       "control": "TimePicker",
+      "property": "Value",
+      "method": "setValue",
+      "owner": "RealTextField",
+      "type": "void (String)",
+      "description": "设置字段的值（映射到 F.js value，回发由客户端 getValue 收集）；null 保留为「明确清空」（对齐 Core 的 Text setter：仅 getter 归一，setter 不归一）。",
+      "effect": "response",
+      "note": "写入当前文字，沿用控件的 Text/value 规则。日期和时间传入控件格式允许的文本；隐藏字段更新提交值，标签按原有文字或可信 HTML 方式显示。传 null 清空。"
+    },
+    {
+      "control": "TimePicker",
       "property": "Width",
       "method": "setWidth",
       "owner": "BoxComponent",
@@ -18527,6 +19017,16 @@
       "description": "设置加载提示类型；null 取消本控件的类型覆盖。",
       "effect": "request",
       "note": "从本控件下一次请求起使用新的 Default 普通提示或 Mask 页面遮罩；须启用加载提示，不改变正在进行的请求。"
+    },
+    {
+      "control": "Tool",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
       "control": "Tool",
@@ -18880,6 +19380,16 @@
     },
     {
       "control": "Toolbar",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "Toolbar",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -19120,6 +19630,16 @@
     },
     {
       "control": "ToolbarFill",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "ToolbarFill",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -19220,6 +19740,16 @@
     },
     {
       "control": "ToolbarSeparator",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "ToolbarSeparator",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -19317,6 +19847,16 @@
       "description": "设置加载提示类型；null 取消本控件的类型覆盖。",
       "effect": "request",
       "note": "从本控件下一次请求起使用新的 Default 普通提示或 Mask 页面遮罩；须启用加载提示，不改变正在进行的请求。"
+    },
+    {
+      "control": "ToolbarText",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
       "control": "ToolbarText",
@@ -19487,6 +20027,16 @@
       "description": "设置 Anchor 布局的锚定串（如 \"60% 30%\"；映射到 F.js anchor）。",
       "effect": "response",
       "note": "父容器使用 Anchor 布局时按新锚点重新定位尺寸。撤销某个方向的锚点后恢复该方向最近显式设置的尺寸。"
+    },
+    {
+      "control": "Tree",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
       "control": "Tree",
@@ -20110,6 +20660,16 @@
     },
     {
       "control": "TriggerBox",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "TriggerBox",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -20730,6 +21290,16 @@
     },
     {
       "control": "TwinTriggerBox",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "TwinTriggerBox",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -21347,6 +21917,16 @@
       "description": "设置 Anchor 布局的锚定串（如 \"60% 30%\"；映射到 F.js anchor）。",
       "effect": "response",
       "note": "父容器使用 Anchor 布局时按新锚点重新定位尺寸。撤销某个方向的锚点后恢复该方向最近显式设置的尺寸。"
+    },
+    {
+      "control": "Window",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
       "control": "Window",
