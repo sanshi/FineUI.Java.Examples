@@ -1,11 +1,33 @@
 <!DOCTYPE html>
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
-<head><title>自定义工具栏</title></head>
+<head><title>自定义工具栏</title><style>
+    table.result.htmleditor-toolbar-reference {
+        width: 100%;
+        max-width: 800px;
+    }
+
+    .htmleditor-toolbar-reference caption {
+        text-align: left;
+        font-weight: bold;
+        padding-bottom: 8px;
+    }
+
+    .htmleditor-toolbar-reference th[scope="row"] {
+        white-space: nowrap;
+        vertical-align: top;
+    }
+
+    .htmleditor-toolbar-reference td > span {
+        display: inline-block;
+        margin-inline-end: 12px;
+    }
+</style>
+</head>
 <body>
 <th:block layout:fragment="body">
     <f:simple-form id="SimpleForm1" is-fluid="true" body-padding="10" label-align="Top" title="自定义工具栏">
         <f:items>
-            <f:html-editor id="HtmlEditor1" label="正文" height="320" text="&lt;p&gt;FineUI 富文本编辑器&lt;/p&gt;&lt;p&gt;选择文字，试试&lt;strong&gt;加粗&lt;/strong&gt;、&lt;em&gt;斜体&lt;/em&gt;和列表。&lt;/p&gt;" readonly="false" toolbar-set="Basic"><f:options><f:option-item key="toolbar" json-value='${JSON.stringify(toolbar)}'></f:option-item></f:options></f:html-editor>
+            <f:html-editor id="HtmlEditor1" label="正文" height="320" text="&lt;p&gt;FineUI 富文本编辑器&lt;/p&gt;&lt;p&gt;选择文字，试试&lt;strong&gt;加粗&lt;/strong&gt;、&lt;em&gt;斜体&lt;/em&gt;和列表。&lt;/p&gt;" readonly="false" toolbar-set="Basic"></f:html-editor>
             
             <f:text-area id="TextArea1" label="HTML 内容" height="120" text="&lt;p&gt;FineUI 富文本编辑器&lt;/p&gt;&lt;p&gt;选择文字，试试&lt;strong&gt;加粗&lt;/strong&gt;、&lt;em&gt;斜体&lt;/em&gt;和列表。&lt;/p&gt;"></f:text-area>
             <f:button id="Button1" text="获取编辑器内容" css-class="marginr" on-click="Button1_Click"></f:button>
@@ -13,7 +35,28 @@
             
         </f:items>
     </f:simple-form>
-    <p>通过 Options.toolbar 命令数组选择按钮；不需要加载或配置第三方皮肤。</p>
+    <p>通过 <code>setEditorOptions</code> 参数中的 <code>toolbar</code> 列表 选择按钮，本例的配置如下：</p>
+    <p><code>["bold", "italic", "underline", "|", "bulletList", "link", "source"]</code></p>
+    <p>显式配置会替换 <code>ToolbarSet</code> 预设，按钮按数组顺序显示；<code>"|"</code> 表示分隔线，需要源码按钮时将 <code>source</code> 放在最后。不设置此数组时使用 Basic 或 Full 预设。</p>
+    <p>下表适用于内置编辑器 <code>Editor.Default</code>（纯 JS 配置值为 <code>default</code>）；旧第三方编辑器仍使用各自的参数。</p>
+    <table class="result htmleditor-toolbar-reference">
+        <caption>支持的工具栏项</caption>
+        <thead>
+            <tr><th scope="col">分组</th><th scope="col">配置值与功能</th></tr>
+        </thead>
+        <tbody>
+            <tr><th scope="row">编辑操作</th><td><span><code>undo</code>（撤销）</span> <span><code>redo</code>（重做）</span> <span><code>clear</code>（清除格式）</span></td></tr>
+            <tr><th scope="row">段落</th><td><span><code>heading</code>（正文／标题）</span> <span><code>quote</code>（引用）</span> <span><code>rule</code>（水平分隔线）</span></td></tr>
+            <tr><th scope="row">文字样式</th><td><span><code>bold</code>（加粗）</span> <span><code>italic</code>（斜体）</span> <span><code>underline</code>（下划线）</span> <span><code>strike</code>（删除线）</span></td></tr>
+            <tr><th scope="row">字体字号</th><td><span><code>fontFamily</code>（字体）</span> <span><code>fontSize</code>（字号）</span></td></tr>
+            <tr><th scope="row">颜色</th><td><span><code>color</code>（文字颜色）</span> <span><code>background</code>（背景颜色）</span></td></tr>
+            <tr><th scope="row">列表</th><td><span><code>orderedList</code>（有序列表）</span> <span><code>bulletList</code>（无序列表）</span></td></tr>
+            <tr><th scope="row">对齐</th><td><span><code>left</code>（左对齐）</span> <span><code>center</code>（居中）</span> <span><code>right</code>（右对齐）</span></td></tr>
+            <tr><th scope="row">链接</th><td><span><code>link</code>（插入／编辑链接）</span> <span><code>unlink</code>（取消链接）</span></td></tr>
+            <tr><th scope="row">源码</th><td><span><code>source</code>（HTML 源码）</span></td></tr>
+            <tr><th scope="row">分组</th><td><span><code>|</code>（分隔线）</span></td></tr>
+        </tbody>
+    </table>
 </th:block>
 <th:block layout:fragment="script"><script>
 function toggleHtmlEditorReadonly() {
