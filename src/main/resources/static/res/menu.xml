@@ -2291,8 +2291,13 @@
 	<TreeNode Text="图表" IconFont="BarChart">
 		<TreeNode Text="柱状图">
 			<TreeNode Text="基础柱状图" NavigateUrl="/chart/bar" />
+			<TreeNode Text="坐标轴刻度与标签对齐" NavigateUrl="/chart/bar/tick-align" />
 			<TreeNode Text="带背景色的柱状图" NavigateUrl="/chart/bar/background" />
 			<TreeNode Text="单柱配色" NavigateUrl="/chart/bar/point-color" />
+			<TreeNode Text="世界人口总量 - 条形图" NavigateUrl="/chart/bar/world-population" />
+			<TreeNode Text="多 Y 轴示例" NavigateUrl="/chart/combination" />
+			<TreeNode Text="折柱混合" NavigateUrl="/chart/bar/mix-line-bar" />
+			<TreeNode Text="图表绑定与 Grid 联动" NavigateUrl="/chart/sales" />
 		</TreeNode>
 		<TreeNode Text="折线图">
 			<TreeNode Text="基础折线图" NavigateUrl="/chart/line" />
@@ -2307,8 +2312,6 @@
 			<TreeNode Text="环形图" NavigateUrl="/chart/pie/doughnut" />
 			<TreeNode Text="半环形图" NavigateUrl="/chart/pie/half-doughnut" />
 		</TreeNode>
-		<TreeNode Text="折柱混合图" NavigateUrl="/chart/combination" />
-		<TreeNode Text="图表绑定与 Grid 联动" NavigateUrl="/chart/sales" />
 	</TreeNode>
 	<TreeNode Text="其他" IconFont="_More">
 		<TreeNode Text="数据模型">

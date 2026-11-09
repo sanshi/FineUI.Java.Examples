@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+    <head>
+        <title>坐标轴刻度与标签对齐</title>
+    </head>
+    <body>
+        <th:block layout:fragment="body">
+            <f:chart id="ChartBarTickAlign" height="550"
+                axis-tick-align-with-label="true" axis-pointer-type="shadow">
+                <f:chart-series key="value" type="Bar" name="Direct" value-field="value" bar-width="60%" />
+            </f:chart>
+            <p>Mon、Tue 等文字是分类标签。显示短刻度时，开启对齐会把短线放到对应柱子的正下方，关闭时则放在相邻分类的分界处。短刻度是否显示沿用 ECharts 的自动设置。<a href="https://echarts.apache.org/examples/zh/editor.html?c=bar-tick-align" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>。</p>
+        </th:block>
+    </body>
+</html>
