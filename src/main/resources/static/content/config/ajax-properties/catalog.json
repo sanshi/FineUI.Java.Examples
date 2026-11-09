@@ -2870,6 +2870,16 @@
     },
     {
       "control": "ContentPanel",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "ContentPanel",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -2947,6 +2957,16 @@
       "description": "设置 CSS 类名（映射到 F.js cls，桥接层调 setCls 应用）。覆盖式赋值： 传入的完整类名串整体替换旧类（对齐 Core 的 CssClass 属性语义）。",
       "effect": "response",
       "note": "可在后台回发事件中修改，本次响应到达浏览器后更新该属性对应的显示或当前值。"
+    },
+    {
+      "control": "ContentPanel",
+      "property": "CssStyle",
+      "method": "setCssStyle",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "effect": "response",
+      "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
     {
       "control": "ContentPanel",
@@ -3147,6 +3167,26 @@
       "description": "设置面板标题是否为可信 HTML。 该标记按普通布尔显示状态恢复，不证明HTML已审查；业务须验证内容来源。",
       "effect": "response",
       "note": "可在后台回发事件中修改，本次响应到达浏览器后更新该属性对应的显示或当前值。"
+    },
+    {
+      "control": "ContentPanel",
+      "property": "TitleRawHtml",
+      "method": "setTitleRawHtml",
+      "owner": "CollapsablePanel",
+      "type": "void (com.fineui.java.core.RawHtml)",
+      "description": "以可信 HTML 设置标题（原样输出、不转义；映射到 F.js title + titleRaw）； null 清空并取消可信标记。 传入null清空Title并取消可信标记（titleRaw=false）。 设置普通文本请同时调用setTitle(String)和setTitleRaw(false)；只取消标记则仅调用后者。",
+      "effect": "response",
+      "note": "本次响应更新内容面板可见标题。只传可信内容。传 null 清空文字并关闭 Raw 显示。"
+    },
+    {
+      "control": "ContentPanel",
+      "property": "TitleToolTip",
+      "method": "setTitleToolTip",
+      "owner": "CollapsablePanel",
+      "type": "void (String)",
+      "description": "设置标题悬浮提示（映射到 F.js titleTooltip）。",
+      "effect": "response",
+      "note": "更新标题栏及区域折叠封面的提示；null 或空字符串移除旧提示。没有标题栏时不创建额外元素，顶层窗口同步实际窗口的提示。"
     },
     {
       "control": "ContentPanel",
@@ -13210,6 +13250,16 @@
     },
     {
       "control": "PagingToolbar",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "PagingToolbar",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -13277,6 +13327,16 @@
       "description": "设置 CSS 类名（映射到 F.js cls，桥接层调 setCls 应用）。覆盖式赋值： 传入的完整类名串整体替换旧类（对齐 Core 的 CssClass 属性语义）。",
       "effect": "response",
       "note": "可在后台回发事件中修改，本次响应到达浏览器后更新该属性对应的显示或当前值。"
+    },
+    {
+      "control": "PagingToolbar",
+      "property": "CssStyle",
+      "method": "setCssStyle",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "effect": "response",
+      "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
     {
       "control": "PagingToolbar",
