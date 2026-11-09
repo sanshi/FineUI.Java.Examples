@@ -2720,6 +2720,16 @@
     },
     {
       "control": "CheckBoxList",
+      "property": "SelectedValues",
+      "method": "setSelectedValues",
+      "owner": "CheckBoxList",
+      "type": "void (List<String>)",
+      "description": "按业务值列表更新复选项。",
+      "effect": "response",
+      "note": "旧入口按业务值列表更新选择。CheckBoxList 可传空列表或 null 清空；DropDownList 在多选模式下传空列表清空。新代码使用 setSelectedValueArray。"
+    },
+    {
+      "control": "CheckBoxList",
       "property": "ShowAjaxLoadingMaskText",
       "method": "setShowAjaxLoadingMaskText",
       "owner": "Component",
@@ -3437,6 +3447,26 @@
       "description": "设置回发是否携带整张列表。传 false 后仍回传选中值，后台如需项目可重新加载数据。",
       "effect": "request",
       "note": "从下一次回发起决定是否携带列表项目；关闭后仍回传当前选择，不清空界面上的项目，后台需要项目时可重新加载数据。"
+    },
+    {
+      "control": "DataList",
+      "property": "SelectedItems",
+      "method": "setSelectedItems",
+      "owner": "DataList",
+      "type": "void (List<String>)",
+      "description": "按一组业务值选择数据列表项，例如传入客户编号列表。",
+      "effect": "response",
+      "note": "旧入口传入项目的业务值列表更新选择，传空列表或 null 清空。新代码使用 setSelectedValueArray。"
+    },
+    {
+      "control": "DataList",
+      "property": "SelectedValue",
+      "method": "setSelectedValue",
+      "owner": "DataList",
+      "type": "void (String)",
+      "description": "设置单选选中值（首屏初始化，回发时更新选择；空/null 清空选择）。仅可选时客户端会应用。",
+      "effect": "response",
+      "note": "允许选择时，按当前项目的业务值更新单个选中项。传 null 清空选择。下一次回发按已有选中值数组恢复。"
     },
     {
       "control": "DataList",
@@ -5477,6 +5507,16 @@
       "description": "设置多选的选中值数组；例如 {\"php\", \"basic\"} 对应两项，空数组清空选择。",
       "effect": "response",
       "note": "本次响应后更新当前选择；指定的值应与当前项目或节点数据及选择模式匹配。"
+    },
+    {
+      "control": "DropDownList",
+      "property": "SelectedValues",
+      "method": "setSelectedValues",
+      "owner": "DropDownList",
+      "type": "void (List<String>)",
+      "description": "按业务值列表更新下拉列表的选择。",
+      "effect": "response",
+      "note": "旧入口按业务值列表更新选择。CheckBoxList 可传空列表或 null 清空；DropDownList 在多选模式下传空列表清空。新代码使用 setSelectedValueArray。"
     },
     {
       "control": "DropDownList",
@@ -8050,6 +8090,26 @@
     },
     {
       "control": "Grid",
+      "property": "SelectedRowID",
+      "method": "setSelectedRowID",
+      "owner": "Grid",
+      "type": "void (String)",
+      "description": "选中一个稳定行 ID；传空字符串或 null 清空选择。",
+      "effect": "response",
+      "note": "按已加载的业务行 ID 选中一行，需要设置 DataIDField。传空字符串或 null 清空选择。下一次回发按已有选中行数组恢复。"
+    },
+    {
+      "control": "Grid",
+      "property": "SelectedRowIdArray",
+      "method": "setSelectedRowIdArray",
+      "owner": "Grid",
+      "type": "void (String[])",
+      "description": "按业务行 ID 数组更新表格的当前选择。",
+      "effect": "response",
+      "note": "旧拼写与 setSelectedRowIDArray 使用同一选择规则。指定已加载的业务行 ID，传空数组或 null 清空选择。"
+    },
+    {
+      "control": "Grid",
       "property": "SelectedRowIDArray",
       "method": "setSelectedRowIDArray",
       "owner": "Grid",
@@ -8227,6 +8287,26 @@
       "description": "设置日期单元格值是否按字符串存储（默认 true；false 时按 Date 对象存、脏比较精确；映射到 F.js storeDateAsString）。",
       "effect": "binding",
       "note": "仅支持普通 Grid，须在同一次回发中重新绑定数据；不适用于含编辑器、过滤器或树、行分组、大数据、卡片等特殊模式的表格。"
+    },
+    {
+      "control": "Grid",
+      "property": "SummaryData",
+      "method": "setSummaryData",
+      "owner": "Grid",
+      "type": "void (Map<String,Object>)",
+      "description": "设置单行合计数据（键=列 columnId/field、值=合计值）。内部包成 1 元素数组下发 （F.js 的 summaryData 恒为对象数组）。首屏随 config 下发；回发阶段经 grid.setSummaryData 命令。",
+      "effect": "response",
+      "note": "已启用合计行时，传入一个合计对象可在本次响应把手工合计替换为一行，无需重新绑定明细。例如传入金额字段和值以显示新的总金额。传 null 清空手工合计；多行合计用 SummaryDataArray。"
+    },
+    {
+      "control": "Grid",
+      "property": "SummaryDataArray",
+      "method": "setSummaryDataArray",
+      "owner": "Grid",
+      "type": "void (List<Map<String,Object>>)",
+      "description": "设置多行合计数据（每元素是一行合计的「列→值」对象）。用于多合计行 （配合 SummaryRowCount）。首屏随 config 下发；回发阶段经 grid.setSummaryData 命令。",
+      "effect": "response",
+      "note": "已启用合计行时，可在本次响应替换合计数据，无需重新绑定明细。每个对象对应一行，字段取自合计列的数据字段；传空数组或 null 清空手工合计。下次需要生成合计时由业务重新提供数据。"
     },
     {
       "control": "Grid",
@@ -19790,6 +19870,26 @@
     },
     {
       "control": "Tree",
+      "property": "SelectedNodeId",
+      "method": "setSelectedNodeId",
+      "owner": "Tree",
+      "type": "void (String)",
+      "description": "按节点 ID 设置一个选中节点。",
+      "effect": "response",
+      "note": "旧拼写与 setSelectedNodeID 使用同一选择规则。按已加载节点的 ID 选中一个节点，传空字符串或 null 清空选择。"
+    },
+    {
+      "control": "Tree",
+      "property": "SelectedNodeID",
+      "method": "setSelectedNodeID",
+      "owner": "Tree",
+      "type": "void (String)",
+      "description": "选中一个节点；传空字符串或 null 清空选择，回发时会同步更新浏览器。",
+      "effect": "response",
+      "note": "按已加载节点的 ID 选中一个节点。传空字符串或 null 清空选择。下一次回发按已有选中节点数组恢复。"
+    },
+    {
+      "control": "Tree",
       "property": "SelectedNodeIDArray",
       "method": "setSelectedNodeIDArray",
       "owner": "Tree",
@@ -19797,6 +19897,16 @@
       "description": "设置选中节点的 ID 数组；传空数组或 null 清空选择。",
       "effect": "response",
       "note": "本次响应后更新当前选择；指定的值应与当前项目或节点数据及选择模式匹配。"
+    },
+    {
+      "control": "Tree",
+      "property": "SelectedNodeIds",
+      "method": "setSelectedNodeIds",
+      "owner": "Tree",
+      "type": "void (List<String>)",
+      "description": "按节点 ID 列表更新树的当前选择。",
+      "effect": "response",
+      "note": "旧入口按已加载节点的 ID 更新选择，传空列表或 null 清空。新代码使用 setSelectedNodeIDArray。"
     },
     {
       "control": "Tree",
