@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+<head>
+    <title>FineUI.Java · FileUploadDragDrop</title>
+</head>
+<body>
+    <th:block layout:fragment="body">
+        <f:simple-form id="SimpleForm1" is-fluid="true" max-width="620" body-padding="10" label-align="top" title="拖放上传图片">
+            <f:items>
+                <f:file-upload id="filePhoto" label="单张图片" empty-text="尚未选择图片" button-text="选择图片"
+                    anchor-value="100%" enable-drag-drop="true" accept-file-types=".jpg,.jpeg,.png,.gif"></f:file-upload>
+                <f:file-upload id="filePhotos" label="多张图片" empty-text="尚未选择图片" button-text="选择图片"
+                    anchor-value="100%" enable-drag-drop="true" multiple="true" accept-file-types=".jpg,.jpeg,.png,.gif"></f:file-upload>
+                <f:button id="btnSubmit" text="提交文件" on-click="btnSubmit_Click"></f:button>
+            </f:items>
+        </f:simple-form>
+        <f:label id="labResult"></f:label>
+        <p>从电脑拖入 JPG、JPEG、PNG 或 GIF 图片，也可以点击「选择图片」。每次选择会替换该区域中上一次选择的图片。</p>
+        <p>点击「提交文件」后，服务器校验文件并回显文件名。</p>
+    </th:block>
+</body>
+</html>

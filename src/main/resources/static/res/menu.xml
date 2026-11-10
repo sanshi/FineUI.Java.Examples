@@ -319,6 +319,8 @@
 			</TreeNode>
 			<TreeNode Text="上传控件（多文件上传）" NavigateUrl="/form/file-upload-multiple" >
 			</TreeNode>
+			<TreeNode Text="上传控件（拖放上传）" NavigateUrl="/form/file-upload-drag-drop">
+			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="表单布局">
 			<TreeNode Text="按钮与表单" NavigateUrl="/form-layout/layout-panel">
