@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+<head>
+    <title>FineUI.Java · FileUploadDragDropAuto</title>
+</head>
+<body>
+    <th:block layout:fragment="body">
+        <f:simple-form id="SimpleForm1" is-fluid="true" max-width="620" body-padding="10"
+            label-align="top" title="选择图片后立即上传">
+            <f:items>
+                <f:file-upload id="filePhotos" label="图片" button-text="选择图片" enable-drag-drop="true" multiple="true"
+                    accept-file-types=".jpg,.jpeg,.png,.gif" on-file-selected="filePhotos_FileSelected"></f:file-upload>
+            </f:items>
+        </f:simple-form>
+        <f:label id="labResult"></f:label>
+        <p>拖入或点击选择 JPG、JPEG、PNG、GIF 图片后会立即上传，每张图片最多 2 MB。服务器会回显收到的文件名，校验失败时保留本次选择。</p>
+    </th:block>
+</body>
+</html>

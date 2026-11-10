@@ -17,19 +17,22 @@ public class FileUploadDragDrop extends UploadPageBase {
     protected SimpleForm SimpleForm1;
     protected FileUpload filePhoto;
     protected FileUpload filePhotos;
-    protected Label labResult;
+    protected Label labPhotoResult;
+    protected Label labPhotosResult;
 
     public void btnSubmit_Click(Object sender, EventArgs e) {
-        List<UploadedFile> files = new ArrayList<>(filePhoto.getPostedFiles());
-        files.addAll(filePhotos.getPostedFiles());
+        labPhotoResult.setText("单张图片：" + formatUploadedFiles(filePhoto.getPostedFiles()));
+        labPhotosResult.setText("多张图片：" + formatUploadedFiles(filePhotos.getPostedFiles()));
+        SimpleForm1.reset();
+    }
 
+    private String formatUploadedFiles(List<UploadedFile> files) {
         List<String> results = new ArrayList<>();
         for (UploadedFile file : files) {
             String error = validateUploadFile(file);
             results.add(error == null ? file.fileName() : file.fileName() + "（" + error + "）");
         }
 
-        labResult.setText(results.isEmpty() ? "请选择图片。" : "服务器收到：" + String.join("、", results));
-        SimpleForm1.reset();
+        return results.isEmpty() ? "未选择文件" : String.join("、", results);
     }
 }
