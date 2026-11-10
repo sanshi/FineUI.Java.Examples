@@ -2294,7 +2294,7 @@
 			</TreeNode>
 		</TreeNode>
 	</TreeNode>
-	<TreeNode Text="图表" IconFont="BarChart">
+	<TreeNode Text="图表" IconFont="_Chart">
 		<TreeNode Text="柱状图">
 			<TreeNode Text="基础柱状图" NavigateUrl="/chart/bar/basic" />
 			<TreeNode Text="坐标轴刻度与标签对齐" NavigateUrl="/chart/bar/tick-align" />
