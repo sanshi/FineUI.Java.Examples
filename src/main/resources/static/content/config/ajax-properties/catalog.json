@@ -8940,6 +8940,16 @@
     },
     {
       "control": "GridCommand",
+      "property": "IconFont",
+      "method": "setIconFont",
+      "owner": "GridCommand",
+      "type": "void (IconFont)",
+      "description": "设置字体图标。",
+      "effect": "response",
+      "note": "适用于普通表格中模板已声明的行命令，使用唯一且稳定的列 ID 和命令名称。所属表格不能使用单元格编辑、表头过滤、树、模拟树、行分组、大数据或卡片模式，列也不能带编辑器或过滤控件。把字体图标换为另一枚举值，例如从 Pencil 换成 Info。命令无文字和图片时显示字体图标。None 清除枚举图标，可沿用自定义图标类；Java 也接受 null。 更新属于当前响应，下一轮后台按服务器声明读取该项。"
+    },
+    {
+      "control": "GridCommand",
       "property": "Text",
       "method": "setText",
       "owner": "GridCommand",
