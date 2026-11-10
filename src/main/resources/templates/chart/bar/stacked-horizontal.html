@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+    <head>
+        <title>堆叠条形图</title>
+    </head>
+    <body>
+        <th:block layout:fragment="body">
+            <f:chart id="ChartBarStackedHorizontal" height="550"
+                horizontal="true" show-legend="true" axis-pointer-type="shadow">
+                <f:chart-series key="direct" type="Bar" name="Direct" value-field="direct" stack="total"
+                    show-label="true" focus-series="true" />
+                <f:chart-series key="mailAd" type="Bar" name="Mail Ad" value-field="mailAd" stack="total"
+                    show-label="true" focus-series="true" />
+                <f:chart-series key="affiliateAd" type="Bar" name="Affiliate Ad" value-field="affiliateAd"
+                    stack="total" show-label="true" focus-series="true" />
+                <f:chart-series key="videoAd" type="Bar" name="Video Ad" value-field="videoAd" stack="total"
+                    show-label="true" focus-series="true" />
+                <f:chart-series key="searchEngine" type="Bar" name="Search Engine" value-field="searchEngine"
+                    stack="total" show-label="true" focus-series="true" />
+            </f:chart>
+            <p>同一天的访问来源沿横轴堆叠，每段显示原始数值。指向条形可突出对应的来源系列。<a href="https://echarts.apache.org/examples/zh/editor.html?c=bar-y-category-stack" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>。</p>
+            <section aria-label="关键属性">
+                <p><strong>关键属性</strong></p>
+                <ul>
+                    <li>
+                        <code>horizontal="true"</code>、<code>stack="total"</code>
+                        同一天的五个来源在横向累加成一根条形。
+                    </li>
+                    <li>
+                        <code>show-label="true"</code>
+                        在每段条形内显示该来源的原始值，例如星期二的 302 和 832。
+                    </li>
+                    <li>
+                        <code>focus-series="true"</code>
+                        指向一段条形时，突出整张图中对应的访问来源。
+                    </li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+</html>

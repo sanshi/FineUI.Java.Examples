@@ -18,6 +18,27 @@
                 <f:chart-series key="temperature" type="Line" name="Temperature" value-field="temperature" y-axis-index="2" />
             </f:chart>
             <p>蒸发量、降水量和温度使用三条独立数值轴。两条右轴分别显示毫升，左轴显示摄氏度。<a href="https://echarts.apache.org/examples/zh/editor.html?c=multiple-y-axis" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>。</p>
+            <section aria-label="关键属性">
+                <p><strong>关键属性</strong></p>
+                <ul>
+                    <li>
+                        <code>&lt;f:chart-value-axis&gt;</code>、<code>y-axis-index="1"</code>、<code>y-axis-index="2"</code>
+                        按声明顺序从 0 编号。蒸发量使用第 0 轴，降水量和温度分别使用第 1、2 轴。
+                    </li>
+                    <li>
+                        <code>position="right"</code>、<code>offset="80"</code>
+                        将降水量轴放在右侧，并向外移 80 像素，与右侧的蒸发量轴分开。
+                    </li>
+                    <li>
+                        <code>align-ticks="true"</code>
+                        数值范围不同的轴仍对齐刻度线，便于横向对照。
+                    </li>
+                    <li>
+                        <code>label-formatter="{value} °C"</code>
+                        在温度轴的刻度值后显示 °C。两条水量轴使用 ml。
+                    </li>
+                </ul>
+            </section>
         </th:block>
     </body>
 </html>

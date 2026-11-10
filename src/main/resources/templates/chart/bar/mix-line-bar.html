@@ -14,6 +14,23 @@
                 <f:chart-series key="temperature" type="Line" name="Temperature" value-field="temperature" y-axis-index="1" />
             </f:chart>
             <p>蒸发量和降水量共用左侧毫升轴，温度折线读取右侧摄氏度轴。<a href="https://echarts.apache.org/examples/zh/editor.html?c=mix-line-bar" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>。</p>
+            <section aria-label="关键属性">
+                <p><strong>关键属性</strong></p>
+                <ul>
+                    <li>
+                        <code>&lt;f:chart-value-axis&gt;</code>、<code>y-axis-index="1"</code>
+                        两组柱形使用默认的第 0 轴，温度折线使用第 1 轴。
+                    </li>
+                    <li>
+                        <code>min="0"</code>、<code>max="25"</code>、<code>interval="5"</code>
+                        右侧温度轴从 0 到 25，每 5 度一个刻度。左侧水量轴从 0 到 250，每 50 毫升一个刻度。
+                    </li>
+                    <li>
+                        <code>axis-pointer-type="cross"</code>
+                        悬停时显示十字提示线，可同时查看当天柱形和折线的数据。
+                    </li>
+                </ul>
+            </section>
         </th:block>
     </body>
 </html>

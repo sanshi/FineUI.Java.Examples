@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+    <head>
+        <title>堆叠折线图</title>
+    </head>
+    <body>
+        <th:block layout:fragment="body">
+            <f:chart id="ChartLineStacked" height="550"
+                title="Stacked Line" title-align="Left" show-legend="true" category-boundary-gap="false"
+                show-save-as-image="true">
+                <f:chart-series key="email" type="Line" name="Email" value-field="email" stack="Total" />
+                <f:chart-series key="unionAds" type="Line" name="Union Ads" value-field="unionAds" stack="Total" />
+                <f:chart-series key="videoAds" type="Line" name="Video Ads" value-field="videoAds" stack="Total" />
+                <f:chart-series key="direct" type="Line" name="Direct" value-field="direct" stack="Total" />
+                <f:chart-series key="searchEngine" type="Line" name="Search Engine" value-field="searchEngine"
+                    stack="Total" />
+            </f:chart>
+            <p>同组折线按分类累计。悬停可查看各来源的原始值，右上角可保存图片。<a href="https://echarts.apache.org/examples/zh/editor.html?c=line-stack" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>。</p>
+            <section aria-label="关键属性">
+                <p><strong>关键属性</strong></p>
+                <ul>
+                    <li>
+                        <code>stack="Total"</code>
+                        同组折线按天累计，悬停提示仍显示各系列的原始值。
+                    </li>
+                    <li>
+                        <code>show-save-as-image="true"</code>
+                        在图表右上角显示保存图片按钮。
+                    </li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+</html>

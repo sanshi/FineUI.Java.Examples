@@ -10,6 +10,15 @@
                 <f:chart-series key="value" type="Bar" name="数值" value-field="value" color-field="pointColor" />
             </f:chart>
             <p>为星期二的数据行指定颜色，其余柱子沿用系列配色。<a href="https://echarts.apache.org/examples/zh/editor.html?c=bar-data-color" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>。</p>
+            <section aria-label="关键属性">
+                <p><strong>关键属性</strong></p>
+                <ul>
+                    <li>
+                        <code>color-field="pointColor"</code>
+                        从每行读取颜色。本例只有 Tue 提供 #505372，其他柱子继续使用系列配色。
+                    </li>
+                </ul>
+            </section>
         </th:block>
     </body>
 </html>

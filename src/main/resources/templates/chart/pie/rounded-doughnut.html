@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+    <head>
+        <title>圆角环形图</title>
+    </head>
+    <body>
+        <th:block layout:fragment="body">
+            <f:chart id="ChartPieRoundedDoughnut" height="550"
+                show-legend="true" legend-top="5%" pie-radius="40%,70%" pie-avoid-label-overlap="false"
+                pie-border-radius="10" pie-border-color="#fff" pie-border-width="2" pie-show-label="false"
+                pie-label-position="center" pie-emphasis-label-size="40"
+                pie-emphasis-label-font-weight="bold">
+                <f:chart-series key="source" type="Pie" name="Access From" value-field="value" />
+            </f:chart>
+            <p>扇区设置 10 像素圆角和 2 像素白色描边。指向扇区时，名称显示在环形中央。<a href="https://echarts.apache.org/examples/zh/editor.html?c=pie-borderRadius" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>。</p>
+            <section aria-label="关键属性">
+                <p><strong>关键属性</strong></p>
+                <ul>
+                    <li>
+                        <code>pie-border-radius="10"</code>
+                        把每块扇区的角处理为 10 像素圆角。
+                    </li>
+                    <li>
+                        <code>pie-border-color="#fff"</code>、<code>pie-border-width="2"</code>
+                        沿扇区的圆角轮廓绘制 2 像素白色描边。
+                    </li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+</html>

@@ -2294,6 +2294,8 @@
 			<TreeNode Text="坐标轴刻度与标签对齐" NavigateUrl="/chart/bar/tick-align" />
 			<TreeNode Text="带背景色的柱状图" NavigateUrl="/chart/bar/background" />
 			<TreeNode Text="单柱配色" NavigateUrl="/chart/bar/point-color" />
+			<TreeNode Text="堆叠条形图" NavigateUrl="/chart/bar/stacked-horizontal" />
+			<TreeNode Text="瀑布图（柱状图模拟）" NavigateUrl="/chart/bar/waterfall" />
 			<TreeNode Text="世界人口总量 - 条形图" NavigateUrl="/chart/bar/world-population" />
 			<TreeNode Text="多 Y 轴示例" NavigateUrl="/chart/combination" />
 			<TreeNode Text="折柱混合" NavigateUrl="/chart/bar/mix-line-bar" />
@@ -2302,15 +2304,21 @@
 		<TreeNode Text="折线图">
 			<TreeNode Text="基础折线图" NavigateUrl="/chart/line" />
 			<TreeNode Text="平滑折线图" NavigateUrl="/chart/line/smooth" />
+			<TreeNode Text="堆叠折线图" NavigateUrl="/chart/line/stacked" />
+			<TreeNode Text="阶梯折线图" NavigateUrl="/chart/line/step" />
 		</TreeNode>
 		<TreeNode Text="面积图">
 			<TreeNode Text="基础面积图" NavigateUrl="/chart/area" />
 			<TreeNode Text="堆叠面积图" NavigateUrl="/chart/area/stacked" />
+			<TreeNode Text="渐变堆叠面积图" NavigateUrl="/chart/area/gradient-stacked" />
+			<TreeNode Text="双色填充面积图" NavigateUrl="/chart/area/fill-color" />
 		</TreeNode>
 		<TreeNode Text="饼图">
 			<TreeNode Text="基础饼图" NavigateUrl="/chart/pie" />
 			<TreeNode Text="环形图" NavigateUrl="/chart/pie/doughnut" />
 			<TreeNode Text="半环形图" NavigateUrl="/chart/pie/half-doughnut" />
+			<TreeNode Text="饼图扇区间隙" NavigateUrl="/chart/pie/pad-angle" />
+			<TreeNode Text="圆角环形图" NavigateUrl="/chart/pie/rounded-doughnut" />
 		</TreeNode>
 	</TreeNode>
 	<TreeNode Text="其他" IconFont="_More">

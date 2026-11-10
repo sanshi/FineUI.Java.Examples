@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+    <head>
+        <title>瀑布图（柱状图模拟）</title>
+    </head>
+    <body>
+        <th:block layout:fragment="body">
+            <f:chart id="ChartBarWaterfall" height="550"
+                title="Waterfall Chart" subtitle="Living Expenses in Shenzhen" title-align="Left"
+                axis-pointer-type="shadow">
+                <f:chart-series key="placeholder" type="Bar" name="Placeholder" value-field="offset"
+                    stack="Total" item-opacity="0" show-tooltip="false" />
+                <f:chart-series key="cost" type="Bar" name="Life Cost" value-field="cost" stack="Total"
+                    show-label="true" label-position="inside" />
+            </f:chart>
+            <p>透明占位柱和费用柱共用同一堆叠组。占位值抬高费用柱的起点，悬停时只显示费用。<a href="https://echarts.apache.org/examples/zh/editor.html?c=bar-waterfall" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>。</p>
+            <section aria-label="关键属性">
+                <p><strong>关键属性</strong></p>
+                <ul>
+                    <li>
+                        <code>stack="Total"</code>
+                        占位和费用使用同一个堆叠组。例如 Rent 的 1200 元从占位值 1700 开始绘制。
+                    </li>
+                    <li>
+                        <code>item-opacity="0"</code>、<code>show-tooltip="false"</code>
+                        这两项只设在占位系列。占位柱透明且仍参与堆叠，提示框只显示实际费用。
+                    </li>
+                    <li>
+                        <code>show-label="true"</code>、<code>label-position="inside"</code>
+                        在费用柱内部显示原始费用，例如 Rent 柱内显示 1200。
+                    </li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+</html>
