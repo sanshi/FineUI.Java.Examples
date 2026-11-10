@@ -1,11 +1,11 @@
-package com.fineui.java.examples.chart;
+package com.fineui.java.examples.chart.bar;
 
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-final class ChartSamples {
+final class SalesOrderData {
     private static final List<Map<String, Object>> ORDERS = List.of(
             Map.of("month", "2026-04", "number", "SO-401", "customer", "华东门店", "amount", 2650),
             Map.of("month", "2026-04", "number", "SO-402", "customer", "北区经销", "amount", 3380),

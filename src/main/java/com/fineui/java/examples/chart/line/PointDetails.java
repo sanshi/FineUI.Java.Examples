@@ -1,12 +1,14 @@
 package com.fineui.java.examples.chart.line;
 
+import java.util.Locale;
+
 import com.fineui.java.core.ChartPointEventArgs;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.controls.Chart;
 import com.fineui.java.core.controls.Label;
 import com.fineui.java.core.controls.Window;
-import com.fineui.java.examples.chart.ChartInteractionData;
+import com.fineui.java.examples.chart.data.DailyVisitData;
 import com.fineui.java.examples.code.PageBase;
 
 @FineUIPage("chart/line/point-details")
@@ -20,13 +22,13 @@ public class PointDetails extends PageBase {
 
     public void Page_Load(Object sender, EventArgs e) {
         if (!isPostBack()) {
-            ChartDailyVisits.setDataSource(ChartInteractionData.dailyVisits(ChartInteractionData.FIRST_DATE, ChartInteractionData.LAST_DATE));
+            ChartDailyVisits.setDataSource(DailyVisitData.dailyVisits(DailyVisitData.FIRST_DATE, DailyVisitData.LAST_DATE));
             ChartDailyVisits.dataBind();
         }
     }
 
     public void ChartDailyVisits_PointClick(Object sender, ChartPointEventArgs e) {
-        var details = ChartInteractionData.findVisit(e.getDataKey());
+        var details = DailyVisitData.findVisit(e.getDataKey());
         if (details == null) {
             return;
         }
@@ -34,7 +36,8 @@ public class PointDetails extends PageBase {
         labVisitDate.setText("日期：" + e.getDataKey());
         labVisitCount.setText("访问量：" + details.visits());
         labConversionCount.setText("转化量：" + details.conversions());
-        labConversionRate.setText("转化率：" + details.rate());
+        String rate = String.format(Locale.ROOT, "%.1f%%", details.conversions() * 100.0 / details.visits());
+        labConversionRate.setText("转化率：" + rate);
         WindowVisitDetails.show();
     }
 }

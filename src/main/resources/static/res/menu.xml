@@ -2290,7 +2290,7 @@
 	</TreeNode>
 	<TreeNode Text="图表" IconFont="BarChart">
 		<TreeNode Text="柱状图">
-			<TreeNode Text="基础柱状图" NavigateUrl="/chart/bar" />
+			<TreeNode Text="基础柱状图" NavigateUrl="/chart/bar/basic" />
 			<TreeNode Text="坐标轴刻度与标签对齐" NavigateUrl="/chart/bar/tick-align" />
 			<TreeNode Text="带背景色的柱状图" NavigateUrl="/chart/bar/background" />
 			<TreeNode Text="单柱配色" NavigateUrl="/chart/bar/point-color" />
@@ -2298,17 +2298,17 @@
 			<TreeNode Text="瀑布图（柱状图模拟）" NavigateUrl="/chart/bar/waterfall" />
 			<TreeNode Text="柱条间距" NavigateUrl="/chart/bar/spacing" />
 			<TreeNode Text="世界人口总量 - 条形图" NavigateUrl="/chart/bar/world-population" />
-			<TreeNode Text="多 Y 轴示例" NavigateUrl="/chart/combination" />
+			<TreeNode Text="多 Y 轴示例" NavigateUrl="/chart/bar/combination" />
 			<TreeNode Text="折柱混合" NavigateUrl="/chart/bar/mix-line-bar" />
 			<TreeNode Text="数据联动">
-				<TreeNode Text="图表绑定与 Grid 联动" NavigateUrl="/chart/sales" />
+				<TreeNode Text="图表绑定与 Grid 联动" NavigateUrl="/chart/bar/sales" />
 				<TreeNode Text="Grid 选行联动柱状图" NavigateUrl="/chart/bar/grid-to-chart" />
 				<TreeNode Text="柱状图钻取与返回" NavigateUrl="/chart/bar/drill-down" />
 				<TreeNode Text="金额门槛筛选柱状图" NavigateUrl="/chart/bar/sales-threshold" />
 			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="折线图">
-			<TreeNode Text="基础折线图" NavigateUrl="/chart/line" />
+			<TreeNode Text="基础折线图" NavigateUrl="/chart/line/basic" />
 			<TreeNode Text="平滑折线图" NavigateUrl="/chart/line/smooth" />
 			<TreeNode Text="堆叠折线图" NavigateUrl="/chart/line/stacked" />
 			<TreeNode Text="阶梯折线图" NavigateUrl="/chart/line/step" />
@@ -2321,7 +2321,7 @@
 			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="面积图">
-			<TreeNode Text="基础面积图" NavigateUrl="/chart/area" />
+			<TreeNode Text="基础面积图" NavigateUrl="/chart/area/basic" />
 			<TreeNode Text="堆叠面积图" NavigateUrl="/chart/area/stacked" />
 			<TreeNode Text="渐变堆叠面积图" NavigateUrl="/chart/area/gradient-stacked" />
 			<TreeNode Text="双色填充面积图" NavigateUrl="/chart/area/fill-color" />
@@ -2332,7 +2332,7 @@
 			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="饼图">
-			<TreeNode Text="基础饼图" NavigateUrl="/chart/pie" />
+			<TreeNode Text="基础饼图" NavigateUrl="/chart/pie/basic" />
 			<TreeNode Text="环形图" NavigateUrl="/chart/pie/doughnut" />
 			<TreeNode Text="半环形图" NavigateUrl="/chart/pie/half-doughnut" />
 			<TreeNode Text="饼图扇区间隙" NavigateUrl="/chart/pie/pad-angle" />

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
     <head>
-        <meta name="sourcefiles" content="class:com.fineui.java.examples.chart.ChartInteractionData" />
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.chart.data.RegionSalesData;class:com.fineui.java.examples.chart.data.ChartDataRows" />
         <title>复选筛选面积图</title>
     </head>
     <body>
@@ -15,10 +15,13 @@
                     </f:toolbar>
                 </f:toolbars>
                 <f:items>
-                    <f:check-box-list id="cblRegions" show-label="false" column-number="3" auto-column-width="true" on-selected-index-changed="cblRegions_SelectedIndexChanged">
+                    <f:check-box-list id="cblRegions" show-label="false" auto-column-width="true" on-selected-index-changed="cblRegions_SelectedIndexChanged">
                         <f:check-item text="华东" value="east" selected="true" />
                         <f:check-item text="华北" value="north" />
                         <f:check-item text="华南" value="south" />
+                        <f:check-item text="华中" value="central" />
+                        <f:check-item text="西南" value="southwest" />
+                        <f:check-item text="西北" value="northwest" />
                     </f:check-box-list>
                     <f:chart id="ChartAreaSales" height="550" category-field="Category">
                         <f:chart-series key="amount" type="Area" name="销售额（元）" value-field="Amount" />

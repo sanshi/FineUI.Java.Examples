@@ -1,4 +1,4 @@
-package com.fineui.java.examples.chart;
+package com.fineui.java.examples.chart.bar;
 
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
@@ -8,7 +8,7 @@ import com.fineui.java.core.ChartPointEventArgs;
 import com.fineui.java.core.controls.Grid;
 import com.fineui.java.core.controls.ToolbarText;
 
-@FineUIPage("chart/sales")
+@FineUIPage("chart/bar/sales")
 public class Sales extends PageBase {
     Chart ChartSales;
     Grid GridOrders;
@@ -22,19 +22,19 @@ public class Sales extends PageBase {
     }
 
     private void bindSales(boolean recent) {
-        ChartSales.setDataSource(ChartSamples.months(recent));
+        ChartSales.setDataSource(SalesOrderData.months(recent));
         ChartSales.dataBind();
     }
 
     private void bindOrders(String month, boolean recent) {
-        var orders = ChartSamples.orders(month, recent);
+        var orders = SalesOrderData.orders(month, recent);
         GridOrders.setDataSource(orders);
         GridOrders.dataBind();
-        ToolbarTextOrderScope.setText(ChartSamples.orderScope(month, recent, orders.size()));
+        ToolbarTextOrderScope.setText(SalesOrderData.orderScope(month, recent, orders.size()));
     }
 
     public void ChartSales_PointClick(Object sender, ChartPointEventArgs e) {
-        if (ChartSamples.hasMonth(e.getDataKey())) {
+        if (SalesOrderData.hasMonth(e.getDataKey())) {
             bindOrders(e.getDataKey(), false);
         }
     }

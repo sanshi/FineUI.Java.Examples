@@ -7,8 +7,9 @@ import com.fineui.java.core.ChartPointEventArgs;
 import com.fineui.java.core.controls.Chart;
 import com.fineui.java.core.controls.ToolbarText;
 import com.fineui.java.core.controls.Grid;
-import com.fineui.java.examples.chart.ChartInteractionData;
+import com.fineui.java.examples.chart.data.ChannelVisitData;
 import com.fineui.java.examples.code.PageBase;
+import com.fineui.java.examples.chart.data.ChartDataRows.ChartRow;
 
 @FineUIPage("chart/pie/channel-details")
 public class ChannelDetails extends PageBase {
@@ -18,29 +19,33 @@ public class ChannelDetails extends PageBase {
 
     public void Page_Load(Object sender, EventArgs e) {
         if (!isPostBack()) {
-            var rows = ChartInteractionData.channelTotals();
+            var rows = ChannelVisitData.channelTotals();
             ChartChannelDetails.setDataSource(rows);
             ChartChannelDetails.dataBind();
             GridChannelMonths.setDataSource(List.of());
             GridChannelMonths.dataBind();
-            ToolbarTextChartScope.setText(ChartInteractionData.channelDetailsSummary(null, null));
+            ToolbarTextChartScope.setText(channelDetailsSummary(null, null));
         }
     }
 
     public void ChartChannelDetails_PointClick(Object sender, ChartPointEventArgs e) {
         String dataKey = e.getDataKey();
-        if ("amount".equals(e.getSeriesKey()) && ChartInteractionData.channelName(dataKey) != null) {
-            var rows = ChartInteractionData.channelTrend(dataKey);
+        if ("amount".equals(e.getSeriesKey()) && ChannelVisitData.channelName(dataKey) != null) {
+            var rows = ChannelVisitData.channelTrend(dataKey);
             GridChannelMonths.setDataSource(rows);
             GridChannelMonths.dataBind();
-            ToolbarTextChartScope.setText(ChartInteractionData.channelDetailsSummary(dataKey, rows));
+            ToolbarTextChartScope.setText(channelDetailsSummary(dataKey, rows));
         }
     }
 
     public void btnClear_Click(Object sender, EventArgs e) {
-        var rows = List.<ChartInteractionData.ChartRow>of();
+        var rows = List.<ChartRow>of();
         GridChannelMonths.setDataSource(rows);
         GridChannelMonths.dataBind();
-        ToolbarTextChartScope.setText(ChartInteractionData.channelDetailsSummary(null, rows));
+        ToolbarTextChartScope.setText(channelDetailsSummary(null, rows));
+    }
+
+    private static String channelDetailsSummary(String key, List<ChartRow> rows) {
+        return key == null ? "请选择一个渠道" : ChannelVisitData.channelName(key) + " · 六个月访问量 " + rows.stream().mapToInt(ChartRow::getAmount).sum();
     }
 }

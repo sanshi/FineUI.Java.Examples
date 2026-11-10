@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
     <head>
-        <meta name="sourcefiles" content="class:com.fineui.java.examples.chart.ChartInteractionData" />
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.chart.data.DailyVisitData;class:com.fineui.java.examples.chart.data.ChartDataRows" />
         <title>单选切换折线指标</title>
     </head>
     <body>
@@ -17,7 +17,7 @@
                 <f:items>
                     <f:simple-form is-fluid="true" show-header="false" show-border="false" label-width="108">
                         <f:items>
-                            <f:radio-button-list id="rblMetric" label="指标" column-number="2" on-selected-index-changed="rblMetric_SelectedIndexChanged">
+                            <f:radio-button-list id="rblMetric" label="指标" auto-column-width="true" on-selected-index-changed="rblMetric_SelectedIndexChanged">
                                 <f:radio-item text="访问量" value="visits" selected="true" />
                                 <f:radio-item text="转化量" value="conversions" />
                             </f:radio-button-list>
