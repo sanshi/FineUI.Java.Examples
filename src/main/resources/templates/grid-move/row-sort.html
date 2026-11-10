@@ -2,32 +2,55 @@
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
 
     <head>
-        <title>行移动（拖拽排序）</title>
+        <title>行拖拽排序</title>
     </head>
 
     <body>
         <th:block layout:fragment="body">
-            <f:grid id="Grid1" is-fluid="true" title="任务优先级" data-id-field="Id" data-text-field="Name">
+            <f:grid id="Grid1" is-fluid="true" title="学生信息" data-id-field="Id" data-text-field="Name" enable-row-move="true">
                 <f:columns>
-                    <f:row-number-field column-id="RowNumber" width="70"></f:row-number-field>
-                    <f:render-field column-id="Name" header-text="任务" data-field="Name" expand-unused-space="true"></f:render-field>
+                    <f:row-number-field column-id="RowNumber"></f:row-number-field>
+                    <f:render-field header-text="姓名" column-id="Name" data-field="Name"></f:render-field>
+                    <f:render-field header-text="性别" column-id="Gender" data-field="Gender" field-type="Int" renderer-function="renderGender"></f:render-field>
+                    <f:render-field header-text="入学年份" column-id="EntranceYear" data-field="EntranceYear" field-type="Int"></f:render-field>
+                    <f:render-check-field header-text="是否在校" column-id="AtSchool" data-field="AtSchool" render-as-static-field="true"></f:render-check-field>
+                    <f:render-field header-text="所学专业" column-id="Major" data-field="Major" renderer-function="renderMajor" expand-unused-space="true"
+                        min-width="150"></f:render-field>
+                    <f:render-field header-text="分组" column-id="Group" data-field="Group" renderer-function="renderGroup"></f:render-field>
+                    <f:render-field header-text="注册日期" column-id="LogTime" data-field="LogTime" field-type="Date" renderer="Date"
+                        renderer-argument="yyyy-MM-dd"></f:render-field>
                 </f:columns>
                 <f:listeners>
                     <f:listener event="rowmove" handler="onRowOrderChanged"></f:listener>
                     <f:listener event="dataload" handler="onRowOrderChanged"></f:listener>
                 </f:listeners>
             </f:grid>
-            <f:button id="btnReset" text="恢复初始顺序" on-click="btnReset_Click"></f:button>
+            <f:button id="btnReset" text="恢复初始顺序" css-class="marginr" on-click="btnReset_Click"></f:button>
+            <f:button id="btnSaveToDB" text="保存数据" css-class="marginr" click-handler="onSaveToDBClick"></f:button>
+            <f:button id="btnRefresh" text="刷新本页面（请先点击保存按钮）" click-handler="onRefreshClick"></f:button>
+            <br />
             <f:label id="labReset"></f:label>
-            <p>拖动行左侧的手柄，将任务放到目标行的上方或下方。松手后更新顺序，刷新页面恢复初始顺序。</p>
+            <p>拖动表格最左列的六点手柄调整行顺序。点击保存数据后，刷新页面会加载最近一次保存的顺序。恢复初始顺序后也可以再次保存。</p>
             <p id="rowSortResult" aria-live="polite"></p>
         </th:block>
         <th:block layout:fragment="script">
+            <script th:src="@{/res/js/grid.js}"></script>
             <script>
-                function onRowOrderChanged(event) {
-                    // 用稳定的行 ID 记录顺序，业务需要时可将这组 ID 提交给后台保存。
+                function onRowOrderChanged() {
                     const rowIds = this.data.map(row => row.id);
                     document.getElementById('rowSortResult').textContent = '当前顺序：' + rowIds.join('、');
+                }
+
+                function onSaveToDBClick() {
+                    // 提交行 ID 的排列，刷新时按这组 ID 重新读取学生数据。
+                    const rowIds = F.ui.Grid1.data.map(row => row.id);
+                    F.customEvent('Grid1_RowSort', F.toJSON({
+                        rowIds: rowIds
+                    }));
+                }
+
+                function onRefreshClick() {
+                    window.location.reload();
                 }
 
             </script>
