@@ -7,15 +7,15 @@
         <th:block layout:fragment="body">
             <f:chart id="ChartBarStackedHorizontal" height="550"
                 horizontal="true" show-legend="true" axis-pointer-type="shadow">
-                <f:chart-series key="direct" type="Bar" name="Direct" value-field="direct" stack="total"
+                <f:chart-series key="direct" type="Bar" name="Direct" data-value-field="direct" stack="total"
                     show-label="true" focus-series="true" />
-                <f:chart-series key="mailAd" type="Bar" name="Mail Ad" value-field="mailAd" stack="total"
+                <f:chart-series key="mailAd" type="Bar" name="Mail Ad" data-value-field="mailAd" stack="total"
                     show-label="true" focus-series="true" />
-                <f:chart-series key="affiliateAd" type="Bar" name="Affiliate Ad" value-field="affiliateAd"
+                <f:chart-series key="affiliateAd" type="Bar" name="Affiliate Ad" data-value-field="affiliateAd"
                     stack="total" show-label="true" focus-series="true" />
-                <f:chart-series key="videoAd" type="Bar" name="Video Ad" value-field="videoAd" stack="total"
+                <f:chart-series key="videoAd" type="Bar" name="Video Ad" data-value-field="videoAd" stack="total"
                     show-label="true" focus-series="true" />
-                <f:chart-series key="searchEngine" type="Bar" name="Search Engine" value-field="searchEngine"
+                <f:chart-series key="searchEngine" type="Bar" name="Search Engine" data-value-field="searchEngine"
                     stack="total" show-label="true" focus-series="true" />
             </f:chart>
             <p>同一天的访问来源沿横轴堆叠，每段显示原始数值。指向条形可突出对应的来源系列。<a href="https://echarts.apache.org/examples/zh/editor.html?c=bar-y-category-stack" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>。</p>

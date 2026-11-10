@@ -28,12 +28,12 @@ public class PointDetails extends PageBase {
     }
 
     public void ChartDailyVisits_PointClick(Object sender, ChartPointEventArgs e) {
-        var details = DailyVisitData.findVisit(e.getDataKey());
+        var details = DailyVisitData.findVisit(e.getPointID());
         if (details == null) {
             return;
         }
 
-        labVisitDate.setText("日期：" + e.getDataKey());
+        labVisitDate.setText("日期：" + e.getPointID());
         labVisitCount.setText("访问量：" + details.visits());
         labConversionCount.setText("转化量：" + details.conversions());
         String rate = String.format(Locale.ROOT, "%.1f%%", details.conversions() * 100.0 / details.visits());

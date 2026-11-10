@@ -10,8 +10,8 @@
                 <f:items>
                     <f:panel block-lg="5" height="550" layout="Fit" title="渠道访问占比" show-header="true" show-border="true" body-padding="8">
                         <f:items>
-                            <f:chart id="ChartChannels" category-field="Category" data-key-field="Key" on-point-click="ChartChannels_PointClick">
-                                <f:chart-series key="amount" type="Pie" name="访问量" value-field="Amount" />
+                            <f:chart id="ChartChannels" data-category-field="Category" data-id-field="Id" on-point-click="ChartChannels_PointClick">
+                                <f:chart-series key="amount" type="Pie" name="访问量" data-value-field="Amount" />
                             </f:chart>
                         </f:items>
                     </f:panel>
@@ -25,8 +25,8 @@
                             </f:toolbar>
                         </f:toolbars>
                         <f:items>
-                            <f:chart id="ChartChannelTrend" category-field="Category">
-                                <f:chart-series key="amount" type="Line" name="访问量" value-field="Amount" />
+                            <f:chart id="ChartChannelTrend" data-category-field="Category">
+                                <f:chart-series key="amount" type="Line" name="访问量" data-value-field="Amount" />
                             </f:chart>
                         </f:items>
                     </f:panel>
@@ -37,7 +37,7 @@
             <section aria-label="关键属性">
                 <p><strong>关键属性</strong></p>
                 <ul>
-                    <li><code>data-key-field="Key"</code> 扇区的业务键是渠道编号，例如 search 表示搜索。</li>
+                    <li><code>data-id-field="Id"</code> 扇区的业务键是渠道编号，例如 search 表示搜索。</li>
                     <li><code>on-point-click</code> 后台按渠道刷新趋势图。饼图继续展示全部渠道，以便换选。</li>
                 </ul>
             </section>

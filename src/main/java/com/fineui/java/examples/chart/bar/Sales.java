@@ -34,8 +34,8 @@ public class Sales extends PageBase {
     }
 
     public void ChartSales_PointClick(Object sender, ChartPointEventArgs e) {
-        if (SalesOrderData.hasMonth(e.getDataKey())) {
-            bindOrders(e.getDataKey(), false);
+        if (SalesOrderData.hasMonth(e.getPointID())) {
+            bindOrders(e.getPointID(), false);
         }
     }
 

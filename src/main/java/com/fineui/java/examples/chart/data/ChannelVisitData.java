@@ -29,13 +29,13 @@ public final class ChannelVisitData {
     }
 
     public static List<ChartRow> channelTrend(String key) {
-        return trend(CHANNELS.stream().filter(channel -> key == null || channel.key().equals(key)).toList());
+        return trend(CHANNELS.stream().filter(channel -> key == null || channel.id().equals(key)).toList());
     }
 
     public static List<ChartRow> channelTotals(String month) {
-        int index = channelTrend(null).stream().map(ChartRow::getKey).toList().indexOf(month);
+        int index = channelTrend(null).stream().map(ChartRow::getId).toList().indexOf(month);
         return index < 0 ? List.of() : CHANNELS.stream()
-                .map(channel -> new ChartRow(channel.key(), channel.name(), channel.values()[index])).toList();
+                .map(channel -> new ChartRow(channel.id(), channel.name(), channel.values()[index])).toList();
     }
 
 }

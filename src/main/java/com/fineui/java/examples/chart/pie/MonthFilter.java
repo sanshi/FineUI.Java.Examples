@@ -37,7 +37,7 @@ public class MonthFilter extends PageBase {
 
     private static String distributionSummary(String month, List<ChartRow> rows) {
         String range = "all".equals(month) ? "全部月份" : ChannelVisitData.channelTrend(null).stream()
-                .filter(row -> row.getKey().equals(month)).map(ChartRow::getCategory).findFirst().orElse("");
+                .filter(row -> row.getId().equals(month)).map(ChartRow::getCategory).findFirst().orElse("");
         return range + " · 总访问量 " + rows.stream().mapToInt(ChartRow::getAmount).sum();
     }
 }

@@ -7,10 +7,10 @@
         <th:block layout:fragment="body">
             <f:chart id="ChartLineStep" height="550"
                 title="Step Line" title-align="Left" show-legend="true" show-save-as-image="true">
-                <f:chart-series key="start" type="Line" name="Step Start" value-field="atStart" step="start" />
-                <f:chart-series key="middle" type="Line" name="Step Middle" value-field="atMiddle"
+                <f:chart-series key="start" type="Line" name="Step Start" data-value-field="atStart" step="start" />
+                <f:chart-series key="middle" type="Line" name="Step Middle" data-value-field="atMiddle"
                     step="middle" />
-                <f:chart-series key="end" type="Line" name="Step End" value-field="atEnd" step="end" />
+                <f:chart-series key="end" type="Line" name="Step End" data-value-field="atEnd" step="end" />
             </f:chart>
             <p>三条系列分别在前一个数据点、两点之间的中点和后一个数据点改变高度。<a href="https://echarts.apache.org/examples/zh/editor.html?c=line-step" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>。</p>
             <section aria-label="关键属性">

@@ -39,7 +39,7 @@ public class MetricSwitch extends PageBase {
             return rows;
         }
         return rows.stream()
-                .map(row -> new ChartRow(row.getKey(), row.getCategory(), DailyVisitData.findVisit(row.getKey()).conversions()))
+                .map(row -> new ChartRow(row.getId(), row.getCategory(), DailyVisitData.findVisit(row.getId()).conversions()))
                 .toList();
     }
 

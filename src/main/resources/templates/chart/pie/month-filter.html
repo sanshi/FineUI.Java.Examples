@@ -15,9 +15,9 @@
                     </f:toolbar>
                 </f:toolbars>
                 <f:items>
-                    <f:simple-form is-fluid="true" show-header="false" show-border="false" label-width="64">
+                    <f:simple-form is-fluid="true" max-width="240" show-header="false" show-border="false" label-width="64">
                         <f:items>
-                            <f:drop-down-list id="ddlMonth" label="月份" width="240" on-selected-index-changed="ddlMonth_SelectedIndexChanged">
+                            <f:drop-down-list id="ddlMonth" label="月份" on-selected-index-changed="ddlMonth_SelectedIndexChanged">
                                 <f:list-item text="全部月份" value="all" selected="true" />
                                 <f:list-item text="4 月" value="2026-04" />
                                 <f:list-item text="5 月" value="2026-05" />
@@ -28,8 +28,8 @@
                             </f:drop-down-list>
                         </f:items>
                     </f:simple-form>
-                    <f:chart id="ChartChannelMonth" height="550" category-field="Category">
-                        <f:chart-series key="amount" type="Pie" name="访问量" value-field="Amount" />
+                    <f:chart id="ChartChannelMonth" height="550" data-category-field="Category">
+                        <f:chart-series key="amount" type="Pie" name="访问量" data-value-field="Amount" />
                     </f:chart>
                 </f:items>
             </f:panel>

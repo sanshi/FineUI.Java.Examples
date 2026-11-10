@@ -13,9 +13,9 @@
                     align-ticks="true" line-color="#b6d634" label-formatter="{value} ml" />
                 <f:chart-value-axis name="温度" position="left"
                     align-ticks="true" line-color="#505372" label-formatter="{value} °C" />
-                <f:chart-series key="evaporation" type="Bar" name="Evaporation" value-field="evaporation" />
-                <f:chart-series key="precipitation" type="Bar" name="Precipitation" value-field="precipitation" y-axis-index="1" />
-                <f:chart-series key="temperature" type="Line" name="Temperature" value-field="temperature" y-axis-index="2" />
+                <f:chart-series key="evaporation" type="Bar" name="Evaporation" data-value-field="evaporation" />
+                <f:chart-series key="precipitation" type="Bar" name="Precipitation" data-value-field="precipitation" y-axis-index="1" />
+                <f:chart-series key="temperature" type="Line" name="Temperature" data-value-field="temperature" y-axis-index="2" />
             </f:chart>
             <p>蒸发量、降水量和温度使用三条独立数值轴。两条右轴分别显示毫升，左轴显示摄氏度。<a href="https://echarts.apache.org/examples/zh/editor.html?c=multiple-y-axis" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>。</p>
             <section aria-label="关键属性">

@@ -7,9 +7,9 @@
         <th:block layout:fragment="body">
             <f:chart id="ChartBarSpacing" height="550"
                 show-tooltip="false">
-                <f:chart-series key="first" type="Bar" name="first" value-field="first"
+                <f:chart-series key="first" type="Bar" name="first" data-value-field="first"
                     bar-gap="20%" bar-category-gap="40%" />
-                <f:chart-series key="second" type="Bar" name="second" value-field="second" />
+                <f:chart-series key="second" type="Bar" name="second" data-value-field="second" />
             </f:chart>
             <p>比较同一个分类里两根柱之间的间距，以及相邻分类的柱组之间的间距。<a href="https://echarts.apache.org/handbook/zh/how-to/chart-types/bar/basic-bar/#柱条间距" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>。</p>
             <section aria-label="关键属性">

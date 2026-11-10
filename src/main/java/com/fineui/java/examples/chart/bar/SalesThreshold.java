@@ -1,34 +1,42 @@
 package com.fineui.java.examples.chart.bar;
 
+import java.util.List;
+
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.controls.Chart;
+import com.fineui.java.core.controls.DropDownList;
 import com.fineui.java.core.controls.ToolbarText;
-import com.fineui.java.core.controls.NumberBox;
-import com.fineui.java.examples.chart.data.RegionSalesData;
-import com.fineui.java.examples.code.PageBase;
-import java.util.List;
-import java.util.Comparator;
 import com.fineui.java.examples.chart.data.ChartDataRows.ChartRow;
+import com.fineui.java.examples.code.PageBase;
 
 @FineUIPage("chart/bar/sales-threshold")
 public class SalesThreshold extends PageBase {
+    // 这页单独使用一组差距较大的金额。比如选择 4,500 元时，西北的 3,500 元柱会被筛掉。
+    private static final List<ChartRow> THRESHOLD_SALES = List.of(
+            new ChartRow("east", "华东", 68000),
+            new ChartRow("south", "华南", 49000),
+            new ChartRow("north", "华北", 32000),
+            new ChartRow("southwest", "西南", 19000),
+            new ChartRow("central", "华中", 9500),
+            new ChartRow("northwest", "西北", 3500)
+    );
+
     Chart ChartSalesThreshold;
     ToolbarText ToolbarTextChartScope;
-    NumberBox nbxMinimum;
+    DropDownList ddlMinimum;
 
     public void Page_Load(Object sender, EventArgs e) {
         if (!isPostBack()) {
-            nbxMinimum.setValue("0");
-            var rows = regionThreshold("0");
-            ChartSalesThreshold.setDataSource(rows);
-            ChartSalesThreshold.dataBind();
-            ToolbarTextChartScope.setText(thresholdSummary(rows));
+            bindSales("0");
         }
     }
 
-    public void btnFilter_Click(Object sender, EventArgs e) {
-        String minimum = nbxMinimum.getValue();
+    public void ddlMinimum_SelectedIndexChanged(Object sender, EventArgs e) {
+        bindSales(ddlMinimum.getSelectedValue());
+    }
+
+    private void bindSales(String minimum) {
         var rows = regionThreshold(minimum);
         if (rows != null) {
             ChartSalesThreshold.setDataSource(rows);
@@ -44,8 +52,7 @@ public class SalesThreshold extends PageBase {
 
         try {
             int value = Integer.parseInt(minimum);
-            return RegionSalesData.regionTotals().stream().filter(row -> row.getAmount() >= value)
-                    .sorted(Comparator.comparingInt(ChartRow::getAmount).reversed()).toList();
+            return THRESHOLD_SALES.stream().filter(row -> row.getAmount() >= value).toList();
         } catch (NumberFormatException ignored) {
             return null;
         }
@@ -53,7 +60,7 @@ public class SalesThreshold extends PageBase {
 
     private static String thresholdSummary(List<ChartRow> rows) {
         if (rows == null) {
-            return "请输入非负整数金额";
+            return "请选择有效的最低销售额";
         }
         return rows.isEmpty() ? "没有达到门槛的区域" : "符合门槛的区域：" + rows.size() + " 个";
     }

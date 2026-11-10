@@ -8,9 +8,9 @@
             <f:chart id="ChartBarWaterfall" height="550"
                 title="Waterfall Chart" subtitle="Living Expenses in Shenzhen" title-align="Left"
                 axis-pointer-type="shadow">
-                <f:chart-series key="placeholder" type="Bar" name="Placeholder" value-field="offset"
+                <f:chart-series key="placeholder" type="Bar" name="Placeholder" data-value-field="offset"
                     stack="Total" item-opacity="0" show-tooltip="false" />
-                <f:chart-series key="cost" type="Bar" name="Life Cost" value-field="cost" stack="Total"
+                <f:chart-series key="cost" type="Bar" name="Life Cost" data-value-field="cost" stack="Total"
                     show-label="true" label-position="inside" />
             </f:chart>
             <p>透明占位柱和费用柱共用同一堆叠组。占位值抬高费用柱的起点，悬停时只显示费用。<a href="https://echarts.apache.org/examples/zh/editor.html?c=bar-waterfall" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>。</p>

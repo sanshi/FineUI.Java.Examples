@@ -10,8 +10,8 @@
                 <f:items>
                     <f:panel block-lg="6" height="550" layout="Fit" title="访问渠道占比" show-header="true" show-border="true" body-padding="8">
                         <f:items>
-                            <f:chart id="ChartChannelDetails" category-field="Category" data-key-field="Key" on-point-click="ChartChannelDetails_PointClick">
-                                <f:chart-series key="amount" type="Pie" name="访问量" value-field="Amount" />
+                            <f:chart id="ChartChannelDetails" data-category-field="Category" data-id-field="Id" on-point-click="ChartChannelDetails_PointClick">
+                                <f:chart-series key="amount" type="Pie" name="访问量" data-value-field="Amount" />
                             </f:chart>
                         </f:items>
                     </f:panel>
@@ -36,7 +36,7 @@
             <section aria-label="关键属性">
                 <p><strong>关键属性</strong></p>
                 <ul>
-                    <li><code>data-key-field="Key"</code> 扇区提交渠道编号，例如 search 表示搜索。</li>
+                    <li><code>data-id-field="Id"</code> 扇区提交渠道编号，例如 search 表示搜索。</li>
                     <li><code>on-point-click</code> 按渠道查询月度记录，刷新 Grid 和当前选择说明。</li>
                 </ul>
             </section>

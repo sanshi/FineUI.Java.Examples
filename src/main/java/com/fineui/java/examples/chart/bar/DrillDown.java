@@ -30,14 +30,14 @@ public class DrillDown extends PageBase {
 
     public void ChartRegionSales_PointClick(Object sender, ChartPointEventArgs e) {
         // 只有区域可继续钻取。上海等城市的键没有下一级数据，保留当前城市明细。
-        var cities = RegionSalesData.cityTotals(e.getDataKey());
+        var cities = RegionSalesData.cityTotals(e.getPointID());
         if (cities.isEmpty()) {
             return;
         }
 
         ChartRegionSales.setDataSource(cities);
         ChartRegionSales.dataBind();
-        ToolbarTextChartScope.setText(RegionSalesData.regionName(e.getDataKey()) + " · 城市销售额");
+        ToolbarTextChartScope.setText(RegionSalesData.regionName(e.getPointID()) + " · 城市销售额");
         btnBack.setEnabled(true);
     }
 

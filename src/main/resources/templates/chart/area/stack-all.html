@@ -7,9 +7,9 @@
         <th:block layout:fragment="body">
             <f:chart id="ChartAreaStackAll" height="550"
                 show-tooltip="false">
-                <f:chart-series key="baseline" type="Line" name="stack" value-field="baseline"
+                <f:chart-series key="baseline" type="Line" name="stack" data-value-field="baseline"
                     stack="stack" stack-strategy="all" />
-                <f:chart-series key="change" type="Area" name="stack" value-field="change"
+                <f:chart-series key="change" type="Area" name="stack" data-value-field="change"
                     stack="stack" stack-strategy="all" />
             </f:chart>
             <p>面积系列绘制第二组数据叠加到基准折线后的结果，正负值可以相抵。</p>

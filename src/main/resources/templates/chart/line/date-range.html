@@ -15,14 +15,14 @@
                     </f:toolbar>
                 </f:toolbars>
                 <f:items>
-                    <f:simple-form id="SimpleFormDateRange" is-fluid="true" show-header="false" show-border="false" label-width="78">
+                    <f:simple-form id="SimpleFormDateRange" is-fluid="true" max-width="280" show-header="false" show-border="false" label-align="Top">
                         <f:items>
                             <f:date-picker id="dpVisitRange" label="日期范围" date-format-string="yyyy-MM-dd"
                                 display-type="DayRange" enable-edit="false" on-text-changed="dpVisitRange_TextChanged" />
                         </f:items>
                     </f:simple-form>
-                    <f:chart id="ChartVisitRange" height="550" category-field="Category">
-                        <f:chart-series key="amount" type="Line" name="访问量" value-field="Amount" />
+                    <f:chart id="ChartVisitRange" height="550" data-category-field="Category">
+                        <f:chart-series key="amount" type="Line" name="访问量" data-value-field="Amount" />
                     </f:chart>
                 </f:items>
             </f:panel>

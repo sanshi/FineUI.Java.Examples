@@ -7,7 +7,7 @@
         <th:block layout:fragment="body">
             <f:chart id="ChartPieRose" height="550"
                 show-tooltip="false" pie-rose-type="area" pie-radius="50%">
-                <f:chart-series key="value" type="Pie" name="value" value-field="value" />
+                <f:chart-series key="value" type="Pie" name="value" data-value-field="value" />
             </f:chart>
             <p>五个扇区角度相同，数值较大的扇区向外伸得更远。<a href="https://echarts.apache.org/handbook/zh/how-to/chart-types/pie/rose/" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>。</p>
             <section aria-label="关键属性">

@@ -9,13 +9,13 @@ public final class ChartDataRows {
     private ChartDataRows() {
     }
 
-    static String name(List<MonthlyValues> source, String key) {
-        return source.stream().filter(item -> item.key().equals(key)).map(MonthlyValues::name).findFirst().orElse(null);
+    static String name(List<MonthlyValues> source, String id) {
+        return source.stream().filter(item -> item.id().equals(id)).map(MonthlyValues::name).findFirst().orElse(null);
     }
 
     static List<ChartRow> totals(List<MonthlyValues> source) {
         return source.stream()
-                .map(item -> new ChartRow(item.key(), item.name(), Arrays.stream(item.values()).sum()))
+                .map(item -> new ChartRow(item.id(), item.name(), Arrays.stream(item.values()).sum()))
                 .toList();
     }
 
@@ -30,22 +30,22 @@ public final class ChartDataRows {
         }).toList();
     }
 
-    record MonthlyValues(String key, String name, int... values) {
+    record MonthlyValues(String id, String name, int... values) {
     }
 
     public static final class ChartRow {
-        private final String key;
+        private final String id;
         private final String category;
         private final int amount;
 
-        public ChartRow(String key, String category, int amount) {
-            this.key = key;
+        public ChartRow(String id, String category, int amount) {
+            this.id = id;
             this.category = category;
             this.amount = amount;
         }
 
-        public String getKey() {
-            return key;
+        public String getId() {
+            return id;
         }
 
         public String getCategory() {

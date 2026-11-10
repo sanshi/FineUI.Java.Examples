@@ -16,8 +16,8 @@
                     </f:toolbar>
                 </f:toolbars>
                 <f:items>
-                    <f:chart id="ChartRegionSales" height="550" category-field="Category" data-key-field="Key" on-point-click="ChartRegionSales_PointClick">
-                        <f:chart-series key="amount" type="Bar" name="销售额（元）" value-field="Amount" />
+                    <f:chart id="ChartRegionSales" height="550" data-category-field="Category" data-id-field="Id" on-point-click="ChartRegionSales_PointClick">
+                        <f:chart-series key="amount" type="Bar" name="销售额（元）" data-value-field="Amount" />
                     </f:chart>
                 </f:items>
             </f:panel>
@@ -26,7 +26,7 @@
             <section aria-label="关键属性">
                 <p><strong>关键属性</strong></p>
                 <ul>
-                    <li><code>data-key-field="Key"</code> 用区域编号识别被点击的柱，例如 east 表示华东。</li>
+                    <li><code>data-id-field="Id"</code> 用区域编号识别被点击的柱，例如 east 表示华东。</li>
                     <li><code>on-point-click</code> 后台在同一张图表中重绑城市数据；城市是末级，点击后保持当前视图。</li>
                 </ul>
             </section>

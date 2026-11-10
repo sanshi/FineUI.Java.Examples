@@ -34,7 +34,7 @@ public class TrendLink extends PageBase {
     }
 
     public void ChartChannels_PointClick(Object sender, ChartPointEventArgs e) {
-        bindTrend(e.getDataKey());
+        bindTrend(e.getPointID());
     }
 
     public void btnAllChannels_Click(Object sender, EventArgs e) {

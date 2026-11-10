@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
     <head>
-        <meta name="sourcefiles" content="class:com.fineui.java.examples.chart.data.RegionSalesData;class:com.fineui.java.examples.chart.data.ChartDataRows" />
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.chart.data.ChartDataRows" />
         <title>金额门槛筛选柱状图</title>
     </head>
     <body>
@@ -15,24 +15,30 @@
                     </f:toolbar>
                 </f:toolbars>
                 <f:items>
-                    <f:simple-form is-fluid="true" show-header="false" show-border="false" label-width="108">
+                    <f:simple-form is-fluid="true" max-width="240" show-header="false" show-border="false" label-width="84">
                         <f:items>
-                            <f:number-box id="nbxMinimum" label="最低金额（元）" no-decimal="true" no-negative="true" />
-                            <f:button id="btnFilter" text="筛选" on-click="btnFilter_Click" />
+                            <f:drop-down-list id="ddlMinimum" label="最低金额" on-selected-index-changed="ddlMinimum_SelectedIndexChanged">
+                                <f:list-item text="全部区域" value="0" selected="true" />
+                                <f:list-item text="4,500 元及以上" value="4500" />
+                                <f:list-item text="20,000 元及以上" value="20000" />
+                                <f:list-item text="40,000 元及以上" value="40000" />
+                                <f:list-item text="68,000 元及以上" value="68000" />
+                                <f:list-item text="70,000 元及以上" value="70000" />
+                            </f:drop-down-list>
                         </f:items>
                     </f:simple-form>
-                    <f:chart id="ChartSalesThreshold" height="550" category-field="Category">
-                        <f:chart-series key="amount" type="Bar" name="销售额（元）" value-field="Amount" />
+                    <f:chart id="ChartSalesThreshold" height="550" data-category-field="Category">
+                        <f:chart-series key="amount" type="Bar" name="销售额（元）" data-value-field="Amount" />
                     </f:chart>
                 </f:items>
             </f:panel>
 
-            <p>输入最低销售额并点击「筛选」，只保留达到门槛的区域。输入 0 显示全部，超出所有区域金额时显示空结果。</p>
+            <p>选择最低销售额后立即筛选，只保留达到门槛的区域。选择「全部区域」可恢复全部柱子。</p>
             <section aria-label="关键属性">
                 <p><strong>关键属性</strong></p>
                 <ul>
-                    <li><code>NumberBox</code> 后台校验输入为非负整数。门槛包含等于该金额的区域。</li>
-                    <li><code>on-click</code> 在点击筛选后一次性更新柱图和命中数。</li>
+                    <li><code>DropDownList</code> 预设金额作为下拉项的值。筛选包含等于门槛的区域，例如选择 68,000 元时保留华东。</li>
+                    <li><code>on-selected-index-changed</code> 选项改变时更新柱图和命中数。选择 70,000 元可查看空结果。</li>
                 </ul>
             </section>
         </th:block>

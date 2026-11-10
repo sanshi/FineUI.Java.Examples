@@ -7,8 +7,8 @@
         <th:block layout:fragment="body">
             <f:chart id="ChartAreaFillColor" height="550"
                 show-tooltip="false">
-                <f:chart-series key="first" type="Area" name="系列一" value-field="first" />
-                <f:chart-series key="second" type="Area" name="系列二" value-field="second" area-color="#ff0"
+                <f:chart-series key="first" type="Area" name="系列一" data-value-field="first" />
+                <f:chart-series key="second" type="Area" name="系列二" data-value-field="second" area-color="#ff0"
                     area-opacity="0.5" />
             </f:chart>
             <p>第一条系列沿用默认填充，第二条使用 50% 不透明度的黄色。两条折线各自沿用系列配色。<a href="https://echarts.apache.org/handbook/zh/how-to/chart-types/line/area-line/" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>。</p>

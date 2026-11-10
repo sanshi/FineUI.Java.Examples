@@ -8,7 +8,7 @@
         <th:block layout:fragment="body">
             <f:panel layout="Block" block-config-space="16" is-fluid="true" show-header="false" show-border="false">
                 <f:items>
-                    <f:grid id="GridRegions" block-lg="4" title="区域" show-header="true" show-border="true" height="550" data-id-field="Key" on-row-click="GridRegions_RowClick">
+                    <f:grid id="GridRegions" block-lg="4" title="区域" show-header="true" show-border="true" height="550" data-id-field="Id" on-row-click="GridRegions_RowClick">
                         <f:columns>
                             <f:render-field data-field="Category" header-text="区域" expand-unused-space="true" />
                             <f:render-field data-field="Amount" header-text="累计销售额" width="108" text-align="Right" />
@@ -23,8 +23,8 @@
                             </f:toolbar>
                         </f:toolbars>
                         <f:items>
-                            <f:chart id="ChartRegionMonths" category-field="Category">
-                                <f:chart-series key="amount" type="Bar" name="销售额（元）" value-field="Amount" />
+                            <f:chart id="ChartRegionMonths" data-category-field="Category">
+                                <f:chart-series key="amount" type="Bar" name="销售额（元）" data-value-field="Amount" />
                             </f:chart>
                         </f:items>
                     </f:panel>
@@ -35,7 +35,7 @@
             <section aria-label="关键属性">
                 <p><strong>关键属性</strong></p>
                 <ul>
-                    <li><code>data-id-field="Key"</code> Grid 使用区域业务键识别当前行，例如 east 对应华东。</li>
+                    <li><code>data-id-field="Id"</code> Grid 使用区域业务键识别当前行，例如 east 对应华东。</li>
                     <li><code>on-row-click</code> 后台通过行的业务键查询该区域的月度销售额，并更新柱状图。</li>
                 </ul>
             </section>

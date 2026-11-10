@@ -29,12 +29,12 @@ public class ChannelDetails extends PageBase {
     }
 
     public void ChartChannelDetails_PointClick(Object sender, ChartPointEventArgs e) {
-        String dataKey = e.getDataKey();
-        if ("amount".equals(e.getSeriesKey()) && ChannelVisitData.channelName(dataKey) != null) {
-            var rows = ChannelVisitData.channelTrend(dataKey);
+        String pointId = e.getPointID();
+        if ("amount".equals(e.getSeriesKey()) && ChannelVisitData.channelName(pointId) != null) {
+            var rows = ChannelVisitData.channelTrend(pointId);
             GridChannelMonths.setDataSource(rows);
             GridChannelMonths.dataBind();
-            ToolbarTextChartScope.setText(channelDetailsSummary(dataKey, rows));
+            ToolbarTextChartScope.setText(channelDetailsSummary(pointId, rows));
         }
     }
 

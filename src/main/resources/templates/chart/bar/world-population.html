@@ -7,8 +7,8 @@
         <th:block layout:fragment="body">
             <f:chart id="ChartBarWorldPopulation" height="550"
                 horizontal="true" title="World Population" title-align="Left" show-legend="true" axis-pointer-type="shadow" value-axis-boundary-gap="0%,1%">
-                <f:chart-series key="population2011" type="Bar" name="2011" value-field="population2011" />
-                <f:chart-series key="population2012" type="Bar" name="2012" value-field="population2012" />
+                <f:chart-series key="population2011" type="Bar" name="2011" data-value-field="population2011" />
+                <f:chart-series key="population2012" type="Bar" name="2012" data-value-field="population2012" />
             </f:chart>
             <p>两组横向条形分别表示 2011 年和 2012 年的数据。左侧是分类，横轴显示人口数。<a href="https://echarts.apache.org/examples/zh/editor.html?c=bar-y-category" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>。</p>
             <section aria-label="关键属性">

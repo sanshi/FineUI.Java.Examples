@@ -20,8 +20,8 @@
                             <f:check-box id="cbxCumulative" show-label="false" text="按月累计" on-checked-changed="cbxCumulative_CheckedChanged" />
                         </f:items>
                     </f:simple-form>
-                    <f:chart id="ChartCumulativeSales" height="550" category-field="Category">
-                        <f:chart-series key="amount" type="Area" name="销售额（元）" value-field="Amount" />
+                    <f:chart id="ChartCumulativeSales" height="550" data-category-field="Category">
+                        <f:chart-series key="amount" type="Area" name="销售额（元）" data-value-field="Amount" />
                     </f:chart>
                 </f:items>
             </f:panel>

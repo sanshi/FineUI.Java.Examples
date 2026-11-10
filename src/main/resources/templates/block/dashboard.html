@@ -24,7 +24,7 @@
                             <div class="number">12,000</div>
                             <div class="chart">
                                 <f:chart id="ChartCardViews" height="60" compact="true">
-                                    <f:chart-series key="views" type="Bar" name="浏览量" value-field="views" />
+                                    <f:chart-series key="views" type="Bar" name="浏览量" data-value-field="views" />
                                 </f:chart>
                             </div>
                             <div class="footer f-widget-content">日均浏览量 15,000</div>
@@ -48,7 +48,7 @@
                             <div class="number">800</div>
                             <div class="chart">
                                 <f:chart id="ChartCardTrend" height="60" compact="true">
-                                    <f:chart-series key="views" type="Area" name="独立 IP" value-field="views" smooth="true" show-symbol="true" />
+                                    <f:chart-series key="views" type="Area" name="独立 IP" data-value-field="views" smooth="true" show-symbol="true" />
                                 </f:chart>
                             </div>
                             <div class="footer f-widget-content">日均独立IP 900</div>
@@ -72,8 +72,8 @@
                             <div class="number">900</div>
                             <div class="chart">
                                 <f:chart id="ChartCardUsers" height="60" compact="true">
-                                    <f:chart-series key="users" type="Bar" name="用户数" value-field="users" />
-                                    <f:chart-series key="views" type="Line" name="浏览量" value-field="views" smooth="true" show-symbol="true" />
+                                    <f:chart-series key="users" type="Bar" name="用户数" data-value-field="users" />
+                                    <f:chart-series key="views" type="Line" name="浏览量" data-value-field="views" smooth="true" show-symbol="true" />
                                 </f:chart>
                             </div>
                             <div class="footer f-widget-content">
@@ -130,7 +130,7 @@
                                     <f:panel block-md="6" block-lg="8" show-border="false" show-header="false">
                                         <f:items>
                                             <f:chart id="ChartTabViews" height="350" title="浏览量趋势">
-                                                <f:chart-series key="views" type="Area" name="浏览量" value-field="views" smooth="true" />
+                                                <f:chart-series key="views" type="Area" name="浏览量" data-value-field="views" smooth="true" />
                                             </f:chart>
                                         </f:items>
                                     </f:panel>
@@ -204,8 +204,8 @@
                                     <f:panel block-md="6" block-lg="8" show-border="false" show-header="false">
                                         <f:items>
                                             <f:chart id="ChartTabUsers" height="350" title="用户数与浏览量" show-legend="true">
-                                                <f:chart-series key="users" type="Bar" name="用户数" value-field="users" />
-                                                <f:chart-series key="views" type="Line" name="浏览量" value-field="views" smooth="true" />
+                                                <f:chart-series key="users" type="Bar" name="用户数" data-value-field="users" />
+                                                <f:chart-series key="views" type="Line" name="浏览量" data-value-field="views" smooth="true" />
                                             </f:chart>
                                         </f:items>
                                     </f:panel>
@@ -334,7 +334,7 @@
                                     <f:chart id="ChartTrafficSources" height="300"
                                         title="用户访问来源" subtitle="这是说明文字" title-align="Center"
                                         show-legend="true" legend-position="Left" legend-top="top" pie-emphasis-shadow="true" pie-center="50%,60%">
-                                        <f:chart-series key="source" type="Pie" name="访问来源" value-field="value" />
+                                        <f:chart-series key="source" type="Pie" name="访问来源" data-value-field="value" />
                                     </f:chart>
                                 </f:items>
                             </f:panel>

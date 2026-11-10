@@ -8,11 +8,11 @@
             <f:chart id="ChartLineStacked" height="550"
                 title="Stacked Line" title-align="Left" show-legend="true" category-boundary-gap="false"
                 show-save-as-image="true">
-                <f:chart-series key="email" type="Line" name="Email" value-field="email" stack="Total" />
-                <f:chart-series key="unionAds" type="Line" name="Union Ads" value-field="unionAds" stack="Total" />
-                <f:chart-series key="videoAds" type="Line" name="Video Ads" value-field="videoAds" stack="Total" />
-                <f:chart-series key="direct" type="Line" name="Direct" value-field="direct" stack="Total" />
-                <f:chart-series key="searchEngine" type="Line" name="Search Engine" value-field="searchEngine"
+                <f:chart-series key="email" type="Line" name="Email" data-value-field="email" stack="Total" />
+                <f:chart-series key="unionAds" type="Line" name="Union Ads" data-value-field="unionAds" stack="Total" />
+                <f:chart-series key="videoAds" type="Line" name="Video Ads" data-value-field="videoAds" stack="Total" />
+                <f:chart-series key="direct" type="Line" name="Direct" data-value-field="direct" stack="Total" />
+                <f:chart-series key="searchEngine" type="Line" name="Search Engine" data-value-field="searchEngine"
                     stack="Total" />
             </f:chart>
             <p>同组折线按分类累计。悬停可查看各来源的原始值，右上角可保存图片。<a href="https://echarts.apache.org/examples/zh/editor.html?c=line-stack" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>。</p>

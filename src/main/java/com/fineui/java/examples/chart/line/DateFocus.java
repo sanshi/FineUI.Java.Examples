@@ -28,13 +28,13 @@ public class DateFocus extends PageBase {
     }
 
     public void ChartDateFocus_PointClick(Object sender, ChartPointEventArgs e) {
-        String dataKey = e.getDataKey();
-        if ("amount".equals(e.getSeriesKey()) && DailyVisitData.findVisit(dataKey) != null) {
-            dpFocus.setText(dataKey);
-            var rows = dailyFocus(dataKey);
+        String pointId = e.getPointID();
+        if ("amount".equals(e.getSeriesKey()) && DailyVisitData.findVisit(pointId) != null) {
+            dpFocus.setText(pointId);
+            var rows = dailyFocus(pointId);
             ChartDateFocus.setDataSource(rows);
             ChartDateFocus.dataBind();
-            ToolbarTextChartScope.setText(visitFocusSummary(dataKey));
+            ToolbarTextChartScope.setText(visitFocusSummary(pointId));
         }
     }
 
@@ -48,8 +48,8 @@ public class DateFocus extends PageBase {
 
     private static List<Map<String, Object>> dailyFocus(String key) {
         return DailyVisitData.dailyVisits(DailyVisitData.FIRST_DATE, DailyVisitData.LAST_DATE).stream()
-                .map(row -> Map.<String, Object>of("Key", row.getKey(), "Category", row.getCategory(),
-                        "Amount", row.getAmount(), "Color", row.getKey().equals(key) ? "#d9480f" : ""))
+                .map(row -> Map.<String, Object>of("Id", row.getId(), "Category", row.getCategory(),
+                        "Amount", row.getAmount(), "Color", row.getId().equals(key) ? "#d9480f" : ""))
                 .toList();
     }
 

@@ -72,12 +72,12 @@ public final class RegionSalesData {
     }
 
     public static List<ChartRow> regionTrend(String key) {
-        return trend(REGIONS.stream().filter(region -> region.key().equals(key)).toList());
+        return trend(REGIONS.stream().filter(region -> region.id().equals(key)).toList());
     }
 
     public static List<ChartRow> regionTrend(String[] keys) {
         List<String> selected = keys == null ? List.of() : Arrays.asList(keys);
-        return trend(REGIONS.stream().filter(region -> selected.contains(region.key())).toList());
+        return trend(REGIONS.stream().filter(region -> selected.contains(region.id())).toList());
     }
 
     public static List<ChartRow> cityTotals(String regionKey) {

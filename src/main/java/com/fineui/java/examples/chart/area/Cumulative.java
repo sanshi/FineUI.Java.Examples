@@ -45,7 +45,7 @@ public class Cumulative extends PageBase {
         var result = new ArrayList<ChartRow>();
         for (ChartRow row : rows) {
             total += row.getAmount();
-            result.add(new ChartRow(row.getKey(), row.getCategory(), total));
+            result.add(new ChartRow(row.getId(), row.getCategory(), total));
         }
         return result;
     }
