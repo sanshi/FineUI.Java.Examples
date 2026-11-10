@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <title>可滚动的图例</title>
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <f:chart id="ChartPieScrollableLegend" height="550" title="同名数量统计" subtitle="纯属虚构" show-legend="true" legend-position="Right" legend-type="scroll"
+                legend-right="10" legend-top="20" legend-bottom="20" tooltip-formatter="{a} &lt;br/&gt;{b} : {c} ({d}%)" pie-center="40%,50%"
+                pie-emphasis-shadow="true">
+                <f:chart-series key="names" type="Pie" name="姓名" data-value-field="value" />
+            </f:chart>
+
+            <p>图表沿用官网的随机姓名生成规则，共生成 50 项。右侧图例可翻页，指向扇区可查看姓名、数量和占比。<a href="https://echarts.apache.org/examples/zh/editor.html?c=pie-legend" target="_blank"
+                    rel="noopener">查看 Apache ECharts 原始示例</a>。</p>
+            <section aria-label="关键属性">
+                <p><strong>关键属性</strong></p>
+                <ul>
+                    <li><code>legend-type</code> 设为 scroll 时，放不下的图例可以用箭头翻页。</li>
+                    <li><code>legend-right / legend-top / legend-bottom</code> 分别留出 10、20、20 像素，让图例有明确的可滚动区域。</li>
+                    <li><code>tooltip-formatter</code> 用 {a} 显示系列名，{b} 显示姓名，{c} 显示数量，{d} 显示占比。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
+</html>

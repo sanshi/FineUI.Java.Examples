@@ -2294,6 +2294,9 @@
 			<TreeNode Text="坐标轴刻度与标签对齐" NavigateUrl="/chart/bar/tick-align" />
 			<TreeNode Text="带背景色的柱状图" NavigateUrl="/chart/bar/background" />
 			<TreeNode Text="单柱配色" NavigateUrl="/chart/bar/point-color" />
+			<TreeNode Text="对象数组的输入格式" NavigateUrl="/chart/bar/object-array" />
+			<TreeNode Text="正负条形图" NavigateUrl="/chart/bar/negative" />
+			<TreeNode Text="堆叠柱状图的归一化" NavigateUrl="/chart/bar/stack-normalization" />
 			<TreeNode Text="堆叠条形图" NavigateUrl="/chart/bar/stacked-horizontal" />
 			<TreeNode Text="瀑布图（柱状图模拟）" NavigateUrl="/chart/bar/waterfall" />
 			<TreeNode Text="柱条间距" NavigateUrl="/chart/bar/spacing" />
@@ -2336,6 +2339,8 @@
 			<TreeNode Text="环形图" NavigateUrl="/chart/pie/doughnut" />
 			<TreeNode Text="半环形图" NavigateUrl="/chart/pie/half-doughnut" />
 			<TreeNode Text="饼图扇区间隙" NavigateUrl="/chart/pie/pad-angle" />
+			<TreeNode Text="可滚动的图例" NavigateUrl="/chart/pie/scrollable-legend" />
+			<TreeNode Text="饼图标签对齐" NavigateUrl="/chart/pie/label-align" />
 			<TreeNode Text="圆角环形图" NavigateUrl="/chart/pie/rounded-doughnut" />
 			<TreeNode Text="南丁格尔玫瑰图" NavigateUrl="/chart/pie/rose" />
 			<TreeNode Text="数据联动">

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <title>正负条形图</title>
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <f:chart id="ChartBarNegative" height="550" horizontal="true" show-legend="true" show-axis-tick="false" axis-pointer-type="shadow"
+                legend-data="Profit,Expenses,Income">
+                <f:chart-series key="profit" type="Bar" name="Profit" data-value-field="profit" show-label="true" label-position="inside" focus-series="true" />
+                <f:chart-series key="income" type="Bar" name="Income" data-value-field="income" stack="Total" show-label="true" focus-series="true" />
+                <f:chart-series key="expenses" type="Bar" name="Expenses" data-value-field="expenses" stack="Total" show-label="true" label-position="left"
+                    focus-series="true" />
+            </f:chart>
+
+            <p>Profit 单独显示，Income 和 Expenses 在同一组中分别向零线的两侧延伸。<a href="https://echarts.apache.org/examples/zh/editor.html?c=bar-negative" target="_blank"
+                    rel="noopener">查看 Apache ECharts 原始示例</a>。</p>
+            <section aria-label="关键属性">
+                <p><strong>关键属性</strong></p>
+                <ul>
+                    <li><code>legend-data</code> 按 Profit、Expenses、Income 显示图例，系列仍按声明顺序绘制。</li>
+                    <li><code>show-axis-tick</code> 设为 false 隐藏分类轴短刻度，保留 Mon 到 Sun 的分类标签。</li>
+                    <li><code>label-position</code> Profit 的数值放在条内，Expenses 的数值放在负值条的左侧。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
+</html>

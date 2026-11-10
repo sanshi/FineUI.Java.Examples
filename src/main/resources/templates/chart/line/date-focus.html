@@ -17,22 +17,25 @@
                 <f:items>
                     <f:simple-form is-fluid="true" max-width="240" show-header="false" show-border="false" label-width="64">
                         <f:items>
-                            <f:date-picker id="dpFocus" label="日期" date-format-string="yyyy-MM-dd" />
-                            <f:button id="btnFocus" text="查看当天" on-click="btnFocus_Click" />
+                            <f:date-picker id="dpFocus" label="日期" date-format-string="yyyy-MM-dd"
+                                enable-edit="false" on-text-changed="dpFocus_TextChanged" />
                         </f:items>
                     </f:simple-form>
                     <f:chart id="ChartDateFocus" height="550" data-category-field="Category" data-id-field="Id" on-point-click="ChartDateFocus_PointClick">
-                        <f:chart-series key="amount" type="Line" name="访问量" data-value-field="Amount" data-color-field="Color" />
+                        <f:chart-series key="amount" type="Line" name="访问量" data-value-field="Amount" />
+                        <f:chart-series key="focus" type="Line" name="选中日期" data-value-field="FocusAmount"
+                            data-color-field="Color" show-label="true" show-tooltip="false" />
                     </f:chart>
                 </f:items>
             </f:panel>
 
-            <p>点击折线上的日期点会填写日期并显示当天数据。也可以直接在日期选择器中选择一天，再点击「查看当天」。</p>
+            <p>点击折线上的日期点，日期选择器会同步更新。也可以在日历里选一天，图上的橙色标记和访问量标签会随即移到当天。</p>
             <section aria-label="关键属性">
                 <p><strong>关键属性</strong></p>
                 <ul>
                     <li><code>data-id-field="Id"</code> 折线点提交完整日期，例如 2026-09-03，后台按该日期填写日期选择器。</li>
-                    <li><code>on-click</code> 查询按钮读取日期选择器，和点选共用同一条记录查询。</li>
+                    <li><code>on-text-changed</code> 选择日期后立即更新图表与当天摘要。</li>
+                    <li><code>data-value-field="FocusAmount"</code> 配合 <code>show-label="true"</code>。标记系列仅为所选日期绑定访问量，例如选择 9 月 6 日时只在该点显示 980，整条趋势保留。</li>
                 </ul>
             </section>
         </th:block>

@@ -6,28 +6,32 @@
     </head>
     <body>
         <th:block layout:fragment="body">
-            <f:panel is-fluid="true" title="每日访问量" show-header="true" show-border="true" body-padding="8">
+            <f:panel layout="Block" block-config-space="16" is-fluid="true" show-header="false" show-border="false">
                 <f:items>
-                    <f:chart id="ChartDailyVisits" height="550" data-category-field="Category" data-id-field="Id" on-point-click="ChartDailyVisits_PointClick">
-                        <f:chart-series key="amount" type="Line" name="访问量" data-value-field="Amount" />
-                    </f:chart>
+                    <f:panel block-lg="8" height="550" layout="Fit" title="每日访问量" show-header="true" show-border="true" body-padding="8">
+                        <f:items>
+                            <f:chart id="ChartDailyVisits" data-category-field="Category" data-id-field="Id" on-point-click="ChartDailyVisits_PointClick">
+                                <f:chart-series key="amount" type="Line" name="访问量" data-value-field="Amount" />
+                            </f:chart>
+                        </f:items>
+                    </f:panel>
+                    <f:simple-form id="SimpleFormVisitDetails" block-lg="4" height="550" title="当日访问详情" show-header="true" show-border="true" body-padding="16" label-width="72">
+                        <f:items>
+                            <f:label id="labVisitDate" label="日期" text="—" />
+                            <f:label id="labVisitCount" label="访问量" text="—" />
+                            <f:label id="labConversionCount" label="转化量" text="—" />
+                            <f:label id="labConversionRate" label="转化率" text="—" />
+                        </f:items>
+                    </f:simple-form>
                 </f:items>
             </f:panel>
-            <f:window id="WindowVisitDetails" title="访问详情" hidden="true" is-modal="true" enable-close="true" width="320" height="210" body-padding="16">
-                <f:items>
-                    <f:label id="labVisitDate" show-label="false" />
-                    <f:label id="labVisitCount" show-label="false" />
-                    <f:label id="labConversionCount" show-label="false" />
-                    <f:label id="labConversionRate" show-label="false" />
-                </f:items>
-            </f:window>
 
-            <p>点击折线上的日期数据点，弹出当日访问量、转化量和转化率。</p>
+            <p>点击折线上的日期点，右侧表单显示当天的访问量、转化量和转化率。</p>
             <section aria-label="关键属性">
                 <p><strong>关键属性</strong></p>
                 <ul>
                     <li><code>data-id-field="Id"</code> 以完整日期识别记录，例如 2026-09-03。</li>
-                    <li><code>on-point-click</code> 后台按日期读取完整记录，填充详情 Window，再打开窗口。</li>
+                    <li><code>on-point-click</code> 按日期读取完整记录，更新只读表单中的 Label。</li>
                 </ul>
             </section>
         </th:block>

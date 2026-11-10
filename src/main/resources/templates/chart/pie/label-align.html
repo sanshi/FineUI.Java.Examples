@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <title>饼图标签对齐</title>
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <h2 style="text-align: center; font-size: 18px; margin: 0;">Pie label alignTo</h2>
+            <f:panel layout="Block" block-config-space="0" is-fluid="true" show-header="false" show-border="false">
+                <f:items>
+                    <f:panel block-lg="4" height="550" layout="Fit" show-header="false" show-border="false">
+                        <f:items>
+                            <f:chart id="ChartPieLabelAlignNone" show-tooltip="false" pie-radius="25%" title-top="75%"
+                                subtitle="alignTo: &quot;none&quot; (default)" pie-label-align-to="none" pie-label-bleed-margin="5">
+                                <f:chart-series key="fruit" type="Pie" data-value-field="value" />
+                            </f:chart>
+                        </f:items>
+                    </f:panel>
+                    <f:panel block-lg="4" height="550" layout="Fit" show-header="false" show-border="false">
+                        <f:items>
+                            <f:chart id="ChartPieLabelAlignLine" show-tooltip="false" pie-radius="25%" title-top="75%" subtitle="alignTo: &quot;labelLine&quot;"
+                                pie-label-align-to="labelLine" pie-label-bleed-margin="5">
+                                <f:chart-series key="fruit" type="Pie" data-value-field="value" />
+                            </f:chart>
+                        </f:items>
+                    </f:panel>
+                    <f:panel block-lg="4" height="550" layout="Fit" show-header="false" show-border="false">
+                        <f:items>
+                            <f:chart id="ChartPieLabelAlignEdge" show-tooltip="false" pie-radius="25%" title-top="75%" subtitle="alignTo: &quot;edge&quot;"
+                                pie-label-align-to="edge" pie-label-edge-distance="20">
+                                <f:chart-series key="fruit" type="Pie" data-value-field="value" />
+                            </f:chart>
+                        </f:items>
+                    </f:panel>
+                </f:items>
+            </f:panel>
+
+            <p>三张饼图使用相同的水果数据，用于对照外侧标签的三种对齐方式。<a href="https://echarts.apache.org/examples/zh/editor.html?c=pie-alignTo" target="_blank" rel="noopener">查看 Apache
+                    ECharts 原始示例</a>。</p>
+            <section aria-label="关键属性">
+                <p><strong>关键属性</strong></p>
+                <ul>
+                    <li><code>pie-label-align-to</code> none 让标签跟随引导线，labelLine 对齐引导线端点，edge 将标签对齐绘图区的边缘。</li>
+                    <li><code>pie-label-bleed-margin / pie-label-edge-distance</code> 前两种模式保留 5 像素边界间距，edge 模式让标签距绘图区边缘 20 像素。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
+</html>
