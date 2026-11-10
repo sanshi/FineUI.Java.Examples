@@ -27,7 +27,7 @@ public class ChannelDetails extends PageBase {
         }
     }
 
-    public void ReadChannel(Object sender, ChartPointEventArgs e) {
+    public void ChartChannelDetails_PointClick(Object sender, ChartPointEventArgs e) {
         String dataKey = e.getDataKey();
         if ("amount".equals(e.getSeriesKey()) && ChartInteractionData.channelName(dataKey) != null) {
             var rows = ChartInteractionData.channelTrend(dataKey);
@@ -37,7 +37,7 @@ public class ChannelDetails extends PageBase {
         }
     }
 
-    public void ClearChannel(Object sender, EventArgs e) {
+    public void btnClear_Click(Object sender, EventArgs e) {
         var rows = List.<ChartInteractionData.ChartRow>of();
         GridChannelMonths.setDataSource(rows);
         GridChannelMonths.dataBind();

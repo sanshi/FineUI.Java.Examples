@@ -23,7 +23,7 @@ public class Cumulative extends PageBase {
         }
     }
 
-    public void ChangeAreaMode(Object sender, EventArgs e) {
+    public void cbxCumulative_CheckedChanged(Object sender, EventArgs e) {
         boolean cumulative = cbxCumulative.isChecked();
         var rows = ChartInteractionData.areaAmounts(cumulative);
         ChartCumulativeSales.setDataSource(rows);

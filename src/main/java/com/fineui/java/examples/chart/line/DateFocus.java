@@ -25,7 +25,7 @@ public class DateFocus extends PageBase {
         }
     }
 
-    public void FocusDate(Object sender, ChartPointEventArgs e) {
+    public void ChartDateFocus_PointClick(Object sender, ChartPointEventArgs e) {
         String dataKey = e.getDataKey();
         if ("amount".equals(e.getSeriesKey()) && ChartInteractionData.findVisit(dataKey) != null) {
             dpFocus.setText(dataKey);
@@ -36,7 +36,7 @@ public class DateFocus extends PageBase {
         }
     }
 
-    public void ReadDate(Object sender, EventArgs e) {
+    public void btnFocus_Click(Object sender, EventArgs e) {
         String date = dpFocus.getText();
         var rows = ChartInteractionData.dailyFocus(date);
         ChartDateFocus.setDataSource(rows);

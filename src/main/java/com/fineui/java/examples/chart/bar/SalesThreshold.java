@@ -24,7 +24,7 @@ public class SalesThreshold extends PageBase {
         }
     }
 
-    public void FilterSales(Object sender, EventArgs e) {
+    public void btnFilter_Click(Object sender, EventArgs e) {
         String minimum = nbxMinimum.getValue();
         var rows = ChartInteractionData.regionThreshold(minimum);
         if (rows != null) {

@@ -23,7 +23,7 @@ public class MetricSwitch extends PageBase {
         }
     }
 
-    public void ChangeMetric(Object sender, EventArgs e) {
+    public void rblMetric_SelectedIndexChanged(Object sender, EventArgs e) {
         String metric = rblMetric.getSelectedValue();
         var rows = ChartInteractionData.dailyMetric(metric);
         ChartMetricTrend.setDataSource(rows);

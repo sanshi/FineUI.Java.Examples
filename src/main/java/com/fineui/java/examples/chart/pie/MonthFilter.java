@@ -23,7 +23,7 @@ public class MonthFilter extends PageBase {
         }
     }
 
-    public void FilterMonth(Object sender, EventArgs e) {
+    public void ddlMonth_SelectedIndexChanged(Object sender, EventArgs e) {
         String month = ddlMonth.getSelectedValue();
         var rows = ChartInteractionData.channelDistribution(month);
         if (!rows.isEmpty()) {

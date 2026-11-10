@@ -10,7 +10,7 @@
                 <f:items>
                     <f:panel block-lg="6" height="550" layout="Fit" title="访问渠道占比" show-header="true" show-border="true" body-padding="8">
                         <f:items>
-                            <f:chart id="ChartChannelDetails" category-field="Category" data-key-field="Key" on-point-click="ReadChannel">
+                            <f:chart id="ChartChannelDetails" category-field="Category" data-key-field="Key" on-point-click="ChartChannelDetails_PointClick">
                                 <f:chart-series key="amount" type="Pie" name="访问量" value-field="Amount" />
                             </f:chart>
                         </f:items>
@@ -19,7 +19,7 @@
                         <f:toolbars>
                             <f:toolbar position="Top">
                                 <f:items>
-                                    <f:button id="btnClear" text="清除选择" on-click="ClearChannel" css-class="marginr" />
+                                    <f:button id="btnClear" text="清除选择" on-click="btnClear_Click" css-class="marginr" />
                                     <f:toolbar-text id="ToolbarTextChartScope" />
                                 </f:items>
                             </f:toolbar>

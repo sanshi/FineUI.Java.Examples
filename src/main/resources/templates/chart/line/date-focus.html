@@ -18,10 +18,10 @@
                     <f:simple-form is-fluid="true" show-header="false" show-border="false" label-width="108">
                         <f:items>
                             <f:date-picker id="dpFocus" label="日期" date-format-string="yyyy-MM-dd" />
-                            <f:button id="btnFocus" text="查看当天" on-click="ReadDate" />
+                            <f:button id="btnFocus" text="查看当天" on-click="btnFocus_Click" />
                         </f:items>
                     </f:simple-form>
-                    <f:chart id="ChartDateFocus" height="550" category-field="Category" data-key-field="Key" on-point-click="FocusDate">
+                    <f:chart id="ChartDateFocus" height="550" category-field="Category" data-key-field="Key" on-point-click="ChartDateFocus_PointClick">
                         <f:chart-series key="amount" type="Line" name="访问量" value-field="Amount" color-field="Color" />
                     </f:chart>
                 </f:items>
