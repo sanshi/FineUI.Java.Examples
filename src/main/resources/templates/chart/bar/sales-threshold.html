@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+    <head>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.chart.ChartInteractionData" />
+        <title>金额门槛筛选柱状图</title>
+    </head>
+    <body>
+        <th:block layout:fragment="body">
+            <f:panel is-fluid="true" title="区域销售额" show-header="true" show-border="true" body-padding="8">
+                <f:toolbars>
+                    <f:toolbar position="Top">
+                        <f:items>
+                            <f:toolbar-text id="ToolbarTextChartScope" />
+                        </f:items>
+                    </f:toolbar>
+                </f:toolbars>
+                <f:items>
+                    <f:simple-form is-fluid="true" show-header="false" show-border="false" label-width="108">
+                        <f:items>
+                            <f:number-box id="nbxMinimum" label="最低金额（元）" no-decimal="true" no-negative="true" />
+                            <f:button id="btnFilter" text="筛选" on-click="FilterSales" />
+                        </f:items>
+                    </f:simple-form>
+                    <f:chart id="ChartSalesThreshold" height="550" category-field="Category">
+                        <f:chart-series key="amount" type="Bar" name="销售额（元）" value-field="Amount" />
+                    </f:chart>
+                </f:items>
+            </f:panel>
+
+            <p>输入最低销售额并点击「筛选」，只保留达到门槛的区域。输入 0 显示全部，超出所有区域金额时显示空结果。</p>
+            <section aria-label="关键属性">
+                <p><strong>关键属性</strong></p>
+                <ul>
+                    <li><code>NumberBox</code> 后台校验输入为非负整数。门槛包含等于该金额的区域。</li>
+                    <li><code>on-click</code> 在点击筛选后一次性更新柱图和命中数。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+</html>

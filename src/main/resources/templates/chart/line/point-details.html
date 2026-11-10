@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+    <head>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.chart.ChartInteractionData" />
+        <title>点击折线点查看详情</title>
+    </head>
+    <body>
+        <th:block layout:fragment="body">
+            <f:panel is-fluid="true" title="每日访问量" show-header="true" show-border="true" body-padding="8">
+                <f:items>
+                    <f:chart id="ChartDailyVisits" height="550" category-field="Category" data-key-field="Key" on-point-click="ChartDailyVisits_PointClick">
+                        <f:chart-series key="amount" type="Line" name="访问量" value-field="Amount" />
+                    </f:chart>
+                </f:items>
+            </f:panel>
+            <f:window id="WindowVisitDetails" title="访问详情" hidden="true" is-modal="true" enable-close="true" width="320" height="210" body-padding="16">
+                <f:items>
+                    <f:label id="labVisitDate" show-label="false" />
+                    <f:label id="labVisitCount" show-label="false" />
+                    <f:label id="labConversionCount" show-label="false" />
+                    <f:label id="labConversionRate" show-label="false" />
+                </f:items>
+            </f:window>
+
+            <p>点击折线上的日期数据点，弹出当日访问量、转化量和转化率。</p>
+            <section aria-label="关键属性">
+                <p><strong>关键属性</strong></p>
+                <ul>
+                    <li><code>data-key-field="Key"</code> 以完整日期识别记录，例如 2026-09-03。</li>
+                    <li><code>on-point-click</code> 后台按日期读取完整记录，填充详情 Window，再打开窗口。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+</html>

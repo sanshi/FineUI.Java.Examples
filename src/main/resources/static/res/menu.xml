@@ -2296,22 +2296,40 @@
 			<TreeNode Text="单柱配色" NavigateUrl="/chart/bar/point-color" />
 			<TreeNode Text="堆叠条形图" NavigateUrl="/chart/bar/stacked-horizontal" />
 			<TreeNode Text="瀑布图（柱状图模拟）" NavigateUrl="/chart/bar/waterfall" />
+			<TreeNode Text="柱条间距" NavigateUrl="/chart/bar/spacing" />
 			<TreeNode Text="世界人口总量 - 条形图" NavigateUrl="/chart/bar/world-population" />
 			<TreeNode Text="多 Y 轴示例" NavigateUrl="/chart/combination" />
 			<TreeNode Text="折柱混合" NavigateUrl="/chart/bar/mix-line-bar" />
-			<TreeNode Text="图表绑定与 Grid 联动" NavigateUrl="/chart/sales" />
+			<TreeNode Text="数据联动">
+				<TreeNode Text="图表绑定与 Grid 联动" NavigateUrl="/chart/sales" />
+				<TreeNode Text="Grid 选行联动柱状图" NavigateUrl="/chart/bar/grid-to-chart" />
+				<TreeNode Text="柱状图钻取与返回" NavigateUrl="/chart/bar/drill-down" />
+				<TreeNode Text="金额门槛筛选柱状图" NavigateUrl="/chart/bar/sales-threshold" />
+			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="折线图">
 			<TreeNode Text="基础折线图" NavigateUrl="/chart/line" />
 			<TreeNode Text="平滑折线图" NavigateUrl="/chart/line/smooth" />
 			<TreeNode Text="堆叠折线图" NavigateUrl="/chart/line/stacked" />
 			<TreeNode Text="阶梯折线图" NavigateUrl="/chart/line/step" />
+			<TreeNode Text="虚线折线图" NavigateUrl="/chart/line/dashed" />
+			<TreeNode Text="数据联动">
+				<TreeNode Text="日期范围筛选折线图" NavigateUrl="/chart/line/date-range" />
+				<TreeNode Text="点击折线点查看详情" NavigateUrl="/chart/line/point-details" />
+				<TreeNode Text="单选切换折线指标" NavigateUrl="/chart/line/metric-switch" />
+				<TreeNode Text="折线图与日期选择器双向联动" NavigateUrl="/chart/line/date-focus" />
+			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="面积图">
 			<TreeNode Text="基础面积图" NavigateUrl="/chart/area" />
 			<TreeNode Text="堆叠面积图" NavigateUrl="/chart/area/stacked" />
 			<TreeNode Text="渐变堆叠面积图" NavigateUrl="/chart/area/gradient-stacked" />
 			<TreeNode Text="双色填充面积图" NavigateUrl="/chart/area/fill-color" />
+			<TreeNode Text="正负值堆叠面积图" NavigateUrl="/chart/area/stack-all" />
+			<TreeNode Text="数据联动">
+				<TreeNode Text="复选筛选面积图" NavigateUrl="/chart/area/region-filter" />
+				<TreeNode Text="复选切换累计面积图" NavigateUrl="/chart/area/cumulative" />
+			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="饼图">
 			<TreeNode Text="基础饼图" NavigateUrl="/chart/pie" />
@@ -2319,6 +2337,12 @@
 			<TreeNode Text="半环形图" NavigateUrl="/chart/pie/half-doughnut" />
 			<TreeNode Text="饼图扇区间隙" NavigateUrl="/chart/pie/pad-angle" />
 			<TreeNode Text="圆角环形图" NavigateUrl="/chart/pie/rounded-doughnut" />
+			<TreeNode Text="南丁格尔玫瑰图" NavigateUrl="/chart/pie/rose" />
+			<TreeNode Text="数据联动">
+				<TreeNode Text="饼图联动趋势图" NavigateUrl="/chart/pie/trend-link" />
+				<TreeNode Text="下拉筛选饼图月份" NavigateUrl="/chart/pie/month-filter" />
+				<TreeNode Text="饼图扇区联动渠道明细表" NavigateUrl="/chart/pie/channel-details" />
+			</TreeNode>
 		</TreeNode>
 	</TreeNode>
 	<TreeNode Text="其他" IconFont="_More">

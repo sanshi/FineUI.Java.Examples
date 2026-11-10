@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+    <head>
+        <title>虚线折线图</title>
+    </head>
+    <body>
+        <th:block layout:fragment="body">
+            <f:chart id="ChartLineDashed" height="550"
+                show-tooltip="false">
+                <f:chart-series key="value" type="Line" name="value" value-field="value"
+                    line-color="#008000" line-width="4" line-type="dashed" />
+            </f:chart>
+            <p>用粗绿色虚线连接五个分类的数据点。<a href="https://echarts.apache.org/handbook/zh/how-to/chart-types/line/basic-line/#折线的样式" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>。</p>
+            <section aria-label="关键属性">
+                <p><strong>关键属性</strong></p>
+                <ul>
+                    <li>
+                        <code>line-type="dashed"</code>
+                        把连线画成虚线，可与线宽和颜色同时设置。
+                    </li>
+                    <li>
+                        <code>line-width="4"</code>
+                        将线宽设为 4 像素。
+                    </li>
+                    <li>
+                        <code>line-color="#008000"</code>
+                        设置连线的绿色，数据点标记继续使用系列颜色。
+                    </li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+</html>

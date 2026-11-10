@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+    <head>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.chart.ChartInteractionData" />
+        <title>折线图与日期选择器双向联动</title>
+    </head>
+    <body>
+        <th:block layout:fragment="body">
+            <f:panel is-fluid="true" title="每日访问量" show-header="true" show-border="true" body-padding="8">
+                <f:toolbars>
+                    <f:toolbar position="Top">
+                        <f:items>
+                            <f:toolbar-text id="ToolbarTextChartScope" />
+                        </f:items>
+                    </f:toolbar>
+                </f:toolbars>
+                <f:items>
+                    <f:simple-form is-fluid="true" show-header="false" show-border="false" label-width="108">
+                        <f:items>
+                            <f:date-picker id="dpFocus" label="日期" date-format-string="yyyy-MM-dd" />
+                            <f:button id="btnFocus" text="查看当天" on-click="ReadDate" />
+                        </f:items>
+                    </f:simple-form>
+                    <f:chart id="ChartDateFocus" height="550" category-field="Category" data-key-field="Key" on-point-click="FocusDate">
+                        <f:chart-series key="amount" type="Line" name="访问量" value-field="Amount" color-field="Color" />
+                    </f:chart>
+                </f:items>
+            </f:panel>
+
+            <p>点击折线上的日期点会填写日期并显示当天数据。也可以直接在日期选择器中选择一天，再点击「查看当天」。</p>
+            <section aria-label="关键属性">
+                <p><strong>关键属性</strong></p>
+                <ul>
+                    <li><code>data-key-field="Key"</code> 折线点提交完整日期，例如 2026-09-03，后台按该日期填写日期选择器。</li>
+                    <li><code>on-click</code> 查询按钮读取日期选择器，和点选共用同一条记录查询。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+</html>

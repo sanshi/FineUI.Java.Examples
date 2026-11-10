@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+    <head>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.chart.ChartInteractionData" />
+        <title>日期范围筛选折线图</title>
+    </head>
+    <body>
+        <th:block layout:fragment="body">
+            <f:panel is-fluid="true" title="每日访问趋势" show-header="true" show-border="true" body-padding="8">
+                <f:toolbars>
+                    <f:toolbar position="Top">
+                        <f:items>
+                            <f:toolbar-text id="ToolbarTextChartScope" />
+                        </f:items>
+                    </f:toolbar>
+                </f:toolbars>
+                <f:items>
+                    <f:simple-form id="SimpleFormDateRange" is-fluid="true" show-header="false" show-border="false" label-width="78">
+                        <f:items>
+                            <f:date-picker id="dpVisitRange" label="日期范围" date-format-string="yyyy-MM-dd"
+                                display-type="DayRange" enable-edit="false" on-text-changed="dpVisitRange_TextChanged" />
+                        </f:items>
+                    </f:simple-form>
+                    <f:chart id="ChartVisitRange" height="550" category-field="Category">
+                        <f:chart-series key="amount" type="Line" name="访问量" value-field="Amount" />
+                    </f:chart>
+                </f:items>
+            </f:panel>
+
+            <p>在日期范围选择器中选完起止日期，折线和访问量汇总会自动更新。演示数据覆盖 2026 年 9 月 1 日至 12 日。</p>
+            <section aria-label="关键属性">
+                <p><strong>关键属性</strong></p>
+                <ul>
+                    <li><code>display-type="DayRange"</code> 在同一个弹层中选择开始和结束日期，两端都计入统计。选完第二个日期时触发更新。</li>
+                    <li><code>dataBind()</code> 同一批查询结果同时用于绘制折线、计算天数和访问量。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+</html>

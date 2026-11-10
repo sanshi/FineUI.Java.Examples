@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+    <head>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.chart.ChartInteractionData" />
+        <title>饼图联动趋势图</title>
+    </head>
+    <body>
+        <th:block layout:fragment="body">
+            <f:panel layout="Block" block-config-space="16" is-fluid="true" show-header="false" show-border="false">
+                <f:items>
+                    <f:panel block-lg="5" height="550" layout="Fit" title="渠道访问占比" show-header="true" show-border="true" body-padding="8">
+                        <f:items>
+                            <f:chart id="ChartChannels" category-field="Category" data-key-field="Key" on-point-click="ChartChannels_PointClick">
+                                <f:chart-series key="amount" type="Pie" name="访问量" value-field="Amount" />
+                            </f:chart>
+                        </f:items>
+                    </f:panel>
+                    <f:panel block-lg="7" height="550" layout="Fit" title="月度访问趋势" show-header="true" show-border="true" body-padding="8">
+                        <f:toolbars>
+                            <f:toolbar position="Top">
+                                <f:items>
+                                    <f:button id="btnAllChannels" text="查看全部渠道" on-click="btnAllChannels_Click" css-class="marginr" />
+                                    <f:toolbar-text id="ToolbarTextChartScope" />
+                                </f:items>
+                            </f:toolbar>
+                        </f:toolbars>
+                        <f:items>
+                            <f:chart id="ChartChannelTrend" category-field="Category">
+                                <f:chart-series key="amount" type="Line" name="访问量" value-field="Amount" />
+                            </f:chart>
+                        </f:items>
+                    </f:panel>
+                </f:items>
+            </f:panel>
+
+            <p>饼图显示各渠道的访问占比。点击扇区，右侧折线显示该渠道的月度趋势。「查看全部渠道」恢复总趋势。</p>
+            <section aria-label="关键属性">
+                <p><strong>关键属性</strong></p>
+                <ul>
+                    <li><code>data-key-field="Key"</code> 扇区的业务键是渠道编号，例如 search 表示搜索。</li>
+                    <li><code>on-point-click</code> 后台按渠道刷新趋势图。饼图继续展示全部渠道，以便换选。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+</html>

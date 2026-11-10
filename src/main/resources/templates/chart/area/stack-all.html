@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+    <head>
+        <title>正负值堆叠面积图</title>
+    </head>
+    <body>
+        <th:block layout:fragment="body">
+            <f:chart id="ChartAreaStackAll" height="550"
+                show-tooltip="false">
+                <f:chart-series key="baseline" type="Line" name="stack" value-field="baseline"
+                    stack="stack" stack-strategy="all" />
+                <f:chart-series key="change" type="Area" name="stack" value-field="change"
+                    stack="stack" stack-strategy="all" />
+            </f:chart>
+            <p>面积系列绘制第二组数据叠加到基准折线后的结果，正负值可以相抵。</p>
+            <section aria-label="关键属性">
+                <p><strong>关键属性</strong></p>
+                <ul>
+                    <li>
+                        <code>stack="stack"</code>
+                        将基准折线和填充面积放入同一个堆叠组，面积系列在基准折线之后声明。
+                    </li>
+                    <li>
+                        <code>stack-strategy="all"</code>
+                        允许异号值相加。第 4 类的基准值 −1 加上变动值 1，得到 0。默认同号堆叠下，第二个值会从零单独累计。
+                    </li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+</html>

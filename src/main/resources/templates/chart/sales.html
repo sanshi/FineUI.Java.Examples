@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
     <head>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.chart.ChartSamples" />
         <title>图表绑定与 Grid 联动</title>
     </head>
     <body>
         <th:block layout:fragment="body">
             <f:panel layout="Block" block-config-space="16" is-fluid="true" show-header="false" show-border="false">
                 <f:items>
-                    <f:panel block-lg="7" show-header="true" show-border="true" title="月度销售额（元）" body-padding="8">
+                    <f:panel block-lg="7" height="550" layout="Fit" show-header="true" show-border="true" title="月度销售额（元）" body-padding="8">
                         <f:toolbars>
                             <f:toolbar position="Top">
                                 <f:items>
@@ -17,12 +18,12 @@
                             </f:toolbar>
                         </f:toolbars>
                         <f:items>
-                            <f:chart id="ChartSales" height="286" data-key-field="month" on-point-click="ChartSales_PointClick">
+                            <f:chart id="ChartSales" data-key-field="month" on-point-click="ChartSales_PointClick">
                                 <f:chart-series key="sales" type="Bar" name="销售额" value-field="amount" />
                             </f:chart>
                         </f:items>
                     </f:panel>
-                    <f:grid id="GridOrders" block-lg="5" height="386" title="订单明细" show-header="true" show-border="true">
+                    <f:grid id="GridOrders" block-lg="5" height="550" title="订单明细" show-header="true" show-border="true">
                         <f:toolbars>
                             <f:toolbar position="Top">
                                 <f:items>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+    <head>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.chart.ChartInteractionData" />
+        <title>柱状图钻取与返回</title>
+    </head>
+    <body>
+        <th:block layout:fragment="body">
+            <f:panel is-fluid="true" title="区域销售分析" show-header="true" show-border="true" body-padding="8">
+                <f:toolbars>
+                    <f:toolbar position="Top">
+                        <f:items>
+                            <f:button id="btnBack" text="返回区域" on-click="btnBack_Click" enabled="false" css-class="marginr" />
+                            <f:toolbar-text id="ToolbarTextChartScope" />
+                        </f:items>
+                    </f:toolbar>
+                </f:toolbars>
+                <f:items>
+                    <f:chart id="ChartRegionSales" height="550" category-field="Category" data-key-field="Key" on-point-click="ChartRegionSales_PointClick">
+                        <f:chart-series key="amount" type="Bar" name="销售额（元）" value-field="Amount" />
+                    </f:chart>
+                </f:items>
+            </f:panel>
+
+            <p>先查看各区域的销售额，再点击区域柱钻取城市明细。「返回区域」恢复汇总。</p>
+            <section aria-label="关键属性">
+                <p><strong>关键属性</strong></p>
+                <ul>
+                    <li><code>data-key-field="Key"</code> 用区域编号识别被点击的柱，例如 east 表示华东。</li>
+                    <li><code>on-point-click</code> 后台在同一张图表中重绑城市数据；城市是末级，点击后保持当前视图。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+</html>

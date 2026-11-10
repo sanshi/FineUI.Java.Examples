@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+    <head>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.chart.ChartInteractionData" />
+        <title>复选切换累计面积图</title>
+    </head>
+    <body>
+        <th:block layout:fragment="body">
+            <f:panel is-fluid="true" title="区域销售趋势" show-header="true" show-border="true" body-padding="8">
+                <f:toolbars>
+                    <f:toolbar position="Top">
+                        <f:items>
+                            <f:toolbar-text id="ToolbarTextChartScope" />
+                        </f:items>
+                    </f:toolbar>
+                </f:toolbars>
+                <f:items>
+                    <f:simple-form is-fluid="true" show-header="false" show-border="false" label-width="108">
+                        <f:items>
+                            <f:check-box id="cbxCumulative" show-label="false" text="按月累计" on-checked-changed="ChangeAreaMode" />
+                        </f:items>
+                    </f:simple-form>
+                    <f:chart id="ChartCumulativeSales" height="550" category-field="Category">
+                        <f:chart-series key="amount" type="Area" name="销售额（元）" value-field="Amount" />
+                    </f:chart>
+                </f:items>
+            </f:panel>
+
+            <p>勾选「按月累计」，面积图每个点显示从 4 月到该月的销售额合计。取消勾选恢复每月独立金额。</p>
+            <section aria-label="关键属性">
+                <p><strong>关键属性</strong></p>
+                <ul>
+                    <li><code>on-checked-changed</code> 用当前复选状态选择本月值或截至当月累计值。</li>
+                    <li><code>dataBind()</code> 累计由后台按月份顺序计算。例如 4 月与 5 月相加后才得到 5 月的累计值。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+</html>
