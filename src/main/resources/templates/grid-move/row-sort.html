@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <title>行移动（拖拽排序）</title>
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <f:grid id="Grid1" is-fluid="true" title="任务优先级" data-id-field="Id" data-text-field="Name">
+                <f:columns>
+                    <f:row-number-field column-id="RowNumber" width="70"></f:row-number-field>
+                    <f:render-field column-id="Name" header-text="任务" data-field="Name" expand-unused-space="true"></f:render-field>
+                </f:columns>
+                <f:listeners>
+                    <f:listener event="rowmove" handler="onRowOrderChanged"></f:listener>
+                    <f:listener event="dataload" handler="onRowOrderChanged"></f:listener>
+                </f:listeners>
+            </f:grid>
+            <f:button id="btnReset" text="恢复初始顺序" on-click="btnReset_Click"></f:button>
+            <f:label id="labReset"></f:label>
+            <p>拖动行左侧的手柄，将任务放到目标行的上方或下方。松手后更新顺序，刷新页面恢复初始顺序。</p>
+            <p id="rowSortResult" aria-live="polite"></p>
+        </th:block>
+        <th:block layout:fragment="script">
+            <script>
+                function onRowOrderChanged(event) {
+                    // 用稳定的行 ID 记录顺序，业务需要时可将这组 ID 提交给后台保存。
+                    const rowIds = this.data.map(row => row.id);
+                    document.getElementById('rowSortResult').textContent = '当前顺序：' + rowIds.join('、');
+                }
+
+            </script>
+        </th:block>
+    </body>
+
+</html>
