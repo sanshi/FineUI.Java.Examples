@@ -77,7 +77,8 @@
                                                 <span class="breadcrumb-last">首页</span>
                                             </div>
                                             <div class="breadcrumb-icons">
-                                                <a id="breadcrumbSourceCode" data-qtip="查看源代码" href="#"><i class="f-icon f-iconfont f-iconfont-code"></i></a>
+                                                <a id="breadcrumbSourceCode" data-qtip="查看页面描述和源代码" href="#"><i
+                                                        class="f-icon f-iconfont f-iconfont-code"></i></a>
                                                 <a id="breadcrumbRefresh" data-qtip="刷新本页" href="#"><i class="f-icon f-iconfont f-iconfont-refresh"></i></a>
                                                 <a id="breadcrumbNewWindow" data-qtip="在新标签页中打开" href="#"><i
                                                         class="f-icon f-iconfont f-iconfont-new-tab"></i></a>
@@ -186,20 +187,31 @@
                                     </div>
                                 </div>
                             </f:content-panel>
-                            <f:tab-strip id="mainTabStrip" css-class="centerregion" show-ink-bar="true" ink-bar-position="Bottom" box-flex="1"
-                                show-border="true" enable-tab-close-menu="true" enable-tab-move="true" enable-tab-wheel-scroll="true">
-                                <f:tabs>
-                                    <f:tab id="tabHomepage" title="首页" icon-font="_Home" enable-iframe="true" iframe-url="/basic/main"></f:tab>
-                                </f:tabs>
-                                <f:tools>
-                                    <f:tool id="toolSourceCode" icon-font="_Code" css-class="tabtool viewcode" tool-tip="查看源代码"
-                                        click-handler="onToolSourceCodeClick"></f:tool>
-                                    <f:tool id="toolRefresh" icon-font="_Refresh" css-class="tabtool" tool-tip="刷新本页" click-handler="onToolRefreshClick">
-                                    </f:tool>
-                                    <f:tool id="toolNewWindow" icon-font="_NewTab" css-class="tabtool" tool-tip="在新标签页中打开" click-handler="onToolNewWindowClick">
-                                    </f:tool>
-                                </f:tools>
-                            </f:tab-strip>
+                            <f:panel id="panelExampleWorkspace" css-class="source-code-viewer-workspace" layout="Region" box-flex="1" show-border="false"
+                                show-header="false">
+                                <f:items>
+                                    <f:tab-strip id="mainTabStrip" css-class="centerregion" show-ink-bar="true" ink-bar-position="Bottom"
+                                        region-position="Center" show-border="true" enable-tab-close-menu="true" enable-tab-move="true"
+                                        enable-tab-wheel-scroll="true">
+                                        <f:tabs>
+                                            <f:tab id="tabHomepage" title="首页" icon-font="_Home" enable-iframe="true" iframe-url="/basic/main"></f:tab>
+                                        </f:tabs>
+                                        <f:tools>
+                                            <f:tool id="toolSourceCode" icon-font="_Code" css-class="tabtool viewcode" tool-tip="查看页面描述和源代码"
+                                                click-handler="onToolSourceCodeClick"></f:tool>
+                                            <f:tool id="toolRefresh" icon-font="_Refresh" css-class="tabtool" tool-tip="刷新本页"
+                                                click-handler="onToolRefreshClick">
+                                            </f:tool>
+                                            <f:tool id="toolNewWindow" icon-font="_NewTab" css-class="tabtool" tool-tip="在新标签页中打开"
+                                                click-handler="onToolNewWindowClick">
+                                            </f:tool>
+                                        </f:tools>
+                                    </f:tab-strip>
+                                    <f:panel id="panelExampleDetails" region-position="Bottom" height="360" min-height="220" region-split="true"
+                                        region-split-width="1" region-split-icon="false" hidden="true" show-header="false" show-border="false"
+                                        enable-default-corner="false" enable-iframe="true"></f:panel>
+                                </f:items>
+                            </f:panel>
                         </f:items>
                     </f:panel>
 
@@ -212,8 +224,7 @@
 
             <!--/* 弹窗（浮动到 body，初始隐藏，由头部/工具/设置菜单按需 show()）。源代码/主题仓库/加载动画三窗以 IFrame 承载
            对应子页；企业版试用窗内容简短、直接内联在窗体内（body-padding 内边距 + contentpanel 承载纯 HTML 主体）。 */-->
-            <f:window id="windowSourceCode" icon-font="_Code" title="源代码" hidden="true" enable-iframe="true" is-modal="true" width="1000" height="600"
-                enable-close="true" enable-maximize="true" enable-resize="true"></f:window>
+
             <f:window id="windowThemeRoller" title="主题仓库" hidden="true" enable-iframe="true" iframe-url="/home/themes" clear-iframe-after-close="false"
                 is-modal="true" width="850" height="600" enable-close="true" enable-maximize="true" enable-resize="true" window-position="Center"></f:window>
             <f:window id="windowLoadingSelector" title="页面加载动画（CSS）" hidden="true" enable-iframe="true" iframe-url="/home/loading-css"
@@ -248,7 +259,8 @@
                     sidebarRegion: 'sidebarRegion',
                     btnCollapseSidebar: 'btnCollapseSidebar',
                     tabHomepage: 'tabHomepage',
-                    windowSourceCode: 'windowSourceCode',
+                    exampleWorkspace: 'panelExampleWorkspace',
+                    exampleDetails: 'panelExampleDetails',
                     windowThemeRoller: 'windowThemeRoller',
                     windowLoadingSelector: 'windowLoadingSelector',
                     windowApplyTrial: 'windowApplyTrial',
