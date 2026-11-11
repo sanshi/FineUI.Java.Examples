@@ -25,8 +25,6 @@
 			</TreeNode>
 			<TreeNode Text="图标字体（FontAwesome）" NavigateUrl="/config/icon-fonts-fa">
 			</TreeNode>
-			<TreeNode Text="CssClass与CssStyle属性" NavigateUrl="/other/css-style">
-			</TreeNode>
 		</TreeNode>
 	</TreeNode>
 	<TreeNode Text="表单" IconFont="_Edit">
@@ -2623,7 +2621,11 @@
 				</TreeNode>
 			</TreeNode>
 		</TreeNode>
-		<TreeNode Text="释放window.F命名空间" NavigateUrl="/other/no-conflict">
+		<TreeNode Text="杂项">
+			<TreeNode Text="CssClass与CssStyle属性" NavigateUrl="/other/css-style">
+			</TreeNode>
+			<TreeNode Text="释放window.F命名空间" NavigateUrl="/other/no-conflict">
+			</TreeNode>
 		</TreeNode>
 	</TreeNode>
 </Tree>
