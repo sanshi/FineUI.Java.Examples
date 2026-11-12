@@ -11,7 +11,7 @@
             <f:tab-strip id="TabStrip1" show-border="false" active-tab-index="0" show-tab-header="false" is-view-port="true">
                 <f:toolbars>
                     <f:toolbar toolbar-align="Center" css-class="f-widget-header mytoolbar">
-                        <f:button-group enable-press-group="true">
+                        <f:button-group id="ButtonGroupExample1" enable-press-group="true">
                             <f:button id="Button1" text="one" icon="Cake" enable-press="true" pressed="true"></f:button>
                             <f:button id="Button2" text="two" icon-font="_Bank" enable-press="true"></f:button>
                             <f:button id="Button3" text="three" icon-font="_Group" enable-press="true"></f:button>
@@ -86,6 +86,20 @@
 
             </script>
         </th:block>
-    </body>
+    <th:block layout:fragment="exampleDescription">
+<section aria-label="页面描述">
+    <p>演示用互斥按钮组替代移动标签标题栏。</p>
+    <h3><i class="f-iconfont f-iconfont-list" aria-hidden="true"></i>从按钮切换内容</h3>
+    <ul>
+        <li>在<strong class="example-control-reference" data-example-control="TabStrip1" title="选项卡">选项卡</strong>对应的切页按钮中，依次点击第二个和第三个入口。<br />结果：对应内容被激活；原生标签标题栏保持隐藏，按钮样式、图标位置与伸展规则保持本页设置。</li>
+    </ul>
+    <h3><i class="f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+    <ul class="example-description-properties">
+        <li><code>show-tab-header</code>（<strong class="example-control-reference" data-example-control="TabStrip1" title="选项卡">选项卡</strong>）：设为 <code>false</code>，隐藏原生标签标题栏。 本页使用<code>false</code>。</li>
+        <li><code>enable-press-group</code>（<strong class="example-control-reference" data-example-control="ButtonGroupExample1" title="按钮组">按钮组</strong>）：以互斥按下状态标识当前入口。 本页使用<code>true</code>。</li>
+    </ul>
+</section>
+</th:block>
+</body>
 
 </html>

@@ -52,35 +52,35 @@
         </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">
-                <p>演示下拉选项变化回发时，继承页面遮罩、关闭提示、顶部文字和自定义遮罩文字四种加载提示。</p>
+                <p>演示下拉选项变化回发时，继承页面遮罩、<strong class="example-control-reference" data-example-control="DropDownListNoLoading" title="关闭提示">关闭提示</strong>、<strong class="example-control-reference" data-example-control="DropDownListDefault" title="顶部文字">顶部文字</strong>和自定义<strong class="example-control-reference" data-example-control="DropDownListMaskText" title="遮罩文字">遮罩文字</strong>四种加载提示。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-time" aria-hidden="true"></i>对照四种请求提示</h3>
                 <ul>
                     <li>
-                        在“默认遮罩”中改选“可选项2”。<br />
-                        结果：请求期间显示页面默认遮罩，完成后收起并更新下方选中结果。
+                        在<strong class="example-control-reference" data-example-control="DropDownListPageDefault" title="默认遮罩">默认遮罩</strong>中改选<code>可选项2</code>。<br />
+                        结果：请求期间显示页面<strong class="example-control-reference" data-example-control="DropDownListPageDefault" title="默认遮罩">默认遮罩</strong>，完成后收起并更新下方选中结果。
                     </li>
                     <li>
-                        在“关闭提示”中改选“可选项2”。<br />
+                        在<strong class="example-control-reference" data-example-control="DropDownListNoLoading" title="关闭提示">关闭提示</strong>中改选<code>可选项2</code>。<br />
                         结果：请求仍执行并更新结果，但不显示顶部提示或遮罩。
                     </li>
                     <li>
-                        在“顶部文字”中改选“可选项2”。<br />
+                        在<strong class="example-control-reference" data-example-control="DropDownListDefault" title="顶部文字">顶部文字</strong>中改选<code>可选项2</code>。<br />
                         结果：请求期间顶部显示“正在更新选中项...”，完成后收起。
                     </li>
                     <li>
-                        在“遮罩文字”中改选“可选项2”。<br />
+                        在<strong class="example-control-reference" data-example-control="DropDownListMaskText" title="遮罩文字">遮罩文字</strong>中改选<code>可选项2</code>。<br />
                         结果：遮罩显示“正在处理下拉列表变更...”，完成后收起。
                     </li>
                 </ul>
                 <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>补充说明</h3>
-                <p>注：为了观察 Ajax 加载提示，四个下拉列表的选中项改变事件都会在后台等待 1 秒。</p>
+                <p>注：为了观察 <code>Ajax</code> 加载提示，四个<strong class="example-control-reference" data-example-control="SimpleForm1" title="下拉列表（回发加载提示）">下拉列表</strong>的选中项改变事件都会在后台等待 <code>1</code> 秒。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>enable-ajax-loading</code>：“关闭提示”设为 false，只关闭提示，不取消回发。</li>
-                    <li><code>ajax-loading-type</code>：未指定时继承本页 Page_Init 设置的 Mask；“顶部文字”使用 default，“遮罩文字”使用 mask。</li>
-                    <li><code>ajax-loading-text</code>：设置 default 风格的顶部提示文字。</li>
-                    <li><code>show-ajax-loading-mask-text</code>：“遮罩文字”设为 true，在遮罩中显示文字。</li>
-                    <li><code>ajax-loading-mask-text</code>：设置 mask 风格的遮罩提示文字。</li>
+                    <li><code>enable-ajax-loading</code>（<strong class="example-control-reference" data-example-control="DropDownListNoLoading" title="关闭提示">关闭提示</strong>）：<strong class="example-control-reference" data-example-control="DropDownListNoLoading" title="关闭提示">关闭提示</strong>设为 <code>false</code>，只<strong class="example-control-reference" data-example-control="DropDownListNoLoading" title="关闭提示">关闭提示</strong>，不取消回发。</li>
+                    <li><code>ajax-loading-type</code>（<strong class="example-control-reference" data-example-control="DropDownListDefault" title="顶部文字">顶部文字</strong>、<strong class="example-control-reference" data-example-control="DropDownListMaskText" title="遮罩文字">遮罩文字</strong>）：未指定时继承本页 <code>Page_Init</code> 设置的 <code>Mask</code>；<strong class="example-control-reference" data-example-control="DropDownListDefault" title="顶部文字">顶部文字</strong>使用 <code>default</code>，<strong class="example-control-reference" data-example-control="DropDownListMaskText" title="遮罩文字">遮罩文字</strong>使用 <code>mask</code>。</li>
+                    <li><code>ajax-loading-text</code>（<strong class="example-control-reference" data-example-control="DropDownListDefault" title="顶部文字">顶部文字</strong>）：设置 <code>default</code> 风格的顶部提示文字。</li>
+                    <li><code>show-ajax-loading-mask-text</code>（<strong class="example-control-reference" data-example-control="DropDownListMaskText" title="遮罩文字">遮罩文字</strong>）：<strong class="example-control-reference" data-example-control="DropDownListMaskText" title="遮罩文字">遮罩文字</strong>设为 <code>true</code>，在遮罩中显示文字。</li>
+                    <li><code>ajax-loading-mask-text</code>（<strong class="example-control-reference" data-example-control="DropDownListMaskText" title="遮罩文字">遮罩文字</strong>）：设置 <code>mask</code> 风格的遮罩提示文字。</li>
                 </ul>
             </section>
         </th:block>
