@@ -72,7 +72,8 @@ public class SourceFile extends PageBase {
         if (content == null) {
             return error();
         }
-        return "<pre class=\"prettyprint linenums\">" + escape(content) + "</pre>";
+        String markupAttribute = "template".equals(kind) ? " data-example-page-source" : "";
+        return "<pre class=\"prettyprint linenums\"" + markupAttribute + ">" + escape(content) + "</pre>";
     }
 
     /**
