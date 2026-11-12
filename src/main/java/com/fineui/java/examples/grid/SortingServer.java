@@ -30,7 +30,7 @@ public class SortingServer extends PageBase {
         loadData();
     }
 
-    public void Button2_Click(Object sender, EventArgs e) {
+    public void btnSortEntranceYearDescending_Click(Object sender, EventArgs e) {
         // 服务端改变排序列：设为按入学年份降序，重新绑定并把新排序态下发给客户端（更新列头指示器）。
         Grid1.setSortField("EntranceYear");
         Grid1.setSortDirection("DESC");

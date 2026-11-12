@@ -7,7 +7,8 @@
 
     <body>
         <th:block layout:fragment="body">
-            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="默认配置（全局配置项 fineui.grid-convert-long-to-string 为 true）：Id 完整" data-id-field="Id" data-text-field="Name">
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="默认配置（全局配置项 fineui.grid-convert-long-to-string 为 true）：Id 完整"
+                data-id-field="Id" data-text-field="Name">
                 <f:columns>
                     <f:row-number-field></f:row-number-field>
                     <f:render-field data-field="Id" width="200" header-text="Id"></f:render-field>
@@ -20,7 +21,8 @@
                 </f:columns>
             </f:grid>
             <br />
-            <f:grid id="Grid2" convert-long-to-string="false" is-fluid="true" show-border="true" show-header="true" title="表格属性 convert-long-to-string 设为 false（关闭转换）：Id 被 JavaScript 改写" data-id-field="Id" data-text-field="Name">
+            <f:grid id="Grid2" convert-long-to-string="false" is-fluid="true" show-border="true" show-header="true"
+                title="表格属性 convert-long-to-string 设为 false（关闭转换）：Id 被 JavaScript 改写" data-id-field="Id" data-text-field="Name">
                 <f:columns>
                     <f:row-number-field></f:row-number-field>
                     <f:render-field data-field="Id" width="200" header-text="Id"></f:render-field>
@@ -34,11 +36,32 @@
             </f:grid>
             <br />
             <br />
-            注：两个表格绑定的是同一份数据，Id 在数据库中的实际值是 21956392701267968（17 位，超过 JavaScript 能精确表示的整数范围）。请对比两个表格的 Id 列。
+
 
         </th:block>
         <th:block layout:fragment="script">
             <script th:src="@{/res/js/grid.js}"></script>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>对照长整数转为字符串与保留数值两种绑定方式，查看超过 JavaScript 安全整数范围的主键是否完整。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>比较长整数主键</h3>
+                <ul>
+                    <li>对照<strong class="example-control-reference" data-example-control="Grid1"
+                            title="默认配置（全局配置项 fineui.grid-convert-long-to-string 为 true）：Id 完整">默认配置（全局配置项 fineui.grid-convert-long-to-string 为 true）：Id
+                            完整</strong>与<strong class="example-control-reference" data-example-control="Grid2"
+                            title="表格属性 convert-long-to-string 设为 false（关闭转换）：Id 被 JavaScript 改写">表格属性 convert-long-to-string 设为 false（关闭转换）：Id 被 JavaScript
+                            改写</strong>的首行编号。<br />结果：启用转换时显示完整的长整数；关闭转换时，浏览器数值精度会使末尾数字改变。应把业务主键作为字符串使用。</li>
+                </ul>
+                <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>补充说明</h3>
+                <p>注：两个表格绑定的是同一份数据，Id 在数据库中的实际值是 21956392701267968（17 位，超过 JavaScript 能精确表示的整数范围）。请对比两个表格的 Id 列。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>convert-long-to-string</code>（<strong class="example-control-reference" data-example-control="Grid2"
+                            title="表格属性 convert-long-to-string 设为 false（关闭转换）：Id 被 JavaScript 改写">表格属性 convert-long-to-string 设为 false（关闭转换）：Id 被 JavaScript
+                            改写</strong>）：初始为 <code>false</code>，控制绑定时是否把长整数转换为字符串；关闭的对照表仅用于说明精度风险。</li>
+                </ul>
+            </section>
         </th:block>
     </body>
 
