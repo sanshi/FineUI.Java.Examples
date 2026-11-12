@@ -12,10 +12,12 @@
                     <tr>
                         <td></td>
                         <td style="text-align: center;">
-                            <f:button id="buttonExample1" text="TopStart" tool-tip="这是提示信息" tool-tip-type="Qtip" tool-tip-position="TopStart" width="100" css-class="marginr">
+                            <f:button id="btnTopStart" text="TopStart" tool-tip="这是提示信息" tool-tip-type="Qtip" tool-tip-position="TopStart" width="100"
+                                css-class="marginr">
                             </f:button>
-                            <f:button id="buttonExample2" text="Top" tool-tip="这是提示信息" tool-tip-type="Qtip" tool-tip-position="Top" width="100" css-class="marginr"></f:button>
-                            <f:button id="buttonExample3" text="TopEnd" tool-tip="这是提示信息" tool-tip-type="Qtip" tool-tip-position="TopEnd" width="100"></f:button>
+                            <f:button id="btnTop" text="Top" tool-tip="这是提示信息" tool-tip-type="Qtip" tool-tip-position="Top" width="100" css-class="marginr">
+                            </f:button>
+                            <f:button id="btnTopEnd" text="TopEnd" tool-tip="这是提示信息" tool-tip-type="Qtip" tool-tip-position="TopEnd" width="100"></f:button>
                         </td>
                         <td></td>
                     </tr>
@@ -24,7 +26,8 @@
                             <f:button text="LeftStart" tool-tip-raw-html="这是提示信息<br>这是第二行提示信息" tool-tip-type="Qtip" tool-tip-position="LeftStart" width="100">
                             </f:button>
                             <br /><br />
-                            <f:button id="buttonExample5" text="Left" tool-tip-raw-html="这是提示信息<br>这是第二行提示信息" tool-tip-type="Qtip" tool-tip-position="Left" width="100">
+                            <f:button id="btnLeft" text="Left" tool-tip-raw-html="这是提示信息<br>这是第二行提示信息" tool-tip-type="Qtip" tool-tip-position="Left"
+                                width="100">
                             </f:button>
                             <br /><br />
                             <f:button text="LeftEnd" tool-tip-raw-html="这是提示信息<br>这是第二行提示信息" tool-tip-type="Qtip" tool-tip-position="LeftEnd" width="100">
@@ -35,7 +38,8 @@
                             <f:button text="RightStart" tool-tip-raw-html="这是提示信息<br>这是第二行提示信息" tool-tip-type="Qtip" tool-tip-position="RightStart" width="100">
                             </f:button>
                             <br /><br />
-                            <f:button id="buttonExample8" text="Right" tool-tip-raw-html="这是提示信息<br>这是第二行提示信息" tool-tip-type="Qtip" tool-tip-position="Right" width="100">
+                            <f:button id="btnRight" text="Right" tool-tip-raw-html="这是提示信息<br>这是第二行提示信息" tool-tip-type="Qtip" tool-tip-position="Right"
+                                width="100">
                             </f:button>
                             <br /><br />
                             <f:button text="RightEnd" tool-tip-raw-html="这是提示信息<br>这是第二行提示信息" tool-tip-type="Qtip" tool-tip-position="RightEnd" width="100">
@@ -47,7 +51,8 @@
                         <td style="text-align: center;">
                             <f:button text="BottomStart" tool-tip="这是提示信息" tool-tip-type="Qtip" tool-tip-position="BottomStart" width="100" css-class="marginr">
                             </f:button>
-                            <f:button id="buttonExample11" text="Bottom" tool-tip="这是提示信息" tool-tip-type="Qtip" tool-tip-position="Bottom" width="100" css-class="marginr">
+                            <f:button id="btnBottom" text="Bottom" tool-tip="这是提示信息" tool-tip-type="Qtip" tool-tip-position="Bottom" width="100"
+                                css-class="marginr">
                             </f:button>
                             <f:button text="BottomEnd" tool-tip="这是提示信息" tool-tip-type="Qtip" tool-tip-position="BottomEnd" width="100"></f:button>
                         </td>
@@ -62,7 +67,10 @@
                 <h3><i class="f-icon f-iconfont f-iconfont-layout" aria-hidden="true"></i>对比提示位置和多行内容</h3>
                 <ul>
                     <li>
-                        分别悬停 <strong class="example-control-reference" data-example-control="buttonExample2" title="Top">Top</strong>、<strong class="example-control-reference" data-example-control="buttonExample11" title="Bottom">Bottom</strong>、<strong class="example-control-reference" data-example-control="buttonExample5" title="Left">Left</strong>、<strong class="example-control-reference" data-example-control="buttonExample8" title="Right">Right</strong> 等按钮。<br />
+                        分别悬停 <strong class="example-control-reference" data-example-control="btnTop" title="Top">Top</strong>、<strong
+                            class="example-control-reference" data-example-control="btnBottom" title="Bottom">Bottom</strong>、<strong
+                            class="example-control-reference" data-example-control="btnLeft" title="Left">Left</strong>、<strong
+                            class="example-control-reference" data-example-control="btnRight" title="Right">Right</strong> 等按钮。<br />
                         结果：提示出现在按钮文字指定的相对方向，<code>Start</code>、<code>End</code> 控制沿该方向的对齐位置。
                     </li>
                     <li>
@@ -72,7 +80,11 @@
                 </ul>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>tool-tip-position</code>（<strong class="example-control-reference" data-example-control="buttonExample1" title="TopStart">TopStart</strong>、<strong class="example-control-reference" data-example-control="buttonExample2" title="Top">Top</strong>、<strong class="example-control-reference" data-example-control="buttonExample3" title="TopEnd">TopEnd</strong>、<strong class="example-control-reference" data-example-control="buttonExample11" title="Bottom">Bottom</strong>）：使用 <code>TopStart</code>、<code>Top</code>、<code>TopEnd</code>、<code>Bottom</code> 及左右方向的对应位置。</li>
+                    <li><code>tool-tip-position</code>（<strong class="example-control-reference" data-example-control="btnTopStart"
+                            title="TopStart">TopStart</strong>、<strong class="example-control-reference" data-example-control="btnTop"
+                            title="Top">Top</strong>、<strong class="example-control-reference" data-example-control="btnTopEnd"
+                            title="TopEnd">TopEnd</strong>、<strong class="example-control-reference" data-example-control="btnBottom"
+                            title="Bottom">Bottom</strong>）：使用 <code>TopStart</code>、<code>Top</code>、<code>TopEnd</code>、<code>Bottom</code> 及左右方向的对应位置。</li>
                 </ul>
             </section>
         </th:block>
