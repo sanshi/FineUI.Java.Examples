@@ -2037,6 +2037,7 @@
 				</TreeNode>
 			</TreeNode>
 			<TreeNode Text="组合用法">
+				<TreeNode Text="窗体（标题栏工具）" NavigateUrl="/window/tools" Version="16.2.0"></TreeNode>
 				<TreeNode Text="窗体（工具栏）" NavigateUrl="/window/toolbar">
 				</TreeNode>
 				<TreeNode Text="窗体（表单）" NavigateUrl="/window/form">
