@@ -29,6 +29,20 @@
             <f:label id="lblResult" text="（等待回发结果）"></f:label>
 
         </th:block>
-    </body>
+    <th:block layout:fragment="exampleDescription">
+<section aria-label="页面描述">
+    <p>对照模板文本与未声明文本，验证后台显式清空后不会在回发中恢复。</p>
+    <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>清空并再次回发</h3>
+    <ol>
+        <li>点击<strong class="example-control-reference" data-example-control="btnReset" title="清空三个标签的文本（回发）">清空三个标签的文本（回发）</strong>。<br />结果：三个标签内容清空，结果区显示服务端读回的空值。</li>
+        <li>再次点击清空按钮。<br />结果：各标签仍为空，模板文本不会重新出现。</li>
+    </ol>
+    <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+    <ul class="example-description-properties">
+        <li><code>setText(null)</code>（<strong class="example-control-reference" data-example-control="lblDeclared" title="第 3 个标签（模板文本）">第 3 个标签（模板文本）</strong>）：明确清空标签文字；与没有调用 setter 的情况不同。</li>
+    </ul>
+</section>
+</th:block>
+</body>
 
 </html>

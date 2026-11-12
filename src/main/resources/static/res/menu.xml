@@ -2579,15 +2579,15 @@
 				</TreeNode>
 			</TreeNode>
 			<TreeNode Text="TinyMCE">
-				<TreeNode Text="TinyMCE" NavigateUrl="/editor/tiny-mce">
+				<TreeNode Text="TinyMCE" NavigateUrl="/editor/tinymce">
 				</TreeNode>
-				<TreeNode Text="TinyMCE（两个编辑器）" NavigateUrl="/editor/tiny-mcetwo">
+				<TreeNode Text="TinyMCE（两个编辑器）" NavigateUrl="/editor/tinymce-two">
 				</TreeNode>
-				<TreeNode Text="TinyMCE（选项卡与编辑器）" NavigateUrl="/editor/tiny-mcetab-strip">
+				<TreeNode Text="TinyMCE（选项卡与编辑器）" NavigateUrl="/editor/tinymce-tab-strip">
 				</TreeNode>
-				<TreeNode Text="TinyMCE（自定义配置项）" NavigateUrl="/editor/tiny-mceconfig">
+				<TreeNode Text="TinyMCE（自定义配置项）" NavigateUrl="/editor/tinymce-config">
 				</TreeNode>
-				<TreeNode Text="TinyMCE（窗体中的编辑器）" NavigateUrl="/editor/tiny-mcewindow">
+				<TreeNode Text="TinyMCE（窗体中的编辑器）" NavigateUrl="/editor/tinymce-window">
 				</TreeNode>
 			</TreeNode>
 			<TreeNode Text="WebUploader">

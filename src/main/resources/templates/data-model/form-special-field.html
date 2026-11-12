@@ -20,6 +20,20 @@
                 </f:toolbars>
             </f:simple-form>
         </th:block>
-    </body>
+    <th:block layout:fragment="exampleDescription">
+<section aria-label="页面描述">
+    <p>让文本框显示名称而提交给数字属性，后台明确移除本例预期的字段绑定错误后处理业务。</p>
+    <h3><i class="f-icon f-iconfont f-iconfont-check" aria-hidden="true"></i>区分显示名称与模型类型</h3>
+    <ul>
+        <li>修改<strong class="example-control-reference" data-example-control="tbxViewPower" title="浏览权限">浏览权限</strong>的名称后点击<strong class="example-control-reference" data-example-control="btnSave" title="保存">保存</strong>。<br />结果：输入文字无法直接绑定到数字编号；后台移除该字段的绑定错误，再按名称单独处理：系统管理员对应 101，非空其它名称对应 0，空内容对应 null，通知显示本次编号。</li>
+    </ul>
+    <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+    <ul class="example-description-properties">
+        <li><code>for / value</code>（<strong class="example-control-reference" data-example-control="tbxViewPower" title="浏览权限">浏览权限</strong>）：字段绑定数字编号属性，但 value 使用名称作为显示文字；这是本页刻意演示的类型差异。</li>
+        <li><code>BindingResult</code>（<strong class="example-control-reference" data-example-control="SimpleForm1" title="特殊字段（remove 移除绑定错误）">特殊字段（remove 移除绑定错误）</strong>）：只移除本例预期的对应字段绑定错误，不能把此模式用于忽略所有输入错误。</li>
+    </ul>
+</section>
+</th:block>
+</body>
 
 </html>

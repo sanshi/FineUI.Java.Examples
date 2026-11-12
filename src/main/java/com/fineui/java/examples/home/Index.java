@@ -38,7 +38,7 @@ import java.util.List;
  *
  * <p>整体是一套应用外壳：左侧 Logo + 示例菜单树，右侧顶部工具栏 + 选项卡工作区；点击左侧菜单在右侧以
  * IFrame 选项卡打开对应示例页。首屏读 cookie 还原用户偏好：设置菜单勾选态（框架页风格 / 显示模式 /
- * 主选项卡标签 / 语言）、搜索文本、仅社区版；菜单树由 {@code res/menu.xml} 递归构建——只保留<b>已注册路由</b>
+ * 主选项卡标签 / 语言）、搜索文本、仅社区版；菜单树由 {@code res/menu.xml} 递归构建——只保留<b>已实现并登记的示例</b>
  * 对应的叶子（其余尚未迁移的自动隐藏），并按“仅社区版 / 搜索文本”过滤、裁掉因此变空的目录。
  */
 @FineUIPage("index")
@@ -212,7 +212,7 @@ public class Index extends PageBase {
     }
 
     /**
-     * NavigateUrl → 首页 IFrame 内部路由 href；空/外链/未注册返回 null（外链暂不纳入菜单）。
+     * NavigateUrl → 首页 IFrame 内部路由 href；空地址、外链和未登记示例返回 null（外链暂不纳入菜单）。
      * <b>href 用 Java 自己的规范路由（小写-连字符）</b>——菜单里写什么形态都经注册表解析成规范路由再输出，
      * 而非原样透传：大小写与连字符不敏感（如 {@code /Button/ButtonWidthHeight} 也能命中
      * {@code /button/button-width-height}），允许带前导 {@code /}。
@@ -247,12 +247,21 @@ public class Index extends PageBase {
             }
             // 普通页面带查询参数（如 data-model/student-edit?id=101，编辑实体示例要靠它带主键进来）：
             // 按 base 校验注册、用规范路由重建 href，查询串原样附回。
-            String canonicalBase = registry.canonicalRoute(base);
+            String canonicalBase = canonicalExampleRoute(base);
             return canonicalBase == null ? null : "/" + canonicalBase + query;
         }
         // 大小写/连字符不敏感解析为登记时的规范路由（Java kebab-case）；未注册返回 null
-        String canonical = registry.canonicalRoute(route);
+        String canonical = canonicalExampleRoute(route);
         return canonical == null ? null : "/" + canonical;
+    }
+
+    private String canonicalExampleRoute(String route) {
+        // 传统登录页由普通 Spring Controller 提供，不在 FineUI 页面注册表中；只放行这个明确的对照页。
+        // 例如菜单中的 /traditional/login 应保留，其它未注册地址仍隐藏，不能借此打开任意路径。
+        if ("traditional/login".equals(route)) {
+            return route;
+        }
+        return registry.canonicalRoute(route);
     }
 
     /** 拼接节点文本 HTML（文本 + 目录子项数 + 版本标签；由 index.css 定样式）。 */

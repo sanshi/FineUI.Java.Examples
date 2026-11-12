@@ -16,24 +16,25 @@
                 <f:chart-series key="searchEngine" type="Area" name="Search Engine" data-value-field="searchEngine"
                     stack="Total" focus-series="true" show-label="true" />
             </f:chart>
-            <p>同组系列沿纵轴累计。指向数据点可查看对应分类，右上角按钮可保存图表。<a href="https://echarts.apache.org/examples/zh/editor.html?c=area-stack" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>。</p>
-            <section aria-label="关键属性">
-                <p><strong>关键属性</strong></p>
-                <ul>
-                    <li>
-                        <code>stack="Total"</code>
-                        五个来源按同一天累计，每层面积表示一个来源。
-                    </li>
-                    <li>
-                        <code>axis-pointer-type="cross"</code>、<code>axis-pointer-label-color="#6a7985"</code>
-                        悬停时显示十字线，并设置轴上提示标签的背景色。
-                    </li>
-                    <li>
-                        <code>show-label="true"</code>
-                        只为最上层的 Search Engine 系列显示数值标签。标签显示原始值，例如 Mon 的 820。
-                    </li>
-                </ul>
-            </section>
+
+
         </th:block>
-    </body>
+    <th:block layout:fragment="exampleDescription">
+<section aria-label="页面描述">
+    <p>把同组系列按分类累计，形成可比较各来源的堆叠面积。</p>
+    <h3><i class="f-icon f-iconfont f-iconfont-pic" aria-hidden="true"></i>对照堆叠面积图</h3>
+    <ul>
+        <li>对照<strong class="example-control-reference" data-example-control="ChartAreaStacked" title="Stacked Area Chart">Stacked Area Chart</strong>中的分类、数值和形状。<br />结果：同组系列沿纵轴累计。指向数据点可查看对应分类，右上角按钮可保存图表。</li>
+    </ul>
+    <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>补充说明</h3>
+    <a href="https://echarts.apache.org/examples/zh/editor.html?c=area-stack" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>
+    <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+    <ul class="example-description-properties">
+        <li><code>stack</code>（<strong class="example-control-reference" data-example-control="ChartAreaStacked" title="Stacked Area Chart">Stacked Area Chart</strong>）：初始为 <code>Total</code>，五个来源按同一天累计，每层面积表示一个来源。</li>
+        <li><code>axis-pointer-type / axis-pointer-label-color</code>（<strong class="example-control-reference" data-example-control="ChartAreaStacked" title="Stacked Area Chart">Stacked Area Chart</strong>）：初始分别为 <code>cross</code>、<code>#6a7985</code>，悬停时显示十字线，并设置轴上提示标签的背景色。</li>
+        <li><code>show-label</code>（<strong class="example-control-reference" data-example-control="ChartAreaStacked" title="Stacked Area Chart">Stacked Area Chart</strong>）：初始为 <code>true</code>，只为最上层的 Search Engine 系列显示数值标签。标签显示原始值，例如 Mon 的 820。</li>
+    </ul>
+</section>
+</th:block>
+</body>
 </html>

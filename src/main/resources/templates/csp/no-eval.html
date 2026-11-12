@@ -49,6 +49,20 @@
 
             </script>
         </th:block>
-    </body>
+    <th:block layout:fragment="exampleDescription">
+<section aria-label="页面描述">
+    <p>在不允许 eval 和 new Function 的 CSP 下验证 JSON 回发，同时显示浏览器阻止动态代码的结果。</p>
+    <h3><i class="f-icon f-iconfont f-iconfont-check" aria-hidden="true"></i>对照被阻止与正常执行的操作</h3>
+    <ul>
+        <li>查看页面中的动态代码执行结果。<br />结果：eval 和 new Function 被浏览器策略阻止，结果记录相应错误。</li>
+        <li>点击<strong class="example-control-reference" data-example-control="btnPostback" title="回发测试（严格 CSP 下正常）">回发测试（严格 CSP 下正常）</strong>。<br />结果：普通 FineUI JSON 回发仍成功，显示后台返回的业务提示。</li>
+    </ul>
+    <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+    <ul class="example-description-properties">
+        <li><code>script-src</code>（<strong class="example-control-reference" data-example-control="btnPostback" title="回发测试（严格 CSP 下正常）">回发测试（严格 CSP 下正常）</strong>）：本页不放行 unsafe-eval；普通回发通过 JSON 与结构化动作完成。</li>
+    </ul>
+</section>
+</th:block>
+</body>
 
 </html>

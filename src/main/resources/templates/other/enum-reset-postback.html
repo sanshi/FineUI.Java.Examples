@@ -27,6 +27,20 @@
             <f:label id="lblResult" text="（等待回发结果）"></f:label>
 
         </th:block>
-    </body>
+    <th:block layout:fragment="exampleDescription">
+<section aria-label="页面描述">
+    <p>对照已声明、未声明和 Page_Load 修改的按钮颜色，验证设回默认值后不会恢复旧颜色。</p>
+    <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>把颜色设回默认</h3>
+    <ol>
+        <li>点击<strong class="example-control-reference" data-example-control="btnReset" title="把①两个按钮设为 Default + 读取三者颜色（回发）">把①两个按钮设为 Default + 读取三者颜色（回发）</strong>。<br />结果：三组按钮使用默认颜色；服务端读回结果显示默认值。</li>
+        <li>再次点击同一按钮。<br />结果：默认颜色和服务端读回值仍保持，不因模板曾声明 Primary 而重新变色。</li>
+    </ol>
+    <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+    <ul class="example-description-properties">
+        <li><code>setButtonColor(Default)</code>（<strong class="example-control-reference" data-example-control="btnColorDeclared" title="声明按钮（模板 Primary）">声明按钮（模板 Primary）</strong>）：显式恢复默认颜色也需要更新浏览器；模板中有没有声明颜色都使用相同行为。</li>
+    </ul>
+</section>
+</th:block>
+</body>
 
 </html>
