@@ -810,7 +810,7 @@
 			</TreeNode>
 			<TreeNode Text="序号列（自定义宽度）" NavigateUrl="/grid/row-number-width">
 			</TreeNode>
-			<TreeNode Text="序号列（靠左显示）" NavigateUrl="/grid/row-number-align">
+			<TreeNode Text="序号列（靠右显示）" NavigateUrl="/grid/row-number-align">
 			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="行命令">
@@ -881,7 +881,7 @@
 			<TreeNode Text="编辑器类型">
 				<TreeNode Text="数字编辑框（初始为空）" NavigateUrl="/grid-editor/number-box-empty">
 				</TreeNode>
-				<TreeNode Text="数字编辑框（初始为空，允许小数，新增删除）" NavigateUrl="/grid-editor/decimal">
+				<TreeNode Text="数字编辑框（允许小数和空值）" NavigateUrl="/grid-editor/decimal">
 				</TreeNode>
 				<TreeNode Text="多行文本框" NavigateUrl="/grid-editor/text-area">
 				</TreeNode>
@@ -947,7 +947,7 @@
 				</TreeNode>
 				<TreeNode Text="单元格编辑（Enter纵向导航，自动滚动）" NavigateUrl="/grid-editor/vertical-enter-scrollbar">
 				</TreeNode>
-				<TreeNode Text="单元格编辑（Enter纵向导航，最后自动点击保存按钮）" NavigateUrl="/grid-editor/vertical-enter-to-save">
+				<TreeNode Text="单元格编辑（Enter横向导航，最后自动点击保存按钮）" NavigateUrl="/grid-editor/vertical-enter-to-save">
 				</TreeNode>
 				<TreeNode Text="单元格编辑（Tab键只是可编辑单元格之间导航）" NavigateUrl="/grid-editor/tab-editable-cell">
 				</TreeNode>
@@ -1299,7 +1299,7 @@
 			</TreeNode>
 			<TreeNode Text="树表格（禁用双击展开树节点）" NavigateUrl="/grid-tree/expand-on-dbl-click">
 			</TreeNode>
-			<TreeNode Text="树表格（树序号，3000个节点）" NavigateUrl="/grid-tree/grid-tree-large-data">
+			<TreeNode Text="树表格（树序号，3500个节点）" NavigateUrl="/grid-tree/grid-tree-large-data">
 			</TreeNode>
 			<TreeNode Text="展开行">
 				<TreeNode Text="树表格（展开指定行）" NavigateUrl="/grid-tree/expand-rows">
@@ -1354,7 +1354,7 @@
 			<TreeNode Text="列锁定">
 				<TreeNode Text="树表格（列锁定）" NavigateUrl="/grid-tree/lock-column">
 				</TreeNode>
-				<TreeNode Text="树表格（列锁定，3000个节点）" NavigateUrl="/grid-tree/lock-column-large-data">
+				<TreeNode Text="树表格（列锁定，3500个节点）" NavigateUrl="/grid-tree/lock-column-large-data">
 				</TreeNode>
 			</TreeNode>
 		</TreeNode>
@@ -1542,7 +1542,7 @@
 				</TreeNode>
 				<TreeNode Text="网址数据源（行内按钮事件）" NavigateUrl="/grid-data-url/row-button" IsEnterprise="true">
 				</TreeNode>
-				<TreeNode Text="网址数据源（弹出窗体）" NavigateUrl="/grid-data-url/iframe" IsEnterprise="true">
+				<TreeNode Text="网址数据源（弹出窗体）" NavigateUrl="/grid-data-url/i-frame" IsEnterprise="true">
 				</TreeNode>
 				<TreeNode Text="网址数据源（切换网址数据源）" NavigateUrl="/grid-data-url/change-data-url" IsEnterprise="true">
 				</TreeNode>
