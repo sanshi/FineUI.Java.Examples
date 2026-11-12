@@ -653,12 +653,8 @@
 		</TreeNode>
 	</TreeNode>
 	<TreeNode Text="表格" IconFont="_Table">
-		<TreeNode Text="基本用法与数据绑定">
+		<TreeNode Text="基本用法">
 			<TreeNode Text="表格" NavigateUrl="/grid/grid">
-			</TreeNode>
-			<TreeNode Text="绑定到二级属性" NavigateUrl="/grid-other/complex-property">
-			</TreeNode>
-			<TreeNode Text="长整型精度（主键为BIGINT）" NavigateUrl="/grid-other/long-precision">
 			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="分页">
@@ -805,6 +801,16 @@
 			<TreeNode Text="复选框列（单选，单选框样式）" NavigateUrl="/grid/check-field-radio">
 			</TreeNode>
 			<TreeNode Text="右键菜单(全选复选框列）" NavigateUrl="/grid-other/check-box-field-context-menu">
+			</TreeNode>
+		</TreeNode>
+		<TreeNode Text="序号列">
+			<TreeNode Text="序号列（内存分页）" NavigateUrl="/grid/row-number-paging">
+			</TreeNode>
+			<TreeNode Text="序号列（数据库分页）" NavigateUrl="/grid/row-number-paging-database">
+			</TreeNode>
+			<TreeNode Text="序号列（自定义宽度）" NavigateUrl="/grid/row-number-width">
+			</TreeNode>
+			<TreeNode Text="序号列（靠左显示）" NavigateUrl="/grid/row-number-align">
 			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="行命令">
@@ -1140,6 +1146,18 @@
 			<TreeNode Text="导出文件（多表头）" NavigateUrl="/grid/excel-group-field">
 			</TreeNode>
 		</TreeNode>
+		<TreeNode Text="列宽度">
+			<TreeNode Text="各列宽度固定" NavigateUrl="/grid/width">
+			</TreeNode>
+			<TreeNode Text="自适应列（一列）" NavigateUrl="/grid/width-expand-unused-space">
+			</TreeNode>
+			<TreeNode Text="自适应列（多列）" NavigateUrl="/grid/width-box-flex">
+			</TreeNode>
+			<TreeNode Text="各列宽度自适应" NavigateUrl="/grid/width-forcefit">
+			</TreeNode>
+			<TreeNode Text="各列宽度自适应（最小列宽度）" NavigateUrl="/grid/width-force-fit-min-width">
+			</TreeNode>
+		</TreeNode>
 		<TreeNode Text="列锁定">
 			<TreeNode Text="列锁定" NavigateUrl="/grid-lock-column/lock-column">
 			</TreeNode>
@@ -1178,6 +1196,26 @@
 				</TreeNode>
 				<TreeNode Text="右侧锁定（列拖拽排序）" NavigateUrl="/grid-lock-column/right-save-locked-and-order-column-move" IsEnterprise="true">
 				</TreeNode>
+			</TreeNode>
+		</TreeNode>
+		<TreeNode Text="标题栏">
+			<TreeNode Text="隐藏标题栏" NavigateUrl="/grid/header-hide">
+			</TreeNode>
+			<TreeNode Text="改变标题栏文本和宽度" NavigateUrl="/grid/header-change-text-width">
+			</TreeNode>
+			<TreeNode Text="标题栏自动换行" NavigateUrl="/grid/header-wrap">
+			</TreeNode>
+			<TreeNode Text="标题栏自动换行（多行文本省略）" NavigateUrl="/grid/header-wrap-line-clamp">
+			</TreeNode>
+			<TreeNode Text="禁用表头菜单" NavigateUrl="/grid/header-disable-menu">
+			</TreeNode>
+			<TreeNode Text="列管理菜单" NavigateUrl="/grid/header-custom-menu">
+			</TreeNode>
+			<TreeNode Text="禁用表头排序菜单项" NavigateUrl="/grid/header-menu-sort">
+			</TreeNode>
+			<TreeNode Text="标题栏（提示信息）" NavigateUrl="/grid/header-tool-tip">
+			</TreeNode>
+			<TreeNode Text="标题栏样式（表格列的Attributes属性）" Version="12.2" NavigateUrl="/grid/header-column-attributes">
 			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="多表头">
@@ -1355,6 +1393,80 @@
 				<TreeNode Text="行分组（数据库分页与排序，分组合计，当前页合计）" NavigateUrl="/grid-row-group/database-sorting-summary-current-page" IsEnterprise="true">
 				</TreeNode>
 				<TreeNode Text="行分组（数据库分页与排序，分组合计，全部页合计）" NavigateUrl="/grid-row-group/database-sorting-summary-all-page" IsEnterprise="true">
+				</TreeNode>
+			</TreeNode>
+		</TreeNode>
+		<TreeNode Text="行与列样式">
+			<TreeNode Text="列样式" NavigateUrl="/grid/style-column-class">
+			</TreeNode>
+			<TreeNode Text="行样式（行渲染函数）" NavigateUrl="/grid/style-row-renderer">
+			</TreeNode>
+			<TreeNode Text="行样式（客户端行绑定函数）" NavigateUrl="/grid/style-row-data-bound">
+			</TreeNode>
+			<!--<TreeNode Text="行样式（客户端行绑定函数）" NavigateUrl="/grid/row-data-bound-row-class">
+		</TreeNode>-->
+			<TreeNode Text="行样式（服务端行绑定事件/RowCssClass）" Version="12.1" NavigateUrl="/grid/style-row-data-bound-server">
+			</TreeNode>
+			<TreeNode Text="行样式（服务端行绑定事件/RowAttributes）" Version="12.1" NavigateUrl="/grid/style-row-data-bound-server-row-attributes">
+			</TreeNode>
+			<TreeNode Text="单元格样式（列渲染函数）" NavigateUrl="/grid/style-cell-renderer">
+			</TreeNode>
+			<TreeNode Text="单元格样式（列渲染函数，单元格属性）" NavigateUrl="/grid/style-cell-renderer-attrs">
+			</TreeNode>
+			<TreeNode Text="单元格样式（客户端行绑定函数）" NavigateUrl="/grid/row-data-bound-cell-class">
+			</TreeNode>
+			<TreeNode Text="单元格样式（客户端行绑定函数，字段.cls）" NavigateUrl="/grid/style-cell-row-data-bound">
+			</TreeNode>
+			<TreeNode Text="空白单元格（客户端行绑定函数）" Version="12.1" NavigateUrl="/grid/style-row-data-bound-empty-cell">
+			</TreeNode>
+			<TreeNode Text="文本居中显示" NavigateUrl="/grid-other/center-column">
+			</TreeNode>
+			<TreeNode Text="启用文字选择" NavigateUrl="/grid-other/text-selection">
+			</TreeNode>
+			<TreeNode Text="文字垂直靠上显示" NavigateUrl="/grid-other/text-top">
+			</TreeNode>
+			<TreeNode Text="列分割线" NavigateUrl="/grid-other/column-lines">
+			</TreeNode>
+			<TreeNode Text="自动换行" NavigateUrl="/grid-other/line-wrap">
+			</TreeNode>
+			<TreeNode Text="自动换行（多行文本省略）" NavigateUrl="/grid-other/line-wrap-line-clamp">
+			</TreeNode>
+		</TreeNode>
+		<TreeNode Text="行密度和行高度">
+			<TreeNode Text="行密度">
+				<TreeNode Text="行密度" NavigateUrl="/grid-row-height/grid-row-density">
+				</TreeNode>
+				<TreeNode Text="行密度（自动换行）" NavigateUrl="/grid-row-height/grid-row-density-line-wrap">
+				</TreeNode>
+				<TreeNode Text="行密度（自动换行，多行文本省略）" NavigateUrl="/grid-row-height/grid-row-density-line-wrap-line-clamp">
+				</TreeNode>
+			</TreeNode>
+			<TreeNode Text="行高固定">
+				<TreeNode Text="行高固定" NavigateUrl="/grid-row-height/grid-fixed-row-height">
+				</TreeNode>
+				<TreeNode Text="行高固定（一键设置行高，自动换行）" NavigateUrl="/grid-row-height/grid-fixed-row-height-row-height-lines-line-wrap">
+				</TreeNode>
+				<TreeNode Text="行高固定（一键设置行高，自动换行，多行文本省略）" NavigateUrl="/grid-row-height/grid-fixed-row-height-row-height-lines-line-wrap-line-clamp">
+				</TreeNode>
+				<TreeNode Text="行高固定（手工设置行高，自动换行）" NavigateUrl="/grid-row-height/grid-fixed-row-height-row-height-line-wrap">
+				</TreeNode>
+				<TreeNode Text="行高固定（手工设置行高，自动换行，多行文本省略）" NavigateUrl="/grid-row-height/grid-fixed-row-height-row-height-line-wrap-line-clamp">
+				</TreeNode>
+				<TreeNode Text="行高固定与行密度（自动换行，多行文本省略）" NavigateUrl="/grid-row-height/grid-fixed-row-height-row-density">
+				</TreeNode>
+			</TreeNode>
+			<TreeNode Text="自动换行（100行数据）">
+				<TreeNode Text="行高不同（自动换行）" NavigateUrl="/grid-row-height/grid100">
+				</TreeNode>
+				<TreeNode Text="行高不同（自动换行，多行文本省略）" NavigateUrl="/grid-row-height/grid100-line-clamp">
+				</TreeNode>
+				<TreeNode Text="行高不同（自动换行，列锁定）" NavigateUrl="/grid-row-height/grid100-lock-column">
+				</TreeNode>
+				<TreeNode Text="行高固定（自动换行）" NavigateUrl="/grid-row-height/grid100-row-height">
+				</TreeNode>
+				<TreeNode Text="行高固定（自动换行，多行文本省略）" NavigateUrl="/grid-row-height/grid100-row-height-line-clamp">
+				</TreeNode>
+				<TreeNode Text="行高固定（自动换行，列锁定）" NavigateUrl="/grid-row-height/grid100-lock-column-row-height">
 				</TreeNode>
 			</TreeNode>
 		</TreeNode>
@@ -1562,7 +1674,29 @@
 			<TreeNode Text="卡片模式（重新绑定）" NavigateUrl="/grid-card/card-rebind">
 			</TreeNode>
 		</TreeNode>
-		<TreeNode Text="显示与样式">
+		<TreeNode Text="快捷导航">
+			<!--<TreeNode Text="文件目录浏览" NavigateUrl="/grid-card/card-folder-file">
+				</TreeNode>-->
+			<TreeNode Text="显示选中单元格" NavigateUrl="/grid-nav/show-selected-cell">
+			</TreeNode>
+			<TreeNode Text="显示选中单元格（不显示选中行）" NavigateUrl="/grid-nav/show-selected-row">
+			</TreeNode>
+			<TreeNode Text="鼠标滚轮（选中行）" NavigateUrl="/grid-nav/mouse-wheel">
+			</TreeNode>
+			<TreeNode Text="鼠标滚轮（选中单元格）" NavigateUrl="/grid-nav/mouse-wheel-show-selected-cell">
+			</TreeNode>
+			<TreeNode Text="键盘导航（Tab纵向导航）" NavigateUrl="/grid-nav/vertical-tab">
+			</TreeNode>
+			<TreeNode Text="内存分页（快速切换分页）" NavigateUrl="/grid-nav/quick-paging">
+			</TreeNode>
+			<TreeNode Text="数据库分页（快速切换分页）" NavigateUrl="/grid-nav/database-quick-paging">
+			</TreeNode>
+		</TreeNode>
+		<TreeNode Text="杂项">
+			<TreeNode Text="绑定到二级属性" NavigateUrl="/grid-other/complex-property">
+			</TreeNode>
+			<TreeNode Text="长整型精度（主键为BIGINT）" NavigateUrl="/grid-other/long-precision">
+			</TreeNode>
 			<TreeNode Text="单元格显示与格式化">
 				<TreeNode Text="日期列（字符串数据，DateParseString）" NavigateUrl="/grid/date-parse-string">
 				</TreeNode>
@@ -1592,140 +1726,6 @@
 				</TreeNode>
 				<TreeNode Text="提示信息（cellAttrs）" NavigateUrl="/grid-other/tool-tip-cell-attrs">
 				</TreeNode>
-			</TreeNode>
-			<TreeNode Text="列宽度">
-				<TreeNode Text="各列宽度固定" NavigateUrl="/grid/width">
-				</TreeNode>
-				<TreeNode Text="自适应列（一列）" NavigateUrl="/grid/width-expand-unused-space">
-				</TreeNode>
-				<TreeNode Text="自适应列（多列）" NavigateUrl="/grid/width-box-flex">
-				</TreeNode>
-				<TreeNode Text="各列宽度自适应" NavigateUrl="/grid/width-forcefit">
-				</TreeNode>
-				<TreeNode Text="各列宽度自适应（最小列宽度）" NavigateUrl="/grid/width-force-fit-min-width">
-				</TreeNode>
-			</TreeNode>
-			<TreeNode Text="序号列">
-				<TreeNode Text="序号列（内存分页）" NavigateUrl="/grid/row-number-paging">
-				</TreeNode>
-				<TreeNode Text="序号列（数据库分页）" NavigateUrl="/grid/row-number-paging-database">
-				</TreeNode>
-				<TreeNode Text="序号列（自定义宽度）" NavigateUrl="/grid/row-number-width">
-				</TreeNode>
-				<TreeNode Text="序号列（靠左显示）" NavigateUrl="/grid/row-number-align">
-				</TreeNode>
-			</TreeNode>
-			<TreeNode Text="标题栏">
-				<TreeNode Text="隐藏标题栏" NavigateUrl="/grid/header-hide">
-				</TreeNode>
-				<TreeNode Text="改变标题栏文本和宽度" NavigateUrl="/grid/header-change-text-width">
-				</TreeNode>
-				<TreeNode Text="标题栏自动换行" NavigateUrl="/grid/header-wrap">
-				</TreeNode>
-				<TreeNode Text="标题栏自动换行（多行文本省略）" NavigateUrl="/grid/header-wrap-line-clamp">
-				</TreeNode>
-				<TreeNode Text="禁用表头菜单" NavigateUrl="/grid/header-disable-menu">
-				</TreeNode>
-				<TreeNode Text="列管理菜单" NavigateUrl="/grid/header-custom-menu">
-				</TreeNode>
-				<TreeNode Text="禁用表头排序菜单项" NavigateUrl="/grid/header-menu-sort">
-				</TreeNode>
-				<TreeNode Text="标题栏（提示信息）" NavigateUrl="/grid/header-tool-tip">
-				</TreeNode>
-				<TreeNode Text="标题栏样式（表格列的Attributes属性）" Version="12.2" NavigateUrl="/grid/header-column-attributes">
-				</TreeNode>
-			</TreeNode>
-			<TreeNode Text="行与列样式">
-				<TreeNode Text="列样式" NavigateUrl="/grid/style-column-class">
-				</TreeNode>
-				<TreeNode Text="行样式（行渲染函数）" NavigateUrl="/grid/style-row-renderer">
-				</TreeNode>
-				<TreeNode Text="行样式（客户端行绑定函数）" NavigateUrl="/grid/style-row-data-bound">
-				</TreeNode>
-				<!--<TreeNode Text="行样式（客户端行绑定函数）" NavigateUrl="/grid/row-data-bound-row-class">
-			</TreeNode>-->
-				<TreeNode Text="行样式（服务端行绑定事件/RowCssClass）" Version="12.1" NavigateUrl="/grid/style-row-data-bound-server">
-				</TreeNode>
-				<TreeNode Text="行样式（服务端行绑定事件/RowAttributes）" Version="12.1" NavigateUrl="/grid/style-row-data-bound-server-row-attributes">
-				</TreeNode>
-				<TreeNode Text="单元格样式（列渲染函数）" NavigateUrl="/grid/style-cell-renderer">
-				</TreeNode>
-				<TreeNode Text="单元格样式（列渲染函数，单元格属性）" NavigateUrl="/grid/style-cell-renderer-attrs">
-				</TreeNode>
-				<TreeNode Text="单元格样式（客户端行绑定函数）" NavigateUrl="/grid/row-data-bound-cell-class">
-				</TreeNode>
-				<TreeNode Text="单元格样式（客户端行绑定函数，字段.cls）" NavigateUrl="/grid/style-cell-row-data-bound">
-				</TreeNode>
-				<TreeNode Text="空白单元格（客户端行绑定函数）" Version="12.1" NavigateUrl="/grid/style-row-data-bound-empty-cell">
-				</TreeNode>
-				<TreeNode Text="文本居中显示" NavigateUrl="/grid-other/center-column">
-				</TreeNode>
-				<TreeNode Text="启用文字选择" NavigateUrl="/grid-other/text-selection">
-				</TreeNode>
-				<TreeNode Text="文字垂直靠上显示" NavigateUrl="/grid-other/text-top">
-				</TreeNode>
-				<TreeNode Text="列分割线" NavigateUrl="/grid-other/column-lines">
-				</TreeNode>
-				<TreeNode Text="自动换行" NavigateUrl="/grid-other/line-wrap">
-				</TreeNode>
-				<TreeNode Text="自动换行（多行文本省略）" NavigateUrl="/grid-other/line-wrap-line-clamp">
-				</TreeNode>
-			</TreeNode>
-			<TreeNode Text="行密度和行高度">
-				<TreeNode Text="行密度">
-					<TreeNode Text="行密度" NavigateUrl="/grid-row-height/grid-row-density">
-					</TreeNode>
-					<TreeNode Text="行密度（自动换行）" NavigateUrl="/grid-row-height/grid-row-density-line-wrap">
-					</TreeNode>
-					<TreeNode Text="行密度（自动换行，多行文本省略）" NavigateUrl="/grid-row-height/grid-row-density-line-wrap-line-clamp">
-					</TreeNode>
-				</TreeNode>
-				<TreeNode Text="行高固定">
-					<TreeNode Text="行高固定" NavigateUrl="/grid-row-height/grid-fixed-row-height">
-					</TreeNode>
-					<TreeNode Text="行高固定（一键设置行高，自动换行）" NavigateUrl="/grid-row-height/grid-fixed-row-height-row-height-lines-line-wrap">
-					</TreeNode>
-					<TreeNode Text="行高固定（一键设置行高，自动换行，多行文本省略）" NavigateUrl="/grid-row-height/grid-fixed-row-height-row-height-lines-line-wrap-line-clamp">
-					</TreeNode>
-					<TreeNode Text="行高固定（手工设置行高，自动换行）" NavigateUrl="/grid-row-height/grid-fixed-row-height-row-height-line-wrap">
-					</TreeNode>
-					<TreeNode Text="行高固定（手工设置行高，自动换行，多行文本省略）" NavigateUrl="/grid-row-height/grid-fixed-row-height-row-height-line-wrap-line-clamp">
-					</TreeNode>
-					<TreeNode Text="行高固定与行密度（自动换行，多行文本省略）" NavigateUrl="/grid-row-height/grid-fixed-row-height-row-density">
-					</TreeNode>
-				</TreeNode>
-				<TreeNode Text="自动换行（100行数据）">
-					<TreeNode Text="行高不同（自动换行）" NavigateUrl="/grid-row-height/grid100">
-					</TreeNode>
-					<TreeNode Text="行高不同（自动换行，多行文本省略）" NavigateUrl="/grid-row-height/grid100-line-clamp">
-					</TreeNode>
-					<TreeNode Text="行高不同（自动换行，列锁定）" NavigateUrl="/grid-row-height/grid100-lock-column">
-					</TreeNode>
-					<TreeNode Text="行高固定（自动换行）" NavigateUrl="/grid-row-height/grid100-row-height">
-					</TreeNode>
-					<TreeNode Text="行高固定（自动换行，多行文本省略）" NavigateUrl="/grid-row-height/grid100-row-height-line-clamp">
-					</TreeNode>
-					<TreeNode Text="行高固定（自动换行，列锁定）" NavigateUrl="/grid-row-height/grid100-lock-column-row-height">
-					</TreeNode>
-				</TreeNode>
-			</TreeNode>
-		</TreeNode>
-		<TreeNode Text="快捷导航">
-			<!--<TreeNode Text="文件目录浏览" NavigateUrl="/grid-card/card-folder-file">
-				</TreeNode>-->
-			<TreeNode Text="显示选中单元格" NavigateUrl="/grid-nav/show-selected-cell">
-			</TreeNode>
-			<TreeNode Text="显示选中单元格（不显示选中行）" NavigateUrl="/grid-nav/show-selected-row">
-			</TreeNode>
-			<TreeNode Text="鼠标滚轮（选中行）" NavigateUrl="/grid-nav/mouse-wheel">
-			</TreeNode>
-			<TreeNode Text="鼠标滚轮（选中单元格）" NavigateUrl="/grid-nav/mouse-wheel-show-selected-cell">
-			</TreeNode>
-			<TreeNode Text="键盘导航（Tab纵向导航）" NavigateUrl="/grid-nav/vertical-tab">
-			</TreeNode>
-			<TreeNode Text="内存分页（快速切换分页）" NavigateUrl="/grid-nav/quick-paging">
-			</TreeNode>
-			<TreeNode Text="数据库分页（快速切换分页）" NavigateUrl="/grid-nav/database-quick-paging">
 			</TreeNode>
 		</TreeNode>
 	</TreeNode>
@@ -2036,7 +2036,7 @@
 				<TreeNode Text="窗体（侧边窗体）" NavigateUrl="/window/side" IsEnterprise="true">
 				</TreeNode>
 			</TreeNode>
-			<TreeNode Text="组合用法">
+			<TreeNode Text="杂项">
 				<TreeNode Text="窗体（标题栏工具）" NavigateUrl="/window/tools" Version="16.2.0"></TreeNode>
 				<TreeNode Text="窗体（工具栏）" NavigateUrl="/window/toolbar">
 				</TreeNode>
@@ -2059,9 +2059,7 @@
 			</TreeNode>
 		</TreeNode>
 	</TreeNode>
-	<TreeNode Text="布局" IconFont="_Layout">
-		<TreeNode Text="Fit" NavigateUrl="/layout/fit">
-		</TreeNode>
+	<TreeNode Text="面板与布局" IconFont="_Layout">
 		<TreeNode Text="面板控件">
 			<TreeNode Text="面板" NavigateUrl="/panel/panel">
 			</TreeNode>
@@ -2087,6 +2085,8 @@
 				<TreeNode Text="面板（背景图片）" NavigateUrl="/panel/bg-image">
 				</TreeNode>
 			</TreeNode>
+		</TreeNode>
+		<TreeNode Text="Fit 布局" NavigateUrl="/layout/fit">
 		</TreeNode>
 		<TreeNode Text="Block 响应式布局">
 			<TreeNode Text="响应式首页" IconFont="_Responsive" NavigateUrl="/block/dashboard">
