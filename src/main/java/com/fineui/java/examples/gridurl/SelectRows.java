@@ -24,7 +24,7 @@ public class SelectRows extends PageBase {
     }
 
     /** 按姓名从数据源匹配出对应行 id，设置为选中行。 */
-    public void Button2_Click(Object sender, EventArgs e) {
+    public void btnSelectNamedRows_Click(Object sender, EventArgs e) {
         List<String> ids = new ArrayList<>();
         for (Map<String, Object> row : StudentGridData.rows()) {
             String name = String.valueOf(row.get("Name"));
