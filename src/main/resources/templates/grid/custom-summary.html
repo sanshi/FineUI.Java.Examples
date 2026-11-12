@@ -77,6 +77,23 @@
 
             </script>
         </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>在分页栏实时显示选中行的费用合计，只累计本次选择的记录。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>选择改变后重新累计</h3>
+                <ol>
+                    <li>勾选<strong class="example-control-reference" data-example-control="Grid1" title="表格">表格</strong>当前页的一行，再增加或取消另一行选择。<br />结果：<strong
+                            class="example-control-reference" data-example-control="labSummaryText"
+                            title="标签">标签</strong>立即显示选中数量、<strong>学费</strong>合计和捐赠合计；取消全部选择后显示无选中行。</li>
+                    <li>翻到另一页并重新选择。<br />结果：数据加载与选择变化都会重新统计当前选择，不沿用旧页未保留的选择结果。</li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>selectionchange / dataload / get-selected-rows</code>（<strong>页面脚本</strong>，位于<strong class="example-control-reference"
+                            data-example-control="Grid1" title="表格">表格</strong>）：在行选择或数据加载后读取选中记录，按 Fee 与 ExtraFee 计算；显示在分页栏标签，不依赖内置合计行。</li>
+                </ul>
+            </section>
+        </th:block>
     </body>
 
 </html>
