@@ -26,10 +26,14 @@ public class NoForceSelection extends PageBase {
     public void btnGetSelection_Click(Object sender, EventArgs e) {
         String value = DropDownList1.getSelectedValue();
         if (value != null && !value.isEmpty()) {
-            labResult.setText(String.format("选中项：%s（值：%s）", DropDownList1.getText(), value));
+            // 用户输入按文字回显，先编码动态文字，避免结果区把输入当作 HTML 标签解析。
+            labResult.setText(String.format(
+                "选中项：%s（值：%s）",
+                htmlEncode(DropDownList1.getText()),
+                htmlEncode(value)));
         } else {
             String text = DropDownList1.getText();
-            labResult.setText((text == null || text.isEmpty()) ? "无选中项" : String.format("用户输入值：%s", text));
+            labResult.setText((text == null || text.isEmpty()) ? "无选中项" : String.format("用户输入值：%s", htmlEncode(text)));
         }
     }
 }

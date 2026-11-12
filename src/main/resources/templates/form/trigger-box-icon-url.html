@@ -58,6 +58,24 @@
 
             </script>
         </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>演示给单触发器和双触发器指定自定义图片图标。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-layout" aria-hidden="true"></i>对照自定义图标</h3>
+                <ol>
+                    <li>
+                        对照单触发器图片；在第二个输入框输入关键词并点击搜索，查看显示的取消图标。<br />
+                        结果：单触发器、搜索和取消使用本页指定的图片，原有触发动作继续可用。
+                    </li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>trigger-cls</code>：单触发器的自定义 CSS 类，用背景图片显示图标。</li>
+                    <li><code>trigger-1-cls</code>：双触发器第一个图标使用清空图片样式。</li>
+                    <li><code>trigger-2-cls</code>：双触发器第二个图标使用搜索图片样式。</li>
+                </ul>
+            </section>
+        </th:block>
     </body>
 
 </html>

@@ -36,8 +36,9 @@ public class FileUpload extends UploadPageBase {
             // 保存到静态资源之外的目录，图片地址指向公共图片下载入口
             String savedName = saveUploadFile(filePhoto);
 
+            // 结果保留头像等固定 HTML，用户名先编码，避免用户输入被当作标签解析。
             labResult.setText("<p>文件路径：" + htmlEncode(originalName) + "</p>"
-                    + "<p>用户名：" + tbxUserName.getValue() + "</p>"
+                    + "<p>用户名：" + htmlEncode(tbxUserName.getValue()) + "</p>"
                     + "<p>头像：<br /><img src=\"" + getImageUrl(savedName) + "\" /></p>");
 
             // 清空表单字段（清空上传控件，否则提交表单时会再次上传！）

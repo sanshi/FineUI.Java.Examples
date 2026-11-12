@@ -44,6 +44,39 @@
             <f:button id="btnCheckedItemsList3" text="获取列表三的选中项" on-click="btnCheckedItemsList3_Click"></f:button>
 
         </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>重新绑定单选列表的数据并同时指定新的选中项，也可反复填充和清空。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>更新后读取选择</h3>
+                <ol>
+                    <li>
+                        点击“更新列表一”。<br />
+                        结果：回发后由后台替换为 4 个“数据绑定值”选项，并选中 value1。
+                    </li>
+                    <li>
+                        点击“获取列表一的选中项”。<br />
+                        结果：显示更新后的当前选中值 value1。
+                    </li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>反复填充和清空</h3>
+                <ol>
+                    <li>
+                        列表四为空时点击“更新列表四（可反复操作）”。<br />
+                        结果：列表四填入选项并出现默认选择。
+                    </li>
+                    <li>
+                        再点同一个按钮。<br />
+                        结果：列表四全部选项清空；继续点击可以重新填充。
+                    </li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>clearItems()</code>：重新填充前清除旧选项；列表四的清空操作也使用此方法。</li>
+                    <li><code>addRadioItem()</code>：逐项加入稳定值 value1、value2 等及对应显示文字，重建本页各列表。</li>
+                    <li><code>setSelectedValue()</code>：填充完成后设置选中值，例如列表三改选 value3；获取按钮只读取当前选择。</li>
+                </ul>
+            </section>
+        </th:block>
     </body>
 
 </html>

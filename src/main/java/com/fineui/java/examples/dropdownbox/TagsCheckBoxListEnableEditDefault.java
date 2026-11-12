@@ -31,7 +31,11 @@ public class TagsCheckBoxListEnableEditDefault extends PageBase {
     public void btnGetSelection_Click(Object sender, EventArgs e) {
         String text = DropDownBox1.getText();
         if (text != null && !text.isEmpty()) {
-            labResult.setText(String.format("下拉框文本：%s（值：%s）", text, String.join(", ", DropDownBox1.getValues())));
+            // 用户输入按文字回显，先编码动态文字，避免结果区把输入当作 HTML 标签解析。
+            labResult.setText(String.format(
+                "下拉框文本：%s（值：%s）",
+                htmlEncode(text),
+                htmlEncode(String.join(", ", DropDownBox1.getValues()))));
         } else {
             labResult.setText("下拉框为空");
         }

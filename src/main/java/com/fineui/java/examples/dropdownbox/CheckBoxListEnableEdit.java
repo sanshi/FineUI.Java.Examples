@@ -25,9 +25,13 @@ public class CheckBoxListEnableEdit extends PageBase {
     public void btnGetSelection_Click(Object sender, EventArgs e) {
         List<String> values = DropDownBox1.getValues();
         if (values != null && !values.isEmpty()) {
-            labResult.setText(String.format("下拉框文本：%s（值：%s）", DropDownBox1.getText(), String.join(", ", values)));
+            // 用户输入按文字回显，先编码动态文字，避免结果区把输入当作 HTML 标签解析。
+            labResult.setText(String.format(
+                "下拉框文本：%s（值：%s）",
+                htmlEncode(DropDownBox1.getText()),
+                htmlEncode(String.join(", ", values))));
         } else {
-            labResult.setText(String.format("用户输入值：%s", DropDownBox1.getText()));
+            labResult.setText(String.format("用户输入值：%s", htmlEncode(DropDownBox1.getText())));
         }
     }
 

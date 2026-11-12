@@ -29,7 +29,8 @@ public class MultiSelectTagsNoForceSelectionInitValue extends PageBase {
     public void btnGetSelection_Click(Object sender, EventArgs e) {
         String text = DropDownList1.getText();
         if (text != null && !text.isEmpty()) {
-            labResult.setText("选中项文本：" + text + "<br/>选中项值：" + String.join(", ", DropDownList1.getSelectedValueArray()));
+            // 用户输入按文字回显，先编码动态文字，避免结果区把输入当作 HTML 标签解析。
+            labResult.setText("选中项文本：" + htmlEncode(text) + "<br/>选中项值：" + htmlEncode(String.join(", ", DropDownList1.getSelectedValueArray())));
         } else {
             labResult.setText("无选中项");
         }

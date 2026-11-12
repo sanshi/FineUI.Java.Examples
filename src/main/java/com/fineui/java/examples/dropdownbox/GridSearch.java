@@ -82,8 +82,8 @@ public class GridSearch extends PageBase {
     }
 
     public void ttbSearch_Trigger2Click(Object sender, EventArgs e) {
-        // 搜索按钮
-        ttbSearch.setShowTrigger1(false);
+        // 搜索后保留清空入口，让用户可以一键恢复完整列表。
+        ttbSearch.setShowTrigger1(true);
         loadData();
     }
 

@@ -23,9 +23,10 @@ public class MultiSelectNoForceSelection extends PageBase {
 
     public void btnGetSelection_Click(Object sender, EventArgs e) {
         if (DropDownList1.getSelectedValueArray().length > 0) {
-            labResult.setText("选中项文本：" + DropDownList1.getText() + "<br/>选中项值：" + String.join(", ", DropDownList1.getSelectedValueArray()));
+            // 用户输入按文字回显，先编码动态文字，避免结果区把输入当作 HTML 标签解析。
+            labResult.setText("选中项文本：" + htmlEncode(DropDownList1.getText()) + "<br/>选中项值：" + htmlEncode(String.join(", ", DropDownList1.getSelectedValueArray())));
         } else {
-            labResult.setText("用户输入值：" + DropDownList1.getText());
+            labResult.setText("用户输入值：" + htmlEncode(DropDownList1.getText()));
         }
     }
 }

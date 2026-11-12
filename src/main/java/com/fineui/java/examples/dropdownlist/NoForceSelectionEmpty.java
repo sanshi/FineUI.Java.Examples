@@ -38,9 +38,10 @@ public class NoForceSelectionEmpty extends PageBase {
     public void btnGetSelection_Click(Object sender, EventArgs e) {
         String value = DropDownList1.getSelectedValue();
         if (value != null && !value.isEmpty()) {
-            labResult.setText("选中项：" + DropDownList1.getText() + "（值：" + value + "）");
+            // 用户输入按文字回显，先编码动态文字，避免结果区把输入当作 HTML 标签解析。
+            labResult.setText("选中项：" + htmlEncode(DropDownList1.getText()) + "（值：" + htmlEncode(value) + "）");
         } else {
-            labResult.setText("用户输入值：" + DropDownList1.getText());
+            labResult.setText("用户输入值：" + htmlEncode(DropDownList1.getText()));
         }
     }
 }

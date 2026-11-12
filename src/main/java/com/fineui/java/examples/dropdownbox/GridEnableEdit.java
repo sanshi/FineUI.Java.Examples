@@ -29,10 +29,14 @@ public class GridEnableEdit extends PageBase {
         String value = DropDownBox1.getValue();
         if (value != null && !value.isEmpty()) {
             // 有值 → 从表格中选中的
-            labResult.setText(String.format("下拉框文本：%s（值：%s）", DropDownBox1.getText(), value));
+            // 用户输入按文字回显，先编码动态文字，避免结果区把输入当作 HTML 标签解析。
+            labResult.setText(String.format(
+                "下拉框文本：%s（值：%s）",
+                htmlEncode(DropDownBox1.getText()),
+                htmlEncode(value)));
         } else {
             // 无值 → 用户手工输入的文本
-            labResult.setText(String.format("用户输入值：%s", DropDownBox1.getText()));
+            labResult.setText(String.format("用户输入值：%s", htmlEncode(DropDownBox1.getText())));
         }
     }
 }

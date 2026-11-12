@@ -32,8 +32,9 @@ public class TableStyleFileUpload extends UploadPageBase {
 
             String savedName = saveUploadFile(filePhoto);
 
+            // 结果保留头像等固定 HTML，用户名先编码，避免用户输入被当作标签解析。
             labResult.setText("<p>文件路径：" + htmlEncode(originalName) + "</p>"
-                    + "<p>用户名：" + tbxUserName.getValue() + "</p>"
+                    + "<p>用户名：" + htmlEncode(tbxUserName.getValue()) + "</p>"
                     + "<p>头像：<br /><img src=\"" + getImageUrl(savedName) + "\" /></p>");
 
             SimpleForm1.reset();
