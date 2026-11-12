@@ -8,8 +8,8 @@
     <body>
         <th:block layout:fragment="body">
 
-            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" enable-collapse="false" title="表格与表单"
-                data-id-field="Id" allow-cell-editing="true" clicks-to-edit="2">
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" enable-collapse="false" title="表格与表单" data-id-field="Id"
+                allow-cell-editing="true" clicks-to-edit="2">
                 <f:toolbars>
                     <f:toolbar position="Top">
                         <f:items>
@@ -25,8 +25,7 @@
                             <f:text-box id="tbxEditorName"></f:text-box>
                         </f:editor>
                     </f:render-field>
-                    <f:render-field header-text="性别" column-id="Gender" data-field="Gender" field-type="Int" renderer-function="renderGender"
-                        hidden="true">
+                    <f:render-field header-text="性别" column-id="Gender" data-field="Gender" field-type="Int" renderer-function="renderGender" hidden="true">
                         <f:editor>
                             <f:drop-down-list id="ddlEditorGender">
                                 <f:list-item text="男" value="1"></f:list-item>
@@ -45,8 +44,7 @@
                             <f:date-picker id="dpEditorEntranceDate"></f:date-picker>
                         </f:editor>
                     </f:render-field>
-                    <f:render-check-field header-text="是否在校" column-id="AtSchool" data-field="AtSchool"
-                        enable-column-edit="false"></f:render-check-field>
+                    <f:render-check-field header-text="是否在校" column-id="AtSchool" data-field="AtSchool" enable-column-edit="false"></f:render-check-field>
                     <f:render-field header-text="所学专业" column-id="Major" data-field="Major" expand-unused-space="true" min-width="150">
                         <f:editor>
                             <f:text-box id="tbxEditorMajor"></f:text-box>
@@ -73,8 +71,8 @@
             <br />
             <f:button id="btnSaveAll" text="全部保存" icon="DatabaseSave" on-click="btnSaveAll_Click"></f:button>
 
-            <f:window id="Window1" title="弹出窗体" hidden="true" enable-iframe="false" enable-maximize="true" target="Self" enable-resize="true"
-                is-modal="true" width="600">
+            <f:window id="Window1" title="弹出窗体" hidden="true" enable-iframe="false" enable-maximize="true" target="Self" enable-resize="true" is-modal="true"
+                width="600">
                 <f:items>
                     <f:simple-form id="SimpleForm1" show-border="false" show-header="false" body-padding="10">
                         <f:items>
@@ -84,8 +82,8 @@
                                 <f:radio-item text="男" value="1"></f:radio-item>
                                 <f:radio-item text="女" value="0"></f:radio-item>
                             </f:radio-button-list>
-                            <f:number-box id="nbFormEntranceYear" label="入学年份" no-decimal="true" no-negative="true" min-value="2000"
-                                max-value="2025" show-red-star="true" required="true"></f:number-box>
+                            <f:number-box id="nbFormEntranceYear" label="入学年份" no-decimal="true" no-negative="true" min-value="2000" max-value="2025"
+                                show-red-star="true" required="true"></f:number-box>
                             <f:date-picker id="dpFormEntranceDate" label="入学日期" show-red-star="true" required="true" enable-edit="false"></f:date-picker>
                             <f:check-box id="cbFormAtSchool" label="是否在校"></f:check-box>
                             <f:drop-down-list id="ddlFormMajor" label="所学专业" show-red-star="true" required="true" auto-select-first-item="false">
@@ -106,7 +104,8 @@
                         <f:toolbars>
                             <f:toolbar position="Bottom" toolbar-align="Right">
                                 <f:items>
-                                    <f:button id="btnSave" icon="TableSave" text="保存到表格" validate-forms="SimpleForm1" click-handler="onSaveToTableClick"></f:button>
+                                    <f:button id="btnSave" icon="TableSave" text="保存到表格" validate-forms="SimpleForm1" click-handler="onSaveToTableClick">
+                                    </f:button>
                                 </f:items>
                             </f:toolbar>
                         </f:toolbars>
@@ -119,12 +118,7 @@
             <f:label id="labResult" encode-text="false"></f:label>
             <br />
             <br />
-            注：
-            <ul>
-                <li>初始[性别]和[入学日期]列处于隐藏状态；</li>
-                <li>未选择省份时，市下拉列表被禁用并提示「请先选择省！」；</li>
-                <li>切换省份后，市下拉列表按新省份重新加载；原市不属于新省份时会被清空。</li>
-            </ul>
+
 
         </th:block>
         <th:block layout:fragment="script">
@@ -135,7 +129,7 @@
                 var provinceCityData = JSON.parse(document.getElementById('provinceCityData').textContent);
 
                 // 首次打开时从页面 JSON 加载省份，省市列表使用同一份固定编码数据。
-                F.ready(function () {
+                F.ready(function() {
                     F.ui.ddlSheng.loadData(provinceCityData.provinces);
                 });
 
@@ -278,6 +272,31 @@
                 }
 
             </script>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>在编辑窗体中联动省、市选项，先写回表格，最终统一提交修改。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>更换省份后选择所属城市</h3>
+                <ol>
+                    <li>点击<strong class="example-control-reference" data-example-control="Grid1" title="表格与表单">表格与表单</strong>一行的编辑入口，在窗体中改变<strong
+                            class="example-control-reference" data-example-control="ddlSheng" title="表单的省">表单的省</strong>。<br />结果：浏览器根据新省份重新加载<strong
+                            class="example-control-reference" data-example-control="ddlShi" title="表单的市">表单的市</strong>选项，不保留其他省份的城市候选。</li>
+                    <li>选择有效城市，点击<strong class="example-control-reference" data-example-control="btnSave" title="保存到表格">保存到表格</strong>，再点击<strong
+                            class="example-control-reference" data-example-control="btnSaveAll"
+                            title="全部保存">全部保存</strong>。<br />结果：先在浏览器写回省市编码，表格两列显示相应中文名称并记为待保存；全部保存才回发，由后台应用当前变更。</li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>补充说明</h3>
+                <ul>
+                    <li>初始[<strong>性别</strong>]和[<strong>入学日期</strong>]列处于隐藏状态；</li>
+                    <li>未选择省份时，市下拉列表被禁用并提示「请先选择省！」；</li>
+                    <li>切换省份后，市下拉列表按新省份重新加载；原市不属于新省份时会被清空。</li>
+                </ul>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>change / loadData / RendererFunction</code>（<strong>省市下拉框与对应表格列</strong>，作用于<strong class="example-control-reference"
+                            data-example-control="Grid1" title="表格与表单">表格与表单</strong>）：省变化时装载该省城市，保存值使用业务编码，列渲染根据编码显示中文。</li>
+                </ul>
+            </section>
         </th:block>
     </body>
 

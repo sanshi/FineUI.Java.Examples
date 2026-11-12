@@ -8,8 +8,8 @@
     <body>
         <th:block layout:fragment="body">
 
-            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" enable-collapse="false" title="表格与表单"
-                data-id-field="Id" allow-cell-editing="true" clicks-to-edit="2">
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" enable-collapse="false" title="表格与表单" data-id-field="Id"
+                allow-cell-editing="true" clicks-to-edit="2">
                 <f:toolbars>
                     <f:toolbar position="Top">
                         <f:items>
@@ -25,8 +25,7 @@
                             <f:text-box id="tbxEditorName"></f:text-box>
                         </f:editor>
                     </f:render-field>
-                    <f:render-field header-text="性别" column-id="Gender" data-field="Gender" field-type="Int" renderer-function="renderGender"
-                        hidden="true">
+                    <f:render-field header-text="性别" column-id="Gender" data-field="Gender" field-type="Int" renderer-function="renderGender" hidden="true">
                         <f:editor>
                             <f:drop-down-list id="ddlEditorGender">
                                 <f:list-item text="男" value="1"></f:list-item>
@@ -45,8 +44,7 @@
                             <f:date-picker id="dpEditorEntranceDate"></f:date-picker>
                         </f:editor>
                     </f:render-field>
-                    <f:render-check-field header-text="是否在校" column-id="AtSchool" data-field="AtSchool"
-                        enable-column-edit="false"></f:render-check-field>
+                    <f:render-check-field header-text="是否在校" column-id="AtSchool" data-field="AtSchool" enable-column-edit="false"></f:render-check-field>
                     <f:render-field header-text="所学专业" column-id="Major" data-field="Major" expand-unused-space="true" min-width="150">
                         <f:editor>
                             <f:text-box id="tbxEditorMajor"></f:text-box>
@@ -71,8 +69,8 @@
             <br />
             <f:button id="btnSaveAll" text="全部保存" icon="DatabaseSave" on-click="btnSaveAll_Click"></f:button>
 
-            <f:window id="Window1" title="弹出窗体" hidden="true" enable-iframe="false" enable-maximize="true" target="Self" enable-resize="true"
-                is-modal="true" width="600">
+            <f:window id="Window1" title="弹出窗体" hidden="true" enable-iframe="false" enable-maximize="true" target="Self" enable-resize="true" is-modal="true"
+                width="600">
                 <f:items>
                     <f:simple-form id="SimpleForm1" show-border="false" show-header="false" body-padding="10">
                         <f:items>
@@ -82,8 +80,8 @@
                                 <f:radio-item text="男" value="1"></f:radio-item>
                                 <f:radio-item text="女" value="0"></f:radio-item>
                             </f:radio-button-list>
-                            <f:number-box id="nbFormEntranceYear" label="入学年份" no-decimal="true" no-negative="true" min-value="2000"
-                                max-value="2025" show-red-star="true" required="true"></f:number-box>
+                            <f:number-box id="nbFormEntranceYear" label="入学年份" no-decimal="true" no-negative="true" min-value="2000" max-value="2025"
+                                show-red-star="true" required="true"></f:number-box>
                             <f:date-picker id="dpFormEntranceDate" label="入学日期" show-red-star="true" required="true" enable-edit="false"></f:date-picker>
                             <f:check-box id="cbFormAtSchool" label="是否在校"></f:check-box>
                             <f:drop-down-list id="ddlFormMajor" label="所学专业" show-red-star="true" required="true" auto-select-first-item="false">
@@ -98,7 +96,8 @@
                         <f:toolbars>
                             <f:toolbar position="Bottom" toolbar-align="Right">
                                 <f:items>
-                                    <f:button id="btnSave" icon="TableSave" text="保存到表格" validate-forms="SimpleForm1" click-handler="onSaveToTableClick"></f:button>
+                                    <f:button id="btnSave" icon="TableSave" text="保存到表格" validate-forms="SimpleForm1" click-handler="onSaveToTableClick">
+                                    </f:button>
                                 </f:items>
                             </f:toolbar>
                         </f:toolbars>
@@ -111,7 +110,7 @@
             <f:label id="labResult" encode-text="false"></f:label>
             <br />
             <br />
-            注：初始[性别]和[入学日期]列处于隐藏状态。
+
 
         </th:block>
         <th:block layout:fragment="script">
@@ -198,6 +197,29 @@
                 }
 
             </script>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>把窗体编辑先作为表格待提交修改，点击全部保存后才交给后台。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>区分保存到表格与提交后台</h3>
+                <ol>
+                    <li>点击<strong class="example-control-reference" data-example-control="Grid1" title="表格与表单">表格与表单</strong>某行的编辑入口，将<strong
+                            class="example-control-reference" data-example-control="tbxFormUserName" title="表单的姓名">表单的姓名</strong>改为<code>待保存的名字</code>，点击<strong
+                            class="example-control-reference" data-example-control="btnSave"
+                            title="保存到表格">保存到表格</strong>。<br />结果：窗体关闭，浏览器把表单值写入原行并显示修改标记；这一步没有提交后台。</li>
+                    <li>点击<strong class="example-control-reference" data-example-control="btnSaveAll"
+                            title="全部保存">全部保存</strong>。<br />结果：后台读取全部待提交变更并更新示例数据，重新绑定后修改标记清除；没有变化时提示表格数据没有变化。</li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>补充说明</h3>
+                <p>注：初始[性别]和[入学日期]列处于隐藏状态。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>updateCellValue / addNewRecord</code>（<strong>联动处理</strong>，作用于<strong class="example-control-reference"
+                            data-example-control="Grid1" title="表格与表单">表格与表单</strong>）：窗体操作按是否已有行标识选择修改或新增，本页先积累在浏览器。</li>
+                    <li><code>getModifiedData</code>（<strong>后台保存处理</strong>，作用于<strong class="example-control-reference" data-example-control="Grid1"
+                            title="表格与表单">表格与表单</strong>）：全部保存时统一读取待新增、待删除及修改记录，按状态更新示例数据。</li>
+                </ul>
+            </section>
         </th:block>
     </body>
 
