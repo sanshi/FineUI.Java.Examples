@@ -1,31 +1,49 @@
 <!DOCTYPE html>
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
-<head><title>只读与恢复编辑</title></head>
-<body>
-<th:block layout:fragment="body">
-    <f:simple-form id="SimpleForm1" is-fluid="true" body-padding="10" label-align="Top" title="只读与恢复编辑">
-        <f:items>
-            <f:html-editor id="HtmlEditor1" label="正文" height="320" text="&lt;p&gt;FineUI 富文本编辑器&lt;/p&gt;&lt;p&gt;选择文字，试试&lt;strong&gt;加粗&lt;/strong&gt;、&lt;em&gt;斜体&lt;/em&gt;和列表。&lt;/p&gt;" readonly="true" toolbar-set="Basic"></f:html-editor>
-            
-            <f:text-area id="TextArea1" label="HTML 内容" height="120" text="&lt;p&gt;FineUI 富文本编辑器&lt;/p&gt;&lt;p&gt;选择文字，试试&lt;strong&gt;加粗&lt;/strong&gt;、&lt;em&gt;斜体&lt;/em&gt;和列表。&lt;/p&gt;"></f:text-area>
-            <f:button id="Button1" text="获取编辑器内容" css-class="marginr" on-click="Button1_Click"></f:button>
-            <f:button id="Button2" text="设置编辑器内容" css-class="marginr" on-click="Button2_Click"></f:button>
-            <f:button id="btnToggle" text="切换只读" click-handler="toggleHtmlEditorReadonly"></f:button>
-        </f:items>
-    </f:simple-form>
-</th:block>
-<th:block layout:fragment="script"><script>
-function toggleHtmlEditorReadonly() {
-    var editor = F.ui.HtmlEditor1;
-    editor.setReadonly(!editor.readonly);
-}
-function getHtmlEditorContent() {
-    return F.ui.HtmlEditor1.getValue();
-}
-function getSourceContent() {
-    return F.ui.TextArea1.getValue();
-}
-</script></th:block>
+
+    <head>
+        <title>只读与恢复编辑</title>
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <f:simple-form id="SimpleForm1" is-fluid="true" body-padding="10" label-align="Top" title="只读与恢复编辑">
+                <f:items>
+                    <f:html-editor id="HtmlEditor1" label="正文" height="320"
+                        text="&lt;p&gt;FineUI 富文本编辑器&lt;/p&gt;&lt;p&gt;选择文字，试试&lt;strong&gt;加粗&lt;/strong&gt;、&lt;em&gt;斜体&lt;/em&gt;和列表。&lt;/p&gt;"
+                        readonly="true" toolbar-set="Basic"></f:html-editor>
+
+                    <f:text-area id="TextArea1" label="HTML 内容" height="120"
+                        text="&lt;p&gt;FineUI 富文本编辑器&lt;/p&gt;&lt;p&gt;选择文字，试试&lt;strong&gt;加粗&lt;/strong&gt;、&lt;em&gt;斜体&lt;/em&gt;和列表。&lt;/p&gt;"></f:text-area>
+                    <f:button id="Button1" text="获取编辑器内容" css-class="marginr" on-click="Button1_Click"></f:button>
+                    <f:button id="Button2" text="设置编辑器内容" css-class="marginr" on-click="Button2_Click"></f:button>
+                    <f:button id="btnToggle" text="切换只读" click-handler="onToggleHtmlEditorReadonlyClick"></f:button>
+                </f:items>
+            </f:simple-form>
+
+
+        </th:block>
+        <th:block layout:fragment="script">
+            <script>
+                function onToggleHtmlEditorReadonlyClick(event) {
+                    toggleHtmlEditorReadonly();
+                }
+
+                function toggleHtmlEditorReadonly() {
+                    var editor = F.ui.HtmlEditor1;
+                    editor.setReadonly(!editor.readonly);
+                }
+
+                function getHtmlEditorContent() {
+                    return F.ui.HtmlEditor1.getValue();
+                }
+
+                function getSourceContent() {
+                    return F.ui.TextArea1.getValue();
+                }
+
+            </script>
+        </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">
                 <p>演示内置<strong class="example-control-reference" data-example-control="HtmlEditor1" title="正文">富文本编辑器</strong>只读时的选择、复制和源码查看，以及恢复编辑。</p>
@@ -44,9 +62,12 @@ function getSourceContent() {
                 <p>只读时允许选择、复制和查看源码；正文和源码均不可修改。可使用下方按钮切换。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>readonly</code>（<strong class="example-control-reference" data-example-control="HtmlEditor1" title="正文">正文</strong>）：本页初始为 <code>true</code>；客户端 <code>setReadonly()</code>切换是否可编辑，保留正文。</li>
+                    <li><code>readonly</code>（<strong class="example-control-reference" data-example-control="HtmlEditor1" title="正文">正文</strong>）：本页初始为
+                        <code>true</code>；客户端 <code>setReadonly()</code>切换是否可编辑，保留正文。
+                    </li>
                 </ul>
             </section>
         </th:block>
-</body>
+    </body>
+
 </html>
