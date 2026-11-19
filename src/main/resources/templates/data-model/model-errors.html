@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <title>FineUI.Java · 模型错误定位到字段</title>
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <f:simple-form id="SimpleForm1" title="客户信息" is-fluid="true" body-padding="10" label-width="120">
+                <f:items>
+                    <f:text-box id="tbxCustomerCode" for="input.customerCode" label="客户编号" message-target="Under" encode-text="true"></f:text-box>
+                    <f:number-box id="nbxCreditLimit" for="input.creditLimit" label="授信额度" message-target="Under" encode-text="true"></f:number-box>
+                    <f:check-box id="cbxConfirmed" for="input.confirmed" label="资料确认" text="已确认客户资料" message-target="Under" encode-text="true"></f:check-box>
+                </f:items>
+                <f:toolbars>
+                    <f:toolbar position="Bottom">
+                        <f:items>
+                            <f:button id="btnApplyModelErrors" text="字段错误定位" on-click="btnApplyModelErrors_Click"></f:button>
+                        </f:items>
+                    </f:toolbar>
+                </f:toolbars>
+            </f:simple-form>
+            <f:label id="labResult" text="等待验证。"></f:label>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>把客户编号、授信额度和确认复选框的服务器错误分别显示到对应字段。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-check" aria-hidden="true"></i>同时显示并修正字段错误</h3>
+                <ol>
+                    <li>保持<strong class="example-control-reference" data-example-control="tbxCustomerCode" title="客户编号">客户编号</strong>为 <code>C001</code>、<strong
+                            class="example-control-reference" data-example-control="nbxCreditLimit" title="授信额度">授信额度</strong>为 <code>120000</code>，暂不勾选<strong
+                            class="example-control-reference" data-example-control="cbxConfirmed" title="已确认客户资料">已确认客户资料</strong>，点击<strong
+                            class="example-control-reference" data-example-control="btnApplyModelErrors"
+                            title="字段错误定位">字段错误定位</strong>。<br />结果：按钮回发，后台读取绑定后的模型，三个字段下分别显示“客户编号已存在。”“本客户授信额度不能超过 100000。”“请确认客户资料。”。</li>
+                    <li>把客户编号改为 <code>C002</code>、授信额度改为 <code>80000</code>，勾选已确认客户资料，再次点击字段错误定位。<br />结果：三个字段的错误提示消失，<strong class="example-control-reference"
+                            data-example-control="labResult" title="验证结果">验证结果</strong>显示“验证通过，本页未写入数据库。”。</li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>for</code>（<strong class="example-control-reference" data-example-control="tbxCustomerCode" title="客户编号">客户编号</strong>、<strong
+                            class="example-control-reference" data-example-control="nbxCreditLimit" title="授信额度">授信额度</strong>及<strong
+                            class="example-control-reference" data-example-control="cbxConfirmed" title="已确认客户资料">已确认客户资料</strong>）：分别绑定
+                        <code>input.customerCode</code>、<code>input.creditLimit</code> 和 <code>input.confirmed</code>，后台用这些路径登记字段错误。
+                    </li>
+                    <li><code>message-target</code>（<strong class="example-control-reference" data-example-control="tbxCustomerCode"
+                            title="客户编号">客户编号</strong>、<strong class="example-control-reference" data-example-control="nbxCreditLimit"
+                            title="授信额度">授信额度</strong>及<strong class="example-control-reference" data-example-control="cbxConfirmed"
+                            title="已确认客户资料">已确认客户资料</strong>）：初始均为 <code>Under</code>，在各字段下方显示错误文字。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
+</html>
