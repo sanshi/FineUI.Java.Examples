@@ -71,7 +71,9 @@
                             title="弹出窗体">弹出窗体</strong>）：初始为<code>true</code>，编辑窗体使用独立子页面。</li>
                     <li><code>iframe-url</code>（<strong class="example-control-reference" data-example-control="Window1"
                             title="弹出窗体">弹出窗体</strong>）：本页根据当前记录拼接子页面地址及必要参数。</li>
-                    <li><code>GetCustomEventReference()</code>（<strong>子页面与父页面交互</strong>）：子页面向正确的父页面发送本页约定的更新通知。</li>
+                    <li><code>ActiveWindow.invokeFunction()</code>（<strong>子页面与父页面交互</strong>）：调用父页面的 <code>closeWindow1</code> 函数，由其通过
+                        <code>F.customEvent()</code> 传入参数并触发父页回发以更新表格，子窗体保持打开。
+                    </li>
                 </ul>
             </section>
         </th:block>
