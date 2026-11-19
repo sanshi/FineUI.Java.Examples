@@ -26,12 +26,12 @@
                     // 返回当前活动Window对象（浏览器窗口对象通过F.getActiveWindow().window获取）
                     var activeWindow = F.getActiveWindow();
                     var selectedCode = this.getValue();
-            for (var i = 0; i < this.items.length; i++) {
-                if (this.items[i].inputValue === selectedCode) {
-                    activeWindow.window.updateProvince(this.items[i].inputLabel);
-                    break;
-                }
-            }
+                    for (var i = 0; i < this.items.length; i++) {
+                        if (this.items[i].inputValue === selectedCode) {
+                            activeWindow.window.updateProvince(this.items[i].inputLabel);
+                            break;
+                        }
+                    }
                     activeWindow.hide();
                 }
 

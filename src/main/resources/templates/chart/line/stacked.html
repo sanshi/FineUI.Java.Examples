@@ -1,38 +1,42 @@
 <!DOCTYPE html>
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
     <head>
         <title>堆叠折线图</title>
     </head>
+
     <body>
         <th:block layout:fragment="body">
-            <f:chart id="ChartLineStacked" height="550"
-                title="Stacked Line" title-align="Left" show-legend="true" category-boundary-gap="false"
+            <f:chart id="ChartLineStacked" height="550" title="Stacked Line" title-align="Left" show-legend="true" category-boundary-gap="false"
                 show-save-as-image="true">
                 <f:chart-series key="email" type="Line" name="Email" data-value-field="email" stack="Total" />
                 <f:chart-series key="unionAds" type="Line" name="Union Ads" data-value-field="unionAds" stack="Total" />
                 <f:chart-series key="videoAds" type="Line" name="Video Ads" data-value-field="videoAds" stack="Total" />
                 <f:chart-series key="direct" type="Line" name="Direct" data-value-field="direct" stack="Total" />
-                <f:chart-series key="searchEngine" type="Line" name="Search Engine" data-value-field="searchEngine"
-                    stack="Total" />
+                <f:chart-series key="searchEngine" type="Line" name="Search Engine" data-value-field="searchEngine" stack="Total" />
             </f:chart>
 
 
         </th:block>
-    <th:block layout:fragment="exampleDescription">
-<section aria-label="页面描述">
-    <p>让同组折线按分类累计，同时保留各系列的原始提示值。</p>
-    <h3><i class="f-icon f-iconfont f-iconfont-pic" aria-hidden="true"></i>对照堆叠折线图</h3>
-    <ul>
-        <li>对照<strong class="example-control-reference" data-example-control="ChartLineStacked" title="Stacked Line">Stacked Line</strong>中的分类、数值和形状。<br />结果：同组折线按分类累计。悬停可查看各来源的原始值，右上角可保存图片。</li>
-    </ul>
-    <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>补充说明</h3>
-    <a href="https://echarts.apache.org/examples/zh/editor.html?c=line-stack" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>
-    <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
-    <ul class="example-description-properties">
-        <li><code>stack</code>（<strong class="example-control-reference" data-example-control="ChartLineStacked" title="Stacked Line">Stacked Line</strong>）：初始为 <code>Total</code>，同组折线按天累计，悬停提示仍显示各系列的原始值。</li>
-        <li><code>show-save-as-image</code>（<strong class="example-control-reference" data-example-control="ChartLineStacked" title="Stacked Line">Stacked Line</strong>）：初始为 <code>true</code>，在图表右上角显示保存图片按钮。</li>
-    </ul>
-</section>
-</th:block>
-</body>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>让同组折线按分类累计，同时保留各系列的原始提示值。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-pic" aria-hidden="true"></i>对照堆叠折线图</h3>
+                <ul>
+                    <li>对照<strong class="example-control-reference" data-example-control="ChartLineStacked" title="Stacked Line">Stacked
+                            Line</strong>中的分类、数值和形状。<br />结果：同组折线按分类累计。悬停可查看各来源的原始值，右上角可保存图片。</li>
+                </ul>
+                <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>补充说明</h3>
+                <a href="https://echarts.apache.org/examples/zh/editor.html?c=line-stack" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>stack</code>（<strong class="example-control-reference" data-example-control="ChartLineStacked" title="Stacked Line">Stacked
+                            Line</strong>）：初始为 <code>Total</code>，同组折线按天累计，悬停提示仍显示各系列的原始值。</li>
+                    <li><code>show-save-as-image</code>（<strong class="example-control-reference" data-example-control="ChartLineStacked"
+                            title="Stacked Line">Stacked Line</strong>）：初始为 <code>true</code>，在图表右上角显示保存图片按钮。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
 </html>

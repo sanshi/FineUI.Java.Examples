@@ -1,50 +1,54 @@
 <!DOCTYPE html>
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
     <head>
         <title>渐变堆叠面积图</title>
     </head>
+
     <body>
         <th:block layout:fragment="body">
-            <f:chart id="ChartAreaGradientStacked" height="550"
-                title="Gradient Stacked Area Chart" title-align="Left"
-                palette="#80FFA5,#00DDFF,#37A2FF,#FF0087,#FFBF00" show-legend="true"
-                category-boundary-gap="false" axis-pointer-type="cross" axis-pointer-label-color="#6a7985"
-                show-save-as-image="true">
-                <f:chart-series key="line1" type="Area" name="Line 1" data-value-field="line1" stack="Total"
-                    smooth="true" line-width="0" show-symbol="false" area-opacity="0.8"
-                    area-gradient="#80ffa5,#01bfec" focus-series="true" />
-                <f:chart-series key="line2" type="Area" name="Line 2" data-value-field="line2" stack="Total"
-                    smooth="true" line-width="0" show-symbol="false" area-opacity="0.8"
-                    area-gradient="#00ddff,#4d77ff" focus-series="true" />
-                <f:chart-series key="line3" type="Area" name="Line 3" data-value-field="line3" stack="Total"
-                    smooth="true" line-width="0" show-symbol="false" area-opacity="0.8"
-                    area-gradient="#37a2ff,#7415db" focus-series="true" />
-                <f:chart-series key="line4" type="Area" name="Line 4" data-value-field="line4" stack="Total"
-                    smooth="true" line-width="0" show-symbol="false" area-opacity="0.8"
-                    area-gradient="#ff0087,#87009d" focus-series="true" />
-                <f:chart-series key="line5" type="Area" name="Line 5" data-value-field="line5" stack="Total"
-                    smooth="true" line-width="0" show-symbol="false" area-opacity="0.8"
-                    area-gradient="#ffbf00,#e03e4c" focus-series="true" show-label="true" />
+            <f:chart id="ChartAreaGradientStacked" height="550" title="Gradient Stacked Area Chart" title-align="Left"
+                palette="#80FFA5,#00DDFF,#37A2FF,#FF0087,#FFBF00" show-legend="true" category-boundary-gap="false" axis-pointer-type="cross"
+                axis-pointer-label-color="#6a7985" show-save-as-image="true">
+                <f:chart-series key="line1" type="Area" name="Line 1" data-value-field="line1" stack="Total" smooth="true" line-width="0" show-symbol="false"
+                    area-opacity="0.8" area-gradient="#80ffa5,#01bfec" focus-series="true" />
+                <f:chart-series key="line2" type="Area" name="Line 2" data-value-field="line2" stack="Total" smooth="true" line-width="0" show-symbol="false"
+                    area-opacity="0.8" area-gradient="#00ddff,#4d77ff" focus-series="true" />
+                <f:chart-series key="line3" type="Area" name="Line 3" data-value-field="line3" stack="Total" smooth="true" line-width="0" show-symbol="false"
+                    area-opacity="0.8" area-gradient="#37a2ff,#7415db" focus-series="true" />
+                <f:chart-series key="line4" type="Area" name="Line 4" data-value-field="line4" stack="Total" smooth="true" line-width="0" show-symbol="false"
+                    area-opacity="0.8" area-gradient="#ff0087,#87009d" focus-series="true" />
+                <f:chart-series key="line5" type="Area" name="Line 5" data-value-field="line5" stack="Total" smooth="true" line-width="0" show-symbol="false"
+                    area-opacity="0.8" area-gradient="#ffbf00,#e03e4c" focus-series="true" show-label="true" />
             </f:chart>
 
 
         </th:block>
-    <th:block layout:fragment="exampleDescription">
-<section aria-label="页面描述">
-    <p>为堆叠面积使用纵向渐变，并分别控制轮廓、点标记和标签。</p>
-    <h3><i class="f-icon f-iconfont f-iconfont-pic" aria-hidden="true"></i>对照渐变堆叠面积图</h3>
-    <ul>
-        <li>对照<strong class="example-control-reference" data-example-control="ChartAreaGradientStacked" title="Gradient Stacked Area Chart">Gradient Stacked Area Chart</strong>中的分类、数值和形状。<br />结果：五组数据按天堆叠，每组用两种颜色从上到下渐变。隐藏轮廓线和数据点标记，顶层保留数值标签。</li>
-    </ul>
-    <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>补充说明</h3>
-    <a href="https://echarts.apache.org/examples/zh/editor.html?c=area-stack-gradient" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>
-    <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
-    <ul class="example-description-properties">
-        <li><code>area-gradient</code>（<strong class="example-control-reference" data-example-control="ChartAreaGradientStacked" title="Gradient Stacked Area Chart">Gradient Stacked Area Chart</strong>）：初始为 <code>#80ffa5,#01bfec</code>，第一层从上方的浅绿过渡到下方的蓝色，其余各层分别设置自己的两端颜色。</li>
-        <li><code>area-opacity</code>（<strong class="example-control-reference" data-example-control="ChartAreaGradientStacked" title="Gradient Stacked Area Chart">Gradient Stacked Area Chart</strong>）：初始为 <code>0.8</code>，将每层渐变填充的不透明度设为 80%。</li>
-        <li><code>line-width / show-symbol</code>（<strong class="example-control-reference" data-example-control="ChartAreaGradientStacked" title="Gradient Stacked Area Chart">Gradient Stacked Area Chart</strong>）：初始分别为 <code>0</code>、<code>false</code>，隐藏轮廓线和数据点标记，保留渐变填充。</li>
-    </ul>
-</section>
-</th:block>
-</body>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>为堆叠面积使用纵向渐变，并分别控制轮廓、点标记和标签。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-pic" aria-hidden="true"></i>对照渐变堆叠面积图</h3>
+                <ul>
+                    <li>对照<strong class="example-control-reference" data-example-control="ChartAreaGradientStacked" title="Gradient Stacked Area Chart">Gradient
+                            Stacked Area Chart</strong>中的分类、数值和形状。<br />结果：五组数据按天堆叠，每组用两种颜色从上到下渐变。隐藏轮廓线和数据点标记，顶层保留数值标签。</li>
+                </ul>
+                <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>补充说明</h3>
+                <a href="https://echarts.apache.org/examples/zh/editor.html?c=area-stack-gradient" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>area-gradient</code>（<strong class="example-control-reference" data-example-control="ChartAreaGradientStacked"
+                            title="Gradient Stacked Area Chart">Gradient Stacked Area Chart</strong>）：初始为
+                        <code>#80ffa5,#01bfec</code>，第一层从上方的浅绿过渡到下方的蓝色，其余各层分别设置自己的两端颜色。
+                    </li>
+                    <li><code>area-opacity</code>（<strong class="example-control-reference" data-example-control="ChartAreaGradientStacked"
+                            title="Gradient Stacked Area Chart">Gradient Stacked Area Chart</strong>）：初始为 <code>0.8</code>，将每层渐变填充的不透明度设为 80%。</li>
+                    <li><code>line-width / show-symbol</code>（<strong class="example-control-reference" data-example-control="ChartAreaGradientStacked"
+                            title="Gradient Stacked Area Chart">Gradient Stacked Area Chart</strong>）：初始分别为
+                        <code>0</code>、<code>false</code>，隐藏轮廓线和数据点标记，保留渐变填充。
+                    </li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
 </html>

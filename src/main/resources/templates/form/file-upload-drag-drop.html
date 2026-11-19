@@ -1,35 +1,39 @@
 <!DOCTYPE html>
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
-<head>
-    <title>FineUI.Java · FileUploadDragDrop</title>
-</head>
-<body>
-    <th:block layout:fragment="body">
-        <f:simple-form id="SimpleForm1" is-fluid="true" max-width="620" body-padding="10" label-align="top" title="拖放上传图片">
-            <f:items>
-                <f:file-upload id="filePhoto" label="单张图片"
-                    enable-drag-drop="true" accept-file-types=".jpg,.jpeg,.png,.gif"></f:file-upload>
-                <f:file-upload id="filePhotos" label="多张图片"
-                    enable-drag-drop="true" multiple="true" accept-file-types=".jpg,.jpeg,.png,.gif"></f:file-upload>
-                <f:button id="btnSubmit" text="提交文件" on-click="btnSubmit_Click"></f:button>
-            </f:items>
-        </f:simple-form>
-        <f:label id="labPhotoResult"></f:label>
-        <f:label id="labPhotosResult"></f:label>
+
+    <head>
+        <title>FineUI.Java · FileUploadDragDrop</title>
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <f:simple-form id="SimpleForm1" is-fluid="true" max-width="620" body-padding="10" label-align="top" title="拖放上传图片">
+                <f:items>
+                    <f:file-upload id="filePhoto" label="单张图片" enable-drag-drop="true" accept-file-types=".jpg,.jpeg,.png,.gif"></f:file-upload>
+                    <f:file-upload id="filePhotos" label="多张图片" enable-drag-drop="true" multiple="true"
+                        accept-file-types=".jpg,.jpeg,.png,.gif"></f:file-upload>
+                    <f:button id="btnSubmit" text="提交文件" on-click="btnSubmit_Click"></f:button>
+                </f:items>
+            </f:simple-form>
+            <f:label id="labPhotoResult"></f:label>
+            <f:label id="labPhotosResult"></f:label>
 
 
-    </th:block>
+        </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">
                 <p>演示拖放选择单张或<strong class="example-control-reference" data-example-control="filePhotos" title="多张图片">多张图片</strong>，移除待选文件后统一提交。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-upload" aria-hidden="true"></i>拖入并移除文件</h3>
                 <ol>
                     <li>
-                        将 <code>cover.png</code> 拖入<strong class="example-control-reference" data-example-control="filePhoto" title="单张图片">单张图片</strong>，将 <code>first.jpg</code>、<code>second.png</code> 一起拖入<strong class="example-control-reference" data-example-control="filePhotos" title="多张图片">多张图片</strong>。<br />
+                        将 <code>cover.png</code> 拖入<strong class="example-control-reference" data-example-control="filePhoto" title="单张图片">单张图片</strong>，将
+                        <code>first.jpg</code>、<code>second.png</code> 一起拖入<strong class="example-control-reference" data-example-control="filePhotos"
+                            title="多张图片">多张图片</strong>。<br />
                         结果：两个区域分别显示当前待提交的文件；重复选择会替换该区域上一批文件。
                     </li>
                     <li>
-                        在<strong class="example-control-reference" data-example-control="filePhotos" title="多张图片">多张图片</strong>列表中移除 <code>first.jpg</code>。<br />
+                        在<strong class="example-control-reference" data-example-control="filePhotos" title="多张图片">多张图片</strong>列表中移除
+                        <code>first.jpg</code>。<br />
                         结果：仅剩 <code>second.png</code> 等待提交。
                     </li>
                     <li>
@@ -42,10 +46,15 @@
                 <p>点击「<strong class="example-control-reference" data-example-control="btnSubmit" title="提交文件">提交文件</strong>」后，服务器按字段分别校验并回显文件名。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>enable-drag-drop</code>（<strong class="example-control-reference" data-example-control="filePhoto" title="单张图片">单张图片</strong>）：可将本地文件拖入选择区域。 本页<strong class="example-control-reference" data-example-control="filePhoto" title="单张图片">单张图片</strong>声明值为 <code>true</code>。</li>
-                    <li><code>multiple</code>（<strong class="example-control-reference" data-example-control="filePhotos" title="多张图片">多张图片</strong>）：是否允许一次选择多个文件。 本页<strong class="example-control-reference" data-example-control="filePhotos" title="多张图片">多张图片</strong>声明值为 <code>true</code>。</li>
+                    <li><code>enable-drag-drop</code>（<strong class="example-control-reference" data-example-control="filePhoto"
+                            title="单张图片">单张图片</strong>）：可将本地文件拖入选择区域。 本页<strong class="example-control-reference" data-example-control="filePhoto"
+                            title="单张图片">单张图片</strong>声明值为 <code>true</code>。</li>
+                    <li><code>multiple</code>（<strong class="example-control-reference" data-example-control="filePhotos"
+                            title="多张图片">多张图片</strong>）：是否允许一次选择多个文件。 本页<strong class="example-control-reference" data-example-control="filePhotos"
+                            title="多张图片">多张图片</strong>声明值为 <code>true</code>。</li>
                 </ul>
             </section>
         </th:block>
-</body>
+    </body>
+
 </html>

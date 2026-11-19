@@ -1,34 +1,37 @@
 <!DOCTYPE html>
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
     <head>
         <title>阶梯折线图</title>
     </head>
+
     <body>
         <th:block layout:fragment="body">
-            <f:chart id="ChartLineStep" height="550"
-                title="Step Line" title-align="Left" show-legend="true" show-save-as-image="true">
+            <f:chart id="ChartLineStep" height="550" title="Step Line" title-align="Left" show-legend="true" show-save-as-image="true">
                 <f:chart-series key="start" type="Line" name="Step Start" data-value-field="atStart" step="start" />
-                <f:chart-series key="middle" type="Line" name="Step Middle" data-value-field="atMiddle"
-                    step="middle" />
+                <f:chart-series key="middle" type="Line" name="Step Middle" data-value-field="atMiddle" step="middle" />
                 <f:chart-series key="end" type="Line" name="Step End" data-value-field="atEnd" step="end" />
             </f:chart>
 
 
         </th:block>
-    <th:block layout:fragment="exampleDescription">
-<section aria-label="页面描述">
-    <p>并列对照阶梯线在起点、中点和终点改变高度的差异。</p>
-    <h3><i class="f-icon f-iconfont f-iconfont-pic" aria-hidden="true"></i>对照阶梯折线图</h3>
-    <ul>
-        <li>对照<strong class="example-control-reference" data-example-control="ChartLineStep" title="Step Line">Step Line</strong>中的分类、数值和形状。<br />结果：三条系列分别在前一个数据点、两点之间的中点和后一个数据点改变高度。</li>
-    </ul>
-    <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>补充说明</h3>
-    <a href="https://echarts.apache.org/examples/zh/editor.html?c=line-step" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>
-    <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
-    <ul class="example-description-properties">
-        <li><code>step</code>（<strong class="example-control-reference" data-example-control="ChartLineStep" title="Step Line">Step Line</strong>）：初始为 <code>start</code>，在前一个数据点的位置改变高度。</li>
-    </ul>
-</section>
-</th:block>
-</body>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>并列对照阶梯线在起点、中点和终点改变高度的差异。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-pic" aria-hidden="true"></i>对照阶梯折线图</h3>
+                <ul>
+                    <li>对照<strong class="example-control-reference" data-example-control="ChartLineStep" title="Step Line">Step
+                            Line</strong>中的分类、数值和形状。<br />结果：三条系列分别在前一个数据点、两点之间的中点和后一个数据点改变高度。</li>
+                </ul>
+                <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>补充说明</h3>
+                <a href="https://echarts.apache.org/examples/zh/editor.html?c=line-step" target="_blank" rel="noopener">查看 Apache ECharts 原始示例</a>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>step</code>（<strong class="example-control-reference" data-example-control="ChartLineStep" title="Step Line">Step
+                            Line</strong>）：初始为 <code>start</code>，在前一个数据点的位置改变高度。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
 </html>

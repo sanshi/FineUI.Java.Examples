@@ -134,7 +134,8 @@
                                             </f:chart>
                                         </f:items>
                                     </f:panel>
-                                    <f:content-panel id="ContentPanelExample5" block-md="6" block-lg="4" body-padding="20" show-border="false" show-header="false">
+                                    <f:content-panel id="ContentPanelExample5" block-md="6" block-lg="4" body-padding="20" show-border="false"
+                                        show-header="false">
                                         <table class="mytable">
                                             <thead>
                                                 <tr>
@@ -209,7 +210,8 @@
                                             </f:chart>
                                         </f:items>
                                     </f:panel>
-                                    <f:content-panel id="ContentPanelExample6" block-md="6" block-lg="4" body-padding="20" show-border="false" show-header="false">
+                                    <f:content-panel id="ContentPanelExample6" block-md="6" block-lg="4" body-padding="20" show-border="false"
+                                        show-header="false">
                                         <table class="mytable">
                                             <thead>
                                                 <tr>
@@ -325,15 +327,15 @@
                     </f:panel>
                     <f:panel id="PanelExample5" block-md="6" block-lg="4" layout="Block" block-config-space="20" show-border="false" show-header="false">
                         <f:items>
-                            <f:content-panel id="ContentPanelExample7" block-md="12" body-padding="20 20 0 20" show-border="true" show-border-shadow="true" show-header="true"
-                                title="本站统计">
+                            <f:content-panel id="ContentPanelExample7" block-md="12" body-padding="20 20 0 20" show-border="true" show-border-shadow="true"
+                                show-header="true" title="本站统计">
                                 <ul class="mysitestats"></ul>
                             </f:content-panel>
-                            <f:panel id="PanelExample6" block-md="12" body-padding="20" show-border="true" show-border-shadow="true" show-header="true" title="访问来源">
+                            <f:panel id="PanelExample6" block-md="12" body-padding="20" show-border="true" show-border-shadow="true" show-header="true"
+                                title="访问来源">
                                 <f:items>
-                                    <f:chart id="ChartTrafficSources" height="300"
-                                        title="用户访问来源" subtitle="这是说明文字" title-align="Center"
-                                        show-legend="true" legend-position="Left" legend-top="top" pie-emphasis-shadow="true" pie-center="50%,60%">
+                                    <f:chart id="ChartTrafficSources" height="300" title="用户访问来源" subtitle="这是说明文字" title-align="Center" show-legend="true"
+                                        legend-position="Left" legend-top="top" pie-emphasis-shadow="true" pie-center="50%,60%">
                                         <f:chart-series key="source" type="Pie" name="访问来源" data-value-field="value" />
                                     </f:chart>
                                 </f:items>
@@ -396,22 +398,47 @@
 
             </script>
         </th:block>
-    <th:block layout:fragment="exampleDescription">
-<section aria-label="页面描述">
-    <p>演示用 <code>Block</code> 布局组合统计卡片、图表、表格和表单，并在窄屏重新排列。</p>
-    <h3><i class="f-icon f-iconfont f-iconfont-layout" aria-hidden="true"></i>响应排列与卡片翻面</h3>
-    <ul>
-        <li>对照<strong class="example-control-reference" data-example-control="TabStrip1" title="选项卡">选项卡</strong>中的统计卡片、图表和表格，再缩小浏览器。<br />结果：各部分按本页块宽度重新分列或层叠，内容仍来自同一组示例数据。</li>
-        <li>点击统计卡片上的信息图标，再点击背面的图标。<br />结果：卡片翻面显示说明，再次点击恢复正面，页面其它组件不被替换。</li>
-    </ul>
-    <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
-    <ul class="example-description-properties">
-        <li><code>layout</code>（<strong class="example-control-reference" data-example-control="TabStrip1" title="选项卡">选项卡</strong>）：首页外层使用 <code>Block</code> 布局。</li>
-        <li><code>block-md</code>（<strong class="example-control-reference" data-example-control="ContentPanelExample1" title="第 1 个内容面板">第 1 个内容面板</strong>、<strong class="example-control-reference" data-example-control="ContentPanelExample2" title="第 2 个内容面板">第 2 个内容面板</strong>、<strong class="example-control-reference" data-example-control="ContentPanelExample3" title="第 3 个内容面板">第 3 个内容面板</strong>、<strong class="example-control-reference" data-example-control="ContentPanelExample4" title="第 4 个内容面板">第 4 个内容面板</strong>、<strong class="example-control-reference" data-example-control="TabStrip1" title="选项卡">选项卡</strong>、<strong class="example-control-reference" data-example-control="PanelExample2" title="第 2 个面板">第 2 个面板</strong>、<strong class="example-control-reference" data-example-control="ContentPanelExample5" title="第 5 个内容面板">第 5 个内容面板</strong>、<strong class="example-control-reference" data-example-control="PanelExample3" title="第 3 个面板">第 3 个面板</strong>、<strong class="example-control-reference" data-example-control="ContentPanelExample6" title="第 6 个内容面板">第 6 个内容面板</strong>、<strong class="example-control-reference" data-example-control="PanelExample4" title="第 4 个面板">第 4 个面板</strong>、<strong class="example-control-reference" data-example-control="Grid1" title="表格示例">表格示例</strong>、<strong class="example-control-reference" data-example-control="DashboardForm" title="表单示例">表单示例</strong>、<strong class="example-control-reference" data-example-control="Label1" title="标签">标签</strong>、<strong class="example-control-reference" data-example-control="CheckBox1" title="复选框">复选框</strong>、<strong class="example-control-reference" data-example-control="DropDownList1" title="下拉列表">下拉列表</strong>、<strong class="example-control-reference" data-example-control="TextBox1" title="文本框">文本框</strong>、<strong class="example-control-reference" data-example-control="DatePicker1" title="日期">日期</strong>、<strong class="example-control-reference" data-example-control="TimePicker1" title="时间">时间</strong>、<strong class="example-control-reference" data-example-control="CheckBoxList1" title="复选框列表">复选框列表</strong>、<strong class="example-control-reference" data-example-control="TextArea1" title="描述">描述</strong>、<strong class="example-control-reference" data-example-control="PanelExample5" title="第 5 个面板">第 5 个面板</strong>、<strong class="example-control-reference" data-example-control="ContentPanelExample7" title="本站统计">本站统计</strong>、<strong class="example-control-reference" data-example-control="PanelExample6" title="访问来源">访问来源</strong>）：各组分别设为<code>6</code>、<code>12</code>，定义各区域在桌面宽度下的占比。</li>
-        <li><code>responsive-card-size</code>（<strong class="example-control-reference" data-example-control="Grid1" title="表格示例">表格示例</strong>）：初始为<code>MD</code>，表格在窄屏使用本页卡片视图。</li>
-    </ul>
-</section>
-</th:block>
-</body>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>演示用 <code>Block</code> 布局组合统计卡片、图表、表格和表单，并在窄屏重新排列。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-layout" aria-hidden="true"></i>响应排列与卡片翻面</h3>
+                <ul>
+                    <li>对照<strong class="example-control-reference" data-example-control="TabStrip1"
+                            title="选项卡">选项卡</strong>中的统计卡片、图表和表格，再缩小浏览器。<br />结果：各部分按本页块宽度重新分列或层叠，内容仍来自同一组示例数据。</li>
+                    <li>点击统计卡片上的信息图标，再点击背面的图标。<br />结果：卡片翻面显示说明，再次点击恢复正面，页面其它组件不被替换。</li>
+                </ul>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>layout</code>（<strong class="example-control-reference" data-example-control="TabStrip1" title="选项卡">选项卡</strong>）：首页外层使用
+                        <code>Block</code> 布局。
+                    </li>
+                    <li><code>block-md</code>（<strong class="example-control-reference" data-example-control="ContentPanelExample1" title="第 1 个内容面板">第 1
+                            个内容面板</strong>、<strong class="example-control-reference" data-example-control="ContentPanelExample2" title="第 2 个内容面板">第 2
+                            个内容面板</strong>、<strong class="example-control-reference" data-example-control="ContentPanelExample3" title="第 3 个内容面板">第 3
+                            个内容面板</strong>、<strong class="example-control-reference" data-example-control="ContentPanelExample4" title="第 4 个内容面板">第 4
+                            个内容面板</strong>、<strong class="example-control-reference" data-example-control="TabStrip1" title="选项卡">选项卡</strong>、<strong
+                            class="example-control-reference" data-example-control="PanelExample2" title="第 2 个面板">第 2 个面板</strong>、<strong
+                            class="example-control-reference" data-example-control="ContentPanelExample5" title="第 5 个内容面板">第 5 个内容面板</strong>、<strong
+                            class="example-control-reference" data-example-control="PanelExample3" title="第 3 个面板">第 3 个面板</strong>、<strong
+                            class="example-control-reference" data-example-control="ContentPanelExample6" title="第 6 个内容面板">第 6 个内容面板</strong>、<strong
+                            class="example-control-reference" data-example-control="PanelExample4" title="第 4 个面板">第 4 个面板</strong>、<strong
+                            class="example-control-reference" data-example-control="Grid1" title="表格示例">表格示例</strong>、<strong class="example-control-reference"
+                            data-example-control="DashboardForm" title="表单示例">表单示例</strong>、<strong class="example-control-reference"
+                            data-example-control="Label1" title="标签">标签</strong>、<strong class="example-control-reference" data-example-control="CheckBox1"
+                            title="复选框">复选框</strong>、<strong class="example-control-reference" data-example-control="DropDownList1"
+                            title="下拉列表">下拉列表</strong>、<strong class="example-control-reference" data-example-control="TextBox1"
+                            title="文本框">文本框</strong>、<strong class="example-control-reference" data-example-control="DatePicker1" title="日期">日期</strong>、<strong
+                            class="example-control-reference" data-example-control="TimePicker1" title="时间">时间</strong>、<strong
+                            class="example-control-reference" data-example-control="CheckBoxList1" title="复选框列表">复选框列表</strong>、<strong
+                            class="example-control-reference" data-example-control="TextArea1" title="描述">描述</strong>、<strong class="example-control-reference"
+                            data-example-control="PanelExample5" title="第 5 个面板">第 5 个面板</strong>、<strong class="example-control-reference"
+                            data-example-control="ContentPanelExample7" title="本站统计">本站统计</strong>、<strong class="example-control-reference"
+                            data-example-control="PanelExample6" title="访问来源">访问来源</strong>）：各组分别设为<code>6</code>、<code>12</code>，定义各区域在桌面宽度下的占比。</li>
+                    <li><code>responsive-card-size</code>（<strong class="example-control-reference" data-example-control="Grid1"
+                            title="表格示例">表格示例</strong>）：初始为<code>MD</code>，表格在窄屏使用本页卡片视图。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
 
 </html>
