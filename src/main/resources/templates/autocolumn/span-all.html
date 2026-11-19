@@ -1,0 +1,51 @@
+<!doctype html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+<head>
+<title>跨全部列（整行）</title>
+<link th:href="@{/res/css/layout-preview.css}" rel="stylesheet" />
+<meta name="sourcefiles" content="res:static/res/css/layout-preview.css;res:static/res/js/layout-preview.js" />
+</head>
+<body>
+<th:block layout:fragment="body">
+<div class="layout-preview" data-layout-preview data-layout-targets="PanelPreview">
+<div class="layout-preview-tools">
+<button type="button" class="marginr" data-layout-width="1180">宽容器</button>
+<button type="button" class="marginr" data-layout-width="900">三列容器</button>
+<button type="button" class="marginr" data-layout-width="600">中容器</button>
+<button type="button" class="marginr" data-layout-width="350">窄容器</button>
+<button type="button" data-layout-width="fit">恢复自适应</button>
+<output data-layout-width-result aria-live="polite"></output>
+</div>
+    <f:simple-form id="PanelPreview" title="客户资料" body-padding="10" layout="AutoColumn" show-header="true" show-border="true" is-fluid="true" auto-column-config-min-column-width="280" auto-column-config-max-columns="4" auto-column-config-space="20">
+        <f:items>
+            <f:text-box id="tbxName" label="姓名"></f:text-box>
+            <f:text-box id="tbxEmail" label="邮箱"></f:text-box>
+            <f:text-box id="tbxDepartment" label="部门"></f:text-box>
+            <f:text-box id="tbxPhone" label="电话"></f:text-box>
+            <f:text-box id="tbxCity" label="城市"></f:text-box>
+            <f:text-box id="tbxAddress" label="地址" auto-column-span="2"></f:text-box>
+            <f:text-box id="tbxPostalCode" label="邮编"></f:text-box>
+            <f:text-area id="txaNotes" label="备注" auto-column-span-all="true" auto-grow-height="true" helper-text="请补充需要说明的事项。"></f:text-area>
+            <f:text-box id="tbxContact" label="备用联系人"></f:text-box>
+        </f:items>
+    </f:simple-form><output data-layout-result aria-live="polite"></output>
+</div>
+</th:block>
+<th:block layout:fragment="script">
+<script th:src="@{/res/js/layout-preview.js}"></script>
+</th:block>
+<th:block layout:fragment="exampleDescription">
+<section aria-label="页面描述">
+    <p>演示跨全部列的备注始终独占一行，并与固定跨两列的地址对照。</p>
+<h3><i class="f-icon f-iconfont f-iconfont-layout" aria-hidden="true"></i>调整预览与观察结果</h3>
+<p>在<strong class="example-control-reference" data-example-control="PanelPreview" title="客户资料">客户资料</strong>中操作：先使用宽容器，实际正文达到 1180px 时形成四列，地址占两列，备注占四列。<br />结果：再依次缩窄：备注始终另起一行、占据整行，备用联系人也从新行开始；输入多行备注后，后续字段随其高度下移。</p>
+<h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+<ul class="example-description-properties">
+    <li><code>auto-column-span-all</code>（<strong class="example-control-reference" data-example-control="txaNotes" title="备注">备注</strong>）：初始为 true，从新行开始跨当前全部列，后项另起一行。</li>
+    <li><code>auto-column-span</code>（<strong class="example-control-reference" data-example-control="tbxAddress" title="地址">地址</strong>）：初始为 2，四列时仍只占两列；不与同一子项的 <code>SpanAll</code> 同时设置。</li>
+    <li><code>auto-column-config-max-columns</code>（<strong class="example-control-reference" data-example-control="PanelPreview" title="客户资料">客户资料</strong>）：初始为 4，便于区分固定跨两列与跨全部列。</li>
+</ul>
+</section>
+</th:block>
+</body>
+</html>

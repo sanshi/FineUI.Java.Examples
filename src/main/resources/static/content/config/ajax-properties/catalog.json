@@ -100,6 +100,36 @@
     },
     {
       "control": "Accordion",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "Accordion",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "Accordion",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
+    },
+    {
+      "control": "Accordion",
       "property": "Block",
       "method": "setBlock",
       "owner": "BoxComponent",
@@ -320,6 +350,16 @@
     },
     {
       "control": "Accordion",
+      "property": "ResponsiveLabelTopWidth",
+      "method": "setResponsiveLabelTopWidth",
+      "owner": "Container",
+      "type": "void (Integer)",
+      "description": "正文小于此像素阈值时，直接字段的侧标签临时置顶；默认 null 关闭。",
+      "effect": "response",
+      "note": "默认未设置；Block 和 AutoColumn 的正文宽度小于此值时直接字段标签临时置顶，更新或清除后重排并保留原标签设置。"
+    },
+    {
+      "control": "Accordion",
       "property": "ShowAjaxLoadingMaskText",
       "method": "setShowAjaxLoadingMaskText",
       "owner": "Component",
@@ -467,6 +507,36 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "AccordionPane",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "AccordionPane",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "AccordionPane",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
     },
     {
       "control": "AccordionPane",
@@ -700,6 +770,16 @@
     },
     {
       "control": "AccordionPane",
+      "property": "ResponsiveLabelTopWidth",
+      "method": "setResponsiveLabelTopWidth",
+      "owner": "Container",
+      "type": "void (Integer)",
+      "description": "正文小于此像素阈值时，直接字段的侧标签临时置顶；默认 null 关闭。",
+      "effect": "response",
+      "note": "默认未设置；Block 和 AutoColumn 的正文宽度小于此值时直接字段标签临时置顶，更新或清除后重排并保留原标签设置。"
+    },
+    {
+      "control": "AccordionPane",
       "property": "ShowAjaxLoadingMaskText",
       "method": "setShowAjaxLoadingMaskText",
       "owner": "Component",
@@ -847,6 +927,36 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "Button",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "Button",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "Button",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
     },
     {
       "control": "Button",
@@ -1460,6 +1570,36 @@
     },
     {
       "control": "ButtonGroup",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "ButtonGroup",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "ButtonGroup",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
+    },
+    {
+      "control": "ButtonGroup",
       "property": "Block",
       "method": "setBlock",
       "owner": "BoxComponent",
@@ -1600,6 +1740,16 @@
     },
     {
       "control": "ButtonGroup",
+      "property": "ResponsiveLabelTopWidth",
+      "method": "setResponsiveLabelTopWidth",
+      "owner": "Container",
+      "type": "void (Integer)",
+      "description": "正文小于此像素阈值时，直接字段的侧标签临时置顶；默认 null 关闭。",
+      "effect": "response",
+      "note": "默认未设置；Block 和 AutoColumn 的正文宽度小于此值时直接字段标签临时置顶，更新或清除后重排并保留原标签设置。"
+    },
+    {
+      "control": "ButtonGroup",
       "property": "ShowAjaxLoadingMaskText",
       "method": "setShowAjaxLoadingMaskText",
       "owner": "Component",
@@ -1707,6 +1857,36 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "Calendar",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "Calendar",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "Calendar",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
     },
     {
       "control": "Calendar",
@@ -2070,6 +2250,36 @@
     },
     {
       "control": "Chart",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "Chart",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "Chart",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
+    },
+    {
+      "control": "Chart",
       "property": "Block",
       "method": "setBlock",
       "owner": "BoxComponent",
@@ -2277,6 +2487,36 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "CheckBox",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "CheckBox",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "CheckBox",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
     },
     {
       "control": "CheckBox",
@@ -2727,6 +2967,36 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "CheckBoxList",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "CheckBoxList",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "CheckBoxList",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
     },
     {
       "control": "CheckBoxList",
@@ -3200,6 +3470,36 @@
     },
     {
       "control": "ContentPanel",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "ContentPanel",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "ContentPanel",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
+    },
+    {
+      "control": "ContentPanel",
       "property": "Block",
       "method": "setBlock",
       "owner": "BoxComponent",
@@ -3440,6 +3740,16 @@
     },
     {
       "control": "ContentPanel",
+      "property": "ResponsiveLabelTopWidth",
+      "method": "setResponsiveLabelTopWidth",
+      "owner": "Container",
+      "type": "void (Integer)",
+      "description": "正文小于此像素阈值时，直接字段的侧标签临时置顶；默认 null 关闭。",
+      "effect": "response",
+      "note": "默认未设置；Block 和 AutoColumn 的正文宽度小于此值时直接字段标签临时置顶，更新或清除后重排并保留原标签设置。"
+    },
+    {
+      "control": "ContentPanel",
       "property": "ShowAjaxLoadingMaskText",
       "method": "setShowAjaxLoadingMaskText",
       "owner": "Component",
@@ -3587,6 +3897,36 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "DataList",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "DataList",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "DataList",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
     },
     {
       "control": "DataList",
@@ -3947,6 +4287,36 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "DatePicker",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "DatePicker",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "DatePicker",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
     },
     {
       "control": "DatePicker",
@@ -4710,6 +5080,36 @@
     },
     {
       "control": "DropDownBox",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "DropDownBox",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "DropDownBox",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
+    },
+    {
+      "control": "DropDownBox",
       "property": "AutoComplete",
       "method": "setAutoComplete",
       "owner": "TextField",
@@ -5347,6 +5747,36 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "DropDownList",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "DropDownList",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "DropDownList",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
     },
     {
       "control": "DropDownList",
@@ -6170,6 +6600,36 @@
     },
     {
       "control": "FileUpload",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "FileUpload",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "FileUpload",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
+    },
+    {
+      "control": "FileUpload",
       "property": "Block",
       "method": "setBlock",
       "owner": "BoxComponent",
@@ -6810,6 +7270,36 @@
     },
     {
       "control": "Form",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "Form",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "Form",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
+    },
+    {
+      "control": "Form",
       "property": "Block",
       "method": "setBlock",
       "owner": "BoxComponent",
@@ -7030,6 +7520,16 @@
     },
     {
       "control": "Form",
+      "property": "ResponsiveLabelTopWidth",
+      "method": "setResponsiveLabelTopWidth",
+      "owner": "Container",
+      "type": "void (Integer)",
+      "description": "正文小于此像素阈值时，直接字段的侧标签临时置顶；默认 null 关闭。",
+      "effect": "response",
+      "note": "默认未设置；Block 和 AutoColumn 的正文宽度小于此值时直接字段标签临时置顶，更新或清除后重排并保留原标签设置。"
+    },
+    {
+      "control": "Form",
       "property": "ShowAjaxLoadingMaskText",
       "method": "setShowAjaxLoadingMaskText",
       "owner": "Component",
@@ -7180,6 +7680,36 @@
     },
     {
       "control": "FormRow",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "FormRow",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "FormRow",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
+    },
+    {
+      "control": "FormRow",
       "property": "Block",
       "method": "setBlock",
       "owner": "BoxComponent",
@@ -7307,6 +7837,16 @@
       "description": "设置最小宽度（像素）；传 null 可清除旧值。",
       "effect": "response",
       "note": "按新下限重新计算面板尺寸，放宽下限时重新使用业务指定的尺寸。"
+    },
+    {
+      "control": "FormRow",
+      "property": "ResponsiveLabelTopWidth",
+      "method": "setResponsiveLabelTopWidth",
+      "owner": "Container",
+      "type": "void (Integer)",
+      "description": "正文小于此像素阈值时，直接字段的侧标签临时置顶；默认 null 关闭。",
+      "effect": "response",
+      "note": "默认未设置；Block 和 AutoColumn 的正文宽度小于此值时直接字段标签临时置顶，更新或清除后重排并保留原标签设置。"
     },
     {
       "control": "FormRow",
@@ -7447,6 +7987,36 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "Grid",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "Grid",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "Grid",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
     },
     {
       "control": "Grid",
@@ -8450,6 +9020,26 @@
     },
     {
       "control": "Grid",
+      "property": "ResponsiveCardWidth",
+      "method": "setResponsiveCardWidth",
+      "owner": "Grid",
+      "type": "void (Integer)",
+      "description": "表格自身边框盒宽度低于此像素阈值时显示卡片；默认未设置。",
+      "effect": "response",
+      "note": "默认未设置；按 Grid 自身边框盒宽度判断，低于阈值使用卡片。普通表格支持更新和显式停用，新规则优先于旧视口断点，清除后不回落旧规则。"
+    },
+    {
+      "control": "Grid",
+      "property": "ResponsiveLabelTopWidth",
+      "method": "setResponsiveLabelTopWidth",
+      "owner": "Container",
+      "type": "void (Integer)",
+      "description": "正文小于此像素阈值时，直接字段的侧标签临时置顶；默认 null 关闭。",
+      "effect": "response",
+      "note": "默认未设置；Block 和 AutoColumn 的正文宽度小于此值时直接字段标签临时置顶，更新或清除后重排并保留原标签设置。"
+    },
+    {
+      "control": "Grid",
       "property": "RowDataBoundFunction",
       "method": "setRowDataBoundFunction",
       "owner": "Grid",
@@ -9220,6 +9810,36 @@
     },
     {
       "control": "GroupPanel",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "GroupPanel",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "GroupPanel",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
+    },
+    {
+      "control": "GroupPanel",
       "property": "Block",
       "method": "setBlock",
       "owner": "BoxComponent",
@@ -9460,6 +10080,16 @@
     },
     {
       "control": "GroupPanel",
+      "property": "ResponsiveLabelTopWidth",
+      "method": "setResponsiveLabelTopWidth",
+      "owner": "Container",
+      "type": "void (Integer)",
+      "description": "正文小于此像素阈值时，直接字段的侧标签临时置顶；默认 null 关闭。",
+      "effect": "response",
+      "note": "默认未设置；Block 和 AutoColumn 的正文宽度小于此值时直接字段标签临时置顶，更新或清除后重排并保留原标签设置。"
+    },
+    {
+      "control": "GroupPanel",
       "property": "ShowAjaxLoadingMaskText",
       "method": "setShowAjaxLoadingMaskText",
       "owner": "Component",
@@ -9607,6 +10237,36 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "HiddenField",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "HiddenField",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "HiddenField",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
     },
     {
       "control": "HiddenField",
@@ -10030,6 +10690,36 @@
     },
     {
       "control": "HtmlEditor",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "HtmlEditor",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "HtmlEditor",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
+    },
+    {
+      "control": "HtmlEditor",
       "property": "Block",
       "method": "setBlock",
       "owner": "BoxComponent",
@@ -10347,6 +11037,36 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "HyperLink",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "HyperLink",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "HyperLink",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
     },
     {
       "control": "HyperLink",
@@ -10787,6 +11507,36 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "Image",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "Image",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "Image",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
     },
     {
       "control": "Image",
@@ -11240,6 +11990,36 @@
     },
     {
       "control": "Label",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "Label",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "Label",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
+    },
+    {
+      "control": "Label",
       "property": "Block",
       "method": "setBlock",
       "owner": "BoxComponent",
@@ -11657,6 +12437,36 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "LinkButton",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "LinkButton",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "LinkButton",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
     },
     {
       "control": "LinkButton",
@@ -13350,6 +14160,36 @@
     },
     {
       "control": "NumberBox",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "NumberBox",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "NumberBox",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
+    },
+    {
+      "control": "NumberBox",
       "property": "AutoComplete",
       "method": "setAutoComplete",
       "owner": "TextField",
@@ -14140,6 +14980,36 @@
     },
     {
       "control": "PagingToolbar",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "PagingToolbar",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "PagingToolbar",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
+    },
+    {
+      "control": "PagingToolbar",
       "property": "Block",
       "method": "setBlock",
       "owner": "BoxComponent",
@@ -14270,6 +15140,16 @@
     },
     {
       "control": "PagingToolbar",
+      "property": "ResponsiveLabelTopWidth",
+      "method": "setResponsiveLabelTopWidth",
+      "owner": "Container",
+      "type": "void (Integer)",
+      "description": "正文小于此像素阈值时，直接字段的侧标签临时置顶；默认 null 关闭。",
+      "effect": "response",
+      "note": "默认未设置；Block 和 AutoColumn 的正文宽度小于此值时直接字段标签临时置顶，更新或清除后重排并保留原标签设置。"
+    },
+    {
+      "control": "PagingToolbar",
       "property": "ShowAjaxLoadingMaskText",
       "method": "setShowAjaxLoadingMaskText",
       "owner": "Component",
@@ -14367,6 +15247,36 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "Panel",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "Panel",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "Panel",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
     },
     {
       "control": "Panel",
@@ -14610,6 +15520,16 @@
     },
     {
       "control": "Panel",
+      "property": "ResponsiveLabelTopWidth",
+      "method": "setResponsiveLabelTopWidth",
+      "owner": "Container",
+      "type": "void (Integer)",
+      "description": "正文小于此像素阈值时，直接字段的侧标签临时置顶；默认 null 关闭。",
+      "effect": "response",
+      "note": "默认未设置；Block 和 AutoColumn 的正文宽度小于此值时直接字段标签临时置顶，更新或清除后重排并保留原标签设置。"
+    },
+    {
+      "control": "Panel",
       "property": "ShowAjaxLoadingMaskText",
       "method": "setShowAjaxLoadingMaskText",
       "owner": "Component",
@@ -14757,6 +15677,36 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "RadioButton",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "RadioButton",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "RadioButton",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
     },
     {
       "control": "RadioButton",
@@ -15137,6 +16087,36 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "RadioButtonList",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "RadioButtonList",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "RadioButtonList",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
     },
     {
       "control": "RadioButtonList",
@@ -15570,6 +16550,36 @@
     },
     {
       "control": "Region",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "Region",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "Region",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
+    },
+    {
+      "control": "Region",
       "property": "Block",
       "method": "setBlock",
       "owner": "BoxComponent",
@@ -15810,6 +16820,16 @@
     },
     {
       "control": "Region",
+      "property": "ResponsiveLabelTopWidth",
+      "method": "setResponsiveLabelTopWidth",
+      "owner": "Container",
+      "type": "void (Integer)",
+      "description": "正文小于此像素阈值时，直接字段的侧标签临时置顶；默认 null 关闭。",
+      "effect": "response",
+      "note": "默认未设置；Block 和 AutoColumn 的正文宽度小于此值时直接字段标签临时置顶，更新或清除后重排并保留原标签设置。"
+    },
+    {
+      "control": "Region",
       "property": "ShowAjaxLoadingMaskText",
       "method": "setShowAjaxLoadingMaskText",
       "owner": "Component",
@@ -15957,6 +16977,36 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "RegionPanel",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "RegionPanel",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "RegionPanel",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
     },
     {
       "control": "RegionPanel",
@@ -16127,6 +17177,16 @@
       "description": "设置区域分隔条是否使用表头样式（映射到 F.js splitHeaderCls）。",
       "effect": "response",
       "note": "更新已创建的区域分隔条的标题样式，仅对非中心且启用分隔条的区域有效。"
+    },
+    {
+      "control": "RegionPanel",
+      "property": "ResponsiveLabelTopWidth",
+      "method": "setResponsiveLabelTopWidth",
+      "owner": "Container",
+      "type": "void (Integer)",
+      "description": "正文小于此像素阈值时，直接字段的侧标签临时置顶；默认 null 关闭。",
+      "effect": "response",
+      "note": "默认未设置；Block 和 AutoColumn 的正文宽度小于此值时直接字段标签临时置顶，更新或清除后重排并保留原标签设置。"
     },
     {
       "control": "RegionPanel",
@@ -16850,6 +17910,36 @@
     },
     {
       "control": "SimpleForm",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "SimpleForm",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "SimpleForm",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
+    },
+    {
+      "control": "SimpleForm",
       "property": "Block",
       "method": "setBlock",
       "owner": "BoxComponent",
@@ -17070,6 +18160,16 @@
     },
     {
       "control": "SimpleForm",
+      "property": "ResponsiveLabelTopWidth",
+      "method": "setResponsiveLabelTopWidth",
+      "owner": "Container",
+      "type": "void (Integer)",
+      "description": "正文小于此像素阈值时，直接字段的侧标签临时置顶；默认 null 关闭。",
+      "effect": "response",
+      "note": "默认未设置；Block 和 AutoColumn 的正文宽度小于此值时直接字段标签临时置顶，更新或清除后重排并保留原标签设置。"
+    },
+    {
+      "control": "SimpleForm",
       "property": "ShowAjaxLoadingMaskText",
       "method": "setShowAjaxLoadingMaskText",
       "owner": "Component",
@@ -17217,6 +18317,36 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "Tab",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "Tab",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "Tab",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
     },
     {
       "control": "Tab",
@@ -17460,6 +18590,16 @@
     },
     {
       "control": "Tab",
+      "property": "ResponsiveLabelTopWidth",
+      "method": "setResponsiveLabelTopWidth",
+      "owner": "Container",
+      "type": "void (Integer)",
+      "description": "正文小于此像素阈值时，直接字段的侧标签临时置顶；默认 null 关闭。",
+      "effect": "response",
+      "note": "默认未设置；Block 和 AutoColumn 的正文宽度小于此值时直接字段标签临时置顶，更新或清除后重排并保留原标签设置。"
+    },
+    {
+      "control": "Tab",
       "property": "ShowAjaxLoadingMaskText",
       "method": "setShowAjaxLoadingMaskText",
       "owner": "Component",
@@ -17617,6 +18757,36 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "TabStrip",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "TabStrip",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "TabStrip",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
     },
     {
       "control": "TabStrip",
@@ -17790,6 +18960,16 @@
     },
     {
       "control": "TabStrip",
+      "property": "ResponsiveLabelTopWidth",
+      "method": "setResponsiveLabelTopWidth",
+      "owner": "Container",
+      "type": "void (Integer)",
+      "description": "正文小于此像素阈值时，直接字段的侧标签临时置顶；默认 null 关闭。",
+      "effect": "response",
+      "note": "默认未设置；Block 和 AutoColumn 的正文宽度小于此值时直接字段标签临时置顶，更新或清除后重排并保留原标签设置。"
+    },
+    {
+      "control": "TabStrip",
       "property": "ShowAjaxLoadingMaskText",
       "method": "setShowAjaxLoadingMaskText",
       "owner": "Component",
@@ -17897,6 +19077,36 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "TextArea",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "TextArea",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "TextArea",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
     },
     {
       "control": "TextArea",
@@ -18500,6 +19710,36 @@
     },
     {
       "control": "TextBox",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "TextBox",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "TextBox",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
+    },
+    {
+      "control": "TextBox",
       "property": "AutoComplete",
       "method": "setAutoComplete",
       "owner": "TextField",
@@ -19087,6 +20327,36 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "TimePicker",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "TimePicker",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "TimePicker",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
     },
     {
       "control": "TimePicker",
@@ -20080,6 +21350,36 @@
     },
     {
       "control": "Toolbar",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "Toolbar",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "Toolbar",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
+    },
+    {
+      "control": "Toolbar",
       "property": "Block",
       "method": "setBlock",
       "owner": "BoxComponent",
@@ -20227,6 +21527,16 @@
       "description": "设置最小宽度（像素）；传 null 可清除旧值。",
       "effect": "response",
       "note": "按新下限重新计算面板尺寸，放宽下限时重新使用业务指定的尺寸。"
+    },
+    {
+      "control": "Toolbar",
+      "property": "ResponsiveLabelTopWidth",
+      "method": "setResponsiveLabelTopWidth",
+      "owner": "Container",
+      "type": "void (Integer)",
+      "description": "正文小于此像素阈值时，直接字段的侧标签临时置顶；默认 null 关闭。",
+      "effect": "response",
+      "note": "默认未设置；Block 和 AutoColumn 的正文宽度小于此值时直接字段标签临时置顶，更新或清除后重排并保留原标签设置。"
     },
     {
       "control": "Toolbar",
@@ -20730,6 +22040,36 @@
     },
     {
       "control": "Tree",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "Tree",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "Tree",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
+    },
+    {
+      "control": "Tree",
       "property": "AutoLeafIdentification",
       "method": "setAutoLeafIdentification",
       "owner": "Tree",
@@ -21160,6 +22500,16 @@
     },
     {
       "control": "Tree",
+      "property": "ResponsiveLabelTopWidth",
+      "method": "setResponsiveLabelTopWidth",
+      "owner": "Container",
+      "type": "void (Integer)",
+      "description": "正文小于此像素阈值时，直接字段的侧标签临时置顶；默认 null 关闭。",
+      "effect": "response",
+      "note": "默认未设置；Block 和 AutoColumn 的正文宽度小于此值时直接字段标签临时置顶，更新或清除后重排并保留原标签设置。"
+    },
+    {
+      "control": "Tree",
       "property": "SelectedNodeId",
       "method": "setSelectedNodeId",
       "owner": "Tree",
@@ -21357,6 +22707,36 @@
       "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "TriggerBox",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "TriggerBox",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "TriggerBox",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
     },
     {
       "control": "TriggerBox",
@@ -22000,6 +23380,36 @@
     },
     {
       "control": "TwinTriggerBox",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "TwinTriggerBox",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "TwinTriggerBox",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
+    },
+    {
+      "control": "TwinTriggerBox",
       "property": "AutoComplete",
       "method": "setAutoComplete",
       "owner": "TextField",
@@ -22640,6 +24050,36 @@
     },
     {
       "control": "Window",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "Window",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "Window",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
+    },
+    {
+      "control": "Window",
       "property": "Block",
       "method": "setBlock",
       "owner": "BoxComponent",
@@ -22887,6 +24327,16 @@
       "description": "设置区域分隔条是否使用表头样式（映射到 F.js splitHeaderCls）。",
       "effect": "response",
       "note": "更新已创建的区域分隔条的标题样式，仅对非中心且启用分隔条的区域有效。"
+    },
+    {
+      "control": "Window",
+      "property": "ResponsiveLabelTopWidth",
+      "method": "setResponsiveLabelTopWidth",
+      "owner": "Container",
+      "type": "void (Integer)",
+      "description": "正文小于此像素阈值时，直接字段的侧标签临时置顶；默认 null 关闭。",
+      "effect": "response",
+      "note": "默认未设置；Block 和 AutoColumn 的正文宽度小于此值时直接字段标签临时置顶，更新或清除后重排并保留原标签设置。"
     },
     {
       "control": "Window",
