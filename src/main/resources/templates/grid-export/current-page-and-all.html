@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <title>FineUI.Java · 当前页与全部结果</title>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleDownload;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <a id="btnPage1" class="marginr" href="?pageIndex=0">第 1 页</a>
+
+            <a id="btnPage2" class="marginr" href="?pageIndex=1">第 2 页</a>
+
+            <a id="btnPage3" href="?pageIndex=2">第 3 页</a>
+
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格"
+                data-id-field="Id">
+                <f:columns>
+                    <f:render-field column-id="OrderNo" data-field="OrderNo" header-text="订单编号" width="148"></f:render-field>
+                    <f:render-field column-id="CustomerName" data-field="CustomerName" header-text="客户名称" width="148"></f:render-field>
+                    <f:render-field column-id="Amount" data-field="Amount" header-text="订单金额" width="148"></f:render-field>
+                    <f:render-field column-id="CreatedAt" data-field="CreatedAt" header-text="下单日期" width="148"></f:render-field>
+                </f:columns>
+            </f:grid>
+
+            <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
+                data-scenario="CurrentPageAndAll" data-columns="OrderNo,CustomerName,Amount,CreatedAt" data-follow-layout="false"
+                data-target-column=""
+                th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
+                <button type="button" class="marginr" id="btnExportCurrent" data-export="current">导出当前页</button>
+                <button type="button" id="btnExportAll" data-export="all">导出全部结果</button>
+            </form>
+            <p id="labExportResult" role="status" aria-live="polite"></p>
+        </th:block>
+        <th:block layout:fragment="script">
+            <script th:src="@{/res/js/excel-export-demo.js}"></script>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>沿用相同列规则导出一页或全部查询结果。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>当前页与全部结果</h3>
+                <p>打开<strong class="example-control-reference" data-example-control="btnPage3" title="第 3 页">第 3 页</strong>。<br />结果：点击<strong class="example-control-reference" data-example-control="btnExportCurrent" title="导出当前页">导出当前页</strong>下载 5 条，再点击<strong class="example-control-reference" data-example-control="btnExportAll" title="导出全部结果">导出全部结果</strong>下载 45 条，两份文件的列规则相同。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>Scope</code>（<strong>下载请求</strong>）：current 应用分页，all 保留查询条件并省略分页。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
+</html>

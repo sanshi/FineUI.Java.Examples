@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <title>FineUI.Java · 枚举与布尔显示</title>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleDownload;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格"
+                data-id-field="Id">
+                <f:columns>
+                    <f:render-field column-id="Status" data-field="Status" header-text="状态" width="148"></f:render-field>
+                    <f:render-field column-id="Approved" data-field="Approved" header-text="已审核" width="148"></f:render-field>
+                    <f:render-field column-id="ApprovalText" data-field="Approved" header-text="审核标记" width="148" renderer-function="renderExcelApproved"></f:render-field>
+                </f:columns>
+            </f:grid>
+
+            <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
+                data-scenario="ValueConversion" data-columns="Status,Approved,ApprovalText" data-follow-layout="false"
+                data-target-column=""
+                th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
+                <button type="button" id="btnExport" data-export="current">导出 Excel</button>
+            </form>
+            <p id="labExportResult" role="status" aria-live="polite"></p>
+        </th:block>
+        <th:block layout:fragment="script">
+            <script th:src="@{/res/js/excel-export-demo.js}"></script>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>对照业务状态文字、原生布尔和自定义标记。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>枚举与布尔显示</h3>
+                <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>。<br />结果：待审批订单的已审核列为布尔值 false，审核标记列显示 ×。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>Boolean / Text</code>（<strong>导出列</strong>）：分别写出原生布尔与服务器转换后的文字。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
+</html>

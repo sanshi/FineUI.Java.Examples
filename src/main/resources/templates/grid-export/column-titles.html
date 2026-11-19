@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <title>FineUI.Java · 统一列标题</title>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleDownload;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <p><a id="btnTaxTitle" href="?variant=tax">使用含税金额标题</a></p>
+
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格"
+                data-id-field="Id">
+                <f:columns>
+                    <f:render-field column-id="OrderNo" data-field="OrderNo" header-text="订单编号" width="148"></f:render-field>
+                    <f:render-field column-id="CustomerName" data-field="CustomerName" header-text="客户名称" width="148"></f:render-field>
+                    <f:render-field column-id="Amount" data-field="Amount" header-text="订单金额" width="148"></f:render-field>
+                    <f:render-field column-id="CreatedAt" data-field="CreatedAt" header-text="下单日期" width="148"></f:render-field>
+                </f:columns>
+            </f:grid>
+
+            <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
+                data-scenario="ColumnTitles" data-columns="OrderNo,CustomerName,Amount,CreatedAt" data-follow-layout="false"
+                data-target-column=""
+                th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
+                <button type="button" id="btnExport" data-export="current">导出 Excel</button>
+            </form>
+            <p id="labExportResult" role="status" aria-live="polite"></p>
+        </th:block>
+        <th:block layout:fragment="script">
+            <script th:src="@{/res/js/excel-export-demo.js}"></script>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>由服务器统一提供表格标题和工作簿标题。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>统一列标题</h3>
+                <p>点击<strong class="example-control-reference" data-example-control="btnTaxTitle" title="使用含税金额标题">使用含税金额标题</strong>。<br />结果：表头显示含税金额。点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>，文件也用含税金额，数值仍来自金额字段。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>HeaderText / Title</code>（<strong>表格列和导出列</strong>）：共用服务器定义的标题。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
+</html>

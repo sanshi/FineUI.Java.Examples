@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <title>FineUI.Java · 查询与排序一致</title>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleDownload;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <form method="get" th:action="@{/grid-export/query-and-sort}">
+                <label for="ddlCustomer">客户</label>
+                <select id="ddlCustomer" name="customer" class="marginr">
+                    <option value="C001" th:selected="${page.customer == 'C001'}">晨光商贸</option>
+                    <option value="C002" th:selected="${page.customer == 'C002'}">星河科技</option>
+                </select>
+                <button id="btnSearch" type="submit">查询</button>
+            </form>
+
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格"
+                data-id-field="Id">
+                <f:columns>
+                    <f:render-field column-id="OrderNo" data-field="OrderNo" header-text="订单编号" width="148"></f:render-field>
+                    <f:render-field column-id="CustomerName" data-field="CustomerName" header-text="客户名称" width="148"></f:render-field>
+                    <f:render-field column-id="Amount" data-field="Amount" header-text="订单金额" width="148"></f:render-field>
+                    <f:render-field column-id="Status" data-field="Status" header-text="状态" width="148"></f:render-field>
+                </f:columns>
+            </f:grid>
+
+            <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
+                data-scenario="QueryAndSort" data-columns="OrderNo,CustomerName,Amount,Status" data-follow-layout="false"
+                data-target-column=""
+                th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
+                <button type="button" id="btnExportAll" data-export="all">导出全部结果</button>
+            </form>
+            <p id="labExportResult" role="status" aria-live="polite"></p>
+        </th:block>
+        <th:block layout:fragment="script">
+            <script th:src="@{/res/js/excel-export-demo.js}"></script>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>导出沿用最后一次执行的查询和稳定排序。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>查询与排序一致</h3>
+                <p>将<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>从晨光商贸改成星河科技。<br />结果：未点击<strong class="example-control-reference" data-example-control="btnSearch" title="查询">查询</strong>时导出仍得到晨光商贸的待审批订单。查询后导出切换为星河科技，按金额从高到低排列，相同金额的订单按 ID 从小到大排列。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>Customer</code>、<code>Sort</code>（<strong>下载请求</strong>）：采用表格已经执行的客户和排序条件。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
+</html>

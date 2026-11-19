@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <title>FineUI.Java · 取消导出与资源释放</title>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleDownload;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格"
+                data-id-field="Id">
+                <f:columns>
+                    <f:render-field column-id="OrderNo" data-field="OrderNo" header-text="订单编号" width="148"></f:render-field>
+                    <f:render-field column-id="CustomerName" data-field="CustomerName" header-text="客户名称" width="148"></f:render-field>
+                    <f:render-field column-id="Amount" data-field="Amount" header-text="订单金额" width="148"></f:render-field>
+                </f:columns>
+            </f:grid>
+
+            <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
+                data-scenario="Cancellation" data-columns="OrderNo,CustomerName,Amount" data-follow-layout="false"
+                data-target-column=""
+                th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
+                <button type="button" class="marginr" id="btnExport" data-export="current">导出 Excel</button>
+                <button type="button" id="btnCancelExport" data-cancel-export disabled>取消导出</button>
+            </form>
+            <p id="labExportResult" role="status" aria-live="polite"></p>
+        </th:block>
+        <th:block layout:fragment="script">
+            <script th:src="@{/res/js/excel-export-demo.js}"></script>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>取消正在读取数据的导出请求。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>取消导出与资源释放</h3>
+                <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>后立即点击<strong class="example-control-reference" data-example-control="btnCancelExport" title="取消导出">取消导出</strong>。<br />结果：页面显示已取消，不下载未完成的工作簿。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>RequestAborted</code>（<strong>下载请求</strong>）：在读取和写出阶段检查取消信号。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
+</html>

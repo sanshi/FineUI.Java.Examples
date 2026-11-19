@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <title>FineUI.Java · 行命令导出单条记录</title>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleDownload;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格"
+                data-id-field="Id">
+                <f:listeners>
+                    <f:listener event="rowcommand" handler="onExcelRowCommand"></f:listener>
+                </f:listeners>
+                <f:columns>
+                    <f:render-field column-id="OrderNo" data-field="OrderNo" header-text="订单编号" width="148"></f:render-field>
+                    <f:render-field column-id="CustomerName" data-field="CustomerName" header-text="客户名称" width="148"></f:render-field>
+                    <f:render-field column-id="Amount" data-field="Amount" header-text="订单金额" width="148"></f:render-field>
+                    <f:render-field column-id="Download" data-field="Download" header-text="操作" width="148">
+                        <f:commands>
+                            <f:command command-name="download" icon-font="Download" tool-tip="下载此行"></f:command>
+                        </f:commands>
+                    </f:render-field>
+                </f:columns>
+            </f:grid>
+
+            <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
+                data-scenario="RowCommand" data-columns="OrderNo,CustomerName,Amount" data-follow-layout="false"
+                data-target-column=""
+                th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
+
+            </form>
+            <p id="labExportResult" role="status" aria-live="polite"></p>
+        </th:block>
+        <th:block layout:fragment="script">
+            <script th:src="@{/res/js/excel-export-demo.js}"></script>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>通过表格行命令导出单条已授权订单。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>行命令导出单条记录</h3>
+                <p>点击<strong class="example-control-reference" data-example-control="Grid1" title="订单表格">订单表格</strong>第二行的下载命令。<br />结果：文件只包含第二条订单。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>CommandName</code>（<strong>行命令</strong>）：使用 download 识别下载动作，并提交行标识。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <title>FineUI.Java · 两种引擎对照</title>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleDownload;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格"
+                data-id-field="Id">
+                <f:columns>
+                    <f:render-field column-id="OrderNo" data-field="OrderNo" header-text="订单编号" width="148"></f:render-field>
+                    <f:render-field column-id="CustomerName" data-field="CustomerName" header-text="客户名称" width="148"></f:render-field>
+                    <f:render-field column-id="Amount" data-field="Amount" header-text="订单金额" width="148"></f:render-field>
+                    <f:render-field column-id="CreatedAt" data-field="CreatedAt" header-text="下单日期" width="148"></f:render-field>
+                </f:columns>
+            </f:grid>
+
+            <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
+                data-scenario="EngineComparison" data-columns="OrderNo,CustomerName,Amount,CreatedAt" data-follow-layout="false"
+                data-target-column=""
+                th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
+                <button type="button" class="marginr" id="btnExportPoi" data-export="current" data-engine="poi">使用 Apache POI 导出</button>
+                <button type="button" id="btnExportFast" data-export="current" data-engine="fastexcel">使用 fastexcel 导出</button>
+            </form>
+            <p id="labExportResult" role="status" aria-live="polite"></p>
+        </th:block>
+        <th:block layout:fragment="script">
+            <script th:src="@{/res/js/excel-export-demo.js}"></script>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>用两种引擎分别执行同一份导出规则。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>两种引擎对照</h3>
+                <p>依次点击<strong class="example-control-reference" data-example-control="btnExportPoi" title="使用 Apache POI 导出">使用 Apache POI 导出</strong>和<strong class="example-control-reference" data-example-control="btnExportFast" title="使用 fastexcel 导出">使用 fastexcel 导出</strong>。<br />结果：两个文件的表头、行值和类型一致。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>Engine</code>（<strong>导出选项</strong>）：每次调用明确指定所选引擎。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
+</html>
