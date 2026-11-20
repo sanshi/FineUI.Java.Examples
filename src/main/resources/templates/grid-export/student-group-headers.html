@@ -30,9 +30,22 @@
             </f:grid>
             <br />
 
-            <form id="frmExcelExport" th:action="@{/grid-export/student-group-headers/download}" method="post"
-                data-customer="C001" data-sort="id" data-page="0" data-variant=""
-                data-columns="Number,Name,Gender,ChineseScore,MathScore,TotalScore,Major,LogTime" data-follow-layout="false" data-target-column="">
+            <form id="frmExcelExport" th:action="@{/grid-export/student-group-headers/download}" method="post">
+                <input type="hidden" name="scope" value="all" />
+                <input type="hidden" name="customer" value="C001" />
+                <input type="hidden" name="sort" value="id" />
+                <input type="hidden" name="pageIndex" value="0" />
+                <input type="hidden" name="variant" value="" />
+
+                <input type="hidden" name="ColumnIds" value="Number" />
+                <input type="hidden" name="ColumnIds" value="Name" />
+                <input type="hidden" name="ColumnIds" value="Gender" />
+                <input type="hidden" name="ColumnIds" value="ChineseScore" />
+                <input type="hidden" name="ColumnIds" value="MathScore" />
+                <input type="hidden" name="ColumnIds" value="TotalScore" />
+                <input type="hidden" name="ColumnIds" value="Major" />
+                <input type="hidden" name="ColumnIds" value="LogTime" />
+
                 <f:button id="btnExport" text="下载学生成绩" click-handler="onExportAll"></f:button>
             </form>
             <p id="labExportResult" role="status" aria-live="polite"></p>
@@ -40,6 +53,12 @@
         <th:block layout:fragment="script">
             <script th:src="@{/res/js/grid.js}"></script>
             <script th:src="@{/res/js/excel-export-demo.js}"></script>
+            <script th:inline="none">
+                function onExportAll(event) {
+                    const form = document.getElementById('frmExcelExport');
+                    return postExcelDownload(form.action, new FormData(form));
+                }
+            </script>
         </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">

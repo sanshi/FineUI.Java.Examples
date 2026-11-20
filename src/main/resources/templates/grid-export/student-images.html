@@ -22,9 +22,22 @@
             </f:grid>
             <br />
 
-            <form id="frmExcelExport" th:action="@{/grid-export/student-images/download}" method="post"
-                data-customer="C001" data-sort="id" data-page="0" data-variant=""
-                data-columns="Number,Name,Gender,EntranceYear,AtSchool,Major,Group,LogTime" data-follow-layout="true" data-target-column="Group">
+            <form id="frmExcelExport" th:action="@{/grid-export/student-images/download}" method="post">
+                <input type="hidden" name="scope" value="all" />
+                <input type="hidden" name="customer" value="C001" />
+                <input type="hidden" name="sort" value="id" />
+                <input type="hidden" name="pageIndex" value="0" />
+                <input type="hidden" name="variant" value="" />
+
+                <input type="hidden" name="ColumnIds" value="Number" />
+                <input type="hidden" name="ColumnIds" value="Name" />
+                <input type="hidden" name="ColumnIds" value="Gender" />
+                <input type="hidden" name="ColumnIds" value="EntranceYear" />
+                <input type="hidden" name="ColumnIds" value="AtSchool" />
+                <input type="hidden" name="ColumnIds" value="Major" />
+                <input type="hidden" name="ColumnIds" value="Group" />
+                <input type="hidden" name="ColumnIds" value="LogTime" />
+
                 <f:button id="btnHideColumn" text="隐藏分组列" click-handler="onHideExcelColumn" css-class="marginr"></f:button>
                 <f:button id="btnShowColumn" text="恢复分组列" click-handler="onShowExcelColumn" css-class="marginr"></f:button>
                 <f:button id="btnExport" text="下载学生表格" click-handler="onExportAll"></f:button>
@@ -34,6 +47,29 @@
         <th:block layout:fragment="script">
             <script th:src="@{/res/js/grid.js}"></script>
             <script th:src="@{/res/js/excel-export-demo.js}"></script>
+            <script th:inline="none">
+                function onExportAll(event) {
+                    const form = document.getElementById('frmExcelExport');
+                    const data = new FormData(form);
+
+                    // 按表格当前列顺序取可见列，范围限于表单声明的导出列。
+                    const candidates = new Set(data.getAll('ColumnIds'));
+                    const visibleColumns = visibleExportColumns(F.ui.Grid1, candidates);
+                    if (!setExcelExportColumns(data, visibleColumns)) {
+                        return;
+                    }
+
+                    return postExcelDownload(form.action, data);
+                }
+
+                function onHideExcelColumn(event) {
+                    F.ui.Grid1.hideColumn('Group');
+                }
+
+                function onShowExcelColumn(event) {
+                    F.ui.Grid1.showColumn('Group');
+                }
+            </script>
         </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">

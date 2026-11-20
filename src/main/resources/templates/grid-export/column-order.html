@@ -19,10 +19,18 @@
             </f:grid>
             <br />
 
-            <form id="frmExcelExport" th:action="@{/grid-export/column-order/download}" method="post"
-                data-columns="OrderNo,CustomerName,Amount,CreatedAt" data-follow-layout="true"
-                data-target-column=""
-                th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
+            <form id="frmExcelExport" th:action="@{/grid-export/column-order/download}" method="post">
+                <input type="hidden" name="scope" value="current" />
+                <input type="hidden" name="customer" th:value="${page.customer}" />
+                <input type="hidden" name="sort" th:value="${page.sort}" />
+                <input type="hidden" name="pageIndex" th:value="${page.pageIndex}" />
+                <input type="hidden" name="variant" th:value="${page.variant}" />
+
+                <input type="hidden" name="ColumnIds" value="OrderNo" />
+                <input type="hidden" name="ColumnIds" value="CustomerName" />
+                <input type="hidden" name="ColumnIds" value="Amount" />
+                <input type="hidden" name="ColumnIds" value="CreatedAt" />
+
                 <f:button id="btnExportCurrent" text="导出当前页" click-handler="onExportCurrent" css-class="marginr"></f:button>
                 <f:button id="btnExportAll" text="导出全部结果" click-handler="onExportAll"></f:button>
             </form>
@@ -30,6 +38,30 @@
         </th:block>
         <th:block layout:fragment="script">
             <script th:src="@{/res/js/excel-export-demo.js}"></script>
+            <script th:inline="none">
+                function onExportCurrent(event) {
+                    return downloadOrders('current');
+                }
+
+                function onExportAll(event) {
+                    return downloadOrders('all');
+                }
+
+                function downloadOrders(scope) {
+                    const form = document.getElementById('frmExcelExport');
+                    const data = new FormData(form);
+                    data.set('scope', scope);
+
+                    // 按表格当前列顺序取可见列，范围限于表单声明的导出列。
+                    const candidates = new Set(data.getAll('ColumnIds'));
+                    const visibleColumns = visibleExportColumns(F.ui.Grid1, candidates);
+                    if (!setExcelExportColumns(data, visibleColumns)) {
+                        return;
+                    }
+
+                    return postExcelDownload(form.action, data);
+                }
+            </script>
         </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">

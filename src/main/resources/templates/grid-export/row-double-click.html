@@ -21,16 +21,53 @@
                 </f:columns>
             </f:grid>
 
-            <form id="frmExcelExport" th:action="@{/grid-export/row-double-click/download}" method="post"
-                data-columns="OrderNo,CustomerName,Amount" data-follow-layout="false"
-                data-target-column=""
-                th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
+            <form id="frmExcelExport" th:action="@{/grid-export/row-double-click/download}" method="post">
+                <input type="hidden" name="scope" value="row" />
+                <input type="hidden" name="customer" th:value="${page.customer}" />
+                <input type="hidden" name="sort" th:value="${page.sort}" />
+                <input type="hidden" name="pageIndex" th:value="${page.pageIndex}" />
+                <input type="hidden" name="variant" th:value="${page.variant}" />
+                <input type="hidden" name="rowId" />
 
+                <input type="hidden" name="ColumnIds" value="OrderNo" />
+                <input type="hidden" name="ColumnIds" value="CustomerName" />
+                <input type="hidden" name="ColumnIds" value="Amount" />
             </form>
             <p id="labExportResult" role="status" aria-live="polite"></p>
         </th:block>
         <th:block layout:fragment="script">
             <script th:src="@{/res/js/excel-export-demo.js}"></script>
+            <script th:inline="none">
+                function downloadRow(rowId) {
+                    const form = document.getElementById('frmExcelExport');
+                    const data = new FormData(form);
+                    data.set('rowId', rowId);
+                    return postExcelDownload(form.action, data);
+                }
+
+                function onExcelRowDoubleClick(event, rowId) {
+                    if (!event.target.closest('a, button, input, select, textarea')) {
+                        downloadRow(rowId);
+                    }
+                }
+
+                function renderExcelRowLink() {
+                    return '<a class="excel-row-link" href="#">下载此行</a>';
+                }
+
+                document.addEventListener('click', function (event) {
+                    const link = event.target.closest('#Grid1 .excel-row-link');
+                    if (!link) {
+                        return;
+                    }
+
+                    event.preventDefault();
+                    const row = F.ui.Grid1.getRowData(window.jQuery(link.closest('.f-grid-row')));
+                    if (row) {
+                        downloadRow(row.id);
+                    }
+                });
+            </script>
         </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">

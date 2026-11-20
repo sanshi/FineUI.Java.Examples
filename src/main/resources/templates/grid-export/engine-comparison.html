@@ -19,10 +19,19 @@
             </f:grid>
             <br />
 
-            <form id="frmExcelExport" th:action="@{/grid-export/engine-comparison/download}" method="post"
-                data-columns="OrderNo,CustomerName,Amount,CreatedAt" data-follow-layout="false"
-                data-target-column=""
-                th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
+            <form id="frmExcelExport" th:action="@{/grid-export/engine-comparison/download}" method="post">
+                <input type="hidden" name="engine" />
+                <input type="hidden" name="scope" value="current" />
+                <input type="hidden" name="customer" th:value="${page.customer}" />
+                <input type="hidden" name="sort" th:value="${page.sort}" />
+                <input type="hidden" name="pageIndex" th:value="${page.pageIndex}" />
+                <input type="hidden" name="variant" th:value="${page.variant}" />
+
+                <input type="hidden" name="ColumnIds" value="OrderNo" />
+                <input type="hidden" name="ColumnIds" value="CustomerName" />
+                <input type="hidden" name="ColumnIds" value="Amount" />
+                <input type="hidden" name="ColumnIds" value="CreatedAt" />
+
                 <f:button id="btnExportPoi" text="使用 Apache POI 导出" click-handler="onExportPoi" css-class="marginr"></f:button>
                 <f:button id="btnExportFast" text="使用 fastexcel 导出" click-handler="onExportFastExcel"></f:button>
             </form>
@@ -30,6 +39,22 @@
         </th:block>
         <th:block layout:fragment="script">
             <script th:src="@{/res/js/excel-export-demo.js}"></script>
+            <script th:inline="none">
+                function onExportPoi(event) {
+                    return downloadOrders('poi');
+                }
+
+                function onExportFastExcel(event) {
+                    return downloadOrders('fastexcel');
+                }
+
+                function downloadOrders(engine) {
+                    const form = document.getElementById('frmExcelExport');
+                    form.elements.namedItem('engine').value = engine;
+                    // 表单提交到 engine-comparison/download，由本页 EngineComparison.download 读取表单字段。
+                    return postExcelDownload(form.action, new FormData(form));
+                }
+            </script>
         </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">

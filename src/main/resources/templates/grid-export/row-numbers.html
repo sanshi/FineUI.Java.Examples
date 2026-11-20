@@ -23,10 +23,16 @@
             </f:grid>
             <br />
 
-            <form id="frmExcelExport" th:action="@{/grid-export/row-numbers/download}" method="post"
-                data-columns="Sequence,OrderNo" data-follow-layout="false"
-                data-target-column=""
-                th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
+            <form id="frmExcelExport" th:action="@{/grid-export/row-numbers/download}" method="post">
+                <input type="hidden" name="scope" value="current" />
+                <input type="hidden" name="customer" th:value="${page.customer}" />
+                <input type="hidden" name="sort" th:value="${page.sort}" />
+                <input type="hidden" name="pageIndex" th:value="${page.pageIndex}" />
+                <input type="hidden" name="variant" th:value="${page.variant}" />
+
+                <input type="hidden" name="ColumnIds" value="Sequence" />
+                <input type="hidden" name="ColumnIds" value="OrderNo" />
+
                 <f:button id="btnPageSequence" text="导出页内序号" click-handler="onExportCurrent" css-class="marginr"></f:button>
                 <f:button id="btnQuerySequence" text="导出查询位置序号" click-handler="onExportQuerySequence"></f:button>
             </form>
@@ -34,6 +40,36 @@
         </th:block>
         <th:block layout:fragment="script">
             <script th:src="@{/res/js/excel-export-demo.js}"></script>
+            <script th:inline="none">
+                function onExportCurrent(event) {
+                    return downloadOrders();
+                }
+
+                function onExportQuerySequence(event) {
+                    return downloadOrders('query');
+                }
+
+                function downloadOrders(variant = '') {
+                    const form = document.getElementById('frmExcelExport');
+                    const data = new FormData(form);
+                    if (variant !== undefined) {
+                        data.set('variant', variant);
+                    }
+                    return postExcelDownload(form.action, data);
+                }
+
+                function onExcelFirstPage(event) {
+                    navigateExcelExample('pageIndex', 0);
+                }
+
+                function onExcelSecondPage(event) {
+                    navigateExcelExample('pageIndex', 1);
+                }
+
+                function onExcelThirdPage(event) {
+                    navigateExcelExample('pageIndex', 2);
+                }
+            </script>
         </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">

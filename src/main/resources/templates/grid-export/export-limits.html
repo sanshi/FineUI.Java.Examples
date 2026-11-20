@@ -18,10 +18,17 @@
             </f:grid>
             <br />
 
-            <form id="frmExcelExport" th:action="@{/grid-export/export-limits/download}" method="post"
-                data-columns="OrderNo,CustomerName,Amount" data-follow-layout="false"
-                data-target-column=""
-                th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
+            <form id="frmExcelExport" th:action="@{/grid-export/export-limits/download}" method="post">
+                <input type="hidden" name="scope" value="current" />
+                <input type="hidden" name="customer" th:value="${page.customer}" />
+                <input type="hidden" name="sort" th:value="${page.sort}" />
+                <input type="hidden" name="pageIndex" th:value="${page.pageIndex}" />
+                <input type="hidden" name="variant" th:value="${page.variant}" />
+
+                <input type="hidden" name="ColumnIds" value="OrderNo" />
+                <input type="hidden" name="ColumnIds" value="CustomerName" />
+                <input type="hidden" name="ColumnIds" value="Amount" />
+
                 <f:button id="btnLimitRows" text="测试行数上限" click-handler="onExportRowLimit" css-class="marginr"></f:button>
                 <f:button id="btnLimitBytes" text="测试文件大小上限" click-handler="onExportByteLimit" css-class="marginr"></f:button>
                 <f:button id="btnExport" text="导出 Excel" click-handler="onExportCurrent"></f:button>
@@ -30,6 +37,28 @@
         </th:block>
         <th:block layout:fragment="script">
             <script th:src="@{/res/js/excel-export-demo.js}"></script>
+            <script th:inline="none">
+                function onExportCurrent(event) {
+                    return downloadOrders();
+                }
+
+                function onExportRowLimit(event) {
+                    return downloadOrders('rows');
+                }
+
+                function onExportByteLimit(event) {
+                    return downloadOrders('bytes');
+                }
+
+                function downloadOrders(variant = '') {
+                    const form = document.getElementById('frmExcelExport');
+                    const data = new FormData(form);
+                    if (variant !== undefined) {
+                        data.set('variant', variant);
+                    }
+                    return postExcelDownload(form.action, data);
+                }
+            </script>
         </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">
