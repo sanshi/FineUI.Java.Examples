@@ -18,7 +18,6 @@ public class CardSingleSelectRadio extends PageBase {
         if (!isPostBack()) {
             Grid1.setDataSource(StudentGridData.rows());
             Grid1.dataBind();
-            Grid1.setSelectedRowIDArray(new String[] {"106"});
         }
     }
 

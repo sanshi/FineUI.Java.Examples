@@ -33,7 +33,7 @@
             <f:button text="选中了哪些行" css-class="marginr" id="Button1" on-click="Button1_Click"></f:button>
             <f:button text="选中第 6 行" css-class="marginr" id="Button2" on-click="Button2_Click"></f:button>
             <br /><br />
-            <f:button text="选中了哪些行（自定义回发）" css-class="marginr" id="Button3" on-click="Button1_Click"></f:button>
+            <f:button text="选中了哪些行（自定义回发）" id="Button3" click-handler="onCheckSelectionClick" on-click="Button1_Click"></f:button>
         </th:block>
         <th:block layout:fragment="script">
             <script th:src="@{/res/js/grid.js}"></script>
@@ -57,6 +57,14 @@
                     F.ui.Grid1.selectRows([5]);
                 }
 
+                function onCheckSelectionClick(event) {
+                    // 只有选中一张卡片时才向后台读取业务主键。未选中时在本页提示，避免无效回发。
+                    if (!F.ui.Grid1.hasSelection()) {
+                        F.alert({ message: '没有选中项！', target: '_top' });
+                        return false;
+                    }
+                }
+
             </script>
         </th:block>
         <th:block layout:fragment="exampleDescription">
@@ -68,6 +76,12 @@
                             title="表格">表格</strong>前两张卡片的选择框。<br />结果：第二张被选中时第一张自动取消，当前至多选中一条。</li>
                     <li>点击<strong class="example-control-reference" data-example-control="btnShowSelectedRowsClient"
                             title="选中了哪些行（客户端）">选中了哪些行（客户端）</strong>。<br />结果：提示当前选中卡片对应的记录，不把卡片位置当作业务主键。</li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-check" aria-hidden="true"></i>检查选择后回发</h3>
+                <ol>
+                    <li>未选择卡片时点击<strong class="example-control-reference" data-example-control="Button3"
+                            title="选中了哪些行（自定义回发）">选中了哪些行（自定义回发）</strong>。<br />结果：只在浏览器提示没有选中项。</li>
+                    <li>勾选一张卡片再点该按钮。<br />结果：回发后，通知显示该记录的业务主键。</li>
                 </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
