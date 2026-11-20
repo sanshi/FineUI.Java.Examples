@@ -12,7 +12,9 @@ FineUI.Java.Examples 是 FineUI 官方完整示例项目。本仓库是该项目
 
 项目文件已声明从公共软件包仓库获取的 Maven 包 `com.fineui:fineui-java`。正常联网构建时，包管理器会自动还原依赖。
 
-## 原生 Excel 示例
+## 原生 Excel 示例（企业版）
+
+生成原生 Excel 工作簿需要 FineUI 企业版。项目使用社区版时，调用 Excel 导出 API 会返回 HTTP 403；可以继续运行 HTML 表格和其他社区版示例。
 
 在“表格 → 导出与下载（Excel）”中打开 Apache POI 和 fastexcel 基础页，两个下载均通过 `ExcelExporter.export`。每页分别选择 `ExcelEngine.POI` 或 `ExcelEngine.FASTEXCEL`，项目为演示两种引擎同时引用 [poi-ooxml 6.0.0](https://central.sonatype.com/artifact/org.apache.poi/poi-ooxml/6.0.0) 和 [fastexcel 0.20.2](https://github.com/dhatim/fastexcel/releases/tag/0.20.2)。
 
