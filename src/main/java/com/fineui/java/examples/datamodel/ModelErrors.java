@@ -3,7 +3,10 @@ package com.fineui.java.examples.datamodel;
 import com.fineui.java.binding.BindProperty;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
+import com.fineui.java.core.controls.CheckBox;
 import com.fineui.java.core.controls.Label;
+import com.fineui.java.core.controls.NumberBox;
+import com.fineui.java.core.controls.TextBox;
 import com.fineui.java.examples.code.PageBase;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -15,6 +18,9 @@ public class ModelErrors extends PageBase {
     @BindProperty
     private Input input;
 
+    private TextBox tbxCustomerCode;
+    private NumberBox nbxCreditLimit;
+    private CheckBox cbxConfirmed;
     private Label labResult;
 
     public void Page_Init(Object sender, EventArgs e) {
@@ -30,6 +36,12 @@ public class ModelErrors extends PageBase {
     }
 
     public void btnApplyModelErrors_Click(Object sender, EventArgs e) {
+        // 每轮先清除本表单的旧提示。比如额度改为 80000 后，即使浏览器未做本地验证，旧额度错误也会消失。
+        // 本次仍有错误的字段由模型验证在回发结束时重新标记。
+        tbxCustomerCode.clearInvalid();
+        nbxCreditLimit.clearInvalid();
+        cbxConfirmed.clearInvalid();
+
         // 每条规则对应一个可修改字段。例如未确认资料时，把提示显示在确认复选框下方。
         if ("C001".equalsIgnoreCase(input.getCustomerCode())) {
             getModelState().addFieldError("input.customerCode", "客户编号已存在。");
