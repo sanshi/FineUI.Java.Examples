@@ -8,6 +8,13 @@
 // 多语言支持
 window._R = F.getResource;
 
+// 编辑窗体关闭后，打开它的示例页通知外层首页移除当前选项卡。单独访问时只需关闭窗体。
+function closeOwnerTab() {
+    if (typeof parent.removeActiveTab === 'function') {
+        parent.removeActiveTab();
+    }
+}
+
 // 初始化多语言资源
 F.setResources({
     "Male": "男",

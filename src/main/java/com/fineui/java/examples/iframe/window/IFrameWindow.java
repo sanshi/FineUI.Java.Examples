@@ -3,7 +3,7 @@ package com.fineui.java.examples.iframe.window;
 import com.fineui.java.core.ActiveWindow;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
-import com.fineui.java.core.controls.Panel;
+import com.fineui.java.core.controls.SimpleForm;
 import com.fineui.java.examples.code.PageBase;
 
 /**
@@ -15,15 +15,15 @@ import com.fineui.java.examples.code.PageBase;
 @FineUIPage("iframe/window/iframe-window")
 public class IFrameWindow extends PageBase {
 
-    Panel Panel1;
+    SimpleForm SimpleForm1;
 
     public void Page_Init(Object sender, EventArgs e) {
         getPageManager().enableFormChangeConfirm(true);
     }
 
     public void btnClosePostBack_Click(Object sender, EventArgs e) {
-        // 1. 首先保存数据
-        // 2. 然后关闭本窗体（直接隐藏）
+        // 提交后先清除表单的修改标记，避免关闭窗体时再次询问是否放弃刚提交的内容。
+        SimpleForm1.clearDirty();
         ActiveWindow.hide();
     }
 }
