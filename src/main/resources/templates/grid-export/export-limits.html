@@ -16,14 +16,15 @@
                     <f:render-field column-id="Amount" data-field="Amount" header-text="订单金额" width="148"></f:render-field>
                 </f:columns>
             </f:grid>
+            <br />
 
             <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
                 data-scenario="ExportLimits" data-columns="OrderNo,CustomerName,Amount" data-follow-layout="false"
                 data-target-column=""
                 th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
-                <button type="button" class="marginr" id="btnLimitRows" data-export="current" data-variant="rows">测试行数上限</button>
-                <button type="button" class="marginr" id="btnLimitBytes" data-export="current" data-variant="bytes">测试文件大小上限</button>
-                <button type="button" id="btnExport" data-export="current">导出 Excel</button>
+                <f:button id="btnLimitRows" text="测试行数上限" click-handler="onExportRowLimit" css-class="marginr"></f:button>
+                <f:button id="btnLimitBytes" text="测试文件大小上限" click-handler="onExportByteLimit" css-class="marginr"></f:button>
+                <f:button id="btnExport" text="导出 Excel" click-handler="onExportCurrent"></f:button>
             </form>
             <p id="labExportResult" role="status" aria-live="polite"></p>
         </th:block>

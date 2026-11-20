@@ -15,15 +15,16 @@
                     <f:render-field column-id="Picture" data-field="Picture" header-text="分组图片" width="148" renderer-function="renderExcelPicture"></f:render-field>
                 </f:columns>
             </f:grid>
+            <br />
 
             <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
                 data-scenario="Images" data-columns="OrderNo,Picture" data-follow-layout="true"
                 data-target-column="Picture"
                 th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
-                <button type="button" class="marginr" id="btnHideColumn" data-hide-column>隐藏目标列</button>
-                <button type="button" class="marginr" id="btnShowColumn" data-show-column>恢复目标列</button>
-                <button type="button" class="marginr" id="btnExportPoi" data-export="current" data-engine="poi">使用 Apache POI 导出</button>
-                <button type="button" id="btnExportFast" data-export="current" data-engine="fastexcel">使用 fastexcel 导出</button>
+                <f:button id="btnHideColumn" text="隐藏目标列" click-handler="onHideExcelColumn" css-class="marginr"></f:button>
+                <f:button id="btnShowColumn" text="恢复目标列" click-handler="onShowExcelColumn" css-class="marginr"></f:button>
+                <f:button id="btnExportPoi" text="使用 Apache POI 导出" click-handler="onExportPoi" css-class="marginr"></f:button>
+                <f:button id="btnExportFast" text="使用 fastexcel 导出" click-handler="onExportFastExcel"></f:button>
             </form>
             <p id="labExportResult" role="status" aria-live="polite"></p>
         </th:block>

@@ -8,14 +8,13 @@
 
     <body>
         <th:block layout:fragment="body">
-            <form method="get" th:action="@{/grid-export/query-and-sort}">
-                <label for="ddlCustomer">客户</label>
-                <select id="ddlCustomer" name="customer" class="marginr">
-                    <option value="C001" th:selected="${page.customer == 'C001'}">晨光商贸</option>
-                    <option value="C002" th:selected="${page.customer == 'C002'}">星河科技</option>
-                </select>
-                <button id="btnSearch" type="submit">查询</button>
-            </form>
+
+            <f:drop-down-list id="ddlCustomer" label="客户" width="190">
+                <f:list-item text="晨光商贸" value="C001" th:attr="selected=${page.customer == 'C001'}"></f:list-item>
+                <f:list-item text="星河科技" value="C002" th:attr="selected=${page.customer == 'C002'}"></f:list-item>
+            </f:drop-down-list>
+            <f:button id="btnSearch" text="查询" click-handler="onSearchExcelCustomer"></f:button>
+            <br />
 
             <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格"
                 data-id-field="Id">
@@ -26,12 +25,13 @@
                     <f:render-field column-id="Status" data-field="Status" header-text="状态" width="148"></f:render-field>
                 </f:columns>
             </f:grid>
+            <br />
 
             <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
                 data-scenario="QueryAndSort" data-columns="OrderNo,CustomerName,Amount,Status" data-follow-layout="false"
                 data-target-column=""
                 th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
-                <button type="button" id="btnExportAll" data-export="all">导出全部结果</button>
+                <f:button id="btnExportAll" text="导出全部结果" click-handler="onExportAll"></f:button>
             </form>
             <p id="labExportResult" role="status" aria-live="polite"></p>
         </th:block>

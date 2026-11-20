@@ -16,15 +16,16 @@
                     <f:render-field column-id="Amount" data-field="Amount" header-text="订单金额" width="148"></f:render-field>
                 </f:columns>
             </f:grid>
+            <br />
 
             <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
                 data-scenario="ColumnVisibility" data-columns="OrderNo,Phone,Amount" data-follow-layout="true"
                 data-target-column="Phone"
                 th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
-                <button type="button" class="marginr" id="btnHideColumn" data-hide-column>隐藏目标列</button>
-                <button type="button" class="marginr" id="btnShowColumn" data-show-column>恢复目标列</button>
-                <button type="button" class="marginr" id="btnExportCurrent" data-export="current">导出当前页</button>
-                <button type="button" id="btnExportAll" data-export="all">导出全部结果</button>
+                <f:button id="btnHideColumn" text="隐藏目标列" click-handler="onHideExcelColumn" css-class="marginr"></f:button>
+                <f:button id="btnShowColumn" text="恢复目标列" click-handler="onShowExcelColumn" css-class="marginr"></f:button>
+                <f:button id="btnExportCurrent" text="导出当前页" click-handler="onExportCurrent" css-class="marginr"></f:button>
+                <f:button id="btnExportAll" text="导出全部结果" click-handler="onExportAll"></f:button>
             </form>
             <p id="labExportResult" role="status" aria-live="polite"></p>
         </th:block>

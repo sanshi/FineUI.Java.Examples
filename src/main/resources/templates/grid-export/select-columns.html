@@ -17,22 +17,22 @@
                     <f:render-field column-id="CreatedAt" data-field="CreatedAt" header-text="下单日期" width="148"></f:render-field>
                 </f:columns>
             </f:grid>
+            <br />
 
-            <fieldset id="pnlExportColumns" hidden>
-                <legend>选择需要导出的列</legend>
-                <label class="marginr"><input type="checkbox" value="OrderNo" checked /> 订单编号</label>
-                <label class="marginr"><input type="checkbox" value="CustomerName" checked /> 客户名称</label>
-                <label class="marginr"><input type="checkbox" value="Amount" checked /> 订单金额</label>
-                <label class="marginr"><input type="checkbox" value="CreatedAt" checked /> 下单日期</label>
-            </fieldset>
+            <f:check-box-list id="pnlExportColumns" label="选择导出列" hidden="true" column-number="4">
+                <f:check-item text="订单编号" value="OrderNo" selected="true"></f:check-item>
+                <f:check-item text="客户名称" value="CustomerName" selected="true"></f:check-item>
+                <f:check-item text="订单金额" value="Amount" selected="true"></f:check-item>
+                <f:check-item text="下单日期" value="CreatedAt" selected="true"></f:check-item>
+            </f:check-box-list>
 
             <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
                 data-scenario="SelectColumns" data-columns="OrderNo,CustomerName,Amount,CreatedAt" data-follow-layout="true"
                 data-target-column=""
                 th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
-                <button type="button" class="marginr" id="btnChooseColumns" data-choose-columns>选择导出列</button>
-                <button type="button" class="marginr" id="btnExportCurrent" data-export="current">导出当前页</button>
-                <button type="button" id="btnExportAll" data-export="all">导出全部结果</button>
+                <f:button id="btnChooseColumns" text="选择导出列" click-handler="onChooseExcelColumns" css-class="marginr"></f:button>
+                <f:button id="btnExportCurrent" text="导出当前页" click-handler="onExportCurrent" css-class="marginr"></f:button>
+                <f:button id="btnExportAll" text="导出全部结果" click-handler="onExportAll"></f:button>
             </form>
             <p id="labExportResult" role="status" aria-live="polite"></p>
         </th:block>

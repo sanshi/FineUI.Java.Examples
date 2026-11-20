@@ -12,7 +12,7 @@
                 data-scenario="ExistingFile" data-columns="" data-follow-layout="false"
                 data-target-column=""
                 th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
-                <button type="button" id="btnExport" data-export="current">下载示例菜单</button>
+                <f:button id="btnExport" text="下载示例菜单" click-handler="onExportCurrent"></f:button>
             </form>
             <p id="labExportResult" role="status" aria-live="polite"></p>
         </th:block>

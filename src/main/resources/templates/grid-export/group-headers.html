@@ -25,14 +25,15 @@
                     </f:group-field>
                 </f:columns>
             </f:grid>
+            <br />
 
             <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
                 data-scenario="GroupHeaders" data-columns="OrderNo,Chinese,Math,Total" data-follow-layout="true"
                 data-target-column="Math"
                 th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
-                <button type="button" class="marginr" id="btnHideColumn" data-hide-column>隐藏目标列</button>
-                <button type="button" class="marginr" id="btnShowColumn" data-show-column>恢复目标列</button>
-                <button type="button" id="btnExport" data-export="current">导出 Excel</button>
+                <f:button id="btnHideColumn" text="隐藏目标列" click-handler="onHideExcelColumn" css-class="marginr"></f:button>
+                <f:button id="btnShowColumn" text="恢复目标列" click-handler="onShowExcelColumn" css-class="marginr"></f:button>
+                <f:button id="btnExport" text="导出 Excel" click-handler="onExportCurrent"></f:button>
             </form>
             <p id="labExportResult" role="status" aria-live="polite"></p>
         </th:block>

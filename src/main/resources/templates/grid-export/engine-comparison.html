@@ -17,13 +17,14 @@
                     <f:render-field column-id="CreatedAt" data-field="CreatedAt" header-text="下单日期" width="148"></f:render-field>
                 </f:columns>
             </f:grid>
+            <br />
 
             <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
                 data-scenario="EngineComparison" data-columns="OrderNo,CustomerName,Amount,CreatedAt" data-follow-layout="false"
                 data-target-column=""
                 th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
-                <button type="button" class="marginr" id="btnExportPoi" data-export="current" data-engine="poi">使用 Apache POI 导出</button>
-                <button type="button" id="btnExportFast" data-export="current" data-engine="fastexcel">使用 fastexcel 导出</button>
+                <f:button id="btnExportPoi" text="使用 Apache POI 导出" click-handler="onExportPoi" css-class="marginr"></f:button>
+                <f:button id="btnExportFast" text="使用 fastexcel 导出" click-handler="onExportFastExcel"></f:button>
             </form>
             <p id="labExportResult" role="status" aria-live="polite"></p>
         </th:block>

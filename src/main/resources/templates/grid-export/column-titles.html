@@ -8,7 +8,7 @@
 
     <body>
         <th:block layout:fragment="body">
-            <p><a id="btnTaxTitle" href="?variant=tax">使用含税金额标题</a></p>
+            <div><f:button id="btnTaxTitle" text="使用含税金额标题" click-handler="onExcelTaxTitle"></f:button></div>
 
             <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格"
                 data-id-field="Id">
@@ -19,12 +19,13 @@
                     <f:render-field column-id="CreatedAt" data-field="CreatedAt" header-text="下单日期" width="148"></f:render-field>
                 </f:columns>
             </f:grid>
+            <br />
 
             <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
                 data-scenario="ColumnTitles" data-columns="OrderNo,CustomerName,Amount,CreatedAt" data-follow-layout="false"
                 data-target-column=""
                 th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
-                <button type="button" id="btnExport" data-export="current">导出 Excel</button>
+                <f:button id="btnExport" text="导出 Excel" click-handler="onExportCurrent"></f:button>
             </form>
             <p id="labExportResult" role="status" aria-live="polite"></p>
         </th:block>

@@ -15,12 +15,13 @@
                     <f:render-field column-id="Quantity" data-field="Quantity" header-text="数量" width="148" renderer-function="renderExcelQuantity"></f:render-field>
                 </f:columns>
             </f:grid>
+            <br />
 
             <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
                 data-scenario="NativeInputs" data-columns="OrderNo,Quantity" data-follow-layout="false"
                 data-target-column=""
                 th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
-                <button type="button" id="btnExport" data-export="current">导出 Excel</button>
+                <f:button id="btnExport" text="导出 Excel" click-handler="onExportCurrent"></f:button>
             </form>
             <p id="labExportResult" role="status" aria-live="polite"></p>
         </th:block>
