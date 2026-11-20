@@ -3,7 +3,7 @@
 
     <head>
         <title>FineUI.Java · 学生成绩多级表头</title>
-        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.StudentExcelExport;class:com.fineui.java.examples.gridexport.ExcelExampleDownload;res:static/res/js/excel-export-demo.js" />
+        <meta name="sourcefiles" content="res:static/res/js/excel-export-demo.js" />
     </head>
 
     <body>
@@ -30,8 +30,8 @@
             </f:grid>
             <br />
 
-            <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
-                data-scenario="StudentGroupHeaders" data-customer="C001" data-sort="id" data-page="0" data-variant=""
+            <form id="frmExcelExport" th:action="@{/grid-export/student-group-headers/download}" method="post"
+                data-customer="C001" data-sort="id" data-page="0" data-variant=""
                 data-columns="Number,Name,Gender,ChineseScore,MathScore,TotalScore,Major,LogTime" data-follow-layout="false" data-target-column="">
                 <f:button id="btnExport" text="下载学生成绩" click-handler="onExportAll"></f:button>
             </form>

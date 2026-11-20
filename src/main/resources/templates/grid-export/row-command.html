@@ -3,7 +3,7 @@
 
     <head>
         <title>FineUI.Java · 行命令导出单条记录</title>
-        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleDownload;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
     </head>
 
     <body>
@@ -25,8 +25,8 @@
                 </f:columns>
             </f:grid>
 
-            <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
-                data-scenario="RowCommand" data-columns="OrderNo,CustomerName,Amount" data-follow-layout="false"
+            <form id="frmExcelExport" th:action="@{/grid-export/row-command/download}" method="post"
+                data-columns="OrderNo,CustomerName,Amount" data-follow-layout="false"
                 data-target-column=""
                 th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
 

@@ -3,42 +3,38 @@ package com.fineui.java.examples.gridexport;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.controls.Grid;
 import com.fineui.java.examples.code.PageBase;
-import com.fineui.java.examples.code.StudentGridData;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
-/** 首屏和下载用同一查询，未提交的表单条件不会进入导出。 */
+/** 保留示例站的主题和生命周期，由各页决定如何加载和下载数据。 */
 public abstract class ExcelExamplePage extends PageBase {
     Grid Grid1;
-    private final String scenario;
-
-    protected ExcelExamplePage(String scenario) {
-        this.scenario = scenario;
-    }
 
     public void Page_Load(Object sender, EventArgs event) {
         if (isPostBack() || Grid1 == null) {
             return;
         }
-        if (StudentExcelExport.matches(scenario)) {
-            Grid1.setDataSource(StudentGridData.rows());
-            Grid1.dataBind();
-            return;
-        }
 
-        List<Map<String, Object>> rows = ExcelExampleData.page(
-                ExcelExampleData.query(scenario, getCustomer(), getSort(), getVariant()), getPageIndex());
-        if (scenario.equals("RowNumbers")) {
-            ExcelExampleData.numberRows(rows, 0);
-        }
-        if (scenario.equals("ColumnTitles")) {
-            Grid1.findColumn("Amount").setHeaderText(ExcelExampleData.title("Amount", getVariant()));
-        }
-        Grid1.setDataSource(rows);
+        configureGrid(Grid1);
+        Grid1.setDataSource(visibleRows());
         Grid1.dataBind();
+    }
+
+    abstract void download(ExcelDownloadRequest request, HttpServletResponse response) throws IOException;
+
+    protected void configureGrid(Grid grid) {}
+
+    protected List<Map<String, Object>> visibleRows() {
+        return ExcelExampleData.page(readOrders(getCustomer(), getSort(), getVariant()), getPageIndex());
+    }
+
+    protected List<Map<String, Object>> readOrders(String customer, String sort, String variant) {
+        return ExcelExampleData.orderRows(customer, sort, 5);
     }
 
     public String getCustomer() {
@@ -46,31 +42,26 @@ public abstract class ExcelExamplePage extends PageBase {
     }
 
     public String getSort() {
-        return scenario.equals("QueryAndSort") ? "amount" : "id";
+        return "id";
     }
 
     public String getVariant() {
-        String variant = request().getParameter("variant");
-        if (scenario.equals("ColumnTitles") && "tax".equals(variant)) {
-            return "tax";
-        }
-        return (scenario.equals("EmptyValues") || scenario.equals("MapRows")) && "empty".equals(variant) ? "empty" : "";
+        return "";
     }
 
     public int getPageIndex() {
-        String page = request().getParameter("pageIndex");
-        if (scenario.equals("CurrentPageAndAll") || scenario.equals("RowNumbers")) {
-            if ("1".equals(page)) {
-                return 1;
-            }
-            if ("2".equals(page)) {
-                return 2;
-            }
-        }
         return 0;
     }
 
-    private static HttpServletRequest request() {
+    protected int readPageIndex() {
+        return switch (ExcelDownloadRequest.parameter(request(), "pageIndex")) {
+            case "1" -> 1;
+            case "2" -> 2;
+            default -> 0;
+        };
+    }
+
+    protected static HttpServletRequest request() {
         return ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes()).getRequest();
     }
 }

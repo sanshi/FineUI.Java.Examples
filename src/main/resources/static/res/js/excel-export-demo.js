@@ -1,5 +1,7 @@
 /* global F */
 
+const excelScriptUrl = document.currentScript.src;
+
 function excelForm() {
     return document.getElementById('frmExcelExport');
 }
@@ -38,8 +40,8 @@ function collectExcelColumns(form, grid) {
     return columns;
 }
 
-function appendExcelInputs(data, grid, scenario) {
-    if (scenario === 'NativeInputs') {
+function appendExcelInputs(data, grid, mode) {
+    if (mode === 'quantity') {
         grid.getRowEls().each(function () {
             const input = this.querySelector('.excel-quantity');
             const row = grid.getRowData(window.jQuery(this));
@@ -49,7 +51,7 @@ function appendExcelInputs(data, grid, scenario) {
         });
     }
 
-    if (scenario === 'EditedRows') {
+    if (mode === 'amount') {
         grid.saveEdit();
         for (const edit of grid.getModifiedData()) {
             if (Object.hasOwn(edit.values, 'Amount')) {
@@ -79,9 +81,7 @@ async function downloadExcelExample(scope, options = {}) {
     const grid = F.ui.Grid1;
     const result = document.getElementById('labExportResult');
     const data = excelRequestData(form);
-    const scenario = form.dataset.scenario;
     const fields = {
-        scenario,
         scope,
         engine: options.engine || '',
         customer: form.dataset.customer,
@@ -95,14 +95,14 @@ async function downloadExcelExample(scope, options = {}) {
     }
 
     const columns = collectExcelColumns(form, grid);
-    if (columns.length === 0 && scenario !== 'ExistingFile') {
+    if (columns.length === 0 && !form.dataset.fileType) {
         result.textContent = '请至少选择一列。';
         return;
     }
     for (const id of columns) {
         data.append('ColumnIds', id);
     }
-    appendExcelInputs(data, grid, scenario);
+    appendExcelInputs(data, grid, form.dataset.inputMode);
 
     const controller = new AbortController();
     const cancel = F.ui.btnCancelExport;
@@ -124,9 +124,7 @@ async function downloadExcelExample(scope, options = {}) {
 
         const response = await fetch(form.action, { method: 'POST', body: data, signal: controller.signal });
         const type = response.headers.get('content-type') || '';
-        const expected = scenario === 'ExistingFile'
-            ? 'text/xml'
-            : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+        const expected = form.dataset.fileType || 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
         if (!response.ok || !type.toLowerCase().startsWith(expected)) {
             const problem = type.includes('json') ? await response.json() : null;
             throw new Error(problem?.title || '未能下载文件，请检查登录状态后重试。');
@@ -137,7 +135,7 @@ async function downloadExcelExample(scope, options = {}) {
         const url = URL.createObjectURL(await response.blob());
         const link = document.createElement('a');
         link.href = url;
-        link.download = filename ? decodeURIComponent(filename) : scenario === 'ExistingFile' ? '示例菜单.xml' : '订单.xlsx';
+        link.download = filename ? decodeURIComponent(filename) : (form.dataset.fileName || '订单.xlsx');
         link.click();
         // 给浏览器留出读取 Blob 的时间，再清理本次下载对象。
         window.setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -182,7 +180,7 @@ function renderExcelQuantity(value) {
 }
 
 function renderExcelPicture() {
-    const url = new URL('../res/images/16/1.png', excelForm().action);
+    const url = new URL('../images/16/1.png', excelScriptUrl);
     return '<img src="' + url.href + '" width="16" height="16" alt="分组图片">';
 }
 

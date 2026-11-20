@@ -3,7 +3,7 @@
 
     <head>
         <title>FineUI.Java · 页面与导出统一脱敏</title>
-        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleDownload;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
     </head>
 
     <body>
@@ -18,8 +18,8 @@
             </f:grid>
             <br />
 
-            <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
-                data-scenario="Privacy" data-columns="OrderNo,Phone,Amount" data-follow-layout="false"
+            <form id="frmExcelExport" th:action="@{/grid-export/privacy/download}" method="post"
+                data-columns="OrderNo,Phone,Amount" data-follow-layout="false"
                 data-target-column=""
                 th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
                 <f:button id="btnExportCurrent" text="导出当前页" click-handler="onExportCurrent" css-class="marginr"></f:button>

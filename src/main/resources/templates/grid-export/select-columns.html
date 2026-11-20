@@ -3,7 +3,7 @@
 
     <head>
         <title>FineUI.Java · 单独选择导出列</title>
-        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleDownload;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
     </head>
 
     <body>
@@ -26,8 +26,8 @@
                 <f:check-item text="下单日期" value="CreatedAt" selected="true"></f:check-item>
             </f:check-box-list>
 
-            <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
-                data-scenario="SelectColumns" data-columns="OrderNo,CustomerName,Amount,CreatedAt" data-follow-layout="true"
+            <form id="frmExcelExport" th:action="@{/grid-export/select-columns/download}" method="post"
+                data-columns="OrderNo,CustomerName,Amount,CreatedAt" data-follow-layout="true"
                 data-target-column=""
                 th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
                 <f:button id="btnChooseColumns" text="选择导出列" click-handler="onChooseExcelColumns" css-class="marginr"></f:button>

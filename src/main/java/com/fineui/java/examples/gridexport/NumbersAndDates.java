@@ -1,10 +1,36 @@
 package com.fineui.java.examples.gridexport;
 
+import static com.fineui.java.examples.gridexport.ExcelExampleData.amountColumn;
+import static com.fineui.java.examples.gridexport.ExcelExampleData.dateColumn;
+import static com.fineui.java.examples.gridexport.ExcelExampleData.page;
+
 import com.fineui.java.core.FineUIPage;
+import com.fineui.java.exporting.ExcelEngine;
+import com.fineui.java.exporting.ExcelExportOptions;
+import com.fineui.java.exporting.ExcelExporter;
+import com.fineui.java.exporting.ExcelProfile;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.List;
+import java.util.Map;
 
 @FineUIPage("grid-export/numbers-and-dates")
 public final class NumbersAndDates extends ExcelExamplePage {
-    public NumbersAndDates() {
-        super("NumbersAndDates");
+    @Override
+    void download(ExcelDownloadRequest request, HttpServletResponse response) throws IOException {
+        request.validate("current");
+
+        var profile = new ExcelProfile<Map<String, Object>>(List.of(
+                amountColumn("订单金额"),
+                dateColumn()));
+        var plan = profile.resolve(request.columnIds());
+
+        var rows = page(readOrders(request.customer(), request.sort(), request.variant()), request.pageIndex());
+
+        var options = ExcelExportOptions.builder()
+                .engine(ExcelEngine.POI)
+                .fileName("订单-POI.xlsx").build();
+
+        ExcelExporter.export(rows, plan, options, response);
     }
 }

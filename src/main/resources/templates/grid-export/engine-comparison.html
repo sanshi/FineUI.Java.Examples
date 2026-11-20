@@ -3,7 +3,7 @@
 
     <head>
         <title>FineUI.Java · 两种引擎对照</title>
-        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleDownload;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
     </head>
 
     <body>
@@ -19,8 +19,8 @@
             </f:grid>
             <br />
 
-            <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
-                data-scenario="EngineComparison" data-columns="OrderNo,CustomerName,Amount,CreatedAt" data-follow-layout="false"
+            <form id="frmExcelExport" th:action="@{/grid-export/engine-comparison/download}" method="post"
+                data-columns="OrderNo,CustomerName,Amount,CreatedAt" data-follow-layout="false"
                 data-target-column=""
                 th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
                 <f:button id="btnExportPoi" text="使用 Apache POI 导出" click-handler="onExportPoi" css-class="marginr"></f:button>

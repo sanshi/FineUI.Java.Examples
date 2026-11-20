@@ -3,13 +3,13 @@
 
     <head>
         <title>FineUI.Java · 已有文件下载</title>
-        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleDownload;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
     </head>
 
     <body>
         <th:block layout:fragment="body">
-            <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
-                data-scenario="ExistingFile" data-columns="" data-follow-layout="false"
+            <form id="frmExcelExport" th:action="@{/grid-export/existing-file/download}" method="post" data-file-type="text/xml" data-file-name="示例菜单.xml"
+                data-columns="" data-follow-layout="false"
                 data-target-column=""
                 th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
                 <f:button id="btnExport" text="下载示例菜单" click-handler="onExportCurrent"></f:button>

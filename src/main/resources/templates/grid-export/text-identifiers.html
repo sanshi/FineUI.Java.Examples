@@ -3,7 +3,7 @@
 
     <head>
         <title>FineUI.Java · 前导零与长编号</title>
-        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleDownload;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
     </head>
 
     <body>
@@ -16,8 +16,8 @@
             </f:grid>
             <br />
 
-            <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
-                data-scenario="TextIdentifiers" data-columns="OrderNo" data-follow-layout="false"
+            <form id="frmExcelExport" th:action="@{/grid-export/text-identifiers/download}" method="post"
+                data-columns="OrderNo" data-follow-layout="false"
                 data-target-column=""
                 th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
                 <f:button id="btnExport" text="导出 Excel" click-handler="onExportCurrent"></f:button>

@@ -3,7 +3,7 @@
 
     <head>
         <title>FineUI.Java · 多级合并表头</title>
-        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleDownload;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
     </head>
 
     <body>
@@ -27,8 +27,8 @@
             </f:grid>
             <br />
 
-            <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
-                data-scenario="GroupHeaders" data-columns="OrderNo,Chinese,Math,Total" data-follow-layout="true"
+            <form id="frmExcelExport" th:action="@{/grid-export/group-headers/download}" method="post"
+                data-columns="OrderNo,Chinese,Math,Total" data-follow-layout="true"
                 data-target-column="Math"
                 th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
                 <f:button id="btnHideColumn" text="隐藏目标列" click-handler="onHideExcelColumn" css-class="marginr"></f:button>

@@ -3,7 +3,7 @@
 
     <head>
         <title>FineUI.Java · 枚举与布尔显示</title>
-        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleDownload;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
     </head>
 
     <body>
@@ -18,8 +18,8 @@
             </f:grid>
             <br />
 
-            <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
-                data-scenario="ValueConversion" data-columns="Status,Approved,ApprovalText" data-follow-layout="false"
+            <form id="frmExcelExport" th:action="@{/grid-export/value-conversion/download}" method="post"
+                data-columns="Status,Approved,ApprovalText" data-follow-layout="false"
                 data-target-column=""
                 th:attr="data-customer=${page.customer},data-sort=${page.sort},data-page=${page.pageIndex},data-variant=${page.variant}">
                 <f:button id="btnExport" text="导出 Excel" click-handler="onExportCurrent"></f:button>
