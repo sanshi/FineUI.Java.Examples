@@ -11,8 +11,10 @@ import com.fineui.java.exporting.ExcelEngine;
 import com.fineui.java.exporting.ExcelExportOptions;
 import com.fineui.java.exporting.ExcelExporter;
 import com.fineui.java.exporting.ExcelProfile;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponseWrapper;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.util.List;
@@ -48,10 +50,29 @@ public final class Cancellation extends ExcelExamplePage {
             return;
         }
         try {
-            ExcelExporter.export(readSlowly(rows), plan, options, response, ticket.cancelled()::get);
+            var download = withDownloadNotice(response, ticket, servletRequest.isSecure());
+            ExcelExporter.export(readSlowly(rows), plan, options, download, ticket.cancelled()::get);
         } finally {
             releaseTicket(servletRequest.getSession(false), ticket);
         }
+    }
+
+    private static HttpServletResponse withDownloadNotice(HttpServletResponse response, Ticket ticket, boolean secure) {
+        return new HttpServletResponseWrapper(response) {
+            @Override
+            public void setHeader(String name, String value) {
+                // 写出附件头时文件已经生成，用本次票据通知页面恢复按钮。
+                if ("Content-Disposition".equalsIgnoreCase(name)) {
+                    var ready = new Cookie("fineui-excel-" + ticket.id(), "1");
+                    ready.setMaxAge(60);
+                    ready.setPath("/");
+                    ready.setSecure(secure);
+                    ready.setAttribute("SameSite", "Lax");
+                    addCookie(ready);
+                }
+                super.setHeader(name, value);
+            }
+        };
     }
 
     private static final String TICKET = Cancellation.class.getName() + ".ticket";

@@ -18,7 +18,7 @@
             </f:grid>
             <br />
 
-            <form id="frmExcelExport" th:action="@{/grid-export/export-limits/download}" method="post">
+            <form id="frmExcelExport" th:action="@{/grid-export/export-limits/download}" method="post" target="ifrExcelExport">
                 <input type="hidden" name="scope" value="current" />
                 <input type="hidden" name="customer" th:value="${page.customer}" />
                 <input type="hidden" name="sort" th:value="${page.sort}" />
@@ -33,31 +33,39 @@
                 <f:button id="btnLimitBytes" text="测试文件大小上限" click-handler="onExportByteLimit" css-class="marginr"></f:button>
                 <f:button id="btnExport" text="导出 Excel" click-handler="onExportCurrent"></f:button>
             </form>
+            <iframe id="ifrExcelExport" name="ifrExcelExport" title="导出响应" hidden></iframe>
             <p id="labExportResult" role="status" aria-live="polite"></p>
         </th:block>
         <th:block layout:fragment="script">
             <script th:src="@{/res/js/excel-export-demo.js}"></script>
             <script th:inline="none">
+                const exportFrame = document.getElementById('ifrExcelExport');
+
                 function onExportCurrent(event) {
-                    return downloadOrders();
+                    downloadOrders('');
                 }
 
                 function onExportRowLimit(event) {
-                    return downloadOrders('rows');
+                    downloadOrders('rows');
                 }
 
                 function onExportByteLimit(event) {
-                    return downloadOrders('bytes');
+                    downloadOrders('bytes');
                 }
 
-                function downloadOrders(variant = '') {
+                function downloadOrders(variant) {
                     const form = document.getElementById('frmExcelExport');
-                    const data = new FormData(form);
-                    if (variant !== undefined) {
-                        data.set('variant', variant);
-                    }
-                    return postExcelDownload(form.action, data);
+                    form.elements.namedItem('variant').value = variant;
+                    document.getElementById('labExportResult').textContent = '';
+                    form.submit();
                 }
+
+                exportFrame.addEventListener('load', function () {
+                    const message = excelDownloadProblem(exportFrame);
+                    if (message) {
+                        document.getElementById('labExportResult').textContent = message;
+                    }
+                });
             </script>
         </th:block>
         <th:block layout:fragment="exampleDescription">

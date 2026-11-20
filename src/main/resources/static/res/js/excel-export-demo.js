@@ -17,98 +17,77 @@ function visibleExportColumns(grid, candidates) {
     return visible;
 }
 
-// 例如表单原顺序为 A、B，界面改为 B、A 时按新顺序重建同名字段。
-function setExcelExportColumns(data, columnIds) {
+function excelColumnIds(form) {
+    return new Set(Array.from(form.querySelectorAll('input[name="ColumnIds"]'), field => field.value));
+}
+
+function setExcelExportColumns(form, columnIds) {
+    const result = document.getElementById('labExportResult');
     if (columnIds.length === 0) {
-        document.getElementById('labExportResult').textContent = '请至少选择一列。';
+        result.textContent = '请至少选择一列。';
         return false;
     }
 
-    data.delete('ColumnIds');
-    for (const columnId of columnIds) {
-        data.append('ColumnIds', columnId);
+    // 按文件中的顺序移动字段。隐藏的列保留在表单中，例如恢复姓名列后可再次导出。
+    const fields = new Map();
+    for (const field of form.querySelectorAll('input[name="ColumnIds"]')) {
+        fields.set(field.value, field);
+        field.disabled = true;
     }
+    for (const columnId of columnIds) {
+        const field = fields.get(columnId);
+        field.disabled = false;
+        form.append(field);
+    }
+
+    result.textContent = '';
     return true;
 }
 
-let activeExcelDownload;
-
-async function postExcelDownload(url, data, options = {}) {
-    if (activeExcelDownload) {
-        return;
-    }
-
-    const result = document.getElementById('labExportResult');
-    const controller = new AbortController();
-    const cancel = options.cancelButton;
-    const job = { controller, ticket: null };
-    activeExcelDownload = job;
-    result.textContent = '正在准备下载。';
-
-    try {
-        if (cancel) {
-            // 先取得当前会话的票据，之后才能取消相应的服务器写出。
-            const prepared = await fetch(url + '/prepare', { method: 'POST', body: data });
-            if (!prepared.ok) {
-                throw new Error('未能开始导出，请刷新页面后重试。');
-            }
-            job.ticket = (await prepared.json()).ticket;
-            data.set('ticket', job.ticket);
-            cancel.setDisabled(false);
-        }
-
-        const response = await fetch(url, { method: 'POST', body: data, signal: controller.signal });
-        const type = response.headers.get('content-type') || '';
-        const expected = options.fileType || 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
-        if (!response.ok || !type.toLowerCase().startsWith(expected)) {
-            const problem = type.includes('json') ? await response.json() : null;
-            throw new Error(problem?.title || '未能下载文件，请检查登录状态后重试。');
-        }
-
-        const disposition = response.headers.get('content-disposition') || '';
-        const filename = /filename\*=UTF-8''([^;]+)/i.exec(disposition)?.[1];
-        const blobUrl = URL.createObjectURL(await response.blob());
-        const link = document.createElement('a');
-        link.href = blobUrl;
-        link.download = filename ? decodeURIComponent(filename) : (options.fileName || '订单.xlsx');
-        link.click();
-        // 给浏览器留出读取 Blob 的时间，再清理本次下载对象。
-        window.setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
-        result.textContent = '文件已生成。';
-    } catch (error) {
-        result.textContent = error.name === 'AbortError' ? '已取消导出。' : error.message;
-    } finally {
-        activeExcelDownload = null;
-        if (cancel) {
-            cancel.setDisabled(true);
-        }
-    }
-}
-
-async function cancelExcelDownload(url, data, button) {
-    const job = activeExcelDownload;
-    if (!job?.ticket) {
-        return;
-    }
-
-    data.set('ticket', job.ticket);
-    button.setDisabled(true);
-    try {
-        const response = await fetch(url + '/cancel', { method: 'POST', body: data });
-        if (!response.ok) {
-            throw new Error('未能取消导出。');
-        }
-        job.controller.abort();
-    } catch (error) {
-        if (activeExcelDownload === job) {
-            document.getElementById('labExportResult').textContent = error.message;
-            button.setDisabled(false);
-        }
-    }
+function appendExcelHiddenField(container, name, value) {
+    const field = document.createElement('input');
+    field.type = 'hidden';
+    field.name = name;
+    field.value = value;
+    container.append(field);
 }
 
 function navigateExcelExample(name, value) {
     const url = new URL(window.location.href);
     url.searchParams.set(name, value);
     window.location.href = url.href;
+}
+
+function excelDownloadProblem(frame) {
+    const response = frame.contentDocument;
+    if (!response || response.URL === 'about:blank') {
+        return null;
+    }
+
+    // 附件交给浏览器下载。只有错误响应会在同源 iframe 中形成可读取的文档。
+    const text = (response.querySelector('pre') || response.body)?.textContent;
+    const fallback = '未能下载文件，请检查登录状态后重试。';
+    try {
+        return JSON.parse(text).title || fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+function takeExcelDownloadReady(cookieName) {
+    if (!cookieName || !document.cookie.split(/;\s*/).includes(cookieName + '=1')) {
+        return false;
+    }
+
+    document.cookie = cookieName + '=; Max-Age=0; Path=/; SameSite=Lax';
+    return true;
+}
+
+function watchExcelDownload(cookieName, onReady) {
+    // 附件响应不会加载 iframe 文档。服务器生成文件后用短期 Cookie 通知本页恢复按钮。
+    return window.setInterval(function () {
+        if (takeExcelDownloadReady(cookieName)) {
+            onReady();
+        }
+    }, 200);
 }

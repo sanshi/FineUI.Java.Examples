@@ -36,26 +36,22 @@
                 <f:button id="btnPageSequence" text="导出页内序号" click-handler="onExportCurrent" css-class="marginr"></f:button>
                 <f:button id="btnQuerySequence" text="导出查询位置序号" click-handler="onExportQuerySequence"></f:button>
             </form>
-            <p id="labExportResult" role="status" aria-live="polite"></p>
         </th:block>
         <th:block layout:fragment="script">
             <script th:src="@{/res/js/excel-export-demo.js}"></script>
             <script th:inline="none">
                 function onExportCurrent(event) {
-                    return downloadOrders();
+                    downloadOrders();
                 }
 
                 function onExportQuerySequence(event) {
-                    return downloadOrders('query');
+                    downloadOrders('query');
                 }
 
                 function downloadOrders(variant = '') {
                     const form = document.getElementById('frmExcelExport');
-                    const data = new FormData(form);
-                    if (variant !== undefined) {
-                        data.set('variant', variant);
-                    }
-                    return postExcelDownload(form.action, data);
+                    form.elements.namedItem('variant').value = variant;
+                    form.submit();
                 }
 
                 function onExcelFirstPage(event) {

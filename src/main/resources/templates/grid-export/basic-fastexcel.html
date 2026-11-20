@@ -3,7 +3,7 @@
 
     <head>
         <title>FineUI.Java · 基础导出（fastexcel）</title>
-        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData" />
     </head>
 
     <body>
@@ -33,14 +33,12 @@
 
                 <f:button id="btnExport" text="导出 Excel" click-handler="onExportCurrent"></f:button>
             </form>
-            <p id="labExportResult" role="status" aria-live="polite"></p>
         </th:block>
         <th:block layout:fragment="script">
-            <script th:src="@{/res/js/excel-export-demo.js}"></script>
             <script th:inline="none">
                 function onExportCurrent(event) {
                     const form = document.getElementById('frmExcelExport');
-                    return postExcelDownload(form.action, new FormData(form));
+                    form.submit();
                 }
             </script>
         </th:block>

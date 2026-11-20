@@ -3,7 +3,7 @@
 
     <head>
         <title>FineUI.Java · 行命令导出单条记录</title>
-        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData" />
     </head>
 
     <body>
@@ -37,16 +37,13 @@
                 <input type="hidden" name="ColumnIds" value="CustomerName" />
                 <input type="hidden" name="ColumnIds" value="Amount" />
             </form>
-            <p id="labExportResult" role="status" aria-live="polite"></p>
         </th:block>
         <th:block layout:fragment="script">
-            <script th:src="@{/res/js/excel-export-demo.js}"></script>
             <script th:inline="none">
                 function downloadRow(rowId) {
                     const form = document.getElementById('frmExcelExport');
-                    const data = new FormData(form);
-                    data.set('rowId', rowId);
-                    return postExcelDownload(form.action, data);
+                    form.elements.namedItem('rowId').value = rowId;
+                    form.submit();
                 }
 
                 function onExcelRowCommand(event, rowId, rowIndex, columnId, commandName) {

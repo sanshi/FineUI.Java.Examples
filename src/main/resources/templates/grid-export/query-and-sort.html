@@ -41,14 +41,13 @@
 
                 <f:button id="btnExportAll" text="导出全部结果" click-handler="onExportAll"></f:button>
             </form>
-            <p id="labExportResult" role="status" aria-live="polite"></p>
         </th:block>
         <th:block layout:fragment="script">
             <script th:src="@{/res/js/excel-export-demo.js}"></script>
             <script th:inline="none">
                 function onExportAll(event) {
                     const form = document.getElementById('frmExcelExport');
-                    return postExcelDownload(form.action, new FormData(form));
+                    form.submit();
                 }
 
                 function onSearchExcelCustomer(event) {

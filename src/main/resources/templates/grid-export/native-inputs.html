@@ -23,20 +23,21 @@
                 <input type="hidden" name="sort" th:value="${page.sort}" />
                 <input type="hidden" name="pageIndex" th:value="${page.pageIndex}" />
                 <input type="hidden" name="variant" th:value="${page.variant}" />
+                <div id="excelInputFields" hidden></div>
 
                 <input type="hidden" name="ColumnIds" value="OrderNo" />
                 <input type="hidden" name="ColumnIds" value="Quantity" />
 
                 <f:button id="btnExport" text="导出 Excel" click-handler="onExportCurrent"></f:button>
             </form>
-            <p id="labExportResult" role="status" aria-live="polite"></p>
         </th:block>
         <th:block layout:fragment="script">
             <script th:src="@{/res/js/excel-export-demo.js}"></script>
             <script th:inline="none">
                 function onExportCurrent(event) {
                     const form = document.getElementById('frmExcelExport');
-                    const data = new FormData(form);
+                    const fields = document.getElementById('excelInputFields');
+                    fields.replaceChildren();
 
                     // 例如行 ID 为 3 的数量以 Inputs[3] 提交，后台按行 ID 读取。
                     const grid = F.ui.Grid1;
@@ -44,11 +45,11 @@
                         const input = this.querySelector('.excel-quantity');
                         const row = grid.getRowData(window.jQuery(this));
                         if (input && row) {
-                            data.append('Inputs[' + row.id + ']', input.value);
+                            appendExcelHiddenField(fields, 'Inputs[' + row.id + ']', input.value);
                         }
                     });
 
-                    return postExcelDownload(form.action, data);
+                    form.submit();
                 }
 
                 function renderExcelQuantity(value) {

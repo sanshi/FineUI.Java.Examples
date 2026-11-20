@@ -40,24 +40,22 @@
                 <f:button id="btnExportCurrent" text="导出当前页" click-handler="onExportCurrent" css-class="marginr"></f:button>
                 <f:button id="btnExportAll" text="导出全部结果" click-handler="onExportAll"></f:button>
             </form>
-            <p id="labExportResult" role="status" aria-live="polite"></p>
         </th:block>
         <th:block layout:fragment="script">
             <script th:src="@{/res/js/excel-export-demo.js}"></script>
             <script th:inline="none">
                 function onExportCurrent(event) {
-                    return downloadOrders('current');
+                    downloadOrders('current');
                 }
 
                 function onExportAll(event) {
-                    return downloadOrders('all');
+                    downloadOrders('all');
                 }
 
                 function downloadOrders(scope) {
                     const form = document.getElementById('frmExcelExport');
-                    const data = new FormData(form);
-                    data.set('scope', scope);
-                    return postExcelDownload(form.action, data);
+                    form.elements.namedItem('scope').value = scope;
+                    form.submit();
                 }
 
                 function onExcelFirstPage(event) {

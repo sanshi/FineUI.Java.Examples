@@ -3,7 +3,7 @@
 
     <head>
         <title>FineUI.Java · 已有文件下载</title>
-        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData" />
     </head>
 
     <body>
@@ -11,14 +11,12 @@
             <form id="frmExcelExport" th:action="@{/grid-export/existing-file/download}" method="post">
                 <f:button id="btnExport" text="下载示例菜单" click-handler="onExportCurrent"></f:button>
             </form>
-            <p id="labExportResult" role="status" aria-live="polite"></p>
         </th:block>
         <th:block layout:fragment="script">
-            <script th:src="@{/res/js/excel-export-demo.js}"></script>
             <script th:inline="none">
                 function onExportCurrent(event) {
                     const form = document.getElementById('frmExcelExport');
-                    return postExcelDownload(form.action, new FormData(form), { fileType: 'text/xml', fileName: '示例菜单.xml' });
+                    form.submit();
                 }
             </script>
         </th:block>

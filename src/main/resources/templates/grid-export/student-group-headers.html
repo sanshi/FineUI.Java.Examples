@@ -48,15 +48,13 @@
 
                 <f:button id="btnExport" text="下载学生成绩" click-handler="onExportAll"></f:button>
             </form>
-            <p id="labExportResult" role="status" aria-live="polite"></p>
         </th:block>
         <th:block layout:fragment="script">
             <script th:src="@{/res/js/grid.js}"></script>
-            <script th:src="@{/res/js/excel-export-demo.js}"></script>
             <script th:inline="none">
                 function onExportAll(event) {
                     const form = document.getElementById('frmExcelExport');
-                    return postExcelDownload(form.action, new FormData(form));
+                    form.submit();
                 }
             </script>
         </th:block>

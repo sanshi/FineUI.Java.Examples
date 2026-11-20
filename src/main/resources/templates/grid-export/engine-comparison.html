@@ -3,7 +3,7 @@
 
     <head>
         <title>FineUI.Java · 两种引擎对照</title>
-        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData" />
     </head>
 
     <body>
@@ -35,24 +35,22 @@
                 <f:button id="btnExportPoi" text="使用 Apache POI 导出" click-handler="onExportPoi" css-class="marginr"></f:button>
                 <f:button id="btnExportFast" text="使用 fastexcel 导出" click-handler="onExportFastExcel"></f:button>
             </form>
-            <p id="labExportResult" role="status" aria-live="polite"></p>
         </th:block>
         <th:block layout:fragment="script">
-            <script th:src="@{/res/js/excel-export-demo.js}"></script>
             <script th:inline="none">
                 function onExportPoi(event) {
-                    return downloadOrders('poi');
+                    downloadOrders('poi');
                 }
 
                 function onExportFastExcel(event) {
-                    return downloadOrders('fastexcel');
+                    downloadOrders('fastexcel');
                 }
 
                 function downloadOrders(engine) {
                     const form = document.getElementById('frmExcelExport');
                     form.elements.namedItem('engine').value = engine;
                     // 表单提交到 engine-comparison/download，由本页 EngineComparison.download 读取表单字段。
-                    return postExcelDownload(form.action, new FormData(form));
+                    form.submit();
                 }
             </script>
         </th:block>
