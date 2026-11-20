@@ -31,7 +31,7 @@ public class AjaxLoading extends PageBase {
     }
 
     /** 更新按钮的回发配置，供下一次点击验证增量响应是否生效。 */
-    public void EnableButton7Disable_Click(Object sender, EventArgs e) {
+    public void btnEnablePostbackProtection_Click(Object sender, EventArgs e) {
         Button7.setDisableControlBeforePostBack(true);
     }
 }
