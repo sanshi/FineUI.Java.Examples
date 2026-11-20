@@ -3,6 +3,7 @@ package com.fineui.java.examples.gridexport;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.controls.Grid;
 import com.fineui.java.examples.code.PageBase;
+import com.fineui.java.examples.code.StudentGridData;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 import java.util.Map;
@@ -22,6 +23,12 @@ public abstract class ExcelExamplePage extends PageBase {
         if (isPostBack() || Grid1 == null) {
             return;
         }
+        if (StudentExcelExport.matches(scenario)) {
+            Grid1.setDataSource(StudentGridData.rows());
+            Grid1.dataBind();
+            return;
+        }
+
         List<Map<String, Object>> rows = ExcelExampleData.page(
                 ExcelExampleData.query(scenario, getCustomer(), getSort(), getVariant()), getPageIndex());
         if (scenario.equals("RowNumbers")) {

@@ -3,6 +3,7 @@ package com.fineui.java.examples.web;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 import com.fineui.java.examples.code.StudentGridData;
+import com.fineui.java.examples.code.StudentGroupImages;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -22,7 +23,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * 表格「导出与下载」示例的服务端入口：把表格数据拼成 HTML 表格（{@code .xls} 扩展名，Excel 可直接打开），
+ * 表格「导出与下载」示例的服务端入口：把表格数据写成可用浏览器打开的 HTML 附件，
  * 带 {@code Content-Disposition: attachment} 触发浏览器下载。行内下载则输出该行数据的纯文本。
  *
  * <p>页面用一个隐藏 {@code <form>} POST（或 GET）到此入口，服务端不依赖表格控件状态、直接从数据源重建内容。
@@ -32,12 +33,12 @@ public class ExcelExportController {
 
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private static final DateTimeFormatter DATE_FMT = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-    private static final String META = "<meta http-equiv=\"Content-Type\" content=\"application/vnd.ms-excel;charset=utf-8\"/>";
 
     // 导出全部列（Excel 页）
     @PostMapping("/grid/excel/export")
     public ResponseEntity<byte[]> exportAll() {
-        StringBuilder sb = new StringBuilder(META);
+        var images = new StudentGroupImages();
+        StringBuilder sb = new StringBuilder();
         sb.append("<table cellspacing=\"0\" rules=\"all\" border=\"1\" style=\"border-collapse:collapse;\">");
         sb.append("<tr><th></th><th>姓名</th><th>性别</th><th>入学年份</th><th>是否在校</th><th>所学专业</th><th>分组</th><th>注册日期</th></tr>");
         int i = 1;
@@ -49,12 +50,12 @@ public class ExcelExportController {
             td(sb, row.get("EntranceYear"));
             td(sb, Boolean.TRUE.equals(row.get("AtSchool")) ? "√" : "×");
             td(sb, row.get("Major"));
-            tdImage(sb, "/res/images/16/" + row.get("Group") + ".png");
+            tdImage(sb, images.inlineSource((int) row.get("Group")));
             td(sb, ((LocalDateTime) row.get("LogTime")).format(DATE_FMT));
             sb.append("</tr>");
         }
         sb.append("</table>");
-        return excelFile(sb.toString());
+        return htmlFile(sb.toString());
     }
 
     // 导出（带用户输入的语文成绩）——GET 与 POST 两种方式，content 为 {rowId: score} 的 JSON
@@ -69,8 +70,9 @@ public class ExcelExportController {
     }
 
     private ResponseEntity<byte[]> exportInput(String content) {
+        var images = new StudentGroupImages();
         JsonNode scores = readJson(content);
-        StringBuilder sb = new StringBuilder(META);
+        StringBuilder sb = new StringBuilder();
         sb.append("<table cellspacing=\"0\" rules=\"all\" border=\"1\" style=\"border-collapse:collapse;\">");
         sb.append("<tr><th></th><th>姓名</th><th>性别</th><th>入学年份</th><th>是否在校</th><th>所学专业</th><th>分组</th><th>语文成绩</th></tr>");
         int i = 1;
@@ -83,12 +85,12 @@ public class ExcelExportController {
             td(sb, row.get("EntranceYear"));
             td(sb, Boolean.TRUE.equals(row.get("AtSchool")) ? "√" : "×");
             td(sb, row.get("Major"));
-            tdImage(sb, "/res/images/16/" + row.get("Group") + ".png");
+            tdImage(sb, images.inlineSource((int) row.get("Group")));
             td(sb, scores.has(rowId) ? scores.get(rowId).asString() : "");
             sb.append("</tr>");
         }
         sb.append("</table>");
-        return excelFile(sb.toString());
+        return htmlFile(sb.toString());
     }
 
     // 行内下载：content 为该行数据 JSON（{id,index,values}），输出该行数据的纯文本 row_{id}.txt
@@ -130,11 +132,11 @@ public class ExcelExportController {
                 .body(bytes);
     }
 
-    // 导出多表头：content 为客户端解析出的列结构 [{text, columns?}]，据此重建含 rowspan/colspan 的多表头 Excel（ExcelGroupField 页）
+    // 导出多表头：content 为客户端解析出的列结构 [{text, columns?}]，据此重建含 rowspan/colspan 的 HTML 多级表头（ExcelGroupField 页）
     @PostMapping("/grid/excel-group-field/export")
     public ResponseEntity<byte[]> exportGroupField(@RequestParam(required = false) String content) {
         JsonNode columns = readJson(content);
-        StringBuilder sb = new StringBuilder(META);
+        StringBuilder sb = new StringBuilder();
         sb.append("<table cellspacing=\"0\" rules=\"all\" border=\"1\" style=\"border-collapse:collapse;\">");
 
         MultiHeaderTable mht = new MultiHeaderTable();
@@ -168,12 +170,13 @@ public class ExcelExportController {
             sb.append("</tr>");
         }
         sb.append("</table>");
-        return excelFile(sb.toString());
+        return htmlFile(sb.toString());
     }
 
     // 导出选定列：columns 为被选中的列头文本 JSON 数组，只导出这些列（ExcelSelectColumns 页）
     @PostMapping("/grid/excel-select-columns/export")
     public ResponseEntity<byte[]> exportSelectColumns(@RequestParam(required = false) String columns) {
+        var images = new StudentGroupImages();
         JsonNode selected = readJson(columns);
         Set<String> pick = new LinkedHashSet<>();
         if (selected.isArray()) {
@@ -181,7 +184,7 @@ public class ExcelExportController {
                 pick.add(name.asString());
             }
         }
-        StringBuilder sb = new StringBuilder(META);
+        StringBuilder sb = new StringBuilder();
         sb.append("<table cellspacing=\"0\" rules=\"all\" border=\"1\" style=\"border-collapse:collapse;\">");
 
         sb.append("<tr><th></th>");
@@ -201,20 +204,22 @@ public class ExcelExportController {
             if (pick.contains("入学年份")) td(sb, row.get("EntranceYear"));
             if (pick.contains("是否在校")) td(sb, Boolean.TRUE.equals(row.get("AtSchool")) ? "√" : "×");
             if (pick.contains("所学专业")) td(sb, row.get("Major"));
-            if (pick.contains("分组")) tdImage(sb, "/res/images/16/" + row.get("Group") + ".png");
+            if (pick.contains("分组")) tdImage(sb, images.inlineSource((int) row.get("Group")));
             if (pick.contains("注册日期")) {
                 td(sb, ((LocalDateTime) row.get("LogTime")).format(DATE_FMT));
             }
             sb.append("</tr>");
         }
         sb.append("</table>");
-        return excelFile(sb.toString());
+        return htmlFile(sb.toString());
     }
 
-    private static ResponseEntity<byte[]> excelFile(String html) {
+    private static ResponseEntity<byte[]> htmlFile(String table) {
+        String html = "<!DOCTYPE html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\">"
+                + "<title>学生表格</title></head><body>" + table + "</body></html>";
         return ResponseEntity.ok()
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=myexcel.xls")
-                .contentType(MediaType.parseMediaType("application/vnd.ms-excel"))
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=myexcel.html")
+                .contentType(MediaType.parseMediaType("text/html;charset=utf-8"))
                 .body(html.getBytes(StandardCharsets.UTF_8));
     }
 

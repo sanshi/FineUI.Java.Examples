@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <title>FineUI.Java · 学生成绩多级表头</title>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.StudentExcelExport;class:com.fineui.java.examples.gridexport.ExcelExampleDownload;res:static/res/js/excel-export-demo.js" />
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="学生表格" data-id-field="Id">
+                <f:columns>
+                    <f:row-number-field column-id="Number" header-text="序号" />
+                    <f:group-field column-id="StudentGroup" header-text="分组一" text-align="Center">
+                        <f:columns>
+                            <f:render-field column-id="Name" data-field="Name" header-text="姓名" />
+                            <f:render-field column-id="Gender" data-field="Gender" header-text="性别" field-type="Int" renderer-function="renderGender" />
+                            <f:group-field column-id="Scores" header-text="考试成绩" text-align="Center">
+                                <f:columns>
+                                    <f:render-field column-id="ChineseScore" data-field="ChineseScore" header-text="语文成绩" />
+                                    <f:render-field column-id="MathScore" data-field="MathScore" header-text="数学成绩" />
+                                    <f:render-field column-id="TotalScore" data-field="TotalScore" header-text="总成绩" />
+                                </f:columns>
+                            </f:group-field>
+                        </f:columns>
+                    </f:group-field>
+                    <f:render-field column-id="Major" data-field="Major" header-text="所学专业" renderer-function="renderMajor" />
+                    <f:render-field column-id="LogTime" data-field="LogTime" header-text="注册日期" field-type="Date" renderer="Date" renderer-argument="yyyy-MM-dd" />
+                </f:columns>
+            </f:grid>
+            <br />
+
+            <form id="frmExcelExport" th:action="@{/grid-export/download}" method="post"
+                data-scenario="StudentGroupHeaders" data-customer="C001" data-sort="id" data-page="0" data-variant=""
+                data-columns="Number,Name,Gender,ChineseScore,MathScore,TotalScore,Major,LogTime" data-follow-layout="false" data-target-column="">
+                <f:button id="btnExport" text="下载学生成绩" click-handler="onExportAll"></f:button>
+            </form>
+            <p id="labExportResult" role="status" aria-live="polite"></p>
+        </th:block>
+        <th:block layout:fragment="script">
+            <script th:src="@{/res/js/grid.js}"></script>
+            <script th:src="@{/res/js/excel-export-demo.js}"></script>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>使用旧导出页的学生成绩，在 Excel 工作簿中保留多级表头。<a th:href="@{/grid/excel-group-field}">查看 HTML 对照页</a>。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>查看合并表头</h3>
+                <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="下载学生成绩">下载学生成绩</strong>。<br />结果：打开 <code>学生成绩.xlsx</code> 后，分组一横跨姓名到总成绩，考试成绩横跨语文、数学和总成绩。第一条学生记录在三行表头之后。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>groupPath</code>（<strong>工作簿列规则</strong>）：语文、数学和总成绩依次属于分组一和考试成绩。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
+</html>

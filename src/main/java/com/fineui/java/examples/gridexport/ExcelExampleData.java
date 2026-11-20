@@ -18,7 +18,7 @@ public final class ExcelExampleData {
             "BasicPoi", "BasicFastExcel", "EngineComparison", "TextIdentifiers", "NumbersAndDates",
             "ValueConversion", "CurrentPageAndAll", "QueryAndSort", "ColumnOrder", "ColumnVisibility",
             "SelectColumns", "ColumnTitles", "Privacy", "ColumnPermissions", "NativeInputs", "EditedRows",
-            "RowCommand", "RowDoubleClick", "GroupHeaders", "Images", "EmptyValues", "ExistingFile",
+            "RowCommand", "RowDoubleClick", "GroupHeaders", "Images", "StudentGroupHeaders", "StudentImages", "EmptyValues", "ExistingFile",
             "ExportLimits", "SafeText", "Cancellation", "RowNumbers", "MapRows");
     private static final Set<String> PAGED = Set.of("CurrentPageAndAll", "ColumnOrder", "ColumnVisibility",
             "SelectColumns", "QueryAndSort", "Privacy", "RowNumbers");

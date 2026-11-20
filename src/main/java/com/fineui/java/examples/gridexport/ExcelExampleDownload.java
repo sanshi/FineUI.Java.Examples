@@ -54,6 +54,11 @@ public final class ExcelExampleDownload {
                 return;
             }
 
+            if (StudentExcelExport.matches(scenario)) {
+                StudentExcelExport.download(scenario, scope, request.getParameterValues("ColumnIds"), response);
+                return;
+            }
+
             ExcelEngine engine = chooseEngine(scenario, parameter(request, "engine"));
             boolean edits = scenario.equals("NativeInputs") || scenario.equals("EditedRows");
             boolean singleRow = scenario.equals("RowCommand") || scenario.equals("RowDoubleClick");
