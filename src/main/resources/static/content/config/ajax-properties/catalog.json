@@ -9709,6 +9709,26 @@
       "note": "适用于普通表格中模板已声明的行命令，使用唯一且稳定的列 ID 和命令名称。所属表格不能使用单元格编辑、表头过滤、树、模拟树、行分组、大数据或卡片模式，列也不能带编辑器或过滤控件。修改固定标题随本轮列更新下发，下次点击时生效，下一轮后台仍可读取。传 null 或空字符串清空固定标题；存在标题格式和取值字段时，格式化标题优先。"
     },
     {
+      "control": "GridCommand",
+      "property": "WindowTitleFields",
+      "method": "setWindowTitleFields",
+      "owner": "GridCommand",
+      "type": "void (String[])",
+      "description": "按占位顺序设置行字段，例如 Code、Name 分别填入 {0}、{1}。",
+      "effect": "interaction",
+      "note": "适用于普通表格中模板已声明的行命令，使用唯一且稳定的列 ID 和命令名称。所属表格不能使用单元格编辑、表头过滤、树、模拟树、行分组、大数据或卡片模式，列也不能带编辑器或过滤控件。按字段顺序填入标题，例如 Code、Name 对应 {0}、{1}。与格式串一并保存。只有当轮服务器模板已声明为表格数据的字段才能随回发恢复；新增字段须在修改时同轮重绑数据，其后仍由后台提供。传 null 或空数组时显示固定标题。 更新随整列下发，下次点击时生效。"
+    },
+    {
+      "control": "GridCommand",
+      "property": "WindowTitleFormatString",
+      "method": "setWindowTitleFormatString",
+      "owner": "GridCommand",
+      "type": "void (String)",
+      "description": "设置标题格式串，传 null 或空串使用固定标题。",
+      "effect": "interaction",
+      "note": "适用于普通表格中模板已声明的行命令，使用唯一且稳定的列 ID 和命令名称。所属表格不能使用单元格编辑、表头过滤、树、模拟树、行分组、大数据或卡片模式，列也不能带编辑器或过滤控件。设置按当前行生成标题的格式，例如 审核 {0}。与取值字段一并恢复；当轮模板必须已为表格声明这些取值字段。传 null 或空串时显示固定标题。 更新随整列下发，下次点击时生效。"
+    },
+    {
       "control": "GroupField",
       "property": "EnableColumnHide",
       "method": "setEnableColumnHide",
