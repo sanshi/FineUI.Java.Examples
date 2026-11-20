@@ -48,7 +48,7 @@
                 function onGetSiteMenuChecked(event) {
                     var result = [];
                     var checkedItems = F.ui.btnSiteMenu.menu.getCheckedItems();
-                    $.each(checkedItems, function(index, item) {
+                    (checkedItems || []).forEach(function(item, index) {
                         result.push(item.getText());
                     });
                     F.alert('喜欢的站点：' + result.join(', '));
@@ -57,7 +57,7 @@
                 function getMenuCheckBoxChecked(type) {
                     var result = [];
                     var btnContainer = type === 'lang' ? F.ui.btnLangMenu : F.ui.btnSiteMenu;
-                    $.each(btnContainer.menu.items, function(index, item) {
+                    (btnContainer.menu.items || []).forEach(function(item, index) {
                         if (item.isChecked()) {
                             result.push(item.getText());
                         }

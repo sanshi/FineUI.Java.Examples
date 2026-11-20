@@ -45,7 +45,7 @@
                         F.ui.labResult.setText('尚未选中行');
                     } else {
                         var result = [];
-                        $.each(selectedRowIds, function(index, item) {
+                        (selectedRowIds || []).forEach(function(item, index) {
                             var rowId = item,
                                 rowData = cachedRows[rowId];
                             result.push(`${rowData.text}（${rowId}，${rowData.values['Major']}）`);
@@ -55,7 +55,7 @@
                 }
 
                 function cacheCurrentPage() {
-                    $.each(F.ui.Grid1.getSelectedRows(true), function(index, item) {
+                    (F.ui.Grid1.getSelectedRows(true) || []).forEach(function(item, index) {
                         var rowId = item.id;
                         if (!cachedRows[rowId]) {
                             cachedRows[rowId] = item;

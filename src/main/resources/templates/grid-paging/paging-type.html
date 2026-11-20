@@ -56,10 +56,10 @@
             <script>
                 function getPressedPaingType() {
                     var pressedPaingType = '';
-                    $.each(F.ui.bgPagingType.items, function(index, item) {
+                    (F.ui.bgPagingType.items || []).some(function(item, index) {
                         if (item.isPressed()) {
                             pressedPaingType = item.getText();
-                            return false; // break
+                            return true; // break
                         }
                     });
                     return pressedPaingType;

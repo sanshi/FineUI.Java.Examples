@@ -85,7 +85,7 @@
 
                     // 更新主表格
                     var newcolumns = [];
-                    $.each(configedColumns, function(index, item) {
+                    (configedColumns || []).forEach(function(item, index) {
                         var originalColumn = grid.getColumn(item.ColumnID);
                         originalColumn.hidden = item.Hidden;
                         originalColumn.text = item.HeaderText;

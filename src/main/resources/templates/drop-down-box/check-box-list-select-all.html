@@ -54,7 +54,7 @@
             <script>
                 function onSelectAllClick(event) {
                     var checkBoxList1 = F.ui.CheckBoxList1;
-                    $.each(checkBoxList1.items, function(index, item) {
+                    (checkBoxList1.items || []).forEach(function(item, index) {
                         item.setValue(true);
                     });
 
@@ -64,7 +64,7 @@
 
                 function onClearAllClick(event) {
                     var checkBoxList1 = F.ui.CheckBoxList1;
-                    $.each(checkBoxList1.items, function(index, item) {
+                    (checkBoxList1.items || []).forEach(function(item, index) {
                         item.setValue(false);
                     });
 

@@ -65,12 +65,16 @@
                     var tplEl = rowEl.next().find('.f-grid-cell-text');
                     if (!tplEl.find('.mytable').length) {
                         var url = F.resolveUrl('/grid/row-expander-grid-data?rowId=') + rowId + '&name=' + encodeURIComponent(rowData.values['Name']);
-                        $.ajax({
-                            dataType: 'json',
-                            cache: false,
-                            url: url,
-                            method: 'GET',
-                            success: function(data) {
+                        fetch(url, {
+                                cache: 'no-store'
+                            })
+                            .then(function(response) {
+                                if (!response.ok) {
+                                    throw new Error('读取数据失败：' + response.status);
+                                }
+                                return response.json();
+                            })
+                            .then(function(data) {
                                 // data: [["入学",62,72,47,55,55],...]
                                 var html = [];
                                 html.push(
@@ -92,8 +96,11 @@
                                 html.push('</table>');
                                 tplEl.html(html.join(''));
                                 rowExpandersDoLayout();
-                            }
-                        });
+                            })
+                            .catch(function() {
+                                tplEl.text('读取明细失败，请稍后重试。');
+                                rowExpandersDoLayout();
+                            });
                     }
                 }
 
@@ -119,8 +126,7 @@
                 </ul>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>rowexpanderexpand / $.ajax</code>（<strong>明细加载脚本</strong>，作用于<strong class="example-control-reference"
-                            data-example-control="Grid1"
+                    <li><code>rowexpanderexpand / fetch</code>（<strong>明细加载脚本</strong>，作用于<strong class="example-control-reference" data-example-control="Grid1"
                             title="表格（嵌套表格仅用于数据展示，不适合复杂的逻辑处理）">表格（嵌套表格仅用于数据展示，不适合复杂的逻辑处理）</strong>）：只在尚未创建明细时按行参数加载数据；明细用于展示，不适合复杂嵌套业务编辑。</li>
                     <li><code>doLayout</code>（<strong>父表及展开明细</strong>，作用于<strong class="example-control-reference" data-example-control="Grid1"
                             title="表格（嵌套表格仅用于数据展示，不适合复杂的逻辑处理）">表格（嵌套表格仅用于数据展示，不适合复杂的逻辑处理）</strong>）：明细加载或收起后重新计算外层及已展开内容的布局，避免新增滚动条时错位。</li>

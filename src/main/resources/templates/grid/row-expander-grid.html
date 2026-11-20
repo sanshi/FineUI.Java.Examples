@@ -86,7 +86,7 @@
                                     var total = 0;
 
                                     var kemuList = ['yuwen', 'shuxue', 'yingwen', 'wuli', 'huaxue'];
-                                    $.each(kemuList, function(index, item) {
+                                    (kemuList || []).forEach(function(item, index) {
                                         total += params.rowData.values[item];
                                     });
 

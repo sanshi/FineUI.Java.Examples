@@ -52,7 +52,7 @@
 
                     // 锁定列数组
                     var lockedColumnIds = [];
-                    $.each(grid.columns, function(index, item) {
+                    (grid.columns || []).forEach(function(item, index) {
                         if (item.locked) {
                             lockedColumnIds.push(item.columnId);
                         }

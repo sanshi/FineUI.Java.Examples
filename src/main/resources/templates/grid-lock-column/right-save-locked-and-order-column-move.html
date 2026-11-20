@@ -47,7 +47,7 @@
                     var lockedLeftColumns = [];
                     var lockedRightColumns = [];
 
-                    $.each(grid.columns, function(index, column) {
+                    (grid.columns || []).forEach(function(column, index) {
                         if (column.locked) {
                             if (column.lockedPosition === 'left') {
                                 lockedLeftColumns.push(column.text || column.columnId);

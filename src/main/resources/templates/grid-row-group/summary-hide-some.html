@@ -45,10 +45,10 @@
             <script>
                 function linesInRowGroup(rowGroup) {
                     var lines = 0;
-                    $.each(F.ui.Grid1.data, function(index, rowData) {
+                    (F.ui.Grid1.data || []).some(function(rowData, index) {
                         if (rowData.isRowGroup && rowData.rowGroup === rowGroup) {
                             lines = rowData.children.length - 1;
-                            return false;
+                            return true;
                         }
                     });
                     return lines;

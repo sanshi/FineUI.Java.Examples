@@ -50,7 +50,7 @@
                 function renderHobby(value, params) {
                     var result = [];
                     var hobbies = value.split(",");
-                    $.each(hobbies, function(index, hobby) {
+                    (hobbies || []).forEach(function(hobby, index) {
                         if (hobby == "reading") {
                             result.push("读书");
                         } else if (hobby == "basketball") {

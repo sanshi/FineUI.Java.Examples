@@ -47,7 +47,7 @@
                     }
                     var result = ['<table class="result">'];
                     result.push('<tr><th>ID</th><th>Text</th><th>性别</th><th>专业</th></tr>');
-                    $.each(selectedRowIds, function(index, item) {
+                    (selectedRowIds || []).forEach(function(item, index) {
                         var rowId = item,
                             rowData = cachedRows[rowId];
                         result.push('<tr>');
@@ -71,7 +71,7 @@
 
                 // 缓存当前页选中行的数据
                 function cacheCurrentPage() {
-                    $.each(F.ui.Grid1.getSelectedRows(true), function(index, item) {
+                    (F.ui.Grid1.getSelectedRows(true) || []).forEach(function(item, index) {
                         var rowId = item.id;
                         if (!cachedRows[rowId]) {
                             cachedRows[rowId] = item;

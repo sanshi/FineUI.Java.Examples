@@ -103,7 +103,7 @@
                     var grid = F.ui.Grid1;
                     var selectedRows = grid.getSelectedRows();
                     var total = 0;
-                    $.each(selectedRows, function(index, rowId) {
+                    (selectedRows || []).forEach(function(rowId, index) {
                         var rowEl = grid.getRowEl(rowId);
                         total += getRowNumber(rowEl) * getRowPrice(rowEl);
                     });

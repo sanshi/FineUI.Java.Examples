@@ -90,7 +90,7 @@
                 function clearAllNameCls() {
                     var grid1 = F.ui.Grid1;
 
-                    $.each(grid1.data, function(index, rowData) {
+                    (grid1.data || []).forEach(function(rowData, index) {
                         // 使用 'ColumnID.cls' 更新单元格样式，例如 'Name.cls' 表示这一列的样式。
                         // https://fineui.com/js/api/FineUI.Grid.html#updateCellValue
                         grid1.updateCellValue(rowData.id, {
@@ -121,13 +121,13 @@
                     var valid = true,
                         modifiedData = grid1.getModifiedData();
 
-                    $.each(modifiedData, function(index, rowData) {
+                    (modifiedData || []).some(function(rowData, index) {
 
                         // rowData.id: 行ID
                         // rowData.status: 行状态（newadded, modified, deleted）
                         // rowData.values: 行中修改单元格对象，比如 { "Name": "刘国2", "Gender": 0, "EntranceYear": 2003 }
                         if (rowData.status === 'deleted') {
-                            return true; // continue
+                            return false; // continue
                         }
 
                         var name = rowData.values['Name'];
@@ -142,7 +142,7 @@
 
                             valid = false;
 
-                            return false; // break
+                            return true; // break
                         }
                     });
 

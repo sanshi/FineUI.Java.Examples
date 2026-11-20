@@ -77,8 +77,8 @@
 
                     // 表格分页时，需要的数据可能存在于其他分页中，所以不能从表格数据获取了
                     var result = [];
-                    $.each(window.hobbyTable, function(index, hobby) {
-                        if ($.inArray(hobby.Code, hobbies) >= 0) {
+                    (window.hobbyTable || []).forEach(function(hobby, index) {
+                        if ((hobbies || []).indexOf(hobby.Code) >= 0) {
                             result.push(hobby.Name);
                         }
                     });

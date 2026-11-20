@@ -28,15 +28,18 @@
                 function renderHobby(value, params) {
                     var hobbies = value.split(',');
                     var checkedHtml = ' checked="checked" ';
-                    var readingHtml = F.formatString('<label><input {0}value="reading" type="checkbox">读书</label>', $.inArray('reading', hobbies) >= 0 ?
+                    var readingHtml = F.formatString('<label><input {0}value="reading" type="checkbox">读书</label>', (hobbies || []).indexOf('reading') >= 0 ?
                         checkedHtml : '');
-                    var basketballHtml = F.formatString('<label><input {0}value="basketball" type="checkbox">篮球</label>', $.inArray('basketball', hobbies) >=
+                    var basketballHtml = F.formatString('<label><input {0}value="basketball" type="checkbox">篮球</label>', (hobbies || []).indexOf(
+                            'basketball') >=
                         0 ? checkedHtml : '');
-                    var travelHtml = F.formatString('<label><input {0}value="travel" type="checkbox">旅游</label>', $.inArray('travel', hobbies) >= 0 ?
+                    var travelHtml = F.formatString('<label><input {0}value="travel" type="checkbox">旅游</label>', (hobbies || []).indexOf('travel') >= 0 ?
                         checkedHtml : '');
-                    var movieHtml = F.formatString('<label><input {0}value="movie" type="checkbox">电影</label>', $.inArray('movie', hobbies) >= 0 ? checkedHtml :
+                    var movieHtml = F.formatString('<label><input {0}value="movie" type="checkbox">电影</label>', (hobbies || []).indexOf('movie') >= 0 ?
+                        checkedHtml :
                         '');
-                    var musicHtml = F.formatString('<label><input {0}value="music" type="checkbox">音乐</label>', $.inArray('music', hobbies) >= 0 ? checkedHtml :
+                    var musicHtml = F.formatString('<label><input {0}value="music" type="checkbox">音乐</label>', (hobbies || []).indexOf('music') >= 0 ?
+                        checkedHtml :
                         '');
                     return F.formatString('<div class="mycheckboxlist">{0}</div>', readingHtml + basketballHtml + travelHtml + movieHtml + musicHtml);
                 }

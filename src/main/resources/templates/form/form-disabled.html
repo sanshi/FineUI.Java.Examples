@@ -112,32 +112,32 @@
         <th:block layout:fragment="script">
             <script>
                 function onDisableAllClick(event) {
-                    $.each(F.ui.Form1.getFormFields(), function(index, field) {
+                    (F.ui.Form1.getFormFields() || []).forEach(function(field, index) {
                         field.disable();
                     });
                 }
 
                 function onEnableAllClick(event) {
-                    $.each(F.ui.Form1.getFormFields(), function(index, field) {
+                    (F.ui.Form1.getFormFields() || []).forEach(function(field, index) {
                         field.enable();
                     });
                 }
 
                 function onReadOnlyClick(event) {
-                    $.each(F.ui.Form1.getFormFields(), function(index, field) {
+                    (F.ui.Form1.getFormFields() || []).forEach(function(field, index) {
                         field.setReadonly(true);
                     });
                 }
 
                 function onCancelReadOnlyClick(event) {
-                    $.each(F.ui.Form1.getFormFields(), function(index, field) {
+                    (F.ui.Form1.getFormFields() || []).forEach(function(field, index) {
                         field.setReadonly(false);
                     });
                 }
 
                 // 无效标识，排除 Label 控件
                 function onMarkInvalidClick(event) {
-                    $.each(F.ui.Form1.getFormFields(), function(index, field) {
+                    (F.ui.Form1.getFormFields() || []).forEach(function(field, index) {
                         if (!field.isType('Label')) {
                             field.markInvalid('这个字段出错了！');
                         }
@@ -146,7 +146,7 @@
 
                 // 无效标识，排除 Label 控件
                 function onClearInvalidClick(event) {
-                    $.each(F.ui.Form1.getFormFields(), function(index, field) {
+                    (F.ui.Form1.getFormFields() || []).forEach(function(field, index) {
                         if (!field.isType('Label')) {
                             field.clearInvalid();
                         }

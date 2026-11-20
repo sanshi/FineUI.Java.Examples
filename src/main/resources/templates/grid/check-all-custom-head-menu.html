@@ -52,7 +52,7 @@
                         rows = [];
                     var currentSelectedRows = grid1.getSelectedRows();
                     grid1.resolveRow(function(rowData) {
-                        if ($.inArray(rowData.id, currentSelectedRows) < 0) {
+                        if ((currentSelectedRows || []).indexOf(rowData.id) < 0) {
                             rows.push(rowData.id);
                         }
                     });

@@ -72,7 +72,7 @@
 
                     var closeMenu = F.ui.TabStrip1.getCloseMenu();
 
-                    $.each(closeMenu.items, function(index, item) {
+                    (closeMenu.items || []).forEach(function(item, index) {
                         if (item.isType('MenuItem')) {
                             if (item.el.hasClass('f-tabstrip-tabmenu-close')) {
                                 item.setIconFont('f-icon-close');

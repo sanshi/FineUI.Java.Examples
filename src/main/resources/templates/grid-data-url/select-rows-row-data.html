@@ -44,7 +44,7 @@
                 function onButton1Click(event) {
 
                     var result = '<table class="result"><tr><th>ID</th><th>姓名</th><th>性别</th><th>所学专业</th></tr>';
-                    $.each(F.ui.Grid1.getSelectedRows(true), function(index, item) {
+                    (F.ui.Grid1.getSelectedRows(true) || []).forEach(function(item, index) {
 
                         var values = item.values;
 

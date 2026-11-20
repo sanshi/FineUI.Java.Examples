@@ -2,6 +2,8 @@
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
 
     <head>
+        <!--/* 第三方插件需要完整 jQuery，在 FineUI 运行时之前加载。 */-->
+        <script th:src="@{/res/third-party/jquery/jquery.min.js}"></script>
         <title>FineUI.Java · AutoCompleteMultiValuesRemote</title>
 
         <link rel="stylesheet" th:href="@{/res/third-party/jqueryuiautocomplete/jquery-ui.css}" />
@@ -38,9 +40,19 @@
                     }).autocomplete({
                         minLength: 0,
                         source: function(request, response) {
-                            $.getJSON('/third-party/auto-complete-multi-values-remote/search-result', {
-                                term: extractLast(request.term)
-                            }, response);
+                            fetch('/third-party/auto-complete-multi-values-remote/search-result' + '?' + new URLSearchParams({
+                                    term: extractLast(request.term)
+                                }).toString())
+                                .then(function(response) {
+                                    if (!response.ok) {
+                                        throw new Error('读取数据失败：' + response.status);
+                                    }
+                                    return response.json();
+                                })
+                                .then(response)
+                                .catch(function() {
+                                    response([]);
+                                });
                         },
                         search: function() {
                             return extractLast(this.value).length >= 1;

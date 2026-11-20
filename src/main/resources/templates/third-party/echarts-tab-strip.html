@@ -49,7 +49,7 @@
                 function randomColors() {
                     var colors = ['#c23531', '#2f4554', '#61a0a8', '#d48265', '#91c7ae', '#749f83', '#ca8622', '#bda29a', '#6e7074', '#546570', '#c4ccd3'];
                     var randomIndex = Math.random() * colors.length;
-                    return $.merge(colors.slice(randomIndex), colors.slice(0, randomIndex));
+                    return colors.slice(randomIndex).concat(colors.slice(0, randomIndex));
                 }
 
                 function updateChartInTabStrip() {

@@ -51,7 +51,7 @@
                 function getRowIdsByMajor(majorName) {
                     var grid = F.ui.Grid1,
                         rows = [];
-                    $.each(grid.data, function(index, rowData) {
+                    (grid.data || []).forEach(function(rowData, index) {
                         if (rowData.values['Major'] == majorName) {
                             rows.push(rowData.id);
                         }

@@ -259,7 +259,7 @@
                     }
 
                     var subMenus = [];
-                    $.each(children, function(index, menu) {
+                    (children || []).forEach(function(menu, index) {
                         // fields: ['text', 'href', 'hrefTarget', 'arrow', 'level']
                         subMenus.push([menu.text, menu.navigateUrl, '_self', true, level ? (level + '-' + index) : index]);
                     });

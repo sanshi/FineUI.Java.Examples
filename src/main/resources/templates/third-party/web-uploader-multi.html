@@ -2,6 +2,8 @@
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
 
     <head>
+        <!--/* 第三方插件需要完整 jQuery，在 FineUI 运行时之前加载。 */-->
+        <script th:src="@{/res/third-party/jquery/jquery.min.js}"></script>
         <title>FineUI.Java · WebUploaderMulti</title>
         <!--/* 声明本页引用的其它源文件（分号分隔，每项写成 前缀:值，前缀有 route/template/class/res 四种，见 SourceFiles）：首页"查看源代码"把它们也渲染为选项卡 */-->
         <meta name="sourcefiles"
@@ -92,7 +94,7 @@
                     var uploader = WebUploader.create(options);
                     uploader.on('filesQueued', function(files) {
                         var records = [];
-                        $.each(files, function(index, file) {
+                        (files || []).forEach(function(file, index) {
                             records.push({
                                 id: file.id,
                                 values: {

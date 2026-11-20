@@ -58,7 +58,7 @@
                         }
                     }
 
-                    if ($.inArray(nodeId, ["zhumadian", "suiping", "xiping"]) >= 0) {
+                    if ((["zhumadian", "suiping", "xiping"] || []).indexOf(nodeId) >= 0) {
                         var nodeData = tree.getNodeData(nodeId);
 
                         // 触发后台事件

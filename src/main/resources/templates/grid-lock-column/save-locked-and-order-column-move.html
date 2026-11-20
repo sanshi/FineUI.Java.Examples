@@ -46,7 +46,7 @@
                 function showLockedTips(grid) {
                     var lockedLeftColumns = [];
 
-                    $.each(grid.columns, function(index, column) {
+                    (grid.columns || []).forEach(function(column, index) {
                         if (column.locked) {
                             lockedLeftColumns.push(column.text || column.columnId);
                         }

@@ -87,7 +87,7 @@
                         var values = [],
                             texts = [];
                         var checkedNodes = tree1.getCheckedNodes(true);
-                        $.each(checkedNodes, function(index, node) {
+                        (checkedNodes || []).forEach(function(node, index) {
                             values.push(node.id);
                             texts.push(node.text);
                         });

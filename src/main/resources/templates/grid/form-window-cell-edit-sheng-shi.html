@@ -205,7 +205,7 @@
                     ddlShi.loadData(shiData);
 
                     // 切换省份后原市可能不属于新省份，不属于就清空
-                    if (shi && $.inArray(shi, shiData) >= 0) {
+                    if (shi && (shiData || []).indexOf(shi) >= 0) {
                         ddlShi.setValue(shi);
                     } else {
                         ddlShi.clearSelection();
