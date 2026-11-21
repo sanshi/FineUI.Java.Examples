@@ -25,8 +25,8 @@
                     data-text-field="property" allow-paging="true" page-size="100" enable-text-selection="true" enable-multi-select="false"
                     empty-text="未找到匹配属性，可缩短关键词或调整筛选条件。">
                     <f:toolbars>
-                        <f:toolbar id="ToolbarFilters" position="Top" layout="AutoColumn" body-padding="5"
-                            auto-column-config-min-column-width="150" auto-column-config-max-columns="3" auto-column-config-space="10">
+                        <f:toolbar id="ToolbarFilters" position="Top" layout="AutoColumn" body-padding="5" auto-column-config-min-column-width="150"
+                            auto-column-config-max-columns="3" auto-column-config-space="10">
                             <f:items>
                                 <f:drop-down-list id="ddlControlType" label="控件类型" label-align="Top" empty-text="全部控件" enable-edit="true"
                                     auto-select-first-item="false" auto-show-clear-icon="true">
@@ -34,8 +34,8 @@
                                         <f:listener event="change" handler="onAjaxPropertyQueryChange"></f:listener>
                                     </f:listeners>
                                 </f:drop-down-list>
-                                <f:drop-down-list id="ddlEffect" label="生效时机" label-align="Top" empty-text="全部时机"
-                                    auto-select-first-item="false" auto-show-clear-icon="true">
+                                <f:drop-down-list id="ddlEffect" label="生效时机" label-align="Top" empty-text="全部时机" auto-select-first-item="false"
+                                    auto-show-clear-icon="true">
                                     <f:listeners>
                                         <f:listener event="change" handler="onAjaxPropertyQueryChange"></f:listener>
                                     </f:listeners>

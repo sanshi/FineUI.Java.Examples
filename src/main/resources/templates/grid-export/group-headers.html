@@ -3,24 +3,27 @@
 
     <head>
         <title>FineUI.Java · 多级合并表头</title>
-        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+        <meta name="sourcefiles"
+            content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
     </head>
 
     <body>
         <th:block layout:fragment="body">
-            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格"
-                data-id-field="Id">
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格" data-id-field="Id">
                 <f:columns>
                     <f:render-field column-id="OrderNo" data-field="OrderNo" header-text="订单编号" width="148"></f:render-field>
                     <f:group-field column-id="Scores" header-text="成绩">
                         <f:columns>
                             <f:group-field column-id="Details" header-text="单科">
                                 <f:columns>
-                                    <f:render-field column-id="Chinese" data-field="Chinese" header-text="语文" width="148" renderer-function="renderExcelChinese"></f:render-field>
-                                    <f:render-field column-id="Math" data-field="Math" header-text="数学" width="148" renderer-function="renderExcelMath"></f:render-field>
+                                    <f:render-field column-id="Chinese" data-field="Chinese" header-text="语文" width="148"
+                                        renderer-function="renderExcelChinese"></f:render-field>
+                                    <f:render-field column-id="Math" data-field="Math" header-text="数学" width="148"
+                                        renderer-function="renderExcelMath"></f:render-field>
                                 </f:columns>
                             </f:group-field>
-                            <f:render-field column-id="Total" data-field="Total" header-text="总分" width="148" renderer-function="renderExcelTotal"></f:render-field>
+                            <f:render-field column-id="Total" data-field="Total" header-text="总分" width="148"
+                                renderer-function="renderExcelTotal"></f:render-field>
                         </f:columns>
                     </f:group-field>
                 </f:columns>
@@ -80,13 +83,15 @@
                 function renderExcelTotal() {
                     return '180';
                 }
+
             </script>
         </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">
                 <p>根据最终叶子列重算多级表头的合并区域。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>多级合并表头</h3>
-                <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>查看成绩及单科合并标题。点击<strong class="example-control-reference" data-example-control="btnHideColumn" title="隐藏目标列">隐藏目标列</strong>隐藏数学后再导出。<br />结果：表头跨度随之缩小。</p>
+                <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>查看成绩及单科合并标题。点击<strong
+                        class="example-control-reference" data-example-control="btnHideColumn" title="隐藏目标列">隐藏目标列</strong>隐藏数学后再导出。<br />结果：表头跨度随之缩小。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
                     <li><code>GroupPath</code>（<strong>导出列</strong>）：指定从成绩到单科的服务器分组路径。</li>

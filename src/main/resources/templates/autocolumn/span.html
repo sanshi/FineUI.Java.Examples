@@ -1,46 +1,52 @@
 <!doctype html>
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
-<head>
-<title>跨列</title>
-<link th:href="@{/res/css/layout-preview.css}" rel="stylesheet" />
-<meta name="sourcefiles" content="res:static/res/css/layout-preview.css;res:static/res/js/layout-preview.js" />
-</head>
-<body>
-<th:block layout:fragment="body">
-<div class="layout-preview" data-layout-preview data-layout-targets="PanelPreview">
-<div class="layout-preview-tools">
-<button type="button" class="marginr" data-layout-width="900">宽容器</button>
-<button type="button" class="marginr" data-layout-width="600">中容器</button>
-<button type="button" class="marginr" data-layout-width="350">窄容器</button>
-<button type="button" data-layout-width="fit">恢复自适应</button>
-<output data-layout-width-result aria-live="polite"></output>
-</div>
-    <f:simple-form id="PanelPreview" title="客户资料" body-padding="10" layout="AutoColumn" show-header="true" show-border="true" is-fluid="true" auto-column-config-min-column-width="280" auto-column-config-max-columns="3" auto-column-config-space="20">
-        <f:items>
-            <f:text-box id="tbxName" label="姓名"></f:text-box>
-            <f:text-box id="tbxEmail" label="邮箱"></f:text-box>
-            <f:text-box id="tbxDepartment" label="部门"></f:text-box>
-            <f:text-box id="tbxPhone" label="电话"></f:text-box>
-            <f:text-box id="tbxCity" label="城市"></f:text-box>
-            <f:text-box id="tbxAddress" label="地址" auto-column-span="2"></f:text-box>
-            <f:text-box id="tbxPostalCode" label="邮编"></f:text-box>
-        </f:items>
-    </f:simple-form><output data-layout-result aria-live="polite"></output>
-</div>
-</th:block>
-<th:block layout:fragment="script">
-<script th:src="@{/res/js/layout-preview.js}"></script>
-</th:block>
-<th:block layout:fragment="exampleDescription">
-<section aria-label="页面描述">
-    <p>演示地址固定跨两列，空间不足时整体移到下一行。</p>
-<h3><i class="f-icon f-iconfont f-iconfont-layout" aria-hidden="true"></i>调整预览与观察结果</h3>
-<p>在<strong class="example-control-reference" data-example-control="PanelPreview" title="客户资料">客户资料</strong>中操作：保持三列时，城市后面只剩一列，地址会整体移到下一行，邮编仍按声明顺序排在地址之后，不提前补空位。<br />结果：切到一列后地址自动限制为一列；恢复宽度后重新跨两列。</p>
-<h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
-<ul class="example-description-properties">
-    <li><code>auto-column-span</code>（<strong class="example-control-reference" data-example-control="tbxAddress" title="地址">地址</strong>）：初始为 2，实际跨度不超过当前列数；普通字段省略时占一列。</li>
-</ul>
-</section>
-</th:block>
-</body>
+
+    <head>
+        <title>跨列</title>
+        <link th:href="@{/res/css/layout-preview.css}" rel="stylesheet" />
+        <meta name="sourcefiles" content="res:static/res/css/layout-preview.css;res:static/res/js/layout-preview.js" />
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <div class="layout-preview" data-layout-preview data-layout-targets="PanelPreview">
+                <div class="layout-preview-tools">
+                    <button type="button" class="marginr" data-layout-width="900">宽容器</button>
+                    <button type="button" class="marginr" data-layout-width="600">中容器</button>
+                    <button type="button" class="marginr" data-layout-width="350">窄容器</button>
+                    <button type="button" data-layout-width="fit">恢复自适应</button>
+                    <output data-layout-width-result aria-live="polite"></output>
+                </div>
+                <f:simple-form id="PanelPreview" title="客户资料" body-padding="10" layout="AutoColumn" show-header="true" show-border="true" is-fluid="true"
+                    auto-column-config-min-column-width="280" auto-column-config-max-columns="3" auto-column-config-space="20">
+                    <f:items>
+                        <f:text-box id="tbxName" label="姓名"></f:text-box>
+                        <f:text-box id="tbxEmail" label="邮箱"></f:text-box>
+                        <f:text-box id="tbxDepartment" label="部门"></f:text-box>
+                        <f:text-box id="tbxPhone" label="电话"></f:text-box>
+                        <f:text-box id="tbxCity" label="城市"></f:text-box>
+                        <f:text-box id="tbxAddress" label="地址" auto-column-span="2"></f:text-box>
+                        <f:text-box id="tbxPostalCode" label="邮编"></f:text-box>
+                    </f:items>
+                </f:simple-form><output data-layout-result aria-live="polite"></output>
+            </div>
+        </th:block>
+        <th:block layout:fragment="script">
+            <script th:src="@{/res/js/layout-preview.js}"></script>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>演示地址固定跨两列，空间不足时整体移到下一行。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-layout" aria-hidden="true"></i>调整预览与观察结果</h3>
+                <p>在<strong class="example-control-reference" data-example-control="PanelPreview"
+                        title="客户资料">客户资料</strong>中操作：保持三列时，城市后面只剩一列，地址会整体移到下一行，邮编仍按声明顺序排在地址之后，不提前补空位。<br />结果：切到一列后地址自动限制为一列；恢复宽度后重新跨两列。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>auto-column-span</code>（<strong class="example-control-reference" data-example-control="tbxAddress" title="地址">地址</strong>）：初始为
+                        2，实际跨度不超过当前列数；普通字段省略时占一列。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
 </html>

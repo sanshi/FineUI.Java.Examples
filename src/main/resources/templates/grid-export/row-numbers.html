@@ -3,7 +3,8 @@
 
     <head>
         <title>FineUI.Java · 导出序号列</title>
-        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+        <meta name="sourcefiles"
+            content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
     </head>
 
     <body>
@@ -14,8 +15,7 @@
 
             <f:button id="btnPage3" text="第 3 页" click-handler="onExcelThirdPage"></f:button>
 
-            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格"
-                data-id-field="Id">
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格" data-id-field="Id">
                 <f:columns>
                     <f:render-field column-id="Sequence" data-field="Sequence" header-text="序号" width="148"></f:render-field>
                     <f:render-field column-id="OrderNo" data-field="OrderNo" header-text="订单编号" width="148"></f:render-field>
@@ -65,13 +65,16 @@
                 function onExcelThirdPage(event) {
                     navigateExcelExample('pageIndex', 2);
                 }
+
             </script>
         </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">
                 <p>对照页内序号和查询位置序号。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>导出序号列</h3>
-                <p>打开<strong class="example-control-reference" data-example-control="btnPage3" title="第 3 页">第 3 页</strong>后点击<strong class="example-control-reference" data-example-control="btnPageSequence" title="导出页内序号">导出页内序号</strong>。<br />结果：文件首行序号为 1。点击<strong class="example-control-reference" data-example-control="btnQuerySequence" title="导出查询位置序号">导出查询位置序号</strong>，同一订单的序号为 41。</p>
+                <p>打开<strong class="example-control-reference" data-example-control="btnPage3" title="第 3 页">第 3 页</strong>后点击<strong
+                        class="example-control-reference" data-example-control="btnPageSequence" title="导出页内序号">导出页内序号</strong>。<br />结果：文件首行序号为 1。点击<strong
+                        class="example-control-reference" data-example-control="btnQuerySequence" title="导出查询位置序号">导出查询位置序号</strong>，同一订单的序号为 41。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
                     <li><code>Sequence</code>（<strong>导出数据</strong>）：由服务器按本次范围计算序号。</li>

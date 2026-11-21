@@ -3,13 +3,13 @@
 
     <head>
         <title>FineUI.Java · 跟随列显隐</title>
-        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+        <meta name="sourcefiles"
+            content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
     </head>
 
     <body>
         <th:block layout:fragment="body">
-            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格"
-                data-id-field="Id">
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格" data-id-field="Id">
                 <f:columns>
                     <f:render-field column-id="OrderNo" data-field="OrderNo" header-text="订单编号" width="148"></f:render-field>
                     <f:render-field column-id="Phone" data-field="Phone" header-text="联系电话" width="148"></f:render-field>
@@ -68,13 +68,16 @@
                 function onShowExcelColumn(event) {
                     F.ui.Grid1.showColumn('Phone');
                 }
+
             </script>
         </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">
                 <p>在两个导出范围中使用同一份可见列。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>跟随列显隐</h3>
-                <p>点击<strong class="example-control-reference" data-example-control="btnHideColumn" title="隐藏目标列">隐藏目标列</strong>。<br />结果：当前页与全部文件都省略联系电话。点击<strong class="example-control-reference" data-example-control="btnShowColumn" title="恢复目标列">恢复目标列</strong>后重新出现。</p>
+                <p>点击<strong class="example-control-reference" data-example-control="btnHideColumn"
+                        title="隐藏目标列">隐藏目标列</strong>。<br />结果：当前页与全部文件都省略联系电话。点击<strong class="example-control-reference" data-example-control="btnShowColumn"
+                        title="恢复目标列">恢复目标列</strong>后重新出现。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
                     <li><code>ColumnIds</code>（<strong>下载请求</strong>）：只提交允许作为候选的可见叶子列。</li>

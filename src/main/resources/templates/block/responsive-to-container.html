@@ -1,57 +1,66 @@
 <!doctype html>
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
-<head>
-<title>按容器宽度响应</title>
-<link th:href="@{/res/css/layout-preview.css}" rel="stylesheet" />
-<meta name="sourcefiles" content="res:static/res/css/layout-preview.css;res:static/res/js/layout-preview.js" />
-</head>
-<body>
-<th:block layout:fragment="body">
-<div class="layout-preview" data-layout-preview data-layout-targets="PanelViewport PanelPreview">
-<div class="layout-preview-tools">
-<button type="button" class="marginr" data-layout-width="1100">宽容器</button>
-<button type="button" class="marginr" data-layout-width="900">中容器</button>
-<button type="button" class="marginr" data-layout-width="600">窄容器</button>
-<button type="button" data-layout-width="fit">恢复自适应</button>
-<output data-layout-width-result aria-live="polite"></output>
-</div>
-    <f:panel id="PanelViewport" title="默认：按浏览器视口响应" layout="Block" block-config-space="20" body-padding="10" is-fluid="true">
-        <f:items>
-            <f:text-box id="tbxNameViewport" label="姓名" block-sm="6" block-md="4"></f:text-box>
-            <f:text-box id="tbxEmailViewport" label="邮箱" block-sm="6" block-md="4"></f:text-box>
-            <f:text-box id="tbxDepartmentViewport" label="部门" block-sm="6" block-md="4"></f:text-box>
-            <f:text-box id="tbxPhoneViewport" label="电话" block-sm="6" block-md="4"></f:text-box>
-            <f:text-box id="tbxCityViewport" label="城市" block-sm="6" block-md="4"></f:text-box>
-            <f:text-box id="tbxAddressViewport" label="地址" block-sm="6" block-md="4"></f:text-box>
-        </f:items>
-    </f:panel>
-    <f:panel id="PanelPreview" title="按容器正文宽度响应" layout="Block" block-config-responsive-to="Container" block-config-space="20" body-padding="10" is-fluid="true">
-        <f:items>
-            <f:text-box id="tbxName" label="姓名" block-sm="6" block-md="4"></f:text-box>
-            <f:text-box id="tbxEmail" label="邮箱" block-sm="6" block-md="4"></f:text-box>
-            <f:text-box id="tbxDepartment" label="部门" block-sm="6" block-md="4"></f:text-box>
-            <f:text-box id="tbxPhone" label="电话" block-sm="6" block-md="4"></f:text-box>
-            <f:text-box id="tbxCity" label="城市" block-sm="6" block-md="4"></f:text-box>
-            <f:text-box id="tbxAddress" label="地址" block-sm="6" block-md="4"></f:text-box>
-        </f:items>
-    </f:panel><output data-layout-result aria-live="polite"></output>
-</div>
-</th:block>
-<th:block layout:fragment="script">
-<script th:src="@{/res/js/layout-preview.js}"></script>
-</th:block>
-<th:block layout:fragment="exampleDescription">
-<section aria-label="页面描述">
-    <p>演示两个相同 Block 容器同步改宽，分别以视口和自身正文选择响应档位。</p>
-<h3><i class="f-icon f-iconfont f-iconfont-layout" aria-hidden="true"></i>调整预览与观察结果</h3>
-<p>在<strong class="example-control-reference" data-example-control="PanelPreview" title="按容器响应预览">按容器响应预览</strong>中操作：保持宽屏浏览器不变，依次点击宽容器、中容器和窄容器。<br />结果：实际正文为 1100、900、600px 时，下方容器依次三列、两列、一列；上方容器仍使用当前浏览器档位。可用空间不足时，目标宽度会限制在当前页面内，以实际正文宽度为准。输入值不因改宽而丢失。</p>
-<h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
-<ul class="example-description-properties">
-    <li><code>block-config-responsive-to</code>（<strong class="example-control-reference" data-example-control="PanelPreview" title="按容器响应预览">按容器响应预览</strong>）：初始为 <code>Container</code>，使用当前正文宽度；上方未设置，默认 <code>Viewport</code>。</li>
-    <li><code>block-sm</code>（<strong class="example-control-reference" data-example-control="tbxName" title="姓名">姓名</strong>）：初始为 6，小档位按 12 块中的 6 块排列。</li>
-    <li><code>block-md</code>（<strong class="example-control-reference" data-example-control="tbxName" title="姓名">姓名</strong>）：初始为 4，中档位及以上按三列排列；每个子项仍按 Block 规则配置。</li>
-</ul>
-</section>
-</th:block>
-</body>
+
+    <head>
+        <title>按容器宽度响应</title>
+        <link th:href="@{/res/css/layout-preview.css}" rel="stylesheet" />
+        <meta name="sourcefiles" content="res:static/res/css/layout-preview.css;res:static/res/js/layout-preview.js" />
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <div class="layout-preview" data-layout-preview data-layout-targets="PanelViewport PanelPreview">
+                <div class="layout-preview-tools">
+                    <button type="button" class="marginr" data-layout-width="1100">宽容器</button>
+                    <button type="button" class="marginr" data-layout-width="900">中容器</button>
+                    <button type="button" class="marginr" data-layout-width="600">窄容器</button>
+                    <button type="button" data-layout-width="fit">恢复自适应</button>
+                    <output data-layout-width-result aria-live="polite"></output>
+                </div>
+                <f:panel id="PanelViewport" title="默认：按浏览器视口响应" layout="Block" block-config-space="20" body-padding="10" is-fluid="true">
+                    <f:items>
+                        <f:text-box id="tbxNameViewport" label="姓名" block-sm="6" block-md="4"></f:text-box>
+                        <f:text-box id="tbxEmailViewport" label="邮箱" block-sm="6" block-md="4"></f:text-box>
+                        <f:text-box id="tbxDepartmentViewport" label="部门" block-sm="6" block-md="4"></f:text-box>
+                        <f:text-box id="tbxPhoneViewport" label="电话" block-sm="6" block-md="4"></f:text-box>
+                        <f:text-box id="tbxCityViewport" label="城市" block-sm="6" block-md="4"></f:text-box>
+                        <f:text-box id="tbxAddressViewport" label="地址" block-sm="6" block-md="4"></f:text-box>
+                    </f:items>
+                </f:panel>
+                <f:panel id="PanelPreview" title="按容器正文宽度响应" layout="Block" block-config-responsive-to="Container" block-config-space="20" body-padding="10"
+                    is-fluid="true">
+                    <f:items>
+                        <f:text-box id="tbxName" label="姓名" block-sm="6" block-md="4"></f:text-box>
+                        <f:text-box id="tbxEmail" label="邮箱" block-sm="6" block-md="4"></f:text-box>
+                        <f:text-box id="tbxDepartment" label="部门" block-sm="6" block-md="4"></f:text-box>
+                        <f:text-box id="tbxPhone" label="电话" block-sm="6" block-md="4"></f:text-box>
+                        <f:text-box id="tbxCity" label="城市" block-sm="6" block-md="4"></f:text-box>
+                        <f:text-box id="tbxAddress" label="地址" block-sm="6" block-md="4"></f:text-box>
+                    </f:items>
+                </f:panel><output data-layout-result aria-live="polite"></output>
+            </div>
+        </th:block>
+        <th:block layout:fragment="script">
+            <script th:src="@{/res/js/layout-preview.js}"></script>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>演示两个相同 Block 容器同步改宽，分别以视口和自身正文选择响应档位。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-layout" aria-hidden="true"></i>调整预览与观察结果</h3>
+                <p>在<strong class="example-control-reference" data-example-control="PanelPreview"
+                        title="按容器响应预览">按容器响应预览</strong>中操作：保持宽屏浏览器不变，依次点击宽容器、中容器和窄容器。<br />结果：实际正文为 1100、900、600px
+                    时，下方容器依次三列、两列、一列；上方容器仍使用当前浏览器档位。可用空间不足时，目标宽度会限制在当前页面内，以实际正文宽度为准。输入值不因改宽而丢失。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>block-config-responsive-to</code>（<strong class="example-control-reference" data-example-control="PanelPreview"
+                            title="按容器响应预览">按容器响应预览</strong>）：初始为 <code>Container</code>，使用当前正文宽度；上方未设置，默认 <code>Viewport</code>。</li>
+                    <li><code>block-sm</code>（<strong class="example-control-reference" data-example-control="tbxName" title="姓名">姓名</strong>）：初始为 6，小档位按 12 块中的
+                        6 块排列。</li>
+                    <li><code>block-md</code>（<strong class="example-control-reference" data-example-control="tbxName" title="姓名">姓名</strong>）：初始为
+                        4，中档位及以上按三列排列；每个子项仍按 Block 规则配置。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
 </html>

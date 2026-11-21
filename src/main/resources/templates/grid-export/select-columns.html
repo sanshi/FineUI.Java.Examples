@@ -3,13 +3,13 @@
 
     <head>
         <title>FineUI.Java · 单独选择导出列</title>
-        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+        <meta name="sourcefiles"
+            content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
     </head>
 
     <body>
         <th:block layout:fragment="body">
-            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格"
-                data-id-field="Id">
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格" data-id-field="Id">
                 <f:columns>
                     <f:render-field column-id="OrderNo" data-field="OrderNo" header-text="订单编号" width="148"></f:render-field>
                     <f:render-field column-id="CustomerName" data-field="CustomerName" header-text="客户名称" width="148"></f:render-field>
@@ -75,13 +75,16 @@
                     const choices = F.ui.pnlExportColumns;
                     choices.setHidden(choices.isVisible());
                 }
+
             </script>
         </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">
                 <p>本次列选择只改变文件内容。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>单独选择导出列</h3>
-                <p>打开<strong class="example-control-reference" data-example-control="btnChooseColumns" title="选择导出列">选择导出列</strong>并取消客户名称。<br />结果：点击<strong class="example-control-reference" data-example-control="btnExportCurrent" title="导出当前页">导出当前页</strong>和<strong class="example-control-reference" data-example-control="btnExportAll" title="导出全部结果">导出全部结果</strong>后，两份文件均排除此列，表格仍显示它。</p>
+                <p>打开<strong class="example-control-reference" data-example-control="btnChooseColumns" title="选择导出列">选择导出列</strong>并取消客户名称。<br />结果：点击<strong
+                        class="example-control-reference" data-example-control="btnExportCurrent" title="导出当前页">导出当前页</strong>和<strong
+                        class="example-control-reference" data-example-control="btnExportAll" title="导出全部结果">导出全部结果</strong>后，两份文件均排除此列，表格仍显示它。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
                     <li><code>ColumnIds</code>（<strong>下载请求</strong>）：按当前表格顺序提交选中的列键。</li>

@@ -17,7 +17,8 @@
                     <f:render-check-field column-id="AtSchool" data-field="AtSchool" header-text="是否在校" render-as-static-field="true" />
                     <f:render-field column-id="Major" data-field="Major" header-text="所学专业" renderer-function="renderMajor" />
                     <f:render-field column-id="Group" data-field="Group" header-text="分组" renderer-function="renderGroup" />
-                    <f:render-field column-id="LogTime" data-field="LogTime" header-text="注册日期" field-type="Date" renderer="Date" renderer-argument="yyyy-MM-dd" />
+                    <f:render-field column-id="LogTime" data-field="LogTime" header-text="注册日期" field-type="Date" renderer="Date"
+                        renderer-argument="yyyy-MM-dd" />
                 </f:columns>
             </f:grid>
             <br />
@@ -68,6 +69,7 @@
                 function onShowExcelColumn(event) {
                     F.ui.Grid1.showColumn('Group');
                 }
+
             </script>
         </th:block>
         <th:block layout:fragment="exampleDescription">
@@ -75,8 +77,12 @@
                 <p>使用旧导出页的学生数据和图标，把分组图片嵌入 Excel 工作簿。<a th:href="@{/grid/excel}">查看 HTML 对照页</a>。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>下载或排除图片</h3>
                 <ol>
-                    <li>点击<strong class="example-control-reference" data-example-control="btnExport" title="下载学生表格">下载学生表格</strong>。<br />结果：打开 <code>学生分组.xlsx</code> 后，分组图标与对应的学生记录同行，离线也能查看。</li>
-                    <li>点击<strong class="example-control-reference" data-example-control="btnHideColumn" title="隐藏分组列">隐藏分组列</strong>再下载。<br />结果：文件省略分组列和图标。点击<strong class="example-control-reference" data-example-control="btnShowColumn" title="恢复分组列">恢复分组列</strong>后再下载，会重新包含图标。</li>
+                    <li>点击<strong class="example-control-reference" data-example-control="btnExport" title="下载学生表格">下载学生表格</strong>。<br />结果：打开
+                        <code>学生分组.xlsx</code> 后，分组图标与对应的学生记录同行，离线也能查看。
+                    </li>
+                    <li>点击<strong class="example-control-reference" data-example-control="btnHideColumn"
+                            title="隐藏分组列">隐藏分组列</strong>再下载。<br />结果：文件省略分组列和图标。点击<strong class="example-control-reference" data-example-control="btnShowColumn"
+                            title="恢复分组列">恢复分组列</strong>后再下载，会重新包含图标。</li>
                 </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">

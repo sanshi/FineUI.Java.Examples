@@ -3,15 +3,17 @@
 
     <head>
         <title>FineUI.Java · 空结果与空白单元格</title>
-        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+        <meta name="sourcefiles"
+            content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
     </head>
 
     <body>
         <th:block layout:fragment="body">
-            <div><f:button id="btnEmptyRows" text="显示空结果" click-handler="onExcelEmptyResult"></f:button></div>
+            <div>
+                <f:button id="btnEmptyRows" text="显示空结果" click-handler="onExcelEmptyResult"></f:button>
+            </div>
 
-            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格"
-                data-id-field="Id">
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格" data-id-field="Id">
                 <f:columns>
                     <f:render-field column-id="Amount" data-field="Amount" header-text="订单金额" width="148"></f:render-field>
                     <f:render-field column-id="CreatedAt" data-field="CreatedAt" header-text="下单日期" width="148"></f:render-field>
@@ -43,13 +45,15 @@
                 function onExcelEmptyResult(event) {
                     navigateExcelExample('variant', 'empty');
                 }
+
             </script>
         </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">
                 <p>在保留批准表头的同时写出空结果和空白单元格。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>空结果与空白单元格</h3>
-                <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>。<br />结果：空金额或日期保留为空。点击<strong class="example-control-reference" data-example-control="btnEmptyRows" title="显示空结果">显示空结果</strong>切到无数据后再次导出，文件仍有表头。</p>
+                <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>。<br />结果：空金额或日期保留为空。点击<strong
+                        class="example-control-reference" data-example-control="btnEmptyRows" title="显示空结果">显示空结果</strong>切到无数据后再次导出，文件仍有表头。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
                     <li><code>ExcelExportPlan</code>（<strong>导出列配置</strong>）：先确定列结构，零条数据也生成表头。</li>

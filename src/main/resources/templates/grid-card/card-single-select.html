@@ -60,7 +60,10 @@
                 function onCheckSelectionClick(event) {
                     // 只有选中一张卡片时才向后台读取业务主键。未选中时在本页提示，避免无效回发。
                     if (!F.ui.Grid1.hasSelection()) {
-                        F.alert({ message: '没有选中项！', target: '_top' });
+                        F.alert({
+                            message: '没有选中项！',
+                            target: '_top'
+                        });
                         return false;
                     }
                 }

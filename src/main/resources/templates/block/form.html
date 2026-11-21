@@ -10,138 +10,164 @@
             }
 
         </style>
-    <link th:href="@{/res/css/layout-preview.css}" rel="stylesheet" />
-<meta name="sourcefiles" content="res:static/res/css/layout-preview.css;res:static/res/js/layout-preview.js" />
-</head>
+        <link th:href="@{/res/css/layout-preview.css}" rel="stylesheet" />
+        <meta name="sourcefiles" content="res:static/res/css/layout-preview.css;res:static/res/js/layout-preview.js" />
+    </head>
 
     <body>
         <th:block layout:fragment="body">
-<div class="layout-preview" data-layout-preview data-layout-targets="PanelExample1">
-<div class="layout-preview-tools">
-    <button type="button" class="marginr" data-layout-width="1100">宽容器</button>
-    <button type="button" class="marginr" data-layout-width="800">中容器</button>
-    <button type="button" class="marginr" data-layout-width="350">窄容器</button>
-    <button type="button" data-layout-width="fit">恢复自适应</button>
-    <output data-layout-width-result aria-live="polite"></output>
-</div>
-            <f:panel id="PanelExample1" is-fluid="true" layout="Block" block-config-space="20" show-border="false" show-header="false">
-                <f:items>
-                    <f:panel id="PanelExample2" block-md="6" layout="Block" block-config-space="20" show-border="false" show-header="false">
-                        <f:items>
-                            <f:panel id="Panel1" css-class="myblockform" block-md="12" enable-collapse="true" layout="Block" block-config-space="20"
-                                body-padding="10" show-border="true" show-header="true" title="表单 1">
-                                <f:items>
-                                    <f:label id="Label1" block-md="6" label="标签" text="标签的值"></f:label>
-                                    <f:check-box id="CheckBox1" block-md="6" text="复选框" label="复选框"></f:check-box>
-                                    <f:drop-down-list id="DropDownList1" block-md="6" required="true" show-red-star="true" auto-select-first-item="false"
-                                        label="下拉列表">
-                                        <f:items>
-                                            <f:list-item text="可选项 1" value="0"></f:list-item>
-                                            <f:list-item text="可选项 2" value="2"></f:list-item>
-                                            <f:list-item text="可选项 3" value="3"></f:list-item>
-                                            <f:list-item text="可选项 4" value="4"></f:list-item>
-                                            <f:list-item text="可选项 5" value="5"></f:list-item>
-                                            <f:list-item text="可选项 6" value="6"></f:list-item>
-                                            <f:list-item text="可选项 7" value="7"></f:list-item>
-                                            <f:list-item text="可选项 8" value="8"></f:list-item>
-                                        </f:items>
-                                    </f:drop-down-list>
-                                    <f:text-box id="TextBox1" block-md="6" show-red-star="true" label="文本框" required="true" text=""></f:text-box>
-                                    <f:button id="btnSubmitForm1" block-md="12" text="验证此表单并提交" validate-forms="Panel1" on-click="btnSubmitForm1_Click">
-                                    </f:button>
-                                </f:items>
-                            </f:panel>
-                            <f:panel id="Panel2" css-class="myblockform" block-md="12" enable-collapse="true" layout="Block" block-config-space="20"
-                                body-padding="10" show-border="true" show-header="true" title="表单 2">
-                                <f:items>
-                                    <f:date-picker id="DatePicker1" block-md="6" readonly="true" required="true" label="日期" empty-text="请选择日期"
-                                        show-red-star="true" text="2014-07-10"></f:date-picker>
-                                    <f:time-picker id="TimePicker1" block-md="6" readonly="true" show-red-star="true" label="时间" increment="30" required="true"
-                                        text="08:30" empty-text="请选择时间"></f:time-picker>
-                                    <f:check-box id="cbxAtSchool" block-md="12" label="是否在读"></f:check-box>
-                                    <f:check-box-list id="CheckBoxList1" block-md="12" label="复选框列表" column-number="3">
-                                        <f:items>
-                                            <f:check-item text="可选项 1" value="value1"></f:check-item>
-                                            <f:check-item text="可选项 2" value="value2" selected="true"></f:check-item>
-                                            <f:check-item text="可选项 3" value="value3" selected="true"></f:check-item>
-                                            <f:check-item text="可选项 4" value="value4" selected="true"></f:check-item>
-                                            <f:check-item text="可选项 5" value="value5" selected="true"></f:check-item>
-                                        </f:items>
-                                    </f:check-box-list>
-                                    <f:radio-button-list id="RadioButtonList2" block-md="12" label="单选框列表" required="true" column-number="3">
-                                        <f:items>
-                                            <f:radio-item text="可选项 1" value="value1"></f:radio-item>
-                                            <f:radio-item text="可选项 2" value="value2"></f:radio-item>
-                                            <f:radio-item text="可选项 3" value="value3"></f:radio-item>
-                                            <f:radio-item text="可选项 4" value="value4"></f:radio-item>
-                                            <f:radio-item text="可选项 5" value="value5"></f:radio-item>
-                                        </f:items>
-                                    </f:radio-button-list>
-                                </f:items>
-                                <f:toolbars>
-                                    <f:toolbar position="Bottom" toolbar-align="Center">
-                                        <f:items>
-                                            <f:button id="btnSubmitForm2" text="验证此表单并提交" validate-forms="Panel2" on-click="btnSubmitForm2_Click"></f:button>
-                                        </f:items>
-                                    </f:toolbar>
-                                </f:toolbars>
-                            </f:panel>
-                        </f:items>
-                    </f:panel>
-                    <f:panel id="Panel3" css-class="myblockform" block-md="6" enable-collapse="true" layout="Block" block-config-space="20" body-padding="10"
-                        show-border="true" show-header="true" title="表单 3">
-                        <f:items>
-                            <f:label id="Label3" block-md="6" label="电话" text="0551-1234567"></f:label>
-                            <f:label id="Label16" block-md="6" label="申请人" text="admin"></f:label>
-                            <f:label id="Label4" block-md="6" label="编号" text="200804170006"></f:label>
-                            <f:text-box id="TextBox2" block-md="6" required="true" show-red-star="true" label="电子邮箱" regex-pattern="EMAIL"
-                                regex-message="请输入有效的邮箱地址"></f:text-box>
-                            <f:drop-down-list id="DropDownList3" block-md="12" label="审批人" required="true" show-red-star="true" empty-text="请选择审批人"
-                                auto-select-first-item="false">
-                                <f:items>
-                                    <f:list-item text="老大甲" value="0"></f:list-item>
-                                    <f:list-item text="老大乙" value="1"></f:list-item>
-                                    <f:list-item text="老大丙" value="2"></f:list-item>
-                                    <f:list-item text="老大丁" value="3"></f:list-item>
-                                    <f:list-item text="老大午" value="4"></f:list-item>
-                                    <f:list-item text="老大己" value="5"></f:list-item>
-                                </f:items>
-                            </f:drop-down-list>
-                            <f:number-box id="NumberBox1" block-md="12" label="申请数量" no-decimal="true" no-negative="true" max-value="1000" required="true"
-                                show-red-star="true"></f:number-box>
-                            <f:text-area id="TextArea1" block-md="12" label="描述" show-red-star="true" required="true"></f:text-area>
-                            <f:panel id="PanelExample6" block-md="12" show-border="false" show-header="false">
-                                <f:items>
-                                    <f:button id="btnSubmitForm3" text="验证此表单并提交" validate-forms="Panel3" on-click="btnSubmitForm3_Click"></f:button>
-                                </f:items>
-                            </f:panel>
-                        </f:items>
-                    </f:panel>
-                </f:items>
-            </f:panel>
+            <div class="layout-preview" data-layout-preview data-layout-targets="PanelExample1">
+                <div class="layout-preview-tools">
+                    <button type="button" class="marginr" data-layout-width="1100">宽容器</button>
+                    <button type="button" class="marginr" data-layout-width="800">中容器</button>
+                    <button type="button" class="marginr" data-layout-width="350">窄容器</button>
+                    <button type="button" data-layout-width="fit">恢复自适应</button>
+                    <output data-layout-width-result aria-live="polite"></output>
+                </div>
+                <f:panel id="PanelExample1" is-fluid="true" layout="Block" block-config-space="20" show-border="false" show-header="false">
+                    <f:items>
+                        <f:panel id="PanelExample2" block-md="6" layout="Block" block-config-space="20" show-border="false" show-header="false">
+                            <f:items>
+                                <f:panel id="Panel1" css-class="myblockform" block-md="12" enable-collapse="true" layout="Block" block-config-space="20"
+                                    body-padding="10" show-border="true" show-header="true" title="表单 1">
+                                    <f:items>
+                                        <f:label id="Label1" block-md="6" label="标签" text="标签的值"></f:label>
+                                        <f:check-box id="CheckBox1" block-md="6" text="复选框" label="复选框"></f:check-box>
+                                        <f:drop-down-list id="DropDownList1" block-md="6" required="true" show-red-star="true" auto-select-first-item="false"
+                                            label="下拉列表">
+                                            <f:items>
+                                                <f:list-item text="可选项 1" value="0"></f:list-item>
+                                                <f:list-item text="可选项 2" value="2"></f:list-item>
+                                                <f:list-item text="可选项 3" value="3"></f:list-item>
+                                                <f:list-item text="可选项 4" value="4"></f:list-item>
+                                                <f:list-item text="可选项 5" value="5"></f:list-item>
+                                                <f:list-item text="可选项 6" value="6"></f:list-item>
+                                                <f:list-item text="可选项 7" value="7"></f:list-item>
+                                                <f:list-item text="可选项 8" value="8"></f:list-item>
+                                            </f:items>
+                                        </f:drop-down-list>
+                                        <f:text-box id="TextBox1" block-md="6" show-red-star="true" label="文本框" required="true" text=""></f:text-box>
+                                        <f:button id="btnSubmitForm1" block-md="12" text="验证此表单并提交" validate-forms="Panel1" on-click="btnSubmitForm1_Click">
+                                        </f:button>
+                                    </f:items>
+                                </f:panel>
+                                <f:panel id="Panel2" css-class="myblockform" block-md="12" enable-collapse="true" layout="Block" block-config-space="20"
+                                    body-padding="10" show-border="true" show-header="true" title="表单 2">
+                                    <f:items>
+                                        <f:date-picker id="DatePicker1" block-md="6" readonly="true" required="true" label="日期" empty-text="请选择日期"
+                                            show-red-star="true" text="2014-07-10"></f:date-picker>
+                                        <f:time-picker id="TimePicker1" block-md="6" readonly="true" show-red-star="true" label="时间" increment="30"
+                                            required="true" text="08:30" empty-text="请选择时间"></f:time-picker>
+                                        <f:check-box id="cbxAtSchool" block-md="12" label="是否在读"></f:check-box>
+                                        <f:check-box-list id="CheckBoxList1" block-md="12" label="复选框列表" column-number="3">
+                                            <f:items>
+                                                <f:check-item text="可选项 1" value="value1"></f:check-item>
+                                                <f:check-item text="可选项 2" value="value2" selected="true"></f:check-item>
+                                                <f:check-item text="可选项 3" value="value3" selected="true"></f:check-item>
+                                                <f:check-item text="可选项 4" value="value4" selected="true"></f:check-item>
+                                                <f:check-item text="可选项 5" value="value5" selected="true"></f:check-item>
+                                            </f:items>
+                                        </f:check-box-list>
+                                        <f:radio-button-list id="RadioButtonList2" block-md="12" label="单选框列表" required="true" column-number="3">
+                                            <f:items>
+                                                <f:radio-item text="可选项 1" value="value1"></f:radio-item>
+                                                <f:radio-item text="可选项 2" value="value2"></f:radio-item>
+                                                <f:radio-item text="可选项 3" value="value3"></f:radio-item>
+                                                <f:radio-item text="可选项 4" value="value4"></f:radio-item>
+                                                <f:radio-item text="可选项 5" value="value5"></f:radio-item>
+                                            </f:items>
+                                        </f:radio-button-list>
+                                    </f:items>
+                                    <f:toolbars>
+                                        <f:toolbar position="Bottom" toolbar-align="Center">
+                                            <f:items>
+                                                <f:button id="btnSubmitForm2" text="验证此表单并提交" validate-forms="Panel2" on-click="btnSubmitForm2_Click">
+                                                </f:button>
+                                            </f:items>
+                                        </f:toolbar>
+                                    </f:toolbars>
+                                </f:panel>
+                            </f:items>
+                        </f:panel>
+                        <f:panel id="Panel3" css-class="myblockform" block-md="6" enable-collapse="true" layout="Block" block-config-space="20"
+                            body-padding="10" show-border="true" show-header="true" title="表单 3">
+                            <f:items>
+                                <f:label id="Label3" block-md="6" label="电话" text="0551-1234567"></f:label>
+                                <f:label id="Label16" block-md="6" label="申请人" text="admin"></f:label>
+                                <f:label id="Label4" block-md="6" label="编号" text="200804170006"></f:label>
+                                <f:text-box id="TextBox2" block-md="6" required="true" show-red-star="true" label="电子邮箱" regex-pattern="EMAIL"
+                                    regex-message="请输入有效的邮箱地址"></f:text-box>
+                                <f:drop-down-list id="DropDownList3" block-md="12" label="审批人" required="true" show-red-star="true" empty-text="请选择审批人"
+                                    auto-select-first-item="false">
+                                    <f:items>
+                                        <f:list-item text="老大甲" value="0"></f:list-item>
+                                        <f:list-item text="老大乙" value="1"></f:list-item>
+                                        <f:list-item text="老大丙" value="2"></f:list-item>
+                                        <f:list-item text="老大丁" value="3"></f:list-item>
+                                        <f:list-item text="老大午" value="4"></f:list-item>
+                                        <f:list-item text="老大己" value="5"></f:list-item>
+                                    </f:items>
+                                </f:drop-down-list>
+                                <f:number-box id="NumberBox1" block-md="12" label="申请数量" no-decimal="true" no-negative="true" max-value="1000" required="true"
+                                    show-red-star="true"></f:number-box>
+                                <f:text-area id="TextArea1" block-md="12" label="描述" show-red-star="true" required="true"></f:text-area>
+                                <f:panel id="PanelExample6" block-md="12" show-border="false" show-header="false">
+                                    <f:items>
+                                        <f:button id="btnSubmitForm3" text="验证此表单并提交" validate-forms="Panel3" on-click="btnSubmitForm3_Click"></f:button>
+                                    </f:items>
+                                </f:panel>
+                            </f:items>
+                        </f:panel>
+                    </f:items>
+                </f:panel>
 
-</div>
-</th:block>
-<th:block layout:fragment="script">
-    <script th:src="@{/res/js/layout-preview.js}"></script>
-</th:block>
-    <th:block layout:fragment="exampleDescription">
-<section aria-label="页面描述">
-    <p>演示在 <code>Block</code> 布局中组织响应式表单，让字段按可用宽度分列或层叠。</p>
-    <h3><i class="f-icon f-iconfont f-iconfont-layout" aria-hidden="true"></i>调整宽度与分别验证</h3>
-<p>点击宽容器、中容器、窄容器或恢复自适应，直接调整示例容器宽度并查看实际正文宽度，已填写的内容保持不变。本页 Block 仍按浏览器视口选择档位；需要按容器切换档位时，参考按容器宽度响应示例。</p>
-    <ul>
-        <li>在<strong class="example-control-reference" data-example-control="PanelExample1" title="第 1 个面板">第 1 个面板</strong>填写一个文本字段，再缩小和放大浏览器。<br />结果：字段随各自的块宽度重新排列，已经填写的值继续保留。</li>
-        <li>点击<strong class="example-control-reference" data-example-control="btnSubmitForm1" title="第 1 个按钮（验证此表单并提交）">第 1 个按钮（验证此表单并提交）</strong>。<br />结果：只验证按钮对应的表单区域；必填字段不完整时显示错误，验证通过后才执行本页后台处理。</li>
-    </ul>
-    <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
-    <ul class="example-description-properties">
-        <li><code>layout</code>（本页各面板，如<strong class="example-control-reference" data-example-control="PanelExample1" title="第 1 个面板">第 1 个面板</strong>）：初始为<code>Block</code>，表单区域使用 <code>Block</code> 布局。</li>
-        <li><code>block-md</code>（<strong class="example-control-reference" data-example-control="PanelExample2" title="第 2 个面板">第 2 个面板</strong>、<strong class="example-control-reference" data-example-control="Panel1" title="表单 1">表单 1</strong>、<strong class="example-control-reference" data-example-control="Label1" title="标签">标签</strong>、<strong class="example-control-reference" data-example-control="CheckBox1" title="复选框">复选框</strong>、<strong class="example-control-reference" data-example-control="DropDownList1" title="下拉列表">下拉列表</strong>、<strong class="example-control-reference" data-example-control="TextBox1" title="文本框">文本框</strong>、<strong class="example-control-reference" data-example-control="btnSubmitForm1" title="第 1 个按钮（验证此表单并提交）">第 1 个按钮（验证此表单并提交）</strong>、<strong class="example-control-reference" data-example-control="Panel2" title="表单 2">表单 2</strong>、<strong class="example-control-reference" data-example-control="DatePicker1" title="日期">日期</strong>、<strong class="example-control-reference" data-example-control="TimePicker1" title="时间">时间</strong>、<strong class="example-control-reference" data-example-control="cbxAtSchool" title="是否在读">是否在读</strong>、<strong class="example-control-reference" data-example-control="CheckBoxList1" title="复选框列表">复选框列表</strong>、<strong class="example-control-reference" data-example-control="RadioButtonList2" title="单选框列表">单选框列表</strong>、<strong class="example-control-reference" data-example-control="Panel3" title="表单 3">表单 3</strong>、<strong class="example-control-reference" data-example-control="Label3" title="电话">电话</strong>、<strong class="example-control-reference" data-example-control="Label16" title="申请人">申请人</strong>、<strong class="example-control-reference" data-example-control="Label4" title="编号">编号</strong>、<strong class="example-control-reference" data-example-control="TextBox2" title="电子邮箱">电子邮箱</strong>、<strong class="example-control-reference" data-example-control="DropDownList3" title="审批人">审批人</strong>、<strong class="example-control-reference" data-example-control="NumberBox1" title="申请数量">申请数量</strong>、<strong class="example-control-reference" data-example-control="TextArea1" title="描述">描述</strong>、<strong class="example-control-reference" data-example-control="PanelExample6" title="第 6 个面板">第 6 个面板</strong>）：各组分别设为<code>6</code>、<code>12</code>，对应字段在桌面宽度下占指定块数，较窄时按小屏规则排列。</li>
-        <li><code>validate-forms</code>（<strong class="example-control-reference" data-example-control="btnSubmitForm1" title="第 1 个按钮（验证此表单并提交）">第 1 个按钮（验证此表单并提交）</strong>）：初始为<code>Panel1</code>，按钮只验证绑定的表单区域。</li>
-    </ul>
-</section>
-</th:block>
-</body>
+            </div>
+        </th:block>
+        <th:block layout:fragment="script">
+            <script th:src="@{/res/js/layout-preview.js}"></script>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>演示在 <code>Block</code> 布局中组织响应式表单，让字段按可用宽度分列或层叠。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-layout" aria-hidden="true"></i>调整宽度与分别验证</h3>
+                <p>点击宽容器、中容器、窄容器或恢复自适应，直接调整示例容器宽度并查看实际正文宽度，已填写的内容保持不变。本页 Block 仍按浏览器视口选择档位；需要按容器切换档位时，参考按容器宽度响应示例。</p>
+                <ul>
+                    <li>在<strong class="example-control-reference" data-example-control="PanelExample1" title="第 1 个面板">第 1
+                            个面板</strong>填写一个文本字段，再缩小和放大浏览器。<br />结果：字段随各自的块宽度重新排列，已经填写的值继续保留。</li>
+                    <li>点击<strong class="example-control-reference" data-example-control="btnSubmitForm1" title="第 1 个按钮（验证此表单并提交）">第 1
+                            个按钮（验证此表单并提交）</strong>。<br />结果：只验证按钮对应的表单区域；必填字段不完整时显示错误，验证通过后才执行本页后台处理。</li>
+                </ul>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>layout</code>（本页各面板，如<strong class="example-control-reference" data-example-control="PanelExample1" title="第 1 个面板">第 1
+                            个面板</strong>）：初始为<code>Block</code>，表单区域使用 <code>Block</code> 布局。</li>
+                    <li><code>block-md</code>（<strong class="example-control-reference" data-example-control="PanelExample2" title="第 2 个面板">第 2
+                            个面板</strong>、<strong class="example-control-reference" data-example-control="Panel1" title="表单 1">表单 1</strong>、<strong
+                            class="example-control-reference" data-example-control="Label1" title="标签">标签</strong>、<strong class="example-control-reference"
+                            data-example-control="CheckBox1" title="复选框">复选框</strong>、<strong class="example-control-reference"
+                            data-example-control="DropDownList1" title="下拉列表">下拉列表</strong>、<strong class="example-control-reference"
+                            data-example-control="TextBox1" title="文本框">文本框</strong>、<strong class="example-control-reference"
+                            data-example-control="btnSubmitForm1" title="第 1 个按钮（验证此表单并提交）">第 1 个按钮（验证此表单并提交）</strong>、<strong class="example-control-reference"
+                            data-example-control="Panel2" title="表单 2">表单 2</strong>、<strong class="example-control-reference"
+                            data-example-control="DatePicker1" title="日期">日期</strong>、<strong class="example-control-reference"
+                            data-example-control="TimePicker1" title="时间">时间</strong>、<strong class="example-control-reference"
+                            data-example-control="cbxAtSchool" title="是否在读">是否在读</strong>、<strong class="example-control-reference"
+                            data-example-control="CheckBoxList1" title="复选框列表">复选框列表</strong>、<strong class="example-control-reference"
+                            data-example-control="RadioButtonList2" title="单选框列表">单选框列表</strong>、<strong class="example-control-reference"
+                            data-example-control="Panel3" title="表单 3">表单 3</strong>、<strong class="example-control-reference" data-example-control="Label3"
+                            title="电话">电话</strong>、<strong class="example-control-reference" data-example-control="Label16" title="申请人">申请人</strong>、<strong
+                            class="example-control-reference" data-example-control="Label4" title="编号">编号</strong>、<strong class="example-control-reference"
+                            data-example-control="TextBox2" title="电子邮箱">电子邮箱</strong>、<strong class="example-control-reference"
+                            data-example-control="DropDownList3" title="审批人">审批人</strong>、<strong class="example-control-reference"
+                            data-example-control="NumberBox1" title="申请数量">申请数量</strong>、<strong class="example-control-reference"
+                            data-example-control="TextArea1" title="描述">描述</strong>、<strong class="example-control-reference"
+                            data-example-control="PanelExample6" title="第 6 个面板">第 6
+                            个面板</strong>）：各组分别设为<code>6</code>、<code>12</code>，对应字段在桌面宽度下占指定块数，较窄时按小屏规则排列。</li>
+                    <li><code>validate-forms</code>（<strong class="example-control-reference" data-example-control="btnSubmitForm1" title="第 1 个按钮（验证此表单并提交）">第
+                            1 个按钮（验证此表单并提交）</strong>）：初始为<code>Panel1</code>，按钮只验证绑定的表单区域。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
 
 </html>

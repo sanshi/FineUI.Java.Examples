@@ -3,16 +3,17 @@
 
     <head>
         <title>FineUI.Java · 导出当前输入值</title>
-        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+        <meta name="sourcefiles"
+            content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
     </head>
 
     <body>
         <th:block layout:fragment="body">
-            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格"
-                data-id-field="Id">
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格" data-id-field="Id">
                 <f:columns>
                     <f:render-field column-id="OrderNo" data-field="OrderNo" header-text="订单编号" width="148"></f:render-field>
-                    <f:render-field column-id="Quantity" data-field="Quantity" header-text="数量" width="148" renderer-function="renderExcelQuantity"></f:render-field>
+                    <f:render-field column-id="Quantity" data-field="Quantity" header-text="数量" width="148"
+                        renderer-function="renderExcelQuantity"></f:render-field>
                 </f:columns>
             </f:grid>
             <br />
@@ -41,7 +42,7 @@
 
                     // 例如行 ID 为 3 的数量以 Inputs[3] 提交，后台按行 ID 读取。
                     const grid = F.ui.Grid1;
-                    grid.getRowEls().each(function () {
+                    grid.getRowEls().each(function() {
                         const input = this.querySelector('.excel-quantity');
                         const row = grid.getRowData(window.jQuery(this));
                         if (input && row) {
@@ -56,13 +57,15 @@
                     const quantity = Number(value);
                     return '<input class="excel-quantity" type="number" min="0" max="1000000" aria-label="数量" value="' + quantity + '">';
                 }
+
             </script>
         </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">
                 <p>只在本次文件中保留当前页的原生输入。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>导出当前输入值</h3>
-                <p>在<strong class="example-control-reference" data-example-control="Grid1" title="订单表格">订单表格</strong>把第一行数量从 2 改为 9。<br />结果：点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>后文件写入 9。刷新页面仍显示 2。</p>
+                <p>在<strong class="example-control-reference" data-example-control="Grid1" title="订单表格">订单表格</strong>把第一行数量从 2 改为 9。<br />结果：点击<strong
+                        class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>后文件写入 9。刷新页面仍显示 2。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
                     <li><code>Inputs</code>（<strong>下载请求</strong>）：只叠加当前页内已授权行的数量。</li>

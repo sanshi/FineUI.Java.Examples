@@ -3,13 +3,13 @@
 
     <head>
         <title>FineUI.Java · 行命令导出单条记录</title>
-        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData" />
+        <meta name="sourcefiles"
+            content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData" />
     </head>
 
     <body>
         <th:block layout:fragment="body">
-            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格"
-                data-id-field="Id">
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格" data-id-field="Id">
                 <f:listeners>
                     <f:listener event="rowcommand" handler="onExcelRowCommand"></f:listener>
                 </f:listeners>
@@ -51,6 +51,7 @@
                         downloadRow(rowId);
                     }
                 }
+
             </script>
         </th:block>
         <th:block layout:fragment="exampleDescription">

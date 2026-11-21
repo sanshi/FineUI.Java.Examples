@@ -3,13 +3,13 @@
 
     <head>
         <title>FineUI.Java · 两种引擎对照</title>
-        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData" />
+        <meta name="sourcefiles"
+            content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData" />
     </head>
 
     <body>
         <th:block layout:fragment="body">
-            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格"
-                data-id-field="Id">
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格" data-id-field="Id">
                 <f:columns>
                     <f:render-field column-id="OrderNo" data-field="OrderNo" header-text="订单编号" width="148"></f:render-field>
                     <f:render-field column-id="CustomerName" data-field="CustomerName" header-text="客户名称" width="148"></f:render-field>
@@ -52,13 +52,16 @@
                     // 表单提交到 engine-comparison/download，由本页 EngineComparison.download 读取表单字段。
                     form.submit();
                 }
+
             </script>
         </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">
                 <p>用两种引擎分别执行同一份导出规则。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>两种引擎对照</h3>
-                <p>依次点击<strong class="example-control-reference" data-example-control="btnExportPoi" title="使用 Apache POI 导出">使用 Apache POI 导出</strong>和<strong class="example-control-reference" data-example-control="btnExportFast" title="使用 fastexcel 导出">使用 fastexcel 导出</strong>。<br />结果：两个文件的表头、行值和类型一致。</p>
+                <p>依次点击<strong class="example-control-reference" data-example-control="btnExportPoi" title="使用 Apache POI 导出">使用 Apache POI 导出</strong>和<strong
+                        class="example-control-reference" data-example-control="btnExportFast" title="使用 fastexcel 导出">使用 fastexcel
+                        导出</strong>。<br />结果：两个文件的表头、行值和类型一致。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
                     <li><code>Engine</code>（<strong>导出选项</strong>）：每次调用明确指定所选引擎。</li>
