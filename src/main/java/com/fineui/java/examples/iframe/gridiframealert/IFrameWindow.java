@@ -6,7 +6,7 @@ import com.fineui.java.core.ActiveWindow;
 import com.fineui.java.core.Alert;
 import com.fineui.java.core.MessageBoxIcon;
 import com.fineui.java.core.enums.Target;
-import com.fineui.java.examples.code.ThirdPartyEditorPageBase;
+import com.fineui.java.examples.code.PageBase;
 
 import java.time.LocalTime;
 
@@ -16,7 +16,7 @@ import java.time.LocalTime;
  * 由父页 {@code Window1_Close} 更新表格标题。
  */
 @FineUIPage("iframe/grid-iframe-alert/iframe-window")
-public class IFrameWindow extends ThirdPartyEditorPageBase {
+public class IFrameWindow extends PageBase {
 
     public void Page_Load(Object sender, EventArgs e) {
     }

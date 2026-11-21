@@ -3,14 +3,14 @@ package com.fineui.java.examples.csp;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.controls.TextArea;
-import com.fineui.java.examples.code.ThirdPartyEditorPageBase;
+import com.fineui.java.examples.code.PageBase;
 
 /**
- * HTML 编辑器（路由 {@code csp/html-editor}）：集成第三方 UEditor 富文本编辑器，可获取编辑器内容到多行文本框、
- * 或把多行文本框内容设置回编辑器。本页通过编辑器场景基类关闭 FineUI CSP，演示严格站点中的明确兼容边界。
+ * 在严格 CSP 下演示内置富文本编辑器的回发。
+ * 可把编辑器的 HTML 读到多行文本框，也可把文本框内容写回编辑器。
  */
 @FineUIPage("csp/html-editor")
-public class HtmlEditor extends ThirdPartyEditorPageBase {
+public class HtmlEditor extends PageBase {
 
     // 字段类型用全限定名，避免与本示例页类名 HtmlEditor 冲突。
     protected com.fineui.java.core.controls.HtmlEditor HtmlEditor1;

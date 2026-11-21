@@ -6,7 +6,7 @@ import com.fineui.java.core.ActiveWindow;
 import com.fineui.java.core.Alert;
 import com.fineui.java.core.MessageBoxIcon;
 import com.fineui.java.core.enums.Target;
-import com.fineui.java.examples.code.ThirdPartyEditorPageBase;
+import com.fineui.java.examples.code.PageBase;
 
 import java.time.LocalTime;
 
@@ -17,7 +17,7 @@ import java.time.LocalTime;
  * （区别于 Alert 版的 {@code HidePostBack} 走 {@code OnClose}）。
  */
 @FineUIPage("iframe/grid-iframe-alert-script/iframe-window")
-public class IFrameWindow extends ThirdPartyEditorPageBase {
+public class IFrameWindow extends PageBase {
 
     public void Page_Load(Object sender, EventArgs e) {
     }

@@ -2614,7 +2614,7 @@
 			</TreeNode>
 			<TreeNode Text="链接按钮与超链接（严格 CSP）" NavigateUrl="/csp/link-button">
 			</TreeNode>
-			<TreeNode Text="富文本编辑器（CSP 兼容例外）" NavigateUrl="/csp/html-editor">
+			<TreeNode Text="内置富文本编辑器（严格 CSP）" NavigateUrl="/csp/html-editor">
 			</TreeNode>
 			<TreeNode Text="表格（外部脚本来源）" NavigateUrl="/csp/grid">
 			</TreeNode>

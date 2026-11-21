@@ -2,8 +2,6 @@
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
 
     <head>
-        <!--/* 第三方插件需要完整 jQuery，在 FineUI 运行时之前加载。 */-->
-        <script th:src="@{/res/third-party/jquery/jquery.min.js}"></script>
         <title>FineUI.Java · 关闭并更新父选项卡</title>
     </head>
 
@@ -46,7 +44,7 @@
                     </f:form-row>
                     <f:form-row>
                         <f:items>
-                            <f:html-editor id="HtmlEditor1" editor="UMEditor" base-path="/res/third-party/umeditor/" label="详细描述" height="200"></f:html-editor>
+                            <f:html-editor id="HtmlEditor1" label="详细描述" height="200"></f:html-editor>
                         </f:items>
                     </f:form-row>
                 </f:rows>
