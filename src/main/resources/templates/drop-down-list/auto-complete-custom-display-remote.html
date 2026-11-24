@@ -14,6 +14,10 @@
                 <f:items>
                     <f:drop-down-list id="ddlProject" label="标题" enable-edit="true" force-selection="false" auto-select-first-item="false"
                         data-url="/drop-down-list/auto-complete-custom-display-remote/search-result" min-query-length="1" empty-text="输入项目名称或说明">
+                        <f:listeners>
+                            <f:listener event="select" handler="onProjectSelect"></f:listener>
+                            <f:listener event="input" handler="onProjectInput"></f:listener>
+                        </f:listeners>
                     </f:drop-down-list>
                     <f:text-box id="TextBox2" label="值"></f:text-box>
                     <f:text-box id="TextBox3" label="描述"></f:text-box>
@@ -24,28 +28,26 @@
         </th:block>
         <th:block layout:fragment="script">
             <script>
+                function onProjectSelect(event, value) {
+                    const selected = this.data.find(item => item.value === value);
+                    F.ui.TextBox2.setValue(selected.value);
+                    F.ui.TextBox3.setValue(selected.attrs['data-description']);
+                }
+
+                function onProjectInput() {
+                    // 改写标题后，原项目的编码和说明就不再对应当前输入。
+                    F.ui.TextBox2.setValue('');
+                    F.ui.TextBox3.setValue('');
+                }
+
                 F.ready(function() {
                     const field = F.ui.ddlProject;
-                    const valueField = F.ui.TextBox2;
-                    const descriptionField = F.ui.TextBox3;
 
                     field.itemRenderer = function(item) {
                         const title = F.htmlEncode(item.text);
                         const description = F.htmlEncode(item.attrs?.['data-description'] ?? '');
                         return '<strong>' + title + '</strong><br>' + description;
                     };
-
-                    field.on('select', function(event, value) {
-                        const selected = field.data.find(item => item.value === value);
-                        valueField.setValue(selected.value);
-                        descriptionField.setValue(selected.attrs['data-description']);
-                    });
-
-                    // 改写标题后，原项目的编码和说明就不再对应当前输入。
-                    field.inputEl[0].addEventListener('input', function() {
-                        valueField.setValue('');
-                        descriptionField.setValue('');
-                    });
                 });
 
             </script>

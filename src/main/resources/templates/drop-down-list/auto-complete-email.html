@@ -12,6 +12,9 @@
             <f:simple-form id="SimpleForm1" is-fluid="true" body-padding="10" enable-collapse="false" title="简单表单">
                 <f:items>
                     <f:drop-down-list id="ddlEmail" label="邮箱" enable-edit="true" force-selection="false" auto-select-first-item="false" empty-text="随便输入个字母试试">
+                        <f:listeners>
+                            <f:listener event="input" handler="onEmailInput"></f:listener>
+                        </f:listeners>
                     </f:drop-down-list>
                 </f:items>
             </f:simple-form>
@@ -19,23 +22,20 @@
         </th:block>
         <th:block layout:fragment="script">
             <script>
-                F.ready(function() {
-                    const field = F.ui.ddlEmail;
-                    const domains = ['qq.com', '163.com', 'gmail.com', 'outlook.com', '126.com', 'sina.com',
-                        'yahoo.com', 'sohu.com', 'foxmail.com', 'live.com', 'mail.ustc.edu.cn'
-                    ];
-                    const input = field.inputEl[0];
-                    input.addEventListener('input', function() {
-                        const draft = input.value;
-                        const start = input.selectionStart;
-                        const end = input.selectionEnd;
-                        const emails = draft && !draft.includes('@') ? domains.map(domain => draft + '@' + domain) : [];
-                        // 刷新候选后保留输入位置，便于在地址中间继续修改用户名。
-                        field.loadData(emails);
-                        field.setValue(undefined, draft, true);
-                        input.setSelectionRange(start, end);
-                    });
-                });
+                const emailDomains = ['qq.com', '163.com', 'gmail.com', 'outlook.com', '126.com', 'sina.com',
+                    'yahoo.com', 'sohu.com', 'foxmail.com', 'live.com', 'mail.ustc.edu.cn'
+                ];
+
+                function onEmailInput(event, draft) {
+                    const input = event.target;
+                    const start = input.selectionStart;
+                    const end = input.selectionEnd;
+                    const emails = draft && !draft.includes('@') ? emailDomains.map(domain => draft + '@' + domain) : [];
+                    // 刷新候选后保留输入位置，便于在地址中间继续修改用户名。
+                    this.loadData(emails);
+                    this.setValue(undefined, draft, true);
+                    input.setSelectionRange(start, end);
+                }
 
             </script>
         </th:block>

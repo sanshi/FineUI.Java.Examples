@@ -13,6 +13,9 @@
                 <f:items>
                     <f:drop-down-list id="ddlProject" label="标题" enable-edit="true" force-selection="false" auto-select-first-item="false"
                         empty-text="输入字母 j 试试">
+                        <f:listeners>
+                            <f:listener event="select" handler="onProjectSelect"></f:listener>
+                        </f:listeners>
                     </f:drop-down-list>
                     <f:text-box id="TextBox2" label="值"></f:text-box>
                     <f:text-box id="TextBox3" label="描述"></f:text-box>
@@ -23,6 +26,12 @@
         </th:block>
         <th:block layout:fragment="script">
             <script>
+                function onProjectSelect(event, value) {
+                    const selected = this.data.find(item => item.value === value);
+                    F.ui.TextBox2.setValue(selected.value);
+                    F.ui.TextBox3.setValue(selected.attrs['data-description']);
+                }
+
                 F.ready(function() {
                     const field = F.ui.ddlProject;
                     const projects = [{
@@ -50,11 +59,6 @@
                             'data-description': project.description
                         }
                     })));
-                    field.on('select', function(event, value) {
-                        const selected = field.data.find(item => item.value === value);
-                        F.ui.TextBox2.setValue(selected.value);
-                        F.ui.TextBox3.setValue(selected.attrs['data-description']);
-                    });
                 });
 
             </script>
