@@ -102,15 +102,17 @@
             <script>
                 F.ready(function() {
                     // 选择加载动画：hover 高亮 + click 写 cookie 后刷新框架页
-                    $('ul.main li').click(function() {
-                        var loadingNumber = $(this).find('.title').text();
+                    document.querySelectorAll('ul.main li').forEach(element => {
+                        element.addEventListener('click', function() {
+                            var loadingNumber = this.querySelector('.title').textContent;
 
-                        F.removeCookie('Loading');
-                        F.cookie('Loading_CSS', loadingNumber, {
-                            expires: 100 // 单位：天
+                            F.removeCookie('Loading');
+                            F.cookie('Loading_CSS', loadingNumber, {
+                                expires: 100 // 单位：天
+                            });
+
+                            top.window.location.reload();
                         });
-
-                        top.window.location.reload();
                     });
 
                     // 初始化：按当前 Loading_CSS cookie 高亮
@@ -118,12 +120,12 @@
                     if (!loadingNumber) {
                         loadingNumber = '1';
                     }
-                    $('ul.main li').each(function() {
-                        var cnode = $(this);
-                        if (cnode.find('.title').text() === loadingNumber) {
-                            cnode.addClass('f-state-active');
+                    document.querySelectorAll('ul.main li').forEach(element => {
+                        var cnode = element;
+                        if (Array.from(cnode.querySelectorAll('.title')).map(element => element.textContent).join('') === loadingNumber) {
+                            cnode.classList.add('f-state-active');
                         } else {
-                            cnode.removeClass('f-state-active');
+                            cnode.classList.remove('f-state-active');
                         }
                     });
                 });

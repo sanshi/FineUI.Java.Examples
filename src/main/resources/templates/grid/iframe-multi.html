@@ -69,10 +69,10 @@
                         return;
                     }
                     var selectedRows = grid.getSelectedRows(true);
-                    var selectedRowIds = $.map(selectedRows, function(item, index) {
+                    var selectedRowIds = selectedRows.map(function(item, index) {
                         return item.id;
                     }).join(',');
-                    var selectedRowTexts = $.map(selectedRows, function(item, index) {
+                    var selectedRowTexts = selectedRows.map(function(item, index) {
                         return item.text;
                     }).join(',');
                     openWindow(selectedRowIds, selectedRowTexts);

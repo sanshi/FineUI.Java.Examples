@@ -36,8 +36,14 @@
             <script th:src="@{/res/js/grid.js}"></script>
             <script th:inline="none">
                 function renderEditAction(value, params) {
-                    return $('<a>').addClass('action editit').attr('href', '#')
-                        .append($('<img>').addClass('f-grid-imagefield').attr('src', F.resolveUrl('/res/icon/pencil.png')));
+                    const link = document.createElement('a');
+                    link.className = 'action editit';
+                    link.href = '#';
+                    const image = document.createElement('img');
+                    image.className = 'f-grid-imagefield';
+                    image.src = F.resolveUrl('/res/icon/pencil.png');
+                    link.append(image);
+                    return link;
                 }
 
                 F.ready(function() {
@@ -50,8 +56,8 @@
                     grid1.el.on('click', '.f-grid-cell-Actions .action.editit', function(event) {
                         event.preventDefault();
 
-                        var targetEl = $(this);
-                        var rowEl = targetEl.closest('.f-grid-row');
+                        var targetEl = this;
+                        var rowEl = targetEl?.closest('.f-grid-row');
                         var rowData = grid1.getRowData(rowEl);
                         var rowId = rowData.id;
                         var rowText = rowData.text;

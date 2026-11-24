@@ -99,9 +99,9 @@
                     var formData = {
                         owner: ownerId
                     };
-                    var csrfInput = $('#FineUICsrfToken');
-                    if (csrfInput.length) {
-                        formData[csrfInput.attr('name')] = csrfInput.val();
+                    const csrfInput = document.getElementById('FineUICsrfToken');
+                    if (csrfInput) {
+                        formData[csrfInput.name] = csrfInput.value;
                     }
                     var options = {
                         runtimeOrder: 'html5',
@@ -113,7 +113,7 @@
                         fileSingleSizeLimit: sizeLimit * 1024 * 1024
                     };
                     if (accept) {
-                        $.extend(options, {
+                        Object.assign(options, {
                             accept: accept
                         });
                     }
@@ -171,7 +171,7 @@
                         // 删除链接是按钮型占位地址，先取消默认导航，避免改写页面 hash。
                         event.preventDefault();
 
-                        var row = grid.getRowData($(this).closest('.f-grid-row'));
+                        var row = grid.getRowData(this);
                         F.confirm({
                             message: '你确定要删除这个文件吗？',
                             target: '_top',

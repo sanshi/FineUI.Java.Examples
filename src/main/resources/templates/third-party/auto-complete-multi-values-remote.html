@@ -33,11 +33,15 @@
                         return split(term).pop();
                     }
 
-                    $('#TextBox1 input').on('keydown', function(event) {
-                        if (event.keyCode === $.ui.keyCode.TAB && $(this).data('autocomplete').menu.active) {
+                    const input = document.querySelector('#TextBox1 input');
+                    input.addEventListener('keydown', function(event) {
+                        // 插件处理 Tab 时会收起候选；先在捕获阶段拦住焦点跳转，插件仍能选中高亮项。
+                        if (event.key === 'Tab' && jQuery(input).autocomplete('instance').menu.active) {
                             event.preventDefault();
                         }
-                    }).autocomplete({
+                    }, true);
+
+                    jQuery(input).autocomplete({
                         minLength: 0,
                         source: function(request, response) {
                             fetch('/third-party/auto-complete-multi-values-remote/search-result' + '?' + new URLSearchParams({

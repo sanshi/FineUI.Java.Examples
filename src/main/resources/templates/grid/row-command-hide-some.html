@@ -48,7 +48,11 @@
                 // 2008 入学的行：隐藏 Action1
                 function renderAction1(value, params, command) {
                     if (params.rowData.values["EntranceYear"] == 2008) {
-                        return $(value).addClass("hidethis");
+                        const template = document.createElement('template');
+                        template.innerHTML = value;
+                        const link = template.content.firstElementChild;
+                        link.classList.add('hidethis');
+                        return link;
                     }
                 }
 

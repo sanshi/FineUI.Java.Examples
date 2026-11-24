@@ -43,12 +43,16 @@
                     var rowData = F.ui.Grid1.getRowData(rowId);
                     document.getElementById('content').value = F.toJSON(rowData);
                     // CSRF：把运行时令牌复制进隐藏表单后再提交（Spring Security 校验 _csrf 参数）
-                    var $myform = $('#myform');
-                    var $csrfInput = $('#FineUICsrfToken');
-                    if ($csrfInput.length && !$myform.find('input[name="' + $csrfInput.attr('name') + '"]').length) {
-                        $('<input type="hidden">').attr('name', $csrfInput.attr('name')).val($csrfInput.val()).appendTo($myform);
+                    var form = document.getElementById('myform');
+                    var csrfInput = document.getElementById('FineUICsrfToken');
+                    if (csrfInput && !form.querySelector('input[name="' + csrfInput?.getAttribute('name') + '"]')) {
+                        const input = document.createElement('input');
+                        input.type = 'hidden';
+                        input.name = csrfInput?.getAttribute('name');
+                        input.defaultValue = csrfInput?.value;
+                        form.append(input);
                     }
-                    $myform[0].submit();
+                    form.submit();
                 }
 
                 function onGrid1RowDblclick(event, rowId) {

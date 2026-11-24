@@ -73,9 +73,9 @@
                     var formData = {
                         owner: 'webuploader.webuploader_fixed#' + rowId
                     };
-                    var csrfInput = $('#FineUICsrfToken');
-                    if (csrfInput.length) {
-                        formData[csrfInput.attr('name')] = csrfInput.val();
+                    const csrfInput = document.getElementById('FineUICsrfToken');
+                    if (csrfInput) {
+                        formData[csrfInput.name] = csrfInput.value;
                     }
                     var uploader = WebUploader.create({
                         runtimeOrder: 'html5',
@@ -144,7 +144,7 @@
                 function onGridDataLoad(event) {
                     var grid = this;
                     grid.el.find('a.theuploadbutton').each(function() {
-                        var row = grid.getRowData($(this).closest('.f-grid-row'));
+                        var row = grid.getRowData(this);
                         initUploader('Grid1', row.id);
                     });
                 }
@@ -158,7 +158,7 @@
                     grid.el.on('click', 'a.thedeletebutton', function(event) {
                         event.preventDefault();
 
-                        var row = grid.getRowData($(this).closest('.f-grid-row'));
+                        var row = grid.getRowData(this);
                         F.confirm({
                             message: '你确定要删除这个文件吗？',
                             target: '_top',

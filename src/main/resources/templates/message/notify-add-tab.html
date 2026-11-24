@@ -26,7 +26,13 @@
         <th:block layout:fragment="script">
             <script>
                 F.ready(function() {
-                    $(document).on('click', '.addtabcontainer .addtablink', onAddExampleTabClick);
+                    document.addEventListener('click', function(event) {
+                        const item = event.target.closest('.addtabcontainer .addtablink');
+                        if (!item || !this.contains(item)) {
+                            return;
+                        }
+                        onAddExampleTabClick.call(item, event);
+                    });
                 });
 
                 function onAddExampleTabClick(event) {

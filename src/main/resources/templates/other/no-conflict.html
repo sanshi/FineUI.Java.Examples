@@ -49,7 +49,7 @@
             <!--/* 等页面初始化完成后再释放全局 F，避免初始化时 F 已经被还原为页面自定义对象。
                  后续通过 FineUI 或回调参数访问框架，不再使用全局 F。 */-->
             <script type="text/javascript">
-                $(function() {
+                document.addEventListener('DOMContentLoaded', function() {
                     result.push('<li>引入 FineUI 的客户端脚本...</li>');
 
                     result.push('<li>window.F = ' + inspectNamespace(F) + '</li>');

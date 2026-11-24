@@ -48,7 +48,7 @@
 
                 function onSaveToDBClick(event) {
                     var grid = F.ui.Grid1;
-                    var rowIds = $.map(grid.data, function(item) {
+                    var rowIds = grid.data.map(function(item) {
                         return item.id;
                     });
                     F.customEvent("Grid1_RowMove", F.toJSON({

@@ -75,7 +75,7 @@
                         return;
                     }
                     var selectedRows = grid1.getSelectedRows(true);
-                    var selectedRowTexts = $.map(selectedRows, function(item) {
+                    var selectedRowTexts = selectedRows.map(function(item) {
                         return item.text;
                     }).join(',');
                     F.alert('删除行：' + selectedRowTexts);

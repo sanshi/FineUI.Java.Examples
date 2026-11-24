@@ -65,8 +65,11 @@ window.AjaxPropertyQuery = (function () {
             return '';
         }
         // 说明来自普通文本，使用 text 写入，避免属性描述中的尖括号被当作 HTML。
-        const detail = $('<div>').addClass('ajax-property-detail');
-        detail.append($('<h3>').text(row.control + '.' + row.property));
+        const detail = document.createElement('div');
+        detail.className = 'ajax-property-detail';
+        const heading = document.createElement('h3');
+        heading.textContent = row.control + '.' + row.property;
+        detail.append(heading);
         for (const [label, value] of [
             ['含义', row.description],
             ['生效时机', catalog.effects[row.effect]],
@@ -74,11 +77,23 @@ window.AjaxPropertyQuery = (function () {
             ['声明来源', row.owner + (row.alias ? '（' + row.alias + '）' : '')],
             ['属性类型', row.type],
         ]) {
-            detail.append($('<p>').append($('<strong>').text(label + '：'), document.createTextNode(value)));
+            const line = document.createElement('p');
+            const title = document.createElement('strong');
+            title.textContent = label + '：';
+            line.append(title, document.createTextNode(value));
+            detail.append(line);
         }
-        detail.append($('<p>').append($('<strong>').text('回发事件中的赋值方式：')));
+        const line2 = document.createElement('p');
+        const title2 = document.createElement('strong');
+        title2.textContent = '回发事件中的赋值方式：';
+        line2.append(title2);
+        detail.append(line2);
         const controlId = row.control.charAt(0).toLowerCase() + row.control.slice(1) + '1';
-        detail.append($('<pre>').append($('<code>').text(controlId + '.' + row.method + '(newValue);')));
+        const example = document.createElement('pre');
+        const code = document.createElement('code');
+        code.textContent = controlId + '.' + row.method + '(newValue);';
+        example.append(code);
+        detail.append(example);
         return detail;
     }
 

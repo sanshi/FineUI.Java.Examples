@@ -37,15 +37,21 @@
             <script th:src="@{/res/js/grid.js}"></script>
             <script>
                 function onGrid1RowSelect(event, rowId) {
-                    $('#result').append($('<li>').text('rowselect：' + rowId));
+                    const item = document.createElement('li');
+                    item.textContent = 'rowselect：' + rowId;
+                    document.getElementById('result').append(item);
                 }
 
                 function onGrid1RowDeselect(event, rowId) {
-                    $('#result').append($('<li>').text('rowdeselect：' + rowId));
+                    const item = document.createElement('li');
+                    item.textContent = 'rowdeselect：' + rowId;
+                    document.getElementById('result').append(item);
                 }
 
                 function onGrid1SelectionChange(event) {
-                    $('#result').append($('<li>').text('selectionchange'));
+                    const item = document.createElement('li');
+                    item.textContent = 'selectionchange';
+                    document.getElementById('result').append(item);
                 }
 
             </script>

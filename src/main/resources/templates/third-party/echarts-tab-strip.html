@@ -43,7 +43,7 @@
                 var myMap;
 
                 function emptyContentColor() {
-                    return $('#emptycontent').css('color');
+                    return getComputedStyle(document.getElementById('emptycontent')).color;
                 }
 
                 function randomColors() {
@@ -62,7 +62,7 @@
 
                 F.ready(function() {
                     var contentColor = emptyContentColor();
-                    myChart = echarts.init($('#chart')[0]);
+                    myChart = echarts.init(document.getElementById('chart'));
                     myChart.setOption({
                         color: randomColors(),
                         title: {

@@ -35,7 +35,7 @@
             <script>
                 // 点在[分组]列上时阻止行点击回发
                 function onGrid1BeforeRowClick(event, rowId) {
-                    if ($(event.target).closest(".f-grid-cell-Group").length) {
+                    if (event.target.closest(".f-grid-cell-Group")) {
                         return false;
                     }
                 }

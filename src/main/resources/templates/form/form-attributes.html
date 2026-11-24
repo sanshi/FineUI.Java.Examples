@@ -81,7 +81,13 @@
         <th:block layout:fragment="script">
             <script>
                 F.ready(function() {
-                    $('#ChinaMap').on('click', 'area[data-province]', onProvinceAreaClick);
+                    document.getElementById('ChinaMap').addEventListener('click', function(event) {
+                        const item = event.target.closest('area[data-province]');
+                        if (!item || !this.contains(item)) {
+                            return;
+                        }
+                        onProvinceAreaClick.call(item, event);
+                    });
                 });
 
                 function onProvinceAreaClick(event) {

@@ -26,12 +26,11 @@
             <script th:src="@{/res/js/grid.js}"></script>
             <script th:inline="none">
                 function renderMajorLink(value) {
-                    var encodedValue = F.htmlEncode(value);
-                    return $('<a>', {
-                        'target': '_blank',
-                        'href': 'http://gsa.ustc.edu.cn/search?q=' + F.urlEncode(value),
-                        'html': encodedValue
-                    });
+                    const link = document.createElement('a');
+                    link.target = '_blank';
+                    link.href = 'http://gsa.ustc.edu.cn/search?q=' + F.urlEncode(value);
+                    link.textContent = value;
+                    return link;
                 }
 
             </script>

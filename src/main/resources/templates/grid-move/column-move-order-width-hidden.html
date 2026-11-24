@@ -39,7 +39,7 @@
                 }
 
                 function saveToDB(grid) {
-                    var columnIds = $.map(grid.columns, function(item) {
+                    var columnIds = grid.columns.map(function(item) {
                         return {
                             columnId: item.columnId,
                             hidden: item.hidden,

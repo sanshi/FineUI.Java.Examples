@@ -278,15 +278,15 @@
             <script th:src="@{/res/js/index-examples.js}"></script>
             <script>
                 F.ready(function() {
-                    $('#breadcrumbSourceCode').on('click', function(event) {
+                    document.getElementById('breadcrumbSourceCode').addEventListener('click', function(event) {
                         event.preventDefault();
                         onToolSourceCodeClick(event);
                     });
-                    $('#breadcrumbRefresh').on('click', function(event) {
+                    document.getElementById('breadcrumbRefresh').addEventListener('click', function(event) {
                         event.preventDefault();
                         onToolRefreshClick(event);
                     });
-                    $('#breadcrumbNewWindow').on('click', function(event) {
+                    document.getElementById('breadcrumbNewWindow').addEventListener('click', function(event) {
                         event.preventDefault();
                         onToolNewWindowClick(event);
                     });

@@ -54,23 +54,9 @@
             </f:grid>
         </th:block>
         <th:block layout:fragment="script">
+            <script th:src="@{/res/js/gridcard.js}"></script>
             <script th:src="@{/res/js/grid.js}"></script>
             <script>
-                function renderCard(params) {
-                    var rowId = params.rowData.id;
-                    var renderer = params.renderer;
-                    var atSchool = params.rowData.values["AtSchool"] ? "<i class=\"f-icon f-iconfont f-grid-static-checkbox f-checked\"></i>" :
-                        "<i class=\"f-icon f-iconfont f-grid-static-checkbox\"></i>";
-                    return $("<table>")
-                        .append($("<tr>").append($("<td>").text("编号：")).append($("<td>").text(rowId)))
-                        .append($("<tr>").append($("<td>").text("姓名：")).append($("<td>").text(renderer("Name"))))
-                        .append($("<tr>").append($("<td>").text("性别：")).append($("<td>").text(renderer("Gender"))))
-                        .append($("<tr>").append($("<td>").text("入学年份：")).append($("<td>").text(renderer("EntranceYear"))))
-                        .append($("<tr>").append($("<td>").text("入学日期：")).append($("<td>").text(renderer("EntranceDate"))))
-                        .append($("<tr>").append($("<td>").text("是否在校：")).append($("<td>").html(atSchool)))
-                        .append($("<tr>").append($("<td>").text("所学专业：")).append($("<td>").html(renderer("Major"))));
-                }
-
                 var Grid1ClientID = "Grid1";
                 var btnSortClientID = "btnSort";
                 var btnSortLabelClientID = "btnSortLabel";

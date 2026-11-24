@@ -35,12 +35,11 @@
                         'JavaScript', 'Lisp', 'Perl', 'PHP', 'Python', 'Ruby', 'Scala', 'Scheme'
                     ];
 
-                    $('#TextBox1 input').autocomplete({
+                    jQuery('#TextBox1 input').autocomplete({
                         source: availableTags,
                         open: function() {
-                            var input = $(this);
-                            var windowZIndex = parseInt(input.parents('.f-window').css('z-index'), 10);
-                            input.autocomplete('widget').css('z-index', windowZIndex + 1);
+                            var windowZIndex = parseInt(getComputedStyle(this.closest('.f-window')).zIndex, 10);
+                            jQuery(this).autocomplete('widget')[0].style.zIndex = windowZIndex + 1;
                         }
                     });
                 });

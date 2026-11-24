@@ -41,7 +41,7 @@
                 }
 
                 function onGrid1ColumnMove(event, targetColumnId, sourceColumnId, operation) {
-                    var columnIds = $.map(this.columns, function(item) {
+                    var columnIds = this.columns.map(function(item) {
                         return item.columnId;
                     });
                     F.customEvent("Grid1_ColumnMove", F.toJSON({

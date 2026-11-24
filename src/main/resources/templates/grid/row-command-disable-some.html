@@ -44,7 +44,12 @@
                 // 2008 入学的行：禁用 Action1
                 function renderAction1(value, params, command) {
                     if (params.rowData.values["EntranceYear"] == 2008) {
-                        return $(value).addClass("f-state-disabled").attr("data-qtip", "在行命令渲染函数中禁用此命令");
+                        const template = document.createElement('template');
+                        template.innerHTML = value;
+                        const link = template.content.firstElementChild;
+                        link.classList.add('f-state-disabled');
+                        link.setAttribute("data-qtip", "在行命令渲染函数中禁用此命令");
+                        return link;
                     }
                 }
 

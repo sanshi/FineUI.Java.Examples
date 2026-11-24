@@ -215,7 +215,7 @@
 
                     // 仅桌面版 Chrome：改当前页 hash 为空时父页滚动条会变
                     if (F.isChrome()) {
-                        parent && parent.$('body').scrollTop(0);
+                        parent.scrollTo(0, 0);
                     }
                 }
 
@@ -228,7 +228,7 @@
                     }
 
                     if (F.isChrome()) {
-                        parent && parent.$('body').scrollTop(0);
+                        parent.scrollTo(0, 0);
                     }
                 }
 
@@ -269,7 +269,7 @@
                 function checkHashChange() {
                     // 根据 HASH 值在顶层菜单和二级菜单之间切换
                     var level = decodeURIComponent(window.location.hash.substr(1));
-                    var visiblePanelID = $('.mypanel:visible').attr('id');
+                    var visiblePanelID = Array.from(document.querySelectorAll('.mypanel')).find(panel => panel.getClientRects().length)?.id;
 
                     if (!level) {
                         // 返回顶级菜单
@@ -314,15 +314,21 @@
                     }
 
                     // 点击一级菜单和二级菜单
-                    $('.mydatalist').on('click', '.f-datalist-item', function(event) {
-                        var itemEl = $(this),
-                            datalist = F(itemEl.closest('.f-datalist').attr('id'));
-                        var itemData = datalist.getItemData(itemEl);
+                    document.querySelectorAll('.mydatalist').forEach(element => {
+                        element.addEventListener('click', function(event) {
+                            const item = event.target.closest('.f-datalist-item');
+                            if (!item || !this.contains(item)) {
+                                return;
+                            }
+                            var itemEl = item,
+                                datalist = F(itemEl?.closest('.f-datalist')?.id);
+                            var itemData = datalist.getItemData(itemEl);
 
-                        // 这是一个目录，则改变网址的 HASH 值（hashchange 驱动页面变化）
-                        if (!itemData.href) {
-                            window.location.hash = '#' + encodeURIComponent(itemData.level);
-                        }
+                            // 这是一个目录，则改变网址的 HASH 值（hashchange 驱动页面变化）
+                            if (!itemData.href) {
+                                window.location.hash = '#' + encodeURIComponent(itemData.level);
+                            }
+                        });
                     });
 
                     // 绑定一级菜单
@@ -335,27 +341,29 @@
                     });
 
                     // hashchange 驱动页面变化
-                    $(window).on('hashchange', function(event) {
+                    window.addEventListener('hashchange', function(event) {
                         checkHashChange();
                     });
 
                     // 选中某个主题
-                    $('#themecontainer li').on('click', function(event) {
-                        event.preventDefault();
+                    document.querySelectorAll('#themecontainer li').forEach(element => {
+                        element.addEventListener('click', function(event) {
+                            event.preventDefault();
 
-                        var imgNode = $(this).find('img');
+                            const imgNode = this.querySelector('img');
 
-                        var themeName = imgNode.attr('data-value');
-                        F.cookie('Theme', themeName, {
-                            expires: 100 // 单位：天
+                            var themeName = imgNode.dataset.value;
+                            F.cookie('Theme', themeName, {
+                                expires: 100 // 单位：天
+                            });
+
+                            var themeTitle = imgNode.alt;
+                            F.cookie('Theme_Title', themeTitle, {
+                                expires: 100 // 单位：天
+                            });
+
+                            top.window.location.reload();
                         });
-
-                        var themeTitle = imgNode.attr('alt');
-                        F.cookie('Theme_Title', themeTitle, {
-                            expires: 100 // 单位：天
-                        });
-
-                        top.window.location.reload();
                     });
                 });
 
