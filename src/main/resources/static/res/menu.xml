@@ -416,15 +416,23 @@
 				</TreeNode>
 			</TreeNode>
 		</TreeNode>
-		<TreeNode Text="下拉列表（网址数据源）" IsEnterprise="true" Version="16.2">
-			<TreeNode Text="基础网址数据源" NavigateUrl="/drop-down-list/data-url" IsEnterprise="true" Version="16.2.1" />
-			<TreeNode Text="服务器分页" NavigateUrl="/drop-down-list/data-url-paging" IsEnterprise="true" Version="16.2.1" />
-			<TreeNode Text="远程搜索" NavigateUrl="/drop-down-list/data-url-search" IsEnterprise="true" Version="16.2.1" />
-			<TreeNode Text="已选值回显" NavigateUrl="/drop-down-list/data-url-selection" IsEnterprise="true" Version="16.2.1" />
-			<TreeNode Text="选择事件与回发恢复" NavigateUrl="/drop-down-list/data-url-events" IsEnterprise="true" Version="16.2.1" />
-			<TreeNode Text="远程多选与跨页保留" NavigateUrl="/drop-down-list/data-url-multi" IsEnterprise="true" Version="16.2.1" />
-			<TreeNode Text="数据源切换与联动" NavigateUrl="/drop-down-list/data-url-source" IsEnterprise="true" Version="16.2.1" />
-			<TreeNode Text="加载状态与失败重试" NavigateUrl="/drop-down-list/data-url-status" IsEnterprise="true" Version="16.2.1" />
+		<TreeNode Text="下拉列表（网址数据源）" Version="16.2">
+			<TreeNode Text="基础网址数据源" NavigateUrl="/drop-down-list/data-url" Version="16.2.1" />
+			<TreeNode Text="服务器分页" NavigateUrl="/drop-down-list/data-url-paging" Version="16.2.1" />
+			<TreeNode Text="远程搜索" NavigateUrl="/drop-down-list/data-url-search" Version="16.2.1" />
+			<TreeNode Text="已选值回显" NavigateUrl="/drop-down-list/data-url-selection" Version="16.2.1" />
+			<TreeNode Text="选择事件与回发恢复" NavigateUrl="/drop-down-list/data-url-events" Version="16.2.1" />
+			<TreeNode Text="远程多选与跨页保留" NavigateUrl="/drop-down-list/data-url-multi" Version="16.2.1" />
+			<TreeNode Text="数据源切换与联动" NavigateUrl="/drop-down-list/data-url-source" Version="16.2.1" />
+			<TreeNode Text="加载状态与失败重试" NavigateUrl="/drop-down-list/data-url-status" Version="16.2.1" />
+		</TreeNode>
+		<TreeNode Text="下拉列表（自动补全）">
+			<TreeNode Text="内联数据" NavigateUrl="/drop-down-list/auto-complete-inline" />
+			<TreeNode Text="内联数据（位于Window控件中）" NavigateUrl="/drop-down-list/auto-complete-inline-window" />
+			<TreeNode Text="自动补全邮件地址" NavigateUrl="/drop-down-list/auto-complete-email" />
+			<TreeNode Text="多行显示补全数据" NavigateUrl="/drop-down-list/auto-complete-custom-display" />
+			<TreeNode Text="多选标签（本地数据）" NavigateUrl="/drop-down-list/auto-complete-multi-values" />
+			<TreeNode Text="多选标签（网址数据源）" NavigateUrl="/drop-down-list/auto-complete-multi-values-remote" />
 		</TreeNode>
 		<TreeNode Text="下拉单选框列表">
 			<TreeNode Text="下拉单选框列表" NavigateUrl="/drop-down-box/radio-button-list">

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <title>FineUI.Java · AutoCompleteMultiValuesRemote</title>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.dropdownlist.DropDownListAutoCompleteMultiValuesRemoteController" />
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+
+            <f:simple-form id="SimpleForm1" is-fluid="true" label-width="60" body-padding="10" enable-collapse="false" title="简单表单">
+                <f:items>
+                    <f:drop-down-list id="ddlLanguage" label="编程语言" enable-edit="true" force-selection="false" auto-select-first-item="false"
+                        enable-multi-select="true" multi-select-mode="Tags" data-url="/drop-down-list/auto-complete-multi-values-remote/search-result"
+                        min-query-length="1" empty-text="输入字母 a 试试，可以输入多个值">
+                    </f:drop-down-list>
+                </f:items>
+            </f:simple-form>
+
+
+        </th:block>
+
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>从服务器搜索语言，用标签保存多次搜索的结果和手写文字。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>输入并选择语言</h3>
+                <ol>
+                    <li>在<strong class="example-control-reference" data-example-control="ddlLanguage" title="编程语言">编程语言</strong>输入 <code>act</code> 并选择
+                        <code>ActionScript</code>。<br />结果：出现第一个标签。
+                    </li>
+                    <li>输入 <code>py</code> 并选择 <code>Python</code>，两个标签同时保留。</li>
+                    <li>填写 <code>自定义语言</code> 并离开输入框，文字成为独立标签；关闭任一标签只移除该项。</li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>MultiSelectMode</code>（<strong class="example-control-reference" data-example-control="ddlLanguage"
+                            title="编程语言">编程语言</strong>）：初始为 <code>Tags</code>，每个已选值显示为可移除的标签。</li>
+                    <li><code>DataUrl</code>（<strong class="example-control-reference" data-example-control="ddlLanguage"
+                            title="编程语言">编程语言</strong>）：指向语言查询接口，按当前输入返回匹配的候选。</li>
+                    <li><code>ForceSelection</code>（<strong class="example-control-reference" data-example-control="ddlLanguage" title="编程语言">编程语言</strong>）：初始为
+                        <code>false</code>，允许保留列表外的文字。
+                    </li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
+</html>

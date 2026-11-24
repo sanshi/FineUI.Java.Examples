@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <title>FineUI.Java · AutoCompleteInline</title>
+
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+
+            <f:simple-form id="SimpleForm1" is-fluid="true" body-padding="10" enable-collapse="false" title="简单表单">
+                <f:items>
+                    <f:drop-down-list id="ddlLanguage" label="编程语言" enable-edit="true" force-selection="false" auto-select-first-item="false"
+                        empty-text="输入字母 a 试试">
+                        <f:items>
+                            <f:list-item text="ActionScript" value="ActionScript"></f:list-item>
+                            <f:list-item text="AppleScript" value="AppleScript"></f:list-item>
+                            <f:list-item text="Asp" value="Asp"></f:list-item>
+                            <f:list-item text="BASIC" value="BASIC"></f:list-item>
+                            <f:list-item text="C" value="C"></f:list-item>
+                            <f:list-item text="C++" value="C++"></f:list-item>
+                            <f:list-item text="Clojure" value="Clojure"></f:list-item>
+                            <f:list-item text="COBOL" value="COBOL"></f:list-item>
+                            <f:list-item text="ColdFusion" value="ColdFusion"></f:list-item>
+                            <f:list-item text="Erlang" value="Erlang"></f:list-item>
+                            <f:list-item text="Fortran" value="Fortran"></f:list-item>
+                            <f:list-item text="Groovy" value="Groovy"></f:list-item>
+                            <f:list-item text="Haskell" value="Haskell"></f:list-item>
+                            <f:list-item text="Java" value="Java"></f:list-item>
+                            <f:list-item text="JavaScript" value="JavaScript"></f:list-item>
+                            <f:list-item text="Lisp" value="Lisp"></f:list-item>
+                            <f:list-item text="Perl" value="Perl"></f:list-item>
+                            <f:list-item text="PHP" value="PHP"></f:list-item>
+                            <f:list-item text="Python" value="Python"></f:list-item>
+                            <f:list-item text="Ruby" value="Ruby"></f:list-item>
+                            <f:list-item text="Scala" value="Scala"></f:list-item>
+                            <f:list-item text="Scheme" value="Scheme"></f:list-item>
+                        </f:items>
+                    </f:drop-down-list>
+                </f:items>
+            </f:simple-form>
+
+        </th:block>
+
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>在本地编程语言列表中按输入文字筛选，也可保留列表外的语言。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>输入并选择语言</h3>
+                <ol>
+                    <li>在<strong class="example-control-reference" data-example-control="ddlLanguage" title="编程语言">编程语言</strong>输入 <code>ja</code>，从候选中选择
+                        <code>Java</code>。<br />结果：输入框显示 Java。
+                    </li>
+                    <li>改填 <code>自定义语言</code> 后离开输入框，保留手写文字。</li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>EnableEdit</code>（<strong class="example-control-reference" data-example-control="ddlLanguage" title="编程语言">编程语言</strong>）：初始为
+                        <code>true</code>，输入时从本地候选中筛选。
+                    </li>
+                    <li><code>ForceSelection</code>（<strong class="example-control-reference" data-example-control="ddlLanguage" title="编程语言">编程语言</strong>）：初始为
+                        <code>false</code>，允许保留列表外的文字。
+                    </li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
+</html>
