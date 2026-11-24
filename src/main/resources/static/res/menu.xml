@@ -430,7 +430,8 @@
 			<TreeNode Text="内联数据" NavigateUrl="/drop-down-list/auto-complete-inline" />
 			<TreeNode Text="内联数据（位于Window控件中）" NavigateUrl="/drop-down-list/auto-complete-inline-window" />
 			<TreeNode Text="自动补全邮件地址" NavigateUrl="/drop-down-list/auto-complete-email" />
-			<TreeNode Text="多行显示补全数据" NavigateUrl="/drop-down-list/auto-complete-custom-display" />
+			<TreeNode Text="多行显示补全数据（本地数据）" NavigateUrl="/drop-down-list/auto-complete-custom-display" />
+			<TreeNode Text="多行显示补全数据（网址数据源）" NavigateUrl="/drop-down-list/auto-complete-custom-display-remote" />
 			<TreeNode Text="多选标签（本地数据）" NavigateUrl="/drop-down-list/auto-complete-multi-values" />
 			<TreeNode Text="多选标签（网址数据源）" NavigateUrl="/drop-down-list/auto-complete-multi-values-remote" />
 		</TreeNode>
