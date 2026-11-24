@@ -5,6 +5,7 @@ import com.fineui.java.core.FineUIConfig;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.GridConfig;
 import com.fineui.java.core.MobileAdaptionConfig;
+import com.fineui.java.core.ScriptResourceConfig;
 import com.fineui.java.examples.code.Json;
 import com.fineui.java.examples.code.PageBase;
 import com.fineui.java.security.FineUICsrfProperties;
@@ -54,6 +55,9 @@ public class GlobalProperties extends PageBase {
             // 应用与资源
             new PropertyRow("应用与资源", "fineui.home", "指定访问站点根地址时显示的 FineUI 页面。",
                     "字符串", "", "已注册的页面路由，例如 basic/hello", "basic/hello", "留空时仍可通过页面自身的路由访问。"),
+            new PropertyRow("应用与资源", "fineui.js-library", "选择页面加载的 FineUI 脚本是否包含 jQuery。",
+                    "枚举", ScriptResourceConfig.DEFAULT_JS_LIBRARY.name(), "All（包含 jQuery）、NoJQ（不包含 jQuery）", "NoJQ",
+                    "官方项目显式使用 NoJQ。需要 jQuery 插件的页面可以在 FineUI 脚本之前单独引入 jQuery。"),
 
             // 表单与布局
             new PropertyRow("表单与布局", "fineui.form-change-confirm", "在离开已修改的表单时请求确认，避免丢失输入。",
