@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+<head>
+    <title>列表与详情联动</title>
+</head>
+<body>
+    <th:block layout:fragment="body">
+        <f:panel id="PanelLayout" is-fluid="true" max-width="900" layout="Block" block-config-space="12" show-header="false" show-border="false">
+            <f:items>
+                <f:panel id="PanelCountries" title="国家列表" block="12" block-md="5" body-padding="10">
+                    <f:items>
+                        <f:data-list id="DataListCountries" enable-select="true">
+                            <f:listeners>
+                                <f:listener event="itemclick" handler="onCountryClick" />
+                            </f:listeners>
+                        </f:data-list>
+                    </f:items>
+                </f:panel>
+                <f:panel id="PanelDetails" title="国家详情" block="12" block-md="7" body-padding="10">
+                    <f:items>
+                        <f:label id="labDetails" encode-text="false" text="请选择一个国家。" />
+                    </f:items>
+                </f:panel>
+            </f:items>
+        </f:panel>
+    </th:block>
+    <th:block layout:fragment="script">
+        <script>
+            function onCountryClick(event, value) {
+                const item = this.getItemData(value);
+                const flag = F.htmlEncode(item.attrs.imageUrl);
+                const name = F.htmlEncode(item.text);
+                const description = F.htmlEncode(item.attrs.description);
+                F.ui.labDetails.setValue('<img src="' + flag + '" alt=""> <strong>' + name + '</strong><p>' + description + '</p>');
+            }
+        </script>
+    </th:block>
+    <th:block layout:fragment="exampleDescription">
+        <section aria-label="页面描述">
+            <p>在列表中选择国家，旁边的详情面板立即显示该国的国旗、名称和介绍。</p>
+            <h3><i class="f-icon f-iconfont f-iconfont-list" aria-hidden="true"></i>切换国家详情</h3>
+            <ol>
+                <li>点击<strong class="example-control-reference" data-example-control="DataListCountries" title="国家列表">国家列表</strong>中的法国。<br />结果：<strong class="example-control-reference" data-example-control="labDetails" title="国家详情">国家详情</strong>显示法国国旗、名称和法国介绍。</li>
+                <li>再点击中国。<br />结果：浏览器用中国的资料替换法国详情，页面地址保持不变。</li>
+            </ol>
+            <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+            <ul class="example-description-properties">
+                <li><code>attrs</code>（<strong class="example-control-reference" data-example-control="DataListCountries" title="国家列表">国家列表</strong>的列表项）：调用 <code>addItem</code> 时通过最后一个参数保存图片地址和完整介绍，点击时通过 <code>getItemData</code> 从当前项读取。</li>
+                <li><code>itemclick</code>（<strong class="example-control-reference" data-example-control="DataListCountries" title="国家列表">国家列表</strong>）：选择列表项时，根据事件提供的国家编码在本页更新详情。</li>
+            </ul>
+        </section>
+    </th:block>
+</body>
+</html>

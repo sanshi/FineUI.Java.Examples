@@ -2,43 +2,38 @@
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
 
     <head>
-        <title>数据列表：数据绑定</title>
+        <title>数据绑定与加载更多</title>
     </head>
 
     <body>
         <th:block layout:fragment="body">
-            <f:panel id="Panel1" is-fluid="true" max-width="700" title="数据绑定与追加" show-border="true" body-padding="10">
+            <f:panel id="Panel1" is-fluid="true" max-width="700" title="数据绑定与加载更多" show-border="true" body-padding="10">
                 <f:items>
-                    <f:data-list id="DataList1" />
+                    <f:data-list id="DataList1" data-text-field="Name" data-value-field="Id" />
                 </f:items>
             </f:panel>
             <br />
             <f:button id="btnReload" text="重新加载" on-click="btnReload_Click" css-class="marginr" />
-            <f:button id="btnAppend" text="追加两个城市" on-click="btnAppend_Click" />
+            <f:button id="btnAppend" text="加载更多" on-click="btnAppend_Click" />
             <br />
             <br />
             <f:label id="labResult" text="数据数量：3" />
-            <f:hidden-field id="hfBatch" text="0" />
-
-
+            <f:hidden-field id="hfLoadedCount" text="0" />
         </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">
-                <p>演示把对象数据绑定为列表，重新加载时替换项目，追加时保留已有项目。</p>
-                <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>区分重新加载与追加</h3>
+                <p>分批加载固定的城市数据，最后一批加载完毕后可重新开始。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-list" aria-hidden="true"></i>加载剩余城市并重新开始</h3>
                 <ol>
-                    <li>点击<strong class="example-control-reference" data-example-control="btnAppend"
-                            title="追加两个城市">追加两个城市</strong>。<br />结果：在原有三个城市后新增深圳和杭州，数据数量增加两个；再次追加使用新的稳定项值。</li>
-                    <li>点击<strong class="example-control-reference" data-example-control="btnReload"
-                            title="重新加载">重新加载</strong>。<br />结果：用重新准备的三项数据替换列表，并把数量与追加批次重置。</li>
+                    <li>首次打开，<strong class="example-control-reference" data-example-control="DataList1" title="数据列表">数据列表</strong>显示北京、上海、广州。点击<strong class="example-control-reference" data-example-control="btnAppend" title="加载更多">加载更多</strong>，后台追加深圳和杭州，数量变为 5。</li>
+                    <li>再次点击<strong>加载更多</strong>。<br />结果：只追加剩下的南京，数量变为 6，按钮显示<strong>全部加载完毕</strong>并禁用。</li>
+                    <li>点击<strong class="example-control-reference" data-example-control="btnReload" title="重新加载">重新加载</strong>。<br />结果：后台用广州、上海、北京替换列表，数量恢复为 3。再次点击<strong>加载更多</strong>，从深圳、杭州开始追加。</li>
                 </ol>
-                <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>数据与项值</h3>
-                <p>首次加载绑定北京、上海和广州；重新加载会反序显示这三个城市，并清除已追加的数据。</p>
-                <p>每次追加深圳和杭州，项值带上批次编号，例如 shenzhen-1、shenzhen-2，连续追加也不会重复。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>appendData()</code>（<strong class="example-control-reference" data-example-control="DataList1"
-                            title="数据列表">数据列表</strong>）：在末尾追加项目，不清除已有列表。</li>
+                    <li><code>data-text-field</code>（<strong class="example-control-reference" data-example-control="DataList1" title="数据列表">数据列表</strong>）：绑定时从 <code>Name</code> 字段读取城市名称。</li>
+                    <li><code>data-value-field</code>（<strong class="example-control-reference" data-example-control="DataList1" title="数据列表">数据列表</strong>）：绑定时从 <code>Id</code> 字段读取城市编码。</li>
+                    <li><code>appendData()</code>（<strong class="example-control-reference" data-example-control="DataList1" title="数据列表">数据列表</strong>）：把下一批城市追加到末尾，保留原有城市和顺序。</li>
                 </ul>
             </section>
         </th:block>
