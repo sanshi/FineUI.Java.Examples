@@ -19,6 +19,9 @@
         <th:block layout:fragment="body">
 
             <f:tab-strip id="TabStrip1" is-view-port="true" css-class="mytabstrip" show-ink-bar="true" show-border="true" active-tab-index="0">
+                <f:listeners>
+                    <f:listener event="tabchange" handler="updateChartInTabStrip" />
+                </f:listeners>
                 <f:tabs>
                     <f:tab id="TabExample1" title="统计图" layout="Fit" body-padding="10">
                         <f:items>
@@ -52,7 +55,12 @@
                     return colors.slice(randomIndex).concat(colors.slice(0, randomIndex));
                 }
 
-                function updateChartInTabStrip() {
+                function updateChartInTabStrip(event) {
+                    // 首次激活选项卡时，图表和地图可能还在初始化。
+                    if (!myChart || !myMap) {
+                        return;
+                    }
+
                     if (F.ui.TabStrip1.getActiveTabIndex() === 0) {
                         myChart.resize();
                     } else {
@@ -132,7 +140,6 @@
                         })
                     });
 
-                    F.ui.TabStrip1.on('tabchange', updateChartInTabStrip);
                     F.windowResize(updateChartInTabStrip);
                 });
 

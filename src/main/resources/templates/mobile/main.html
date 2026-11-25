@@ -91,7 +91,11 @@
                     </f:toolbar>
                 </f:toolbars>
                 <f:items>
-                    <f:data-list id="DataList1" css-class="mydatalist"></f:data-list>
+                    <f:data-list id="DataList1">
+                        <f:listeners>
+                            <f:listener event="itemclick" handler="onMenuItemClick" />
+                        </f:listeners>
+                    </f:data-list>
                 </f:items>
             </f:panel>
 
@@ -104,7 +108,11 @@
                     </f:toolbar>
                 </f:toolbars>
                 <f:items>
-                    <f:data-list id="DataList2" css-class="mydatalist"></f:data-list>
+                    <f:data-list id="DataList2">
+                        <f:listeners>
+                            <f:listener event="itemclick" handler="onMenuItemClick" />
+                        </f:listeners>
+                    </f:data-list>
                 </f:items>
             </f:panel>
 
@@ -306,30 +314,20 @@
                     }
                 }
 
+                function onMenuItemClick(event, value) {
+                    const item = this.getItemData(value);
+                    // 目录通过 hash 切换层级，带网址的菜单项由浏览器直接打开。
+                    if (!item.href) {
+                        window.location.hash = '#' + encodeURIComponent(item.level);
+                    }
+                }
+
                 F.ready(function() {
 
                     // 未启用列表控件时不初始化菜单
                     if (!F.ui.DataList1) {
                         return;
                     }
-
-                    // 点击一级菜单和二级菜单
-                    document.querySelectorAll('.mydatalist').forEach(element => {
-                        element.addEventListener('click', function(event) {
-                            const item = event.target.closest('.f-datalist-item');
-                            if (!item || !this.contains(item)) {
-                                return;
-                            }
-                            var itemEl = item,
-                                datalist = F(itemEl?.closest('.f-datalist')?.id);
-                            var itemData = datalist.getItemData(itemEl);
-
-                            // 这是一个目录，则改变网址的 HASH 值（hashchange 驱动页面变化）
-                            if (!itemData.href) {
-                                window.location.hash = '#' + encodeURIComponent(itemData.level);
-                            }
-                        });
-                    });
 
                     // 绑定一级菜单
                     F.ui.DataList1.fields = ['text', 'href', 'hrefTarget', 'arrow', 'level'];
