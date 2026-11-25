@@ -3,10 +3,10 @@ package com.fineui.java.examples.mobile.datalist;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.IconHelper;
-import com.fineui.java.core.RawHtml;
 import com.fineui.java.core.controls.DataList;
 import com.fineui.java.examples.code.DataSourceUtil;
 import com.fineui.java.examples.mobile.MobilePageBase;
+import org.springframework.web.util.HtmlUtils;
 
 import java.util.Map;
 
@@ -29,8 +29,12 @@ public class DataListLinkToPanelGroup extends MobilePageBase {
         DataList1.clearData();
         for (Map<String, Object> row : DataSourceUtil.getCountryTable()) {
             String iconUrl = IconHelper.resolveUrl("/res/icon/flag_" + row.get("Image") + ".png");
-            DataList1.addItem(new RawHtml(DATALIST_ITEM_TEMPLATE, iconUrl, row.get("Name"), row.get("Desc")),
-                    String.valueOf(row.get("Id")), true, false, String.valueOf(row.get("Group")), "#", null, true);
+            String name = String.valueOf(row.get("Name"));
+            String description = String.valueOf(row.get("Desc"));
+            String display = String.format(DATALIST_ITEM_TEMPLATE,
+                    HtmlUtils.htmlEscape(iconUrl), HtmlUtils.htmlEscape(name), HtmlUtils.htmlEscape(description));
+            DataList1.addItem(name, String.valueOf(row.get("Id")), true, false, String.valueOf(row.get("Group")), "#", null, true,
+                    display, Map.of("imageUrl", iconUrl, "description", description));
         }
     }
 }

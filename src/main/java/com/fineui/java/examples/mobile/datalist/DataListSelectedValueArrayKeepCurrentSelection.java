@@ -4,10 +4,10 @@ import com.fineui.java.core.Alert;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.IconHelper;
-import com.fineui.java.core.RawHtml;
 import com.fineui.java.core.controls.DataList;
 import com.fineui.java.examples.code.DataSourceUtil;
 import com.fineui.java.examples.mobile.MobilePageBase;
+import org.springframework.web.util.HtmlUtils;
 
 import java.util.Map;
 
@@ -38,8 +38,11 @@ public class DataListSelectedValueArrayKeepCurrentSelection extends MobilePageBa
         }
         for (Map<String, Object> row : source) {
             String iconUrl = IconHelper.resolveUrl("/res/icon/flag_" + row.get("Image") + ".png");
-            DataList1.addItem(new RawHtml(DATALIST_SIMPLE_ITEM_TEMPLATE, iconUrl, row.get("Name")),
-                    String.valueOf(row.get("Id")), true, false, null, null, null, false);
+            String name = String.valueOf(row.get("Name"));
+            String display = String.format(DATALIST_SIMPLE_ITEM_TEMPLATE,
+                    HtmlUtils.htmlEscape(iconUrl), HtmlUtils.htmlEscape(name));
+            DataList1.addItem(name, String.valueOf(row.get("Id")), true, false, null, null, null, false,
+                    display, null);
         }
     }
 

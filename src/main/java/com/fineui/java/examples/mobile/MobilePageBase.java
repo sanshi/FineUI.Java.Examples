@@ -17,11 +17,11 @@ import com.fineui.java.examples.code.PageBase;
  */
 public abstract class MobilePageBase extends PageBase {
 
-    /** 列表项模板（图标 + 标题 + 描述）：占位 {@code {0}=图标URL}、{@code {1}=标题}、{@code {2}=描述}，配 {@code res/css/datalist.css}。 */
+    /** 列表项模板（图标 + 标题 + 描述）：三个占位符依次填入图标地址、标题和介绍，配 {@code res/css/datalist.css}。 */
     protected static final String DATALIST_ITEM_TEMPLATE =
             "<table class=\"item-table\"><tr><td><img class=\"item-img\" src=\"%s\"><div class=\"item-text\">%s</div><div class=\"item-desc\">%s</div></td></tr></table>";
 
-    /** 精简列表项模板（图标 + 标题）：占位 {@code {0}=图标URL}、{@code {1}=标题}。 */
+    /** 精简列表项模板（图标 + 标题）：两个占位符依次填入图标地址和标题。 */
     protected static final String DATALIST_SIMPLE_ITEM_TEMPLATE =
             "<table class=\"item-table\"><tr><td><img class=\"item-img\" src=\"%s\"><div class=\"item-text\">%s</div></td></tr></table>";
 

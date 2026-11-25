@@ -3,10 +3,10 @@ package com.fineui.java.examples.mobile.datalist;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.IconHelper;
-import com.fineui.java.core.RawHtml;
 import com.fineui.java.core.controls.DataList;
 import com.fineui.java.examples.code.DataSourceUtil;
 import com.fineui.java.examples.mobile.MobilePageBase;
+import org.springframework.web.util.HtmlUtils;
 
 import java.util.Map;
 
@@ -33,19 +33,21 @@ public class DataListLinkToPanelGroupArrow extends MobilePageBase {
         DataList1.clearData();
         for (Map<String, Object> row : DataSourceUtil.getCountryTable()) {
             String iconUrl = IconHelper.resolveUrl("/res/icon/flag_" + row.get("Image") + ".png");
+            String description = String.valueOf(row.get("Desc"));
             String name = String.valueOf(row.get("Name"));
             String groupName = String.valueOf(row.get("Group"));
 
-            if ("中国".equals(name)) {
-                // 中国项：特殊模板、不设链接与箭头（不可点进详情）
-                DataList1.addItem(new RawHtml(DATALIST_ITEM_TEMPLATE_CHINA, iconUrl, name, row.get("Desc")),
-                        String.valueOf(row.get("Id")), true, false, groupName, null, null, false);
-            } else {
-                // 其余项：用普通占位地址保留链接语义，仅欧洲组显示右侧箭头。
-                boolean showArrow = "欧洲".equals(groupName);
-                DataList1.addItem(new RawHtml(DATALIST_ITEM_TEMPLATE, iconUrl, name, row.get("Desc")),
-                        String.valueOf(row.get("Id")), true, false, groupName, "#", null, showArrow);
-            }
+            boolean opensDetails = !"中国".equals(name);
+            String template = opensDetails ? DATALIST_ITEM_TEMPLATE : DATALIST_ITEM_TEMPLATE_CHINA;
+            String display = String.format(template,
+                    HtmlUtils.htmlEscape(iconUrl), HtmlUtils.htmlEscape(name), HtmlUtils.htmlEscape(description));
+
+            // 只有可打开详情的项目才附带国旗地址和介绍，欧洲组同时显示箭头。
+            String navigateUrl = opensDetails ? "#" : null;
+            boolean showArrow = opensDetails && "欧洲".equals(groupName);
+            Map<String, String> attrs = opensDetails ? Map.of("imageUrl", iconUrl, "description", description) : null;
+            DataList1.addItem(name, String.valueOf(row.get("Id")), true, false, groupName,
+                    navigateUrl, null, showArrow, display, attrs);
         }
     }
 }

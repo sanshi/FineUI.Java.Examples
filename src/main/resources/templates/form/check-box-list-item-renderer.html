@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+<head>
+    <title>复选框列表（自定义选项标签）</title>
+</head>
+<body>
+    <th:block layout:fragment="body">
+        <f:simple-form id="SimpleForm1" is-fluid="true" max-width="600" title="复选框列表（自定义选项标签）" body-padding="10">
+            <f:items>
+                <f:check-box-list id="cblPackages" label="服务套餐" column-number="1" item-renderer-function="renderPackage">
+                    <f:check-item text="云存储套餐" value="storage" />
+                    <f:check-item text="备份套餐" value="backup" />
+                    <f:check-item text="协作套餐" value="team" enabled="false" />
+                </f:check-box-list>
+            </f:items>
+        </f:simple-form>
+        <br />
+        <f:button id="btnReadSelection" text="读取选中值" on-click="btnReadSelection_Click" />
+        <br />
+        <br />
+        <f:label id="labResult" />
+    </th:block>
+    <th:block layout:fragment="script">
+        <script>
+            const packagePrices = {
+                storage: '19 元/月',
+                backup: '29 元/月',
+                team: '39 元/月'
+            };
+
+            function renderPackage(item) {
+                const name = F.htmlEncode(item.text);
+                const detail = F.htmlEncode(packagePrices[item.value]);
+                return '<strong>' + name + '</strong> · ' + detail;
+            }
+        </script>
+    </th:block>
+    <th:block layout:fragment="exampleDescription">
+        <section aria-label="页面描述">
+            <p>复选框列表通过渲染函数在每个选项名称旁显示套餐价格。</p>
+            <h3><i class="f-icon f-iconfont f-iconfont-check" aria-hidden="true"></i>选择套餐并读取编码</h3>
+            <ol>
+                <li>在<strong class="example-control-reference" data-example-control="cblPackages" title="服务套餐">服务套餐</strong>中点击<strong>云存储套餐</strong>和<strong>备份套餐</strong>的文字，两项都被勾选，价格分别为<code>19 元/月</code>和<code>29 元/月</code>。禁用的<strong>协作套餐</strong>也显示价格，点击它无法勾选。</li>
+                <li>点击<strong class="example-control-reference" data-example-control="btnReadSelection" title="读取选中值">读取选中值</strong>。页面回发，后台读取选中值。<br />结果：显示<code>storage, backup</code>。</li>
+            </ol>
+            <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+            <ul class="example-description-properties">
+                <li><code>item-renderer-function</code>（<strong class="example-control-reference" data-example-control="cblPackages" title="服务套餐">服务套餐</strong>）：初始为<code>renderPackage</code>，将选项名称加粗并按选项值显示价格。</li>
+            </ul>
+        </section>
+    </th:block>
+</body>
+</html>

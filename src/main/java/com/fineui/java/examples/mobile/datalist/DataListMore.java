@@ -3,12 +3,12 @@ package com.fineui.java.examples.mobile.datalist;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.IconHelper;
-import com.fineui.java.core.RawHtml;
 import com.fineui.java.core.controls.DataList;
 import com.fineui.java.core.controls.HiddenField;
 import com.fineui.java.core.controls.LinkButton;
 import com.fineui.java.examples.code.DataSourceUtil;
 import com.fineui.java.examples.mobile.MobilePageBase;
+import org.springframework.web.util.HtmlUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,8 +36,12 @@ public class DataListMore extends MobilePageBase {
         DataList1.clearData();
         for (Map<String, Object> row : getDataByIndex(0)) {
             String iconUrl = IconHelper.resolveUrl("/res/icon/flag_" + row.get("Image") + ".png");
-            DataList1.addItem(new RawHtml(DATALIST_ITEM_TEMPLATE, iconUrl, row.get("Name"), row.get("Desc")),
-                    String.valueOf(row.get("Id")), true, false, null, null, null, false);
+            String name = String.valueOf(row.get("Name"));
+            String description = String.valueOf(row.get("Desc"));
+            String display = String.format(DATALIST_ITEM_TEMPLATE,
+                    HtmlUtils.htmlEscape(iconUrl), HtmlUtils.htmlEscape(name), HtmlUtils.htmlEscape(description));
+            DataList1.addItem(name, String.valueOf(row.get("Id")), true, false, null, null, null, false,
+                    display, null);
         }
     }
 
@@ -59,8 +63,12 @@ public class DataListMore extends MobilePageBase {
             List<Map<String, Object>> batch = new ArrayList<>();
             for (Map<String, Object> row : getDataByIndex(dataIndex)) {
                 String iconUrl = IconHelper.resolveUrl("/res/icon/flag_" + row.get("Image") + ".png");
-                RawHtml text = new RawHtml(DATALIST_ITEM_TEMPLATE, iconUrl, row.get("Name"), row.get("Desc"));
-                batch.add(DataList1.createItem(text, String.valueOf(row.get("Id")), true, null, null, null, false));
+                String name = String.valueOf(row.get("Name"));
+                String description = String.valueOf(row.get("Desc"));
+                String display = String.format(DATALIST_ITEM_TEMPLATE,
+                        HtmlUtils.htmlEscape(iconUrl), HtmlUtils.htmlEscape(name), HtmlUtils.htmlEscape(description));
+                batch.add(DataList1.createItem(name, String.valueOf(row.get("Id")), true, null, null, null, false,
+                        display, null));
             }
             // AppendData：在列表末尾追加一批（不重绑整表）
             DataList1.appendData(batch);
