@@ -100,8 +100,7 @@
             <script th:src="@{/res/js/grid.js}"></script>
             <script>
                 function onRowDensityChange(event) {
-                    var selectedRowDensity = this.el.attr("data-tag");
-                    F.ui.Grid1.setRowDensity(selectedRowDensity);
+                    F.ui.Grid1.setRowDensity(this.getAttr('data-tag'));
                 }
 
             </script>
