@@ -31,14 +31,12 @@
                         if (!item || !this.contains(item)) {
                             return;
                         }
-                        onAddExampleTabClick.call(item, event);
+                        event.preventDefault();
+                        openExampleTab(item.dataset.notifyId);
                     });
                 });
 
-                function onAddExampleTabClick(event) {
-                    event.preventDefault();
-
-                    var notifyId = event.currentTarget.getAttribute('data-notify-id');
+                function openExampleTab(notifyId) {
                     parent.addExampleTab({
                         iframeUrl: F.resolveUrl('/basic/hello'),
                         title: '你好 FineUI',

@@ -86,14 +86,12 @@
                         if (!item || !this.contains(item)) {
                             return;
                         }
-                        onProvinceAreaClick.call(item, event);
+                        event.preventDefault();
+                        showProvince(item.dataset.province);
                     });
                 });
 
-                function onProvinceAreaClick(event) {
-                    event.preventDefault();
-
-                    var provinceName = event.currentTarget.getAttribute('data-province');
+                function showProvince(provinceName) {
                     F.notify({
                         message: '点击的省份：' + provinceName,
                         messageIcon: 'information',

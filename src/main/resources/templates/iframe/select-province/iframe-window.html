@@ -66,16 +66,14 @@
                         if (!item || !this.contains(item)) {
                             return;
                         }
-                        onProvinceAreaClick.call(item, event);
+                        event.preventDefault();
+                        selectProvince(item.dataset.province);
                     });
                 });
 
-                function onProvinceAreaClick(event) {
-                    event.preventDefault();
-
-                    var provinceCode = event.currentTarget.getAttribute('data-province');
-                    // 返回当前活动Window对象（浏览器窗口对象通过F.getActiveWindow().window获取）
-                    var activeWindow = F.getActiveWindow();
+                function selectProvince(provinceCode) {
+                    // 把热区的省份编号传给父页，例如 001 对应下拉框里的北京。
+                    const activeWindow = F.getActiveWindow();
                     activeWindow.window.updateProvince(provinceCode);
                     activeWindow.hide();
                 }

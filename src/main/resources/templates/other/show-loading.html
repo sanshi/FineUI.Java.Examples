@@ -95,10 +95,8 @@
                     }, 1000);
                 }
 
-                // 等页面初始化并创建 Window1 后，再显示它的加载动画。
-                document.addEventListener('DOMContentLoaded', function() {
-                    onRefreshClick();
-                });
+                // 首次刷新需要已经创建的窗体，此时才能显示遮罩并填入第一段人物介绍。
+                F.ready(onRefreshClick);
 
             </script>
         </th:block>
