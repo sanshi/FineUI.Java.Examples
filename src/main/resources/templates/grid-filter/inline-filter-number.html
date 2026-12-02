@@ -15,7 +15,7 @@
                     <f:render-field header-text="姓名" data-field="Name"></f:render-field>
                     <f:render-field header-text="性别" data-field="Gender" field-type="Int" renderer-function="renderGender"></f:render-field>
                     <f:render-field column-id="EntranceYear" header-text="入学年份" data-field="EntranceYear" field-type="Int" width="200" enable-filter="true">
-                        <f:filter enable-multi-conditions="true">
+                        <f:filter>
                             <f:operator>
                                 <f:drop-down-list id="DropDownList1">
                                     <f:list-item text="大于" value="greater" selected="true"></f:list-item>
@@ -34,7 +34,7 @@
                     <f:render-field header-text="分组" data-field="Group" renderer-function="renderGroup"></f:render-field>
                     <f:render-field column-id="LogTime" header-text="注册日期" data-field="LogTime" field-type="Date" renderer="Date" renderer-argument="yyyy-MM-dd"
                         width="200" enable-filter="true">
-                        <f:filter enable-multi-conditions="true">
+                        <f:filter>
                             <f:operator>
                                 <f:drop-down-list id="DropDownList2">
                                     <f:list-item text="大于" value="greater" selected="true"></f:list-item>
