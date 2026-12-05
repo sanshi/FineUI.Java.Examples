@@ -21,17 +21,6 @@
             <br />
 
             <form id="frmExcelExport" th:action="@{/grid-export/value-conversion/download}" method="post">
-                <input type="hidden" name="scope" value="current" />
-                <input type="hidden" name="customer" th:value="${page.customer}" />
-                <input type="hidden" name="sort" th:value="${page.sort}" />
-                <input type="hidden" name="pageIndex" th:value="${page.pageIndex}" />
-                <input type="hidden" name="variant" th:value="${page.variant}" />
-
-                <input type="hidden" name="ColumnIds" value="Phone" />
-                <input type="hidden" name="ColumnIds" value="Status" />
-                <input type="hidden" name="ColumnIds" value="Approved" />
-                <input type="hidden" name="ColumnIds" value="ApprovalText" />
-
                 <f:button id="btnExport" text="导出 Excel" click-handler="onExportCurrent"></f:button>
             </form>
         </th:block>
