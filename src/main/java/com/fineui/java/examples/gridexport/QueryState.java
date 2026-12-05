@@ -1,8 +1,9 @@
 package com.fineui.java.examples.gridexport;
 
 import static com.fineui.java.examples.gridexport.ExcelExampleData.amountColumn;
-import static com.fineui.java.examples.gridexport.ExcelExampleData.dateColumn;
-import static com.fineui.java.examples.gridexport.ExcelExampleData.page;
+import static com.fineui.java.examples.gridexport.ExcelExampleData.fullOrderCount;
+import static com.fineui.java.examples.gridexport.ExcelExampleData.orderRows;
+import static com.fineui.java.examples.gridexport.ExcelExampleData.textColumn;
 
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.exporting.ExcelEngine;
@@ -14,18 +15,32 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
-@FineUIPage("grid-export/numbers-and-dates")
-public final class NumbersAndDates extends ExcelExamplePage {
+@FineUIPage("grid-export/query-state")
+public final class QueryState extends ExcelExamplePage {
+    @Override
+    protected List<Map<String, Object>> readOrders(String customer, String sort, String variant) {
+        return orderRows(customer, sort, fullOrderCount(customer), 3).stream()
+                .filter(row -> "待审批".equals(row.get("Status")))
+                .toList();
+    }
+
+    @Override
+    public String getSort() {
+        return "amount";
+    }
+
     @Override
     void download(ExcelDownloadRequest request, HttpServletResponse response) throws IOException {
-        request.validate("current");
+        request.validate("all");
 
         var profile = new ExcelProfile<Map<String, Object>>(List.of(
+                textColumn("OrderNo"),
+                textColumn("CustomerName"),
                 amountColumn("订单金额"),
-                dateColumn()));
+                textColumn("Status")));
         var plan = profile.resolve(request.columnIds());
 
-        var rows = page(readOrders(request.customer(), request.sort(), request.variant()), request.pageIndex());
+        var rows = readOrders(request.customer(), request.sort(), request.variant());
 
         var options = ExcelExportOptions.builder()
                 .engine(ExcelEngine.POI)

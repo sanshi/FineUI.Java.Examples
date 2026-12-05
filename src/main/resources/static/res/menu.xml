@@ -1169,76 +1169,28 @@
 			<TreeNode Text="下载 HTML 表格（多表头）" NavigateUrl="/grid/excel-group-field">
 			</TreeNode>
 		</TreeNode>
-		<TreeNode Text="导出与下载（Excel）" IsEnterprise="true">
-			<TreeNode Text="基础导出与数据源">
-				<TreeNode Text="基础导出（Apache POI）" NavigateUrl="/grid-export/basic-poi" IsEnterprise="true">
-				</TreeNode>
-				<TreeNode Text="基础导出（fastexcel）" NavigateUrl="/grid-export/basic-fastexcel" IsEnterprise="true">
-				</TreeNode>
-				<TreeNode Text="两种引擎对照" NavigateUrl="/grid-export/engine-comparison" IsEnterprise="true">
-				</TreeNode>
-				<TreeNode Text="Map 行数据源" NavigateUrl="/grid-export/map-rows" IsEnterprise="true">
-				</TreeNode>
+		<TreeNode Text="导出 Excel" IsEnterprise="true">
+			<TreeNode Text="表格导出 Excel" NavigateUrl="/grid-export/basic-poi" IsEnterprise="true">
 			</TreeNode>
-			<TreeNode Text="导出范围与行操作">
-				<TreeNode Text="当前页与全部结果" NavigateUrl="/grid-export/current-page-and-all" IsEnterprise="true">
-				</TreeNode>
-				<TreeNode Text="查询与排序一致" NavigateUrl="/grid-export/query-and-sort" IsEnterprise="true">
-				</TreeNode>
-				<TreeNode Text="行命令导出单条记录" NavigateUrl="/grid-export/row-command" IsEnterprise="true">
-				</TreeNode>
-				<TreeNode Text="双击与自定义入口下载" NavigateUrl="/grid-export/row-double-click" IsEnterprise="true">
-				</TreeNode>
-				<TreeNode Text="导出序号列" NavigateUrl="/grid-export/row-numbers" IsEnterprise="true">
-				</TreeNode>
+			<TreeNode Text="导出当前页或全部结果" NavigateUrl="/grid-export/export-scope" IsEnterprise="true">
 			</TreeNode>
-			<TreeNode Text="列设置与数据权限">
-				<TreeNode Text="跟随列顺序" NavigateUrl="/grid-export/column-order" IsEnterprise="true">
-				</TreeNode>
-				<TreeNode Text="跟随列显隐" NavigateUrl="/grid-export/column-visibility" IsEnterprise="true">
-				</TreeNode>
-				<TreeNode Text="单独选择导出列" NavigateUrl="/grid-export/select-columns" IsEnterprise="true">
-				</TreeNode>
-				<TreeNode Text="统一列标题" NavigateUrl="/grid-export/column-titles" IsEnterprise="true">
-				</TreeNode>
-				<TreeNode Text="允许导出的列" NavigateUrl="/grid-export/column-permissions" IsEnterprise="true">
-				</TreeNode>
-				<TreeNode Text="页面与导出统一脱敏" NavigateUrl="/grid-export/privacy" IsEnterprise="true">
-				</TreeNode>
+			<TreeNode Text="按当前查询条件导出" NavigateUrl="/grid-export/query-state" IsEnterprise="true">
 			</TreeNode>
-			<TreeNode Text="单元格值与类型">
-				<TreeNode Text="前导零与长编号" NavigateUrl="/grid-export/text-identifiers" IsEnterprise="true">
-				</TreeNode>
-				<TreeNode Text="金额与日期类型" NavigateUrl="/grid-export/numbers-and-dates" IsEnterprise="true">
-				</TreeNode>
-				<TreeNode Text="枚举与布尔显示" NavigateUrl="/grid-export/value-conversion" IsEnterprise="true">
-				</TreeNode>
-				<TreeNode Text="空结果与空白单元格" NavigateUrl="/grid-export/empty-values" IsEnterprise="true">
-				</TreeNode>
-				<TreeNode Text="特殊文字原样输出" NavigateUrl="/grid-export/safe-text" IsEnterprise="true">
-				</TreeNode>
+			<TreeNode Text="通过行命令导出当前行" NavigateUrl="/grid-export/row-command" IsEnterprise="true">
 			</TreeNode>
-			<TreeNode Text="表格输入与编辑">
-				<TreeNode Text="导出当前输入值" NavigateUrl="/grid-export/native-inputs" IsEnterprise="true">
-				</TreeNode>
-				<TreeNode Text="导出表格编辑结果" NavigateUrl="/grid-export/edited-rows" IsEnterprise="true">
-				</TreeNode>
+			<TreeNode Text="按当前列布局导出" NavigateUrl="/grid-export/column-order" IsEnterprise="true">
 			</TreeNode>
-			<TreeNode Text="多级表头与图片">
-				<TreeNode Text="多级合并表头" NavigateUrl="/grid-export/group-headers" IsEnterprise="true">
-				</TreeNode>
-				<TreeNode Text="图片列导出" NavigateUrl="/grid-export/images" IsEnterprise="true">
-				</TreeNode>
-				<TreeNode Text="学生成绩多级表头" NavigateUrl="/grid-export/student-group-headers" IsEnterprise="true">
-				</TreeNode>
-				<TreeNode Text="学生表格与分组图片" NavigateUrl="/grid-export/student-images" IsEnterprise="true">
-				</TreeNode>
+			<TreeNode Text="选择导出列" NavigateUrl="/grid-export/select-columns" IsEnterprise="true">
 			</TreeNode>
-			<TreeNode Text="文件下载与限额">
-				<TreeNode Text="已有文件下载" NavigateUrl="/grid-export/existing-file" IsEnterprise="true">
-				</TreeNode>
-				<TreeNode Text="行数与文件大小限额" NavigateUrl="/grid-export/export-limits" IsEnterprise="true">
-				</TreeNode>
+			<TreeNode Text="设置导出列的数据类型" NavigateUrl="/grid-export/typed-cells" IsEnterprise="true">
+			</TreeNode>
+			<TreeNode Text="自定义导出值" NavigateUrl="/grid-export/value-conversion" IsEnterprise="true">
+			</TreeNode>
+			<TreeNode Text="导出多级表头" NavigateUrl="/grid-export/group-headers" IsEnterprise="true">
+			</TreeNode>
+			<TreeNode Text="导出图片列" NavigateUrl="/grid-export/images" IsEnterprise="true">
+			</TreeNode>
+			<TreeNode Text="按字段名导出数据" NavigateUrl="/grid-export/map-rows" IsEnterprise="true">
 			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="列宽度">

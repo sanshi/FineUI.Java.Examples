@@ -2,24 +2,23 @@
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
 
     <head>
-        <title>FineUI.Java · 允许导出的列</title>
+        <title>设置导出列的数据类型</title>
         <meta name="sourcefiles"
             content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData" />
     </head>
 
     <body>
         <th:block layout:fragment="body">
-            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格" data-id-field="Id">
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="设置导出列的数据类型" data-id-field="Id">
                 <f:columns>
-                    <f:render-field column-id="OrderNo" data-field="OrderNo" header-text="订单编号" width="148"></f:render-field>
-                    <f:render-field column-id="CustomerName" data-field="CustomerName" header-text="客户名称" width="148"></f:render-field>
+                    <f:render-field column-id="OrderNo" data-field="OrderNo" header-text="订单编号" width="178"></f:render-field>
                     <f:render-field column-id="Amount" data-field="Amount" header-text="订单金额" width="148"></f:render-field>
                     <f:render-field column-id="CreatedAt" data-field="CreatedAt" header-text="下单日期" width="148"></f:render-field>
                 </f:columns>
             </f:grid>
             <br />
 
-            <form id="frmExcelExport" th:action="@{/grid-export/column-permissions/download}" method="post">
+            <form id="frmExcelExport" th:action="@{/grid-export/typed-cells/download}" method="post">
                 <input type="hidden" name="scope" value="current" />
                 <input type="hidden" name="customer" th:value="${page.customer}" />
                 <input type="hidden" name="sort" th:value="${page.sort}" />
@@ -27,7 +26,6 @@
                 <input type="hidden" name="variant" th:value="${page.variant}" />
 
                 <input type="hidden" name="ColumnIds" value="OrderNo" />
-                <input type="hidden" name="ColumnIds" value="CustomerName" />
                 <input type="hidden" name="ColumnIds" value="Amount" />
                 <input type="hidden" name="ColumnIds" value="CreatedAt" />
 
@@ -45,13 +43,15 @@
         </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">
-                <p>服务端只允许普通用户导出已登记的列。</p>
-                <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>允许导出的列</h3>
-                <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出
-                        Excel</strong>。<br />结果：下载订单编号、客户名称、金额和日期。内部成本没有列规则，提交该字段也不会生成文件。</p>
+                <p>按列指定 Excel 数据类型，使编号、金额和日期保留各自的含义。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>查看导出类型</h3>
+                <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>并打开文件。<br />结果：订单编号
+                    <code>001025</code> 保留前导零，<code>12345678901234567890</code> 保留全部位数；金额 <code>1280.50</code> 可以求和，下单日期 <code>2026-11-14</code> 可以按日期筛选。
+                </p>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>ExcelProfile</code>（<strong>服务端列配置</strong>）：依据当前身份登记允许导出的列。</li>
+                    <li><code>ExcelColumn</code>（<strong>后台列定义</strong>）：为编号列写入文本，为金额和日期列写入 Excel 原生数值和日期。</li>
+                    <li><code>NumberFormat</code>（<strong>金额和日期的导出列</strong>）：分别采用 <code>#,##0.00</code> 和 <code>yyyy-mm-dd</code> 指定显示格式。</li>
                 </ul>
             </section>
         </th:block>

@@ -16,7 +16,7 @@ FineUI.Java.Examples 是 FineUI 官方完整示例项目。本仓库是该项目
 
 生成原生 Excel 工作簿需要 FineUI 企业版。项目使用社区版时，调用 Excel 导出 API 会返回 HTTP 403；可以继续运行 HTML 表格和其他社区版示例。
 
-在“表格 → 导出与下载（Excel）”中打开 Apache POI 和 fastexcel 基础页，两个下载均通过 `ExcelExporter.export`。每页分别选择 `ExcelEngine.POI` 或 `ExcelEngine.FASTEXCEL`，项目为演示两种引擎同时引用 [poi-ooxml 6.0.0](https://central.sonatype.com/artifact/org.apache.poi/poi-ooxml/6.0.0) 和 [fastexcel 0.20.2](https://github.com/dhatim/fastexcel/releases/tag/0.20.2)。
+在“表格 → 导出 Excel → 表格导出 Excel”下载原生工作簿。基础页调用 `ExcelExporter.export` 并指定 `ExcelEngine.POI`。需要使用 fastexcel 时，可将引擎设为 `ExcelEngine.FASTEXCEL`。项目为演示两种引擎，同时引用 [poi-ooxml 6.0.0](https://central.sonatype.com/artifact/org.apache.poi/poi-ooxml/6.0.0) 和 [fastexcel 0.20.2](https://github.com/dhatim/fastexcel/releases/tag/0.20.2)。
 
 业务应用可按本页所需显式添加对应依赖。下载使用独立 POST，当前页与全部结果共用已授权的查询和列规则。
 

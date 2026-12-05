@@ -26,11 +26,7 @@ public final class ExcelExampleData {
             case "Status" -> "状态";
             case "Approved" -> "已审核";
             case "ApprovalText" -> "审核标记";
-            case "Quantity" -> "数量";
-            case "Sequence" -> "序号";
             case "Picture" -> "分组图片";
-            case "Note" -> "公式样式文字";
-            case "Department" -> "特殊文字";
             default -> throw new IllegalArgumentException("未登记的列。");
         };
     }
@@ -40,11 +36,11 @@ public final class ExcelExampleData {
     }
 
     public static List<Map<String, Object>> orderRows(String customer, String sort, int count) {
-        return orderRows(customer, sort, count, false, 2);
+        return orderRows(customer, sort, count, 2);
     }
 
     public static List<Map<String, Object>> orderRows(String customer, String sort, int count,
-                                                       boolean includeNulls, int tiedAmounts) {
+                                                       int tiedAmounts) {
         boolean otherCustomer = customer.equals("C002");
         int offset = otherCustomer ? 100 : 0;
         String customerName = otherCustomer ? "星河科技" : "晨光商贸";
@@ -59,21 +55,16 @@ public final class ExcelExampleData {
                     : String.format(Locale.ROOT, "%06d", 1024 + offset + index));
             row.put("CustomerName", customerName);
             row.put("Phone", maskPhone("13812345678"));
-            row.put("Amount", includeNulls && index == 1 ? null
-                    : index <= tiedAmounts ? new BigDecimal("1280.50") : BigDecimal.valueOf(index * 100L));
-            row.put("CreatedAt", includeNulls && index == 2 ? null
-                    : LocalDateTime.of(2026, 11, 13, 0, 0).plusDays(index));
+            row.put("Amount", index <= tiedAmounts ? new BigDecimal("1280.50") : BigDecimal.valueOf(index * 100L));
+            row.put("CreatedAt", LocalDateTime.of(2026, 11, 13, 0, 0).plusDays(index));
             row.put("Status", approved ? "已完成" : "待审批");
             row.put("Approved", approved);
             row.put("ApprovalText", approved ? "√" : "×");
-            row.put("Quantity", 2);
-            row.put("Note", index == 1 ? "=1+1" : "'原样文本");
-            row.put("Department", index == 1 ? "A&B<部门>" : "_x0041_");
             result.add(row);
         }
         if (sort.equals("amount")) {
             result.sort(Comparator.<Map<String, Object>, BigDecimal>comparing(row -> (BigDecimal) row.get("Amount"),
-                    Comparator.nullsLast(Comparator.reverseOrder())).thenComparingInt(row -> (int) row.get("Id")));
+                    Comparator.reverseOrder()).thenComparingInt(row -> (int) row.get("Id")));
         }
         return result;
     }
@@ -81,12 +72,6 @@ public final class ExcelExampleData {
     public static List<Map<String, Object>> page(List<Map<String, Object>> rows, int page) {
         int start = Math.min(rows.size(), page * PAGE_SIZE);
         return rows.subList(start, Math.min(rows.size(), start + PAGE_SIZE));
-    }
-
-    public static void numberRows(List<Map<String, Object>> rows, String column, int start) {
-        for (int index = 0; index < rows.size(); index++) {
-            rows.get(index).put(column, start + index + 1);
-        }
     }
 
     private static String maskPhone(String phone) {

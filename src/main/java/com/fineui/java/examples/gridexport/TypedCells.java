@@ -15,15 +15,14 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
-@FineUIPage("grid-export/column-permissions")
-public final class ColumnPermissions extends ExcelExamplePage {
+@FineUIPage("grid-export/typed-cells")
+public final class TypedCells extends ExcelExamplePage {
     @Override
     void download(ExcelDownloadRequest request, HttpServletResponse response) throws IOException {
         request.validate("current");
 
         var profile = new ExcelProfile<Map<String, Object>>(List.of(
                 textColumn("OrderNo"),
-                textColumn("CustomerName"),
                 amountColumn("订单金额"),
                 dateColumn()));
         var plan = profile.resolve(request.columnIds());

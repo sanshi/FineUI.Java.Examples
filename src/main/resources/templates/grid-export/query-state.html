@@ -2,7 +2,7 @@
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
 
     <head>
-        <title>FineUI.Java · 查询与排序一致</title>
+        <title>按当前查询条件导出</title>
         <meta name="sourcefiles"
             content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
     </head>
@@ -17,7 +17,7 @@
             <f:button id="btnSearch" text="查询" click-handler="onSearchExcelCustomer"></f:button>
             <br />
 
-            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格" data-id-field="Id">
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="按当前查询条件导出" data-id-field="Id">
                 <f:columns>
                     <f:render-field column-id="OrderNo" data-field="OrderNo" header-text="订单编号" width="148"></f:render-field>
                     <f:render-field column-id="CustomerName" data-field="CustomerName" header-text="客户名称" width="148"></f:render-field>
@@ -27,7 +27,7 @@
             </f:grid>
             <br />
 
-            <form id="frmExcelExport" th:action="@{/grid-export/query-and-sort/download}" method="post">
+            <form id="frmExcelExport" th:action="@{/grid-export/query-state/download}" method="post">
                 <input type="hidden" name="scope" value="all" />
                 <input type="hidden" name="customer" th:value="${page.customer}" />
                 <input type="hidden" name="sort" th:value="${page.sort}" />
