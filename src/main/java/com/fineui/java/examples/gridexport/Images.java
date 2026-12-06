@@ -1,7 +1,8 @@
 package com.fineui.java.examples.gridexport;
 
+import static com.fineui.java.examples.gridexport.ExcelExampleData.displayName;
+import static com.fineui.java.examples.gridexport.ExcelExampleData.orderNoColumn;
 import static com.fineui.java.examples.gridexport.ExcelExampleData.requestedColumns;
-import static com.fineui.java.examples.gridexport.ExcelExampleData.textColumn;
 
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.examples.code.StudentGroupImages;
@@ -14,7 +15,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
-import java.util.Map;
 
 @FineUIPage("grid-export/images")
 public final class Images extends ExcelExamplePage {
@@ -27,11 +27,11 @@ public final class Images extends ExcelExamplePage {
             default -> throw new IllegalArgumentException("请选择 Apache POI 或 fastexcel。");
         };
 
-        byte[] picture = new StudentGroupImages().read(1);
+        byte[] picture = new StudentGroupImages().read(DemoOrder.PICTURE_GROUP);
 
-        var profile = new ExcelProfile<Map<String, Object>>(List.of(
-                textColumn("OrderNo"),
-                ExcelColumn.picture("Picture", "分组图片", row -> picture)));
+        var profile = new ExcelProfile<DemoOrder>(List.of(
+                orderNoColumn(),
+                ExcelColumn.picture("Picture", displayName("picture"), row -> picture)));
         var exportColumns = profile.resolve(requestedColumns(request));
 
         var rows = visibleRows();

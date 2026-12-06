@@ -1,5 +1,6 @@
 package com.fineui.java.examples.gridexport;
 
+import com.fineui.java.binding.Display;
 import com.fineui.java.exporting.ExcelColumn;
 import com.fineui.java.exporting.ExcelExportPlan;
 import com.fineui.java.exporting.ExcelProfile;
@@ -7,70 +8,45 @@ import jakarta.servlet.http.HttpServletRequest;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
 
 public final class ExcelExampleData {
     static final int PAGE_SIZE = 20;
 
     private ExcelExampleData() {}
 
-    public static String title(String key) {
-        return switch (key) {
-            case "Name" -> "姓名";
-            case "OrderNo" -> "订单编号";
-            case "CustomerName" -> "客户名称";
-            case "Amount" -> "订单金额";
-            case "CreatedAt" -> "下单日期";
-            case "Phone" -> "联系电话";
-            case "Status" -> "状态";
-            case "Approved" -> "已审核";
-            case "ApprovalText" -> "审核标记";
-            case "Picture" -> "分组图片";
-            default -> throw new IllegalArgumentException("未登记的列。");
-        };
-    }
-
     public static int fullOrderCount(String customer) {
         return "C002".equals(customer) ? 12 : 45;
     }
 
-    static List<Map<String, Object>> orderRows() {
+    static List<DemoOrder> orderRows() {
         return orderRows(5);
     }
 
-    static List<Map<String, Object>> orderRows(int count) {
+    static List<DemoOrder> orderRows(int count) {
         return orderRows("C001", count, 2);
     }
 
-    static List<Map<String, Object>> orderRows(String customer, int count, int tiedAmounts) {
+    static List<DemoOrder> orderRows(String customer, int count, int tiedAmounts) {
         boolean otherCustomer = customer.equals("C002");
         int offset = otherCustomer ? 100 : 0;
         String customerName = otherCustomer ? "星河科技" : "晨光商贸";
-        List<Map<String, Object>> result = new ArrayList<>();
+        List<DemoOrder> result = new ArrayList<>();
         for (int index = 1; index <= count; index++) {
             boolean approved = index % 2 == 0;
 
-            // 同一份脱敏数据用于展示与导出，例如 13812345678 在此处变为 138****5678。
-            Map<String, Object> row = new LinkedHashMap<>();
-            row.put("Id", offset + index);
-            row.put("OrderNo", index == 2 && offset == 0 ? "12345678901234567890"
-                    : String.format(Locale.ROOT, "%06d", 1024 + offset + index));
-            row.put("CustomerName", customerName);
-            row.put("Phone", maskPhone("13812345678"));
-            row.put("Amount", index <= tiedAmounts ? new BigDecimal("1280.50") : BigDecimal.valueOf(index * 100L));
-            row.put("CreatedAt", LocalDateTime.of(2026, 11, 13, 0, 0).plusDays(index));
-            row.put("Status", approved ? "已完成" : "待审批");
-            row.put("Approved", approved);
-            row.put("ApprovalText", approved ? "√" : "×");
-            result.add(row);
+            // 展示和导出一起使用脱敏号码，例如 13812345678 在这里变为 138****5678。
+            String orderNo = index == 2 && offset == 0 ? "12345678901234567890"
+                    : String.format(Locale.ROOT, "%06d", 1024 + offset + index);
+            BigDecimal amount = index <= tiedAmounts ? new BigDecimal("1280.50") : BigDecimal.valueOf(index * 100L);
+            result.add(new DemoOrder(offset + index, orderNo, customerName, maskPhone("13812345678"),
+                    amount, LocalDateTime.of(2026, 11, 13, 0, 0).plusDays(index), approved));
         }
         return result;
     }
 
-    public static List<Map<String, Object>> page(List<Map<String, Object>> rows, int page) {
+    public static List<DemoOrder> page(List<DemoOrder> rows, int page) {
         int start = Math.min(rows.size(), page * PAGE_SIZE);
         return rows.subList(start, Math.min(rows.size(), start + PAGE_SIZE));
     }
@@ -90,15 +66,39 @@ public final class ExcelExampleData {
         return phone.substring(0, 3) + "****" + phone.substring(phone.length() - 4);
     }
 
-    static ExcelColumn<Map<String, Object>> textColumn(String key) {
-        return ExcelColumn.text(key, title(key), row -> (String) row.get(key));
+    static ExcelColumn<DemoOrder> orderNoColumn() {
+        String propertyName = "orderNo";
+        return ExcelColumn.text("OrderNo", displayName(propertyName), DemoOrder::getOrderNo);
     }
 
-    static ExcelColumn<Map<String, Object>> amountColumn(String header) {
-        return ExcelColumn.number("Amount", header, row -> (BigDecimal) row.get("Amount"), "#,##0.00");
+    static ExcelColumn<DemoOrder> customerColumn() {
+        String propertyName = "customerName";
+        return ExcelColumn.text("CustomerName", displayName(propertyName), DemoOrder::getCustomerName);
     }
 
-    static ExcelColumn<Map<String, Object>> dateColumn() {
-        return ExcelColumn.date("CreatedAt", "下单日期", row -> (LocalDateTime) row.get("CreatedAt"));
+    static ExcelColumn<DemoOrder> phoneColumn() {
+        String propertyName = "phone";
+        return ExcelColumn.text("Phone", displayName(propertyName), DemoOrder::getPhone);
+    }
+
+    static ExcelColumn<DemoOrder> amountColumn() {
+        String propertyName = "amount";
+        return ExcelColumn.number("Amount", displayName(propertyName), DemoOrder::getAmount, "#,##0.00");
+    }
+
+    static ExcelColumn<DemoOrder> dateColumn() {
+        String propertyName = "createdAt";
+        return ExcelColumn.date("CreatedAt", displayName(propertyName), DemoOrder::getCreatedAt);
+    }
+
+    // 参数是 JavaBean 属性名，例如 orderNo 对应 getOrderNo。页面提交的列 ID 仍用 OrderNo。
+    static String displayName(String propertyName) {
+        String getter = "get" + Character.toUpperCase(propertyName.charAt(0)) + propertyName.substring(1);
+        try {
+            Display display = DemoOrder.class.getMethod(getter).getAnnotation(Display.class);
+            return display == null || display.name().isBlank() ? propertyName : display.name();
+        } catch (NoSuchMethodException error) {
+            throw new IllegalArgumentException("找不到订单属性 " + propertyName, error);
+        }
     }
 }

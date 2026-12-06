@@ -4,26 +4,23 @@
     <head>
         <title>导出多级表头</title>
         <meta name="sourcefiles"
-            content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+            content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.DemoOrder;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
     </head>
 
     <body>
         <th:block layout:fragment="body">
-            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="导出多级表头" data-id-field="Id">
+            <f:grid id="Grid1" row-type-from="rows" is-fluid="true" show-border="true" show-header="true" title="导出多级表头" data-id-field="id">
                 <f:columns>
-                    <f:render-field column-id="OrderNo" data-field="OrderNo" header-text="订单编号" width="148"></f:render-field>
+                    <f:render-field for="orderNo" column-id="OrderNo" width="148"></f:render-field>
                     <f:group-field column-id="Scores" header-text="成绩">
                         <f:columns>
                             <f:group-field column-id="Details" header-text="单科">
                                 <f:columns>
-                                    <f:render-field column-id="Chinese" data-field="Chinese" header-text="语文" width="148"
-                                        renderer-function="renderExcelChinese"></f:render-field>
-                                    <f:render-field column-id="Math" data-field="Math" header-text="数学" width="148"
-                                        renderer-function="renderExcelMath"></f:render-field>
+                                    <f:render-field for="chinese" column-id="Chinese" width="148"></f:render-field>
+                                    <f:render-field for="math" column-id="Math" width="148"></f:render-field>
                                 </f:columns>
                             </f:group-field>
-                            <f:render-field column-id="Total" data-field="Total" header-text="总分" width="148"
-                                renderer-function="renderExcelTotal"></f:render-field>
+                            <f:render-field for="total" column-id="Total" width="148"></f:render-field>
                         </f:columns>
                     </f:group-field>
                 </f:columns>
@@ -64,18 +61,6 @@
 
                 function onShowExcelColumn(event) {
                     F.ui.Grid1.showColumn('Math');
-                }
-
-                function renderExcelChinese() {
-                    return '91';
-                }
-
-                function renderExcelMath() {
-                    return '89';
-                }
-
-                function renderExcelTotal() {
-                    return '180';
                 }
 
             </script>

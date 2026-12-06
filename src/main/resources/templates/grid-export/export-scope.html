@@ -4,7 +4,7 @@
     <head>
         <title>导出当前页或全部结果</title>
         <meta name="sourcefiles"
-            content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+            content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.DemoOrder;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
     </head>
 
     <body>
@@ -15,12 +15,12 @@
 
             <f:button id="btnPage3" text="第 3 页" click-handler="onExcelThirdPage"></f:button>
 
-            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="导出当前页或全部结果" data-id-field="Id">
+            <f:grid id="Grid1" row-type-from="rows" is-fluid="true" show-border="true" show-header="true" title="导出当前页或全部结果" data-id-field="id">
                 <f:columns>
-                    <f:render-field column-id="OrderNo" data-field="OrderNo" header-text="订单编号" width="148"></f:render-field>
-                    <f:render-field column-id="CustomerName" data-field="CustomerName" header-text="客户名称" width="148"></f:render-field>
-                    <f:render-field column-id="Amount" data-field="Amount" header-text="订单金额" width="148"></f:render-field>
-                    <f:render-field column-id="CreatedAt" data-field="CreatedAt" header-text="下单日期" width="148"></f:render-field>
+                    <f:render-field for="orderNo" column-id="OrderNo" width="148"></f:render-field>
+                    <f:render-field for="customerName" column-id="CustomerName" width="148"></f:render-field>
+                    <f:render-field for="amount" column-id="Amount" width="148"></f:render-field>
+                    <f:render-field for="createdAt" column-id="CreatedAt" width="148"></f:render-field>
                 </f:columns>
             </f:grid>
             <br />

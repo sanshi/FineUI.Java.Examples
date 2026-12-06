@@ -4,20 +4,20 @@
     <head>
         <title>通过行命令导出当前行</title>
         <meta name="sourcefiles"
-            content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData" />
+            content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.DemoOrder;class:com.fineui.java.examples.gridexport.ExcelExampleData" />
     </head>
 
     <body>
         <th:block layout:fragment="body">
-            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="通过行命令导出当前行" data-id-field="Id">
+            <f:grid id="Grid1" row-type-from="rows" is-fluid="true" show-border="true" show-header="true" title="通过行命令导出当前行" data-id-field="id">
                 <f:listeners>
                     <f:listener event="rowcommand" handler="onExcelRowCommand"></f:listener>
                 </f:listeners>
                 <f:columns>
-                    <f:render-field column-id="OrderNo" data-field="OrderNo" header-text="订单编号" width="148"></f:render-field>
-                    <f:render-field column-id="CustomerName" data-field="CustomerName" header-text="客户名称" width="148"></f:render-field>
-                    <f:render-field column-id="Amount" data-field="Amount" header-text="订单金额" width="148"></f:render-field>
-                    <f:render-field column-id="Download" data-field="Download" header-text="操作" width="148">
+                    <f:render-field for="orderNo" column-id="OrderNo" width="148"></f:render-field>
+                    <f:render-field for="customerName" column-id="CustomerName" width="148"></f:render-field>
+                    <f:render-field for="amount" column-id="Amount" width="148"></f:render-field>
+                    <f:render-field column-id="Download" header-text="操作" width="148">
                         <f:commands>
                             <f:command command-name="download" icon-font="Download" tool-tip="下载此行"></f:command>
                         </f:commands>
