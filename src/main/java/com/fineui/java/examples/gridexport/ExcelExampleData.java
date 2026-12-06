@@ -2,8 +2,6 @@ package com.fineui.java.examples.gridexport;
 
 import com.fineui.java.binding.Display;
 import com.fineui.java.exporting.ExcelColumn;
-import com.fineui.java.exporting.ExcelExportColumns;
-import com.fineui.java.exporting.ExcelProfile;
 import jakarta.servlet.http.HttpServletRequest;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -49,11 +47,6 @@ public final class ExcelExampleData {
     public static List<DemoOrder> page(List<DemoOrder> rows, int page) {
         int start = Math.min(rows.size(), page * PAGE_SIZE);
         return rows.subList(start, Math.min(rows.size(), start + PAGE_SIZE));
-    }
-
-    // 固定列从后台列定义取标识和顺序。例如编号列声明在金额列前，工作簿就先写编号。
-    static <T> ExcelExportColumns<T> resolveFixedColumns(List<ExcelColumn<T>> columns) {
-        return new ExcelProfile<>(columns).resolveColumns(columns.stream().map(ExcelColumn::id).toList());
     }
 
     // 同名字段按浏览器提交的顺序读取。例如先提交 Amount 再提交 OrderNo 时，金额列排在前面。

@@ -6,10 +6,10 @@ import static com.fineui.java.examples.gridexport.ExcelExampleData.dateColumn;
 import static com.fineui.java.examples.gridexport.ExcelExampleData.orderNoColumn;
 import static com.fineui.java.examples.gridexport.ExcelExampleData.orderRows;
 import static com.fineui.java.examples.gridexport.ExcelExampleData.page;
-import static com.fineui.java.examples.gridexport.ExcelExampleData.resolveFixedColumns;
 
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.exporting.ExcelEngine;
+import com.fineui.java.exporting.ExcelExportColumns;
 import com.fineui.java.exporting.ExcelExportOptions;
 import com.fineui.java.exporting.ExcelExporter;
 import jakarta.servlet.http.HttpServletRequest;
@@ -39,7 +39,7 @@ public final class ExportScope extends ExcelExamplePage {
             throw new IllegalArgumentException("请选择导出当前页或全部结果。");
         }
 
-        var exportColumns = resolveFixedColumns(List.of(
+        var exportColumns = ExcelExportColumns.create(List.of(
                 orderNoColumn(),
                 customerColumn(),
                 amountColumn(),

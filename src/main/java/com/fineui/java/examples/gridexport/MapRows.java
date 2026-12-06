@@ -1,10 +1,10 @@
 package com.fineui.java.examples.gridexport;
 
-import static com.fineui.java.examples.gridexport.ExcelExampleData.resolveFixedColumns;
 
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.exporting.ExcelColumn;
 import com.fineui.java.exporting.ExcelEngine;
+import com.fineui.java.exporting.ExcelExportColumns;
 import com.fineui.java.exporting.ExcelExportOptions;
 import com.fineui.java.exporting.ExcelExporter;
 import jakarta.servlet.http.HttpServletRequest;
@@ -30,7 +30,7 @@ public final class MapRows extends ExcelExamplePage {
 
     @Override
     void download(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        var exportColumns = resolveFixedColumns(List.of(
+        var exportColumns = ExcelExportColumns.create(List.of(
                 ExcelColumn.<Map<String, Object>>text("Name", "姓名", row -> (String) row.get("Name")),
                 ExcelColumn.<Map<String, Object>>number("Amount", "订单金额", row -> (BigDecimal) row.get("Amount"), "#,##0.00"),
                 ExcelColumn.<Map<String, Object>>date("CreatedAt", "下单日期", row -> (LocalDateTime) row.get("CreatedAt"))));

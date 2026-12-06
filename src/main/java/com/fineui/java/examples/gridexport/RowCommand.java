@@ -4,10 +4,10 @@ import static com.fineui.java.examples.gridexport.ExcelExampleData.amountColumn;
 import static com.fineui.java.examples.gridexport.ExcelExampleData.customerColumn;
 import static com.fineui.java.examples.gridexport.ExcelExampleData.orderNoColumn;
 import static com.fineui.java.examples.gridexport.ExcelExampleData.orderRows;
-import static com.fineui.java.examples.gridexport.ExcelExampleData.resolveFixedColumns;
 
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.exporting.ExcelEngine;
+import com.fineui.java.exporting.ExcelExportColumns;
 import com.fineui.java.exporting.ExcelExportOptions;
 import com.fineui.java.exporting.ExcelExporter;
 import jakarta.servlet.http.HttpServletRequest;
@@ -19,7 +19,7 @@ import java.util.List;
 public final class RowCommand extends ExcelExamplePage {
     @Override
     void download(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        var exportColumns = resolveFixedColumns(List.of(
+        var exportColumns = ExcelExportColumns.create(List.of(
                 orderNoColumn(),
                 customerColumn(),
                 amountColumn()));
