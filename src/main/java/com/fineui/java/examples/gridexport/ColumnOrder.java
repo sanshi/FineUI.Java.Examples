@@ -32,7 +32,7 @@ public final class ColumnOrder extends ExcelExamplePage {
                 customerColumn(),
                 amountColumn(),
                 dateColumn()));
-        var exportColumns = profile.resolve(requestedColumns(request));
+        var exportColumns = profile.resolveColumns(requestedColumns(request));
 
         var rows = visibleRows();
 

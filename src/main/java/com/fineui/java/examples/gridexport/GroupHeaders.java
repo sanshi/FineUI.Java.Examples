@@ -28,7 +28,7 @@ public final class GroupHeaders extends ExcelExamplePage {
                 ExcelColumn.number("Chinese", displayName("chinese"), row -> BigDecimal.valueOf(row.getChinese()), null, scores, details),
                 ExcelColumn.number("Math", displayName("math"), row -> BigDecimal.valueOf(row.getMath()), null, scores, details),
                 ExcelColumn.number("Total", displayName("total"), row -> BigDecimal.valueOf(row.getTotal()), null, scores)));
-        var exportColumns = profile.resolve(requestedColumns(request));
+        var exportColumns = profile.resolveColumns(requestedColumns(request));
 
         var rows = visibleRows();
 

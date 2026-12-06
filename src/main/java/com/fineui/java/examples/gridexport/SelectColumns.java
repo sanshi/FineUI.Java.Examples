@@ -33,7 +33,7 @@ public final class SelectColumns extends ExcelExamplePage {
                 customerColumn(),
                 amountColumn(),
                 dateColumn()));
-        var exportColumns = profile.resolve(requestedColumns(request));
+        var exportColumns = profile.resolveColumns(requestedColumns(request));
 
         var rows = visibleRows();
 
