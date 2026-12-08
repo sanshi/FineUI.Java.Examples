@@ -32,7 +32,7 @@ public final class Images extends ExcelExamplePage {
         var profile = new ExcelProfile<DemoOrder>(List.of(
                 orderNoColumn(),
                 ExcelColumn.picture("Picture", displayName("picture"), row -> picture)));
-        var exportColumns = profile.resolve(requestedColumns(request));
+        var exportColumns = profile.resolveColumns(requestedColumns(request));
 
         var rows = visibleRows();
 
