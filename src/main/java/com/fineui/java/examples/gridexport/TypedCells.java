@@ -3,6 +3,7 @@ package com.fineui.java.examples.gridexport;
 import static com.fineui.java.examples.gridexport.ExcelExampleData.amountColumn;
 import static com.fineui.java.examples.gridexport.ExcelExampleData.dateColumn;
 import static com.fineui.java.examples.gridexport.ExcelExampleData.page;
+import static com.fineui.java.examples.gridexport.ExcelExampleData.textColumn;
 
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.exporting.ExcelEngine;
@@ -21,6 +22,7 @@ public final class TypedCells extends ExcelExamplePage {
         request.validate("current");
 
         var profile = new ExcelProfile<Map<String, Object>>(List.of(
+                textColumn("OrderNo"),
                 amountColumn("订单金额"),
                 dateColumn()));
         var plan = profile.resolve(request.columnIds());

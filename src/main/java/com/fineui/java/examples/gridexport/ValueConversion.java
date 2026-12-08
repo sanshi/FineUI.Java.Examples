@@ -21,7 +21,8 @@ public final class ValueConversion extends ExcelExamplePage {
         request.validate("current");
 
         var profile = new ExcelProfile<Map<String, Object>>(List.of(
-                textColumn("Status"),
+                textColumn("Phone"),
+                ExcelColumn.text("Status", "状态", row -> Boolean.TRUE.equals(row.get("Approved")) ? "已完成" : "待审批"),
                 ExcelColumn.bool("Approved", "已审核", row -> (Boolean) row.get("Approved")),
                 textColumn("ApprovalText")));
         var plan = profile.resolve(request.columnIds());

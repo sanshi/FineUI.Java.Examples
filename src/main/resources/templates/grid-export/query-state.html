@@ -2,7 +2,7 @@
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
 
     <head>
-        <title>按表格当前查询导出</title>
+        <title>按当前查询条件导出</title>
         <meta name="sourcefiles"
             content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
     </head>
@@ -17,7 +17,7 @@
             <f:button id="btnSearch" text="查询" click-handler="onSearchExcelCustomer"></f:button>
             <br />
 
-            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格" data-id-field="Id">
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="按当前查询条件导出" data-id-field="Id">
                 <f:columns>
                     <f:render-field column-id="OrderNo" data-field="OrderNo" header-text="订单编号" width="148"></f:render-field>
                     <f:render-field column-id="CustomerName" data-field="CustomerName" header-text="客户名称" width="148"></f:render-field>

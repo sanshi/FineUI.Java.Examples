@@ -2,14 +2,14 @@
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
 
     <head>
-        <title>FineUI.Java · 行命令导出单条记录</title>
+        <title>通过行命令导出当前行</title>
         <meta name="sourcefiles"
             content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData" />
     </head>
 
     <body>
         <th:block layout:fragment="body">
-            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格" data-id-field="Id">
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="通过行命令导出当前行" data-id-field="Id">
                 <f:listeners>
                     <f:listener event="rowcommand" handler="onExcelRowCommand"></f:listener>
                 </f:listeners>
@@ -57,8 +57,9 @@
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">
                 <p>通过表格行命令导出单条已授权订单。</p>
-                <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>行命令导出单条记录</h3>
-                <p>点击<strong class="example-control-reference" data-example-control="Grid1" title="订单表格">订单表格</strong>第二行的下载命令。<br />结果：文件只包含第二条订单。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>通过行命令导出当前行</h3>
+                <p>点击<strong class="example-control-reference" data-example-control="Grid1" title="通过行命令导出当前行">通过行命令导出当前行</strong>第二行的下载命令。<br />结果：文件只包含第二条订单。
+                </p>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
                     <li><code>CommandName</code>（<strong>行命令</strong>）：使用 download 识别下载动作，并提交行标识。</li>

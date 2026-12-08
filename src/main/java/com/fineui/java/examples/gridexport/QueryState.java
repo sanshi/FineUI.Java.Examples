@@ -19,7 +19,7 @@ import java.util.Map;
 public final class QueryState extends ExcelExamplePage {
     @Override
     protected List<Map<String, Object>> readOrders(String customer, String sort, String variant) {
-        return orderRows(customer, sort, fullOrderCount(customer), false, 3).stream()
+        return orderRows(customer, sort, fullOrderCount(customer), 3).stream()
                 .filter(row -> "待审批".equals(row.get("Status")))
                 .toList();
     }

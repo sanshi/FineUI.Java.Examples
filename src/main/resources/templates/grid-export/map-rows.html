@@ -2,14 +2,14 @@
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
 
     <head>
-        <title>FineUI.Java · Map 行数据源</title>
+        <title>按字段名导出数据</title>
         <meta name="sourcefiles"
             content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData" />
     </head>
 
     <body>
         <th:block layout:fragment="body">
-            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格" data-id-field="Id">
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="按字段名导出数据" data-id-field="Id">
                 <f:columns>
                     <f:render-field column-id="Name" data-field="Name" header-text="姓名" width="148"></f:render-field>
                     <f:render-field column-id="Amount" data-field="Amount" header-text="订单金额" width="148"></f:render-field>

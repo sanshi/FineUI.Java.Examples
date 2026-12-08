@@ -28,6 +28,7 @@ public final class SelectColumns extends ExcelExamplePage {
     void download(ExcelDownloadRequest request, HttpServletResponse response) throws IOException {
         request.validate("current", "all");
 
+        // 按服务器登记的列校验请求。例如提交未登记的 InternalCost 时，即使它来自浏览器表单也会被拒绝。
         var profile = new ExcelProfile<Map<String, Object>>(List.of(
                 textColumn("OrderNo"),
                 textColumn("CustomerName"),
