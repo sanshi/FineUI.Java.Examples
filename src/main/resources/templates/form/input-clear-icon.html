@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+    <head>
+        <title>输入框自动清空</title>
+    </head>
+    <body>
+        <th:block layout:fragment="body">
+            <f:simple-form id="SimpleForm1" is-fluid="true" body-padding="10" title="输入框自动清空" show-header="true">
+                <f:items>
+                    <f:text-box id="tbxContact" label="联系人" auto-show-clear-icon="true" value="张三"></f:text-box>
+                    <f:number-box id="nbxAmount" label="金额" auto-show-clear-icon="true" value="0"></f:number-box>
+                    <f:text-area id="taNotes" label="备注" auto-show-clear-icon="true"></f:text-area>
+                    <f:date-picker id="dpDelivery" label="交付日期" auto-show-clear-icon="true"></f:date-picker>
+                    <f:button id="btnToggle" margin-right="8" text="切换清空图标" click-handler="toggleClear"></f:button>
+                    <f:button id="btnSubmit" margin-right="8" text="提交" click-handler="showValues"></f:button>
+                    <f:button id="btnReset" text="还原初值" click-handler="resetInputs"></f:button>
+                </f:items>
+            </f:simple-form>
+        </th:block>
+        <th:block layout:fragment="script">
+            <script>
+                let allowClear = true;
+
+                function inputFields() {
+                    return [F.ui.tbxContact, F.ui.nbxAmount, F.ui.taNotes, F.ui.dpDelivery];
+                }
+
+                function toggleClear() {
+                    allowClear = !allowClear;
+                    for (const field of inputFields()) {
+                        field.setClearIcon(allowClear);
+                    }
+                }
+
+                function showValues() {
+                    const values = inputFields().map(field => field.getText() || '未填写');
+                    F.alert(F.htmlEncode(values.join(' / ')));
+                }
+
+                function resetInputs() {
+                    F.ui.tbxContact.setValue('张三');
+                    F.ui.nbxAmount.setValue(0);
+                    F.ui.taNotes.setValue('上午送达\n到货通知');
+                    F.ui.dpDelivery.setValue('2026-12-08');
+                }
+
+                F.ready(resetInputs);
+            </script>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>在文本、数字、多行和日期输入框中分别清空当前内容。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>操作与结果</h3>
+                <ol>
+                    <li>清空金额后点击<strong class="example-control-reference" data-example-control="btnSubmit" title="提交">提交</strong>。<br />结果：金额显示为未填写，其他三项保持原值。</li>
+                    <li>点击<strong class="example-control-reference" data-example-control="btnReset" title="还原初值">还原初值</strong>。<br />结果：金额恢复为 <code>0</code>，备注恢复两行。</li>
+                    <li>点击<strong class="example-control-reference" data-example-control="btnToggle" title="切换清空图标">切换清空图标</strong>。<br />结果：四个字段的内容不变，再点一次恢复。</li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>auto-show-clear-icon</code>（<strong class="example-control-reference" data-example-control="tbxContact" title="联系人">联系人</strong>）：有内容时显示清空按钮，四个输入框初始均为 <code>true</code>。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+</html>
