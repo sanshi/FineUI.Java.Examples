@@ -8,9 +8,9 @@ import com.fineui.java.core.FineUIPage;
 import com.fineui.java.examples.code.StudentGroupImages;
 import com.fineui.java.exporting.ExcelColumn;
 import com.fineui.java.exporting.ExcelEngine;
+import com.fineui.java.exporting.ExcelExportColumns;
 import com.fineui.java.exporting.ExcelExportOptions;
 import com.fineui.java.exporting.ExcelExporter;
-import com.fineui.java.exporting.ExcelProfile;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
@@ -29,10 +29,10 @@ public final class Images extends ExcelExamplePage {
 
         byte[] picture = new StudentGroupImages().read(DemoOrder.PICTURE_GROUP);
 
-        var profile = new ExcelProfile<DemoOrder>(List.of(
+        List<ExcelColumn<DemoOrder>> allowedColumns = List.of(
                 orderNoColumn(),
-                ExcelColumn.picture("Picture", displayName("picture"), row -> picture)));
-        var exportColumns = profile.resolveColumns(requestedColumns(request));
+                ExcelColumn.picture("Picture", displayName("picture"), row -> picture));
+        var exportColumns = ExcelExportColumns.select(allowedColumns, requestedColumns(request));
 
         var rows = visibleRows();
 
