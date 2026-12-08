@@ -21,30 +21,29 @@
             </f:nodes>
         </f:tree>
         <br />
-        <f:button id="btnRead" text="读取修改" css-class="marginr"></f:button>
-        <f:button id="btnAccept" text="接受修改" css-class="marginr"></f:button>
-        <f:button id="btnReject" text="撤销修改"></f:button>
+        <f:button id="btnRead" text="读取修改" css-class="marginr" click-handler="onReadChangesClick"></f:button>
+        <f:button id="btnAccept" text="接受修改" css-class="marginr" click-handler="onAcceptChangesClick"></f:button>
+        <f:button id="btnReject" text="撤销修改" click-handler="onRejectChangesClick"></f:button>
         <div role="status">
             <f:label id="labResult" encode-text="true"></f:label>
         </div>
     </th:block>
     <th:block layout:fragment="script">
         <script>
-            F.ready(function () {
-                const tree = F.ui.Tree1;
-                const result = F.ui.labResult;
-                F.ui.btnRead.on('click', function () {
-                    result.setText(JSON.stringify(tree.getModifiedData()));
-                });
-                F.ui.btnAccept.on('click', function () {
-                    tree.commitChanges();
-                    result.setText('已接受修改');
-                });
-                F.ui.btnReject.on('click', function () {
-                    tree.rejectChanges();
-                    result.setText('已撤销修改');
-                });
-            });
+            function onReadChangesClick(event) {
+                const changes = F.ui.Tree1.getModifiedData();
+                F.ui.labResult.setText(JSON.stringify(changes));
+            }
+
+            function onAcceptChangesClick(event) {
+                F.ui.Tree1.commitChanges();
+                F.ui.labResult.setText('已接受修改');
+            }
+
+            function onRejectChangesClick(event) {
+                F.ui.Tree1.rejectChanges();
+                F.ui.labResult.setText('已撤销修改');
+            }
         </script>
     </th:block>
     <th:block layout:fragment="exampleDescription">

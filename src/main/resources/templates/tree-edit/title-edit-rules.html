@@ -19,19 +19,21 @@
                     </f:tree-node>
                 </f:tree-node>
             </f:nodes>
+            <f:listeners>
+                <f:listener event="beforenodeedit" handler="onBeforeNodeEdit"></f:listener>
+                <f:listener event="beforenodetextchange" handler="onBeforeNodeTextChange"></f:listener>
+            </f:listeners>
         </f:tree>
     </th:block>
     <th:block layout:fragment="script">
         <script>
-            F.ready(function () {
-                const tree = F.ui.Tree1;
-                tree.on('beforenodeedit', function (event, id) {
-                    return id !== 'china';
-                });
-                tree.on('beforenodetextchange', function (event, id, previous, text) {
-                    return text.trim().length > 0 && text.length <= 12;
-                });
-            });
+            function onBeforeNodeEdit(event, id) {
+                return id !== 'china';
+            }
+
+            function onBeforeNodeTextChange(event, id, previous, text) {
+                return text.trim().length > 0 && text.length <= 12;
+            }
         </script>
     </th:block>
     <th:block layout:fragment="exampleDescription">

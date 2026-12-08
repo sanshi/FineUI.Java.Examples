@@ -19,16 +19,16 @@
                     </f:tree-node>
                 </f:tree-node>
             </f:nodes>
+            <f:listeners>
+                <f:listener event="beforenodemove" handler="onBeforeNodeMove"></f:listener>
+            </f:listeners>
         </f:tree>
     </th:block>
     <th:block layout:fragment="script">
         <script>
-            F.ready(function () {
-                const tree = F.ui.Tree1;
-                tree.on('beforenodemove', function (event, id, targetId, position, oldParentId, newParentId) {
-                    return id !== 'zhumadian' && oldParentId === newParentId;
-                });
-            });
+            function onBeforeNodeMove(event, id, targetId, position, oldParentId, newParentId) {
+                return id !== 'zhumadian' && oldParentId === newParentId;
+            }
         </script>
     </th:block>
     <th:block layout:fragment="exampleDescription">

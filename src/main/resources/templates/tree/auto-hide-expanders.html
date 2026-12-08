@@ -8,39 +8,43 @@
         <f:tree id="Tree1" title="地区目录" show-header="true" is-fluid="true" enable-check-box="true"
             enable-icons="false" auto-hide-expanders="true"></f:tree>
         <br />
-        <f:button id="btnCities" text="加载城市列表" css-class="marginr"></f:button>
-        <f:button id="btnProvinces" text="按省分组加载"></f:button>
+        <f:button id="btnCities" text="加载城市列表" css-class="marginr" click-handler="onLoadCitiesClick"></f:button>
+        <f:button id="btnProvinces" text="按省分组加载" click-handler="onLoadProvincesClick"></f:button>
     </th:block>
     <th:block layout:fragment="script">
         <script>
-        F.ready(function () {
-            const tree = F.ui.Tree1;
-            const flatButton = F.ui.btnCities;
-            const groupedButton = F.ui.btnProvinces;
+        function onLoadCitiesClick(event) {
+            loadCities(F.ui.Tree1);
+        }
 
-            function loadCities() {
-                tree.loadData([
-                    { id: 'zhumadian', text: '驻马店市' },
-                    { id: 'luohe', text: '漯河市' },
-                    { id: 'hefei', text: '合肥市' }
-                ]);
-            }
+        function loadCities(tree) {
+            tree.loadData([
+                { id: 'zhumadian', text: '驻马店市' },
+                { id: 'luohe', text: '漯河市' },
+                { id: 'hefei', text: '合肥市' }
+            ]);
+        }
 
-            function loadProvinces() {
-                tree.loadData([
-                    { id: 'henan', text: '河南省', expanded: true, children: [
+        function onLoadProvincesClick(event) {
+            F.ui.Tree1.loadData([
+                {
+                    id: 'henan', text: '河南省', expanded: true,
+                    children: [
                         { id: 'zhumadian', text: '驻马店市' },
                         { id: 'luohe', text: '漯河市' }
-                    ] },
-                    { id: 'anhui', text: '安徽省', expanded: true, children: [
+                    ]
+                },
+                {
+                    id: 'anhui', text: '安徽省', expanded: true,
+                    children: [
                         { id: 'hefei', text: '合肥市' }
-                    ] }
-                ]);
-            }
+                    ]
+                }
+            ]);
+        }
 
-            flatButton.on('click', loadCities);
-            groupedButton.on('click', loadProvinces);
-            loadCities();
+        F.ready(function () {
+            loadCities(F.ui.Tree1);
         });
     </script>
     </th:block>

@@ -18,9 +18,9 @@ function markDirectoryRow(row) {
 /**
  * 保存所有目录和文件的同级顺序、父目录，连同折叠分支里的子项一起提交。
  * @example
- * saveDirectory();
+ * <f:button click-handler="onSaveDirectoryClick"></f:button>
  */
-function saveDirectory() {
+function onSaveDirectoryClick(event) {
     const rows = [];
     F.ui.Grid1.resolveRow(function (row, path, index, siblings, parent) {
         rows.push({ id: String(row.id), parentId: parent ? String(parent.id) : null });
@@ -38,9 +38,9 @@ function saveDirectory() {
 /**
  * 重新请求本页，由服务器读取上次保存的目录。未保存的拖动会随页面刷新放弃。
  * @example
- * refreshDirectory();
+ * <f:button click-handler="onRefreshDirectoryClick"></f:button>
  */
-function refreshDirectory() {
+function onRefreshDirectoryClick(event) {
     window.location.reload();
 }
 

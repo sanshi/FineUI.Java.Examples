@@ -21,6 +21,9 @@
                         </f:items>
                     </f:toolbar>
                 </f:toolbars>
+                <f:listeners>
+                    <f:listener event="remove" handler="onImagePanelRemove"></f:listener>
+                </f:listeners>
             </f:panel>
             <br>
             <br>
@@ -30,18 +33,23 @@
         <th:block layout:fragment="script">
             <script>
                 // 布局时图片尚未加载，所以需要在图片完成加载后重新布局
+                let finishImageWaits = null;
+
+                function onImagePanelRemove(event) {
+                    finishImageWaits?.();
+                }
+
                 F.ready(function() {
 
-                    // 图片加载期间面板也可能被删除；移除时结束等待并解绑，迟到的图片不能操作新建的同名面板。
+                    // 面板在图片加载期间移除时，结束等待并解绑图片事件，避免稍后加载的图片影响新建的同名面板。
                     var imagePanel = F.ui.Panel1;
                     var imageWaitFinishers = [];
 
-                    function finishImageWaits() {
+                    finishImageWaits = function () {
                         imageWaitFinishers.forEach(function(finish) {
                             finish();
                         });
-                    }
-                    imagePanel.on('remove', finishImageWaits);
+                    };
 
                     // 缓存命中、正常加载和加载失败都结束等待，避免图片尺寸影响工具栏排布。
                     var imageWaits = Array.from(imagePanel.el[0].querySelectorAll('.toobar-img img'), function(image) {
@@ -61,7 +69,7 @@
                     });
 
                     Promise.all(imageWaits).then(function() {
-                        imagePanel.off('remove', finishImageWaits);
+                        finishImageWaits = null;
                         if (F.ui[imagePanel.id] === imagePanel) {
                             imagePanel.doLayout();
                         }

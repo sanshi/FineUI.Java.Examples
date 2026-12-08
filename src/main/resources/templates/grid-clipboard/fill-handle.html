@@ -26,16 +26,16 @@
                 </f:columns>
             </f:grid>
             <br />
-            <f:button id="btnUndoFill" text="撤销填充" click-handler="undoFill" css-class="marginr"></f:button>
-            <f:button id="btnRedoFill" text="重做填充" click-handler="redoFill"></f:button>
+            <f:button id="btnUndoFill" text="撤销填充" click-handler="onUndoFillClick" css-class="marginr"></f:button>
+            <f:button id="btnRedoFill" text="重做填充" click-handler="onRedoFillClick"></f:button>
         </th:block>
         <th:block layout:fragment="script">
             <script>
-                function undoFill() {
+                function onUndoFillClick(event) {
                     F('Grid1').undoCellPaste();
                 }
 
-                function redoFill() {
+                function onRedoFillClick(event) {
                     F('Grid1').redoCellPaste();
                 }
             </script>

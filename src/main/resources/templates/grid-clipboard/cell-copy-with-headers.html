@@ -18,7 +18,7 @@
                 </f:columns>
             </f:grid>
             <br />
-            <f:button id="btnCopyHandover" text="复制交接单（含表头）" click-handler="copyHandover"></f:button>
+            <f:button id="btnCopyHandover" text="复制交接单（含表头）" click-handler="onCopyHandoverClick"></f:button>
             <br />
             <div style="display:flex; flex-direction:column;">
                 <f:text-area id="txaCopyResult" label="粘贴结果" label-align="Top" width="520" height="130"
@@ -27,7 +27,7 @@
         </th:block>
         <th:block layout:fragment="script">
             <script>
-                function copyHandover() {
+                function onCopyHandoverClick(event) {
                     const grid = F('Grid1');
                     if (!grid.getSelectedCellRanges().length) {
                         F.notify({

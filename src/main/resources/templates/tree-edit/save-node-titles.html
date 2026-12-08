@@ -22,7 +22,7 @@
             </f:nodes>
         </f:tree>
         <br />
-        <f:button id="btnSave" text="保存修改"></f:button>
+        <f:button id="btnSave" text="保存修改" click-handler="onSaveTreeClick"></f:button>
         <div role="status">
             <f:label id="labResult" encode-text="true"></f:label>
         </div>
@@ -34,7 +34,7 @@
             F.ready(function () {
                 const tree = F.ui.Tree1;
                 const state = JSON.parse(document.getElementById("savedTreeState").textContent);
-                window.completeTreeSave = bindTreeSave(tree, F.ui.btnSave, F.ui.labResult, state, function (changes, version, complete) {
+                window.completeTreeSave = prepareTreeSave(tree, F.ui.btnSave, F.ui.labResult, state, function (changes, version, complete) {
                     F.doPostBack({
                         eventName: 'SaveTreeChanges',
                         eventArgument: { version: version },
