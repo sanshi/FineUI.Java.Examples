@@ -27,15 +27,7 @@
 
             <form id="frmExcelExport" th:action="@{/grid-export/export-scope/download}" method="post">
                 <input type="hidden" name="scope" value="current" />
-                <input type="hidden" name="customer" th:value="${page.customer}" />
-                <input type="hidden" name="sort" th:value="${page.sort}" />
                 <input type="hidden" name="pageIndex" th:value="${page.pageIndex}" />
-                <input type="hidden" name="variant" th:value="${page.variant}" />
-
-                <input type="hidden" name="ColumnIds" value="OrderNo" />
-                <input type="hidden" name="ColumnIds" value="CustomerName" />
-                <input type="hidden" name="ColumnIds" value="Amount" />
-                <input type="hidden" name="ColumnIds" value="CreatedAt" />
 
                 <f:button id="btnExportCurrent" text="导出当前页" click-handler="onExportCurrent" css-class="marginr"></f:button>
                 <f:button id="btnExportAll" text="导出全部结果" click-handler="onExportAll"></f:button>
@@ -55,6 +47,7 @@
                 function downloadOrders(scope) {
                     const form = document.getElementById('frmExcelExport');
                     form.elements.namedItem('scope').value = scope;
+                    form.elements.namedItem('pageIndex').disabled = scope === 'all';
                     form.submit();
                 }
 
@@ -81,7 +74,8 @@
                         class="example-control-reference" data-example-control="btnExportAll" title="导出全部结果">导出全部结果</strong>下载 45 条，两份文件的列规则相同。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>Scope</code>（<strong>下载请求</strong>）：current 应用分页，all 保留查询条件并省略分页。</li>
+                    <li><code>Scope</code>（<strong>下载请求</strong>）：设为 <code>current</code> 时提交 <code>pageIndex</code>，后台按页取数；设为 <code>all</code>
+                        时只提交导出范围，后台返回全部结果。</li>
                 </ul>
             </section>
         </th:block>

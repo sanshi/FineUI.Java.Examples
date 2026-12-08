@@ -28,16 +28,7 @@
             <br />
 
             <form id="frmExcelExport" th:action="@{/grid-export/query-state/download}" method="post">
-                <input type="hidden" name="scope" value="all" />
                 <input type="hidden" name="customer" th:value="${page.customer}" />
-                <input type="hidden" name="sort" th:value="${page.sort}" />
-                <input type="hidden" name="pageIndex" th:value="${page.pageIndex}" />
-                <input type="hidden" name="variant" th:value="${page.variant}" />
-
-                <input type="hidden" name="ColumnIds" value="OrderNo" />
-                <input type="hidden" name="ColumnIds" value="CustomerName" />
-                <input type="hidden" name="ColumnIds" value="Amount" />
-                <input type="hidden" name="ColumnIds" value="Status" />
 
                 <f:button id="btnExportAll" text="导出全部结果" click-handler="onExportAll"></f:button>
             </form>
@@ -65,7 +56,7 @@
                         title="查询">查询</strong>时导出仍得到晨光商贸的待审批订单。查询后导出切换为星河科技，按金额从高到低排列，相同金额的订单按 ID 从小到大排列。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>Customer</code>、<code>Sort</code>（<strong>下载请求</strong>）：采用表格已经执行的客户和排序条件。</li>
+                    <li><code>customer</code>（<strong>下载请求</strong>）：提交上一次执行查询的客户，后台继续按金额降序、相同金额按 ID 升序取数。</li>
                 </ul>
             </section>
         </th:block>

@@ -31,7 +31,7 @@ public final class ExcelDownloadController {
         }
 
         try {
-            page.download(new ExcelDownloadRequest(request), response);
+            page.download(request, response);
         } catch (IllegalArgumentException error) {
             if (response.isCommitted()) {
                 throw error;

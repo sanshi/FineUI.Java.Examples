@@ -20,17 +20,6 @@
             <br />
 
             <form id="frmExcelExport" th:action="@{/grid-export/basic-poi/download}" method="post">
-                <input type="hidden" name="scope" value="current" />
-                <input type="hidden" name="customer" th:value="${page.customer}" />
-                <input type="hidden" name="sort" th:value="${page.sort}" />
-                <input type="hidden" name="pageIndex" th:value="${page.pageIndex}" />
-                <input type="hidden" name="variant" th:value="${page.variant}" />
-
-                <input type="hidden" name="ColumnIds" value="OrderNo" />
-                <input type="hidden" name="ColumnIds" value="CustomerName" />
-                <input type="hidden" name="ColumnIds" value="Amount" />
-                <input type="hidden" name="ColumnIds" value="CreatedAt" />
-
                 <f:button id="btnExport" text="导出 Excel" click-handler="onExportCurrent"></f:button>
             </form>
         </th:block>

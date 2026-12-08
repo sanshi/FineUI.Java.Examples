@@ -25,40 +25,12 @@ public abstract class ExcelExamplePage extends PageBase {
         Grid1.dataBind();
     }
 
-    abstract void download(ExcelDownloadRequest request, HttpServletResponse response) throws IOException;
+    abstract void download(HttpServletRequest request, HttpServletResponse response) throws IOException;
 
     protected void configureGrid(Grid grid) {}
 
     protected List<Map<String, Object>> visibleRows() {
-        return ExcelExampleData.page(readOrders(getCustomer(), getSort(), getVariant()), getPageIndex());
-    }
-
-    protected List<Map<String, Object>> readOrders(String customer, String sort, String variant) {
-        return ExcelExampleData.orderRows(customer, sort, 5);
-    }
-
-    public String getCustomer() {
-        return "C002".equals(request().getParameter("customer")) ? "C002" : "C001";
-    }
-
-    public String getSort() {
-        return "id";
-    }
-
-    public String getVariant() {
-        return "";
-    }
-
-    public int getPageIndex() {
-        return 0;
-    }
-
-    protected int readPageIndex() {
-        return switch (ExcelDownloadRequest.parameter(request(), "pageIndex")) {
-            case "1" -> 1;
-            case "2" -> 2;
-            default -> 0;
-        };
+        return ExcelExampleData.orderRows();
     }
 
     protected static HttpServletRequest request() {

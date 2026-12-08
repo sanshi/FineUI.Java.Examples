@@ -1,35 +1,34 @@
 package com.fineui.java.examples.gridexport;
 
 import static com.fineui.java.examples.gridexport.ExcelExampleData.amountColumn;
-import static com.fineui.java.examples.gridexport.ExcelExampleData.dateColumn;
+import static com.fineui.java.examples.gridexport.ExcelExampleData.orderRows;
+import static com.fineui.java.examples.gridexport.ExcelExampleData.resolveFixedColumns;
 import static com.fineui.java.examples.gridexport.ExcelExampleData.textColumn;
 
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.exporting.ExcelEngine;
 import com.fineui.java.exporting.ExcelExportOptions;
 import com.fineui.java.exporting.ExcelExporter;
-import com.fineui.java.exporting.ExcelProfile;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
-import java.util.Map;
 
 @FineUIPage("grid-export/row-command")
 public final class RowCommand extends ExcelExamplePage {
     @Override
-    void download(ExcelDownloadRequest request, HttpServletResponse response) throws IOException {
-        request.validate("row");
-
-        var profile = new ExcelProfile<Map<String, Object>>(List.of(
+    void download(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        var exportColumns = resolveFixedColumns(List.of(
                 textColumn("OrderNo"),
                 textColumn("CustomerName"),
-                amountColumn("订单金额"),
-                dateColumn()));
-        var plan = profile.resolve(request.columnIds());
+                amountColumn("订单金额")));
 
-        // 只接受行 ID，再从当前客户的记录中查找。
-        int rowId = request.rowId();
-        var rows = readOrders(request.customer(), request.sort(), request.variant()).stream()
+        // 点击第二行会提交 2，后台只在本页的数据范围内查找这条记录。
+        int rowId = Integer.parseInt(request.getParameter("rowId"));
+        if (rowId <= 0) {
+            throw new IllegalArgumentException("请指定要导出的行。");
+        }
+        var rows = orderRows().stream()
                 .filter(row -> (int) row.get("Id") == rowId)
                 .toList();
         if (rows.isEmpty()) {
@@ -41,6 +40,6 @@ public final class RowCommand extends ExcelExamplePage {
                 .engine(ExcelEngine.POI)
                 .fileName("订单-POI.xlsx").build();
 
-        ExcelExporter.export(rows, plan, options, response);
+        ExcelExporter.export(rows, exportColumns, options, response);
     }
 }

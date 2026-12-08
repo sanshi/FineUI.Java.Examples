@@ -26,16 +26,8 @@
             </f:grid>
 
             <form id="frmExcelExport" th:action="@{/grid-export/row-command/download}" method="post">
-                <input type="hidden" name="scope" value="row" />
-                <input type="hidden" name="customer" th:value="${page.customer}" />
-                <input type="hidden" name="sort" th:value="${page.sort}" />
-                <input type="hidden" name="pageIndex" th:value="${page.pageIndex}" />
-                <input type="hidden" name="variant" th:value="${page.variant}" />
                 <input type="hidden" name="rowId" />
 
-                <input type="hidden" name="ColumnIds" value="OrderNo" />
-                <input type="hidden" name="ColumnIds" value="CustomerName" />
-                <input type="hidden" name="ColumnIds" value="Amount" />
             </form>
         </th:block>
         <th:block layout:fragment="script">
@@ -62,7 +54,8 @@
                 </p>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>CommandName</code>（<strong>行命令</strong>）：使用 download 识别下载动作，并提交行标识。</li>
+                    <li><code>CommandName</code>（<strong>行命令</strong>）：使用 <code>download</code> 识别下载动作。</li>
+                    <li><code>rowId</code>（<strong>下载请求</strong>）：点击行命令时提交该行的 ID，后台用它查找要导出的记录。</li>
                 </ul>
             </section>
         </th:block>

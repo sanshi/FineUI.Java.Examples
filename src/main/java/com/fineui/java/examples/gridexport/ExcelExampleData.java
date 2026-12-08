@@ -1,10 +1,12 @@
 package com.fineui.java.examples.gridexport;
 
 import com.fineui.java.exporting.ExcelColumn;
+import com.fineui.java.exporting.ExcelExportPlan;
+import com.fineui.java.exporting.ExcelProfile;
+import jakarta.servlet.http.HttpServletRequest;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -35,12 +37,15 @@ public final class ExcelExampleData {
         return "C002".equals(customer) ? 12 : 45;
     }
 
-    public static List<Map<String, Object>> orderRows(String customer, String sort, int count) {
-        return orderRows(customer, sort, count, 2);
+    static List<Map<String, Object>> orderRows() {
+        return orderRows(5);
     }
 
-    public static List<Map<String, Object>> orderRows(String customer, String sort, int count,
-                                                       int tiedAmounts) {
+    static List<Map<String, Object>> orderRows(int count) {
+        return orderRows("C001", count, 2);
+    }
+
+    static List<Map<String, Object>> orderRows(String customer, int count, int tiedAmounts) {
         boolean otherCustomer = customer.equals("C002");
         int offset = otherCustomer ? 100 : 0;
         String customerName = otherCustomer ? "星河科技" : "晨光商贸";
@@ -62,16 +67,23 @@ public final class ExcelExampleData {
             row.put("ApprovalText", approved ? "√" : "×");
             result.add(row);
         }
-        if (sort.equals("amount")) {
-            result.sort(Comparator.<Map<String, Object>, BigDecimal>comparing(row -> (BigDecimal) row.get("Amount"),
-                    Comparator.reverseOrder()).thenComparingInt(row -> (int) row.get("Id")));
-        }
         return result;
     }
 
     public static List<Map<String, Object>> page(List<Map<String, Object>> rows, int page) {
         int start = Math.min(rows.size(), page * PAGE_SIZE);
         return rows.subList(start, Math.min(rows.size(), start + PAGE_SIZE));
+    }
+
+    // 固定列从后台列定义取标识和顺序。例如编号列声明在金额列前，工作簿就先写编号。
+    static <T> ExcelExportPlan<T> resolveFixedColumns(List<ExcelColumn<T>> columns) {
+        return new ExcelProfile<>(columns).resolve(columns.stream().map(ExcelColumn::id).toList());
+    }
+
+    // 同名字段按浏览器提交的顺序读取。例如先提交 Amount 再提交 OrderNo 时，金额列排在前面。
+    static List<String> requestedColumns(HttpServletRequest request) {
+        String[] values = request.getParameterValues("ColumnIds");
+        return values == null ? List.of() : List.of(values);
     }
 
     private static String maskPhone(String phone) {
