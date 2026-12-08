@@ -95,6 +95,16 @@
 			</TreeNode>
 			<TreeNode Text="触发器输入框（清空图标）" NavigateUrl="/form/trigger-box-clear-icon">
 			</TreeNode>
+			<TreeNode Text="两个触发器输入框" NavigateUrl="/form/twin-trigger-box">
+			</TreeNode>
+			<TreeNode Text="两个触发器输入框（失去焦点事件）" NavigateUrl="/form/twin-trigger-box-blur">
+			</TreeNode>
+			<TreeNode Text="两个触发器输入框（清空图标）" NavigateUrl="/form/twin-trigger-box-clear-icon">
+			</TreeNode>
+			<TreeNode Text="自定义触发器输入框图标" NavigateUrl="/form/trigger-box-icon-url">
+			</TreeNode>
+		</TreeNode>
+		<TreeNode Text="通用触发器">
 			<TreeNode Text="输入框自动清空" NavigateUrl="/form/input-clear-icon">
 			</TreeNode>
 			<TreeNode Text="数字输入框清空与步进" NavigateUrl="/form/number-box-clear-icon">
@@ -106,14 +116,6 @@
 			<TreeNode Text="触发按钮位置与显隐" NavigateUrl="/form/trigger-position">
 			</TreeNode>
 			<TreeNode Text="触发按钮点击事件" NavigateUrl="/form/trigger-click">
-			</TreeNode>
-			<TreeNode Text="两个触发器输入框" NavigateUrl="/form/twin-trigger-box">
-			</TreeNode>
-			<TreeNode Text="两个触发器输入框（失去焦点事件）" NavigateUrl="/form/twin-trigger-box-blur">
-			</TreeNode>
-			<TreeNode Text="两个触发器输入框（清空图标）" NavigateUrl="/form/twin-trigger-box-clear-icon">
-			</TreeNode>
-			<TreeNode Text="自定义触发器输入框图标" NavigateUrl="/form/trigger-box-icon-url">
 			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="数字输入框">
