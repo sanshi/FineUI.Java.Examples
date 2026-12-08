@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <title>选择导出范围</title>
+        <meta name="sourcefiles"
+            content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <f:button id="btnPage1" text="第 1 页" click-handler="onExcelFirstPage" css-class="marginr"></f:button>
+
+            <f:button id="btnPage2" text="第 2 页" click-handler="onExcelSecondPage" css-class="marginr"></f:button>
+
+            <f:button id="btnPage3" text="第 3 页" click-handler="onExcelThirdPage"></f:button>
+
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="订单表格" data-id-field="Id">
+                <f:columns>
+                    <f:render-field column-id="OrderNo" data-field="OrderNo" header-text="订单编号" width="148"></f:render-field>
+                    <f:render-field column-id="CustomerName" data-field="CustomerName" header-text="客户名称" width="148"></f:render-field>
+                    <f:render-field column-id="Amount" data-field="Amount" header-text="订单金额" width="148"></f:render-field>
+                    <f:render-field column-id="CreatedAt" data-field="CreatedAt" header-text="下单日期" width="148"></f:render-field>
+                </f:columns>
+            </f:grid>
+            <br />
+
+            <form id="frmExcelExport" th:action="@{/grid-export/export-scope/download}" method="post">
+                <input type="hidden" name="scope" value="current" />
+                <input type="hidden" name="customer" th:value="${page.customer}" />
+                <input type="hidden" name="sort" th:value="${page.sort}" />
+                <input type="hidden" name="pageIndex" th:value="${page.pageIndex}" />
+                <input type="hidden" name="variant" th:value="${page.variant}" />
+
+                <input type="hidden" name="ColumnIds" value="OrderNo" />
+                <input type="hidden" name="ColumnIds" value="CustomerName" />
+                <input type="hidden" name="ColumnIds" value="Amount" />
+                <input type="hidden" name="ColumnIds" value="CreatedAt" />
+
+                <f:button id="btnExportCurrent" text="导出当前页" click-handler="onExportCurrent" css-class="marginr"></f:button>
+                <f:button id="btnExportAll" text="导出全部结果" click-handler="onExportAll"></f:button>
+            </form>
+        </th:block>
+        <th:block layout:fragment="script">
+            <script th:src="@{/res/js/excel-export-demo.js}"></script>
+            <script th:inline="none">
+                function onExportCurrent(event) {
+                    downloadOrders('current');
+                }
+
+                function onExportAll(event) {
+                    downloadOrders('all');
+                }
+
+                function downloadOrders(scope) {
+                    const form = document.getElementById('frmExcelExport');
+                    form.elements.namedItem('scope').value = scope;
+                    form.submit();
+                }
+
+                function onExcelFirstPage(event) {
+                    navigateExcelExample('pageIndex', 0);
+                }
+
+                function onExcelSecondPage(event) {
+                    navigateExcelExample('pageIndex', 1);
+                }
+
+                function onExcelThirdPage(event) {
+                    navigateExcelExample('pageIndex', 2);
+                }
+
+            </script>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>沿用相同列规则导出一页或全部查询结果。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>当前页与全部结果</h3>
+                <p>打开<strong class="example-control-reference" data-example-control="btnPage3" title="第 3 页">第 3 页</strong>。<br />结果：点击<strong
+                        class="example-control-reference" data-example-control="btnExportCurrent" title="导出当前页">导出当前页</strong>下载 5 条，再点击<strong
+                        class="example-control-reference" data-example-control="btnExportAll" title="导出全部结果">导出全部结果</strong>下载 45 条，两份文件的列规则相同。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>Scope</code>（<strong>下载请求</strong>）：current 应用分页，all 保留查询条件并省略分页。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+<head>
+    <title>管理节点标题修改</title>
+</head>
+<body>
+    <th:block layout:fragment="body">
+        <f:tree id="Tree1" is-fluid="true" show-header="true" title="地区目录" enable-check-box="true" allow-node-editing="true">
+            <f:nodes>
+                <f:tree-node node-id="china" text="中国" expanded="true">
+                    <f:tree-node node-id="henan" text="河南省" expanded="true">
+                        <f:tree-node node-id="zhumadian" text="驻马店市"></f:tree-node>
+                        <f:tree-node node-id="luohe" text="漯河市"></f:tree-node>
+                    </f:tree-node>
+                    <f:tree-node node-id="anhui" text="安徽省" expanded="true">
+                        <f:tree-node node-id="hefei" text="合肥市" expanded="true">
+                            <f:tree-node node-id="golden" text="金色池塘小区"></f:tree-node>
+                        </f:tree-node>
+                    </f:tree-node>
+                </f:tree-node>
+            </f:nodes>
+        </f:tree>
+        <br />
+        <f:button id="btnRead" text="读取修改" css-class="marginr"></f:button>
+        <f:button id="btnAccept" text="接受修改" css-class="marginr"></f:button>
+        <f:button id="btnReject" text="撤销修改"></f:button>
+        <div role="status">
+            <f:label id="labResult" encode-text="true"></f:label>
+        </div>
+    </th:block>
+    <th:block layout:fragment="script">
+        <script>
+            F.ready(function () {
+                const tree = F.ui.Tree1;
+                const result = F.ui.labResult;
+                F.ui.btnRead.on('click', function () {
+                    result.setText(JSON.stringify(tree.getModifiedData()));
+                });
+                F.ui.btnAccept.on('click', function () {
+                    tree.commitChanges();
+                    result.setText('已接受修改');
+                });
+                F.ui.btnReject.on('click', function () {
+                    tree.rejectChanges();
+                    result.setText('已撤销修改');
+                });
+            });
+        </script>
+    </th:block>
+    <th:block layout:fragment="exampleDescription">
+        <section aria-label="页面描述">
+            <p>读取相对上次确认状态的标题差异，分别体验接受与撤销。</p>
+            <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>查看和处理待保存标题</h3>
+            <ol>
+                <li>双击<strong class="example-control-reference" data-example-control="Tree1" title="地区目录">地区目录</strong>中的合肥市并改为合肥，按 Enter 后点击<strong class="example-control-reference" data-example-control="btnRead" title="读取修改">读取修改</strong>。<br />结果：显示该节点 ID 和新标题。</li>
+                <li>点击<strong class="example-control-reference" data-example-control="btnReject" title="撤销修改">撤销修改</strong>，标题和角标恢复初始状态。再次改名，点击<strong class="example-control-reference" data-example-control="btnAccept" title="接受修改">接受修改</strong>后保留新标题并清除角标；此次接受在浏览器完成。</li>
+            </ol>
+            <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+            <ul class="example-description-properties">
+                <li><code>allow-node-editing</code>（<strong class="example-control-reference" data-example-control="Tree1" title="地区目录">地区目录</strong>）：初始为 <code>true</code>，允许在节点标题原位输入文字。</li>
+                <li><code>getModifiedData()</code>（<strong class="example-control-reference" data-example-control="Tree1" title="地区目录">地区目录</strong>）：读取相对于上次已接受状态的差异，保留未保存标记。</li>
+            </ul>
+        </section>
+    </th:block>
+</body>
+</html>

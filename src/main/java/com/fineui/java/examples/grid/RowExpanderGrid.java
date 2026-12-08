@@ -3,6 +3,7 @@ package com.fineui.java.examples.grid;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.controls.Grid;
+import com.fineui.java.core.enums.ClientModule;
 import com.fineui.java.examples.code.PageBase;
 import com.fineui.java.examples.code.StudentGridData;
 
@@ -17,6 +18,8 @@ public class RowExpanderGrid extends PageBase {
     Grid Grid1;
 
     public void Page_Load(Object sender, EventArgs e) {
+        // 明细表在浏览器中创建，先登记其网址数据源。
+        getPageManager().requireModules(ClientModule.GridDataUrl);
         if (!isPostBack()) {
             Grid1.setDataSource(StudentGridData.rows());
             Grid1.dataBind();

@@ -245,7 +245,7 @@ public class Index extends PageBase {
                 }
                 return "/mobile/?file=" + file;
             }
-            // 普通页面带查询参数（如 data-model/student-edit?id=101，编辑实体示例要靠它带主键进来）：
+            // 普通页面带查询参数（如 data-model/edit-bound-entity?id=101，编辑实体示例要靠它带主键进来）：
             // 按 base 校验注册、用规范路由重建 href，查询串原样附回。
             String canonicalBase = canonicalExampleRoute(base);
             return canonicalBase == null ? null : "/" + canonicalBase + query;

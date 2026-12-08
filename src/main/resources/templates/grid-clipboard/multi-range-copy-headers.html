@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+    <head>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridclipboard.CellRangeOrders" />
+        <title>多个选区共用一份表头</title>
+    </head>
+    <body>
+        <th:block layout:fragment="body">
+            <f:grid id="Grid1" title="订单摘录" data-id-field="Id" is-fluid="true" show-header="true"
+                show-border="true" enable-cell-range-selection="true"
+                show-selected-row="false" show-selected-cell="true" show-selection-message="true" enable-cell-copy="true">
+                <f:columns>
+                    <f:render-field column-id="Code" data-field="Code" header-text="编号" width="105"></f:render-field>
+                    <f:render-field column-id="Quantity" data-field="Quantity" header-text="数量" width="85"></f:render-field>
+                    <f:render-field column-id="Amount" data-field="Amount" header-text="金额" width="135" field-type="Double" renderer="Number" renderer-argument="N2"></f:render-field>
+                    <f:render-field column-id="Remark" data-field="Remark" header-text="备注" width="200"></f:render-field>
+                    <f:render-field column-id="Warehouse" data-field="Warehouse" header-text="仓库" width="130"></f:render-field>
+                </f:columns>
+            </f:grid>
+            <br />
+            <div style="display:flex; flex-direction:column;">
+                <f:text-area id="txaCopyResult" label="粘贴结果" label-align="Top" width="520" height="130"
+                    css-style="max-width:100%;"></f:text-area>
+            </div>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>摘录不相邻订单的相同字段，复制一份表头，并按选取顺序交接数据。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-list" aria-hidden="true"></i>用一份表头摘录两笔订单</h3>
+                <ol>
+                    <li>在<strong class="example-control-reference" data-example-control="Grid1" title="订单摘录">订单摘录</strong>中从第三笔订单编号 <code>00109</code> 拖到同一行的数量 <code>1</code>；按住 Ctrl（macOS 使用 ⌘），从第一笔编号 <code>00105</code> 拖到数量 <code>2</code>。<br />结果：选中两个不相邻的区域，每块都依次包含编号、数量。</li>
+                    <li>在选中的业务格上右击，选择<strong>复制（含表头）</strong>，然后在<strong class="example-control-reference" data-example-control="txaCopyResult" title="粘贴结果">粘贴结果</strong>中粘贴。<br />结果：首行是编号与数量，接着是 00109 与 1、00105 与 2。两个区域共用首行表头，订单按选取顺序排列。</li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>enable-cell-copy</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单摘录">订单摘录</strong>）：初始为 <code>true</code>，按各块的列标识和顺序判断能否共用表头。</li>
+                    <li><code>enable-cell-range-selection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单摘录">订单摘录</strong>）：初始为 <code>true</code>，可追加不相邻订单的字段。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+</html>

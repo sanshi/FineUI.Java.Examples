@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+    <head>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridcellmenu.CellMenuOrders" />
+        <title>剪切单元格</title>
+    </head>
+    <body>
+        <th:block layout:fragment="body">
+            <f:grid id="Grid1" title="配送调整" is-fluid="true" show-header="true" show-border="true" data-id-field="Id"
+                show-selected-cell="true" show-selected-row="false" enable-cell-range-selection="true"
+                allow-cell-editing="true" clicks-to-edit="2" enable-cell-cut="true"
+                enable-cell-paste="true">
+                <f:columns>
+                    <f:render-field column-id="Code" data-field="Code" header-text="编号" width="105" enable-column-edit="false"></f:render-field>
+                    <f:render-field column-id="Quantity" data-field="Quantity" header-text="数量" width="85" field-type="Int">
+                        <f:editor>
+                            <f:number-box id="nbxQuantity" required="true" no-decimal="true"></f:number-box>
+                        </f:editor>
+                    </f:render-field>
+                    <f:render-field column-id="Warehouse" data-field="Warehouse" header-text="仓库" width="130">
+                        <f:editor>
+                            <f:text-box id="tbxWarehouse"></f:text-box>
+                        </f:editor>
+                    </f:render-field>
+                    <f:render-field column-id="Remark" data-field="Remark" header-text="备注" width="150">
+                        <f:editor>
+                            <f:text-box id="tbxRemark"></f:text-box>
+                        </f:editor>
+                    </f:render-field>
+                    <f:render-field column-id="Status" data-field="Status" header-text="状态" width="120" enable-column-edit="false"></f:render-field>
+                </f:columns>
+            </f:grid>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>在订单之间移动仓库和备注，用正文菜单逐步撤销和重做剪切、粘贴。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>移动两格配送资料</h3>
+                <ol>
+                    <li>在<strong class="example-control-reference" data-example-control="Grid1" title="配送调整">配送调整</strong>单击第一行仓库“上海仓”，按住 Shift 单击同一行备注“分批发货”，右击选区并选择<strong>剪切</strong>。<br />结果：成功写入系统剪贴板后，两格清空。</li>
+                    <li>右击第二行仓库“苏州仓”并选择<strong>粘贴</strong>。<br />结果：第二行变为“上海仓”和“分批发货”。浏览器阻止读取时，保持目标格选中并使用 Ctrl+V（macOS 使用 ⌘V）。</li>
+                    <li>在第二行仓库上右击，依次使用<strong>撤销粘贴</strong>和<strong>撤销剪切</strong>，每次重新打开菜单。<br />结果：先恢复第二行，再恢复第一行。按相反顺序选择<strong>重做剪切</strong>、<strong>重做粘贴</strong>，可重现这次移动。</li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>核对只读编号和必填数量</h3>
+                <ul>
+                    <li>从第一行编号框选到同一行备注，右击选区。<br />结果：只读编号和必填数量不能清空，这一整块无法剪切，仓库和备注也会保留。</li>
+                </ul>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>enable-cell-cut</code>（<strong class="example-control-reference" data-example-control="Grid1" title="配送调整">配送调整</strong>）：初始为 <code>true</code>，允许整块剪切通过编辑和清空校验的格。</li>
+                    <li><code>enable-cell-paste</code>（<strong class="example-control-reference" data-example-control="Grid1" title="配送调整">配送调整</strong>）：初始为 <code>true</code>，与剪切共用本表的操作历史。</li>
+                    <li><code>allow-cell-editing</code>（<strong class="example-control-reference" data-example-control="Grid1" title="配送调整">配送调整</strong>）：初始为 <code>true</code>，仓库和备注可清空，编号为只读，数量必须填写。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+</html>

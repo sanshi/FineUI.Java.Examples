@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+    <head>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridclipboard.CellRangeOrders" />
+        <title>不连续选区统计</title>
+    </head>
+    <body>
+        <th:block layout:fragment="body">
+            <f:grid id="Grid1" title="订单差异核对" data-id-field="Id" is-fluid="true" show-header="true"
+                show-border="true" enable-cell-range-selection="true" enable-cell-range-statistics="true"
+                show-selected-row="false" show-selection-message="true">
+                <f:columns>
+                    <f:render-field column-id="Code" data-field="Code" header-text="编号" width="105"></f:render-field>
+                    <f:render-field column-id="Quantity" data-field="Quantity" field-type="Int" header-text="数量" width="85"></f:render-field>
+                    <f:render-field column-id="Amount" data-field="Amount" header-text="金额" width="135" field-type="Double" renderer="Number" renderer-argument="N2"></f:render-field>
+                    <f:render-field column-id="Remark" data-field="Remark" header-text="备注" width="200"></f:render-field>
+                    <f:render-field column-id="Warehouse" data-field="Warehouse" header-text="仓库" width="130"></f:render-field>
+                </f:columns>
+            </f:grid>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>核对不同订单的差异时，挑出要比较的数量和金额，剔除无关格后立即查看合计及平均值。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>从数量选区剔除一笔订单，再追加金额</h3>
+                <ol>
+                    <li>在<strong class="example-control-reference" data-example-control="Grid1" title="订单差异核对">订单差异核对</strong>中，从第一行数量 <code>2</code> 拖至第三行数量 <code>1</code>。<br />结果：三笔的数量为 2、3、1，底部显示已选择 3 个单元格，合计 6，平均 2。</li>
+                    <li>按住 Ctrl（macOS 使用 ⌘）单击第二行数量 <code>3</code>。<br />结果：中间一格退出选区，保留第一行和第三行的数量，底部显示 2 格，合计 3，平均 1.5。</li>
+                    <li>继续按住同一修饰键，单击第三行金额 <code>240.00</code>。<br />结果：金额作为追加的一格计入统计，底部显示 3 格，合计 243，平均 81。</li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>enable-cell-range-selection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单差异核对">订单差异核对</strong>）：初始为 <code>true</code>，使用 Ctrl 或 ⌘ 追加及移除所点的格。</li>
+                    <li><code>enable-cell-range-statistics</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单差异核对">订单差异核对</strong>）：初始为 <code>true</code>，对所有选区内实际选中的数值求和并计算平均值。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+</html>

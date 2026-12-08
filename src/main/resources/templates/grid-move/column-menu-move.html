@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <title>列排序（表头菜单）</title>
+        <meta name="sourcefiles" content="res:static/res/js/grid.js" />
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <f:grid id="Grid1" title="学生资料" is-fluid="true" data-id-field="Id" enable-column-move="true"
+                column-menu-move="true" allow-column-locking="true">
+                <f:columns>
+                    <f:render-field column-id="Name" header-text="姓名" data-field="Name" locked="true"></f:render-field>
+                    <f:render-field column-id="Gender" header-text="性别" data-field="Gender" renderer-function="renderGender"></f:render-field>
+                    <f:render-field column-id="EntranceYear" header-text="入学年份" data-field="EntranceYear"></f:render-field>
+                    <f:render-check-field column-id="AtSchool" header-text="是否在校" data-field="AtSchool" render-as-static-field="true"></f:render-check-field>
+                    <f:render-field column-id="Major" header-text="所学专业" data-field="Major" min-width="150" expand-unused-space="true"></f:render-field>
+                    <f:render-field column-id="Group" header-text="分组" data-field="Group"></f:render-field>
+                    <f:render-field column-id="LogTime" header-text="注册日期" data-field="LogTime" field-type="Date" renderer="Date"
+                        renderer-argument="yyyy-MM-dd"></f:render-field>
+                </f:columns>
+            </f:grid>
+        </th:block>
+        <th:block layout:fragment="script">
+            <script th:src="@{/res/js/grid.js}"></script>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>点按学生资料的表头菜单，将一列向左或向右移动一格。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>移动一列</h3>
+                <ol>
+                    <li>点击<strong class="example-control-reference" data-example-control="Grid1" title="学生资料">学生资料</strong>中的入学年份表头，选择向左移动一列。<br />结果：入学年份与左邻的性别交换位置，正文列一起移动。</li>
+                    <li>再次点击入学年份，选择向右移动一列。<br />结果：两列恢复原顺序。</li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>查看边界</h3>
+                <ul>
+                    <li>点击性别。性别位于普通区最左侧，左移置灰，右移可用。</li>
+                    <li>点击姓名。它是左侧锁定区唯一的一列，两个移动项都显示为灰色。</li>
+                </ul>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>column-menu-move</code>（<strong class="example-control-reference" data-example-control="Grid1" title="学生资料">学生资料</strong>）：初始为 <code>true</code>，在表头菜单显示左右移动操作。</li>
+                    <li><code>enable-column-move</code>（<strong class="example-control-reference" data-example-control="Grid1" title="学生资料">学生资料</strong>）：初始为 <code>true</code>，启用列换序，供表头菜单和拖动使用。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
+</html>

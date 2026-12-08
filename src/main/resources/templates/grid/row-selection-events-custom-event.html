@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <title>行选择状态变化（自定义回发）</title>
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="表格（单选）" data-id-field="Id" data-text-field="Name"
+                enable-check-box-select="true" enable-multi-select="false">
+                <f:listeners>
+                    <f:listener event="rowselect" handler="onGrid1RowSelect"></f:listener>
+                    <f:listener event="rowdeselect" handler="onGrid1RowDeselect"></f:listener>
+                </f:listeners>
+                <f:columns>
+                    <f:row-number-field></f:row-number-field>
+                    <f:render-field header-text="姓名" data-field="Name"></f:render-field>
+                    <f:render-field header-text="性别" data-field="Gender" field-type="Int" renderer-function="renderGender"></f:render-field>
+                    <f:render-field header-text="入学年份" data-field="EntranceYear" field-type="Int"></f:render-field>
+                    <f:render-check-field header-text="是否在校" data-field="AtSchool" render-as-static-field="true"></f:render-check-field>
+                    <f:render-field header-text="所学专业" data-field="Major" renderer-function="renderMajor" expand-unused-space="true"
+                        min-width="150"></f:render-field>
+                    <f:render-field header-text="分组" data-field="Group" renderer-function="renderGroup"></f:render-field>
+                    <f:render-field header-text="注册日期" data-field="LogTime" field-type="Date" renderer="Date" renderer-argument="yyyy-MM-dd"></f:render-field>
+                </f:columns>
+            </f:grid>
+            <br />
+            <f:button text="选中了哪些行" click-handler="onNotifySelectedRowsClick"></f:button>
+            <br />
+            <br />
+        </th:block>
+        <th:block layout:fragment="script">
+            <script th:src="@{/res/js/grid.js}"></script>
+            <script>
+                function doSelectPostBack(rowId, isDeselect) {
+                    var grid1 = F.ui.Grid1;
+                    var rowData = grid1.getRowData(rowId);
+                    var cell = grid1.getSelectedCell();
+                    var column = cell ? grid1.getColumn(cell[1]) : null;
+                    var rowEl = grid1.getRowEl(rowId);
+                    F.customEvent('Grid1_RowSelect', {
+                        rowId: rowData.id,
+                        rowText: rowData.text,
+                        rowIndex: rowEl.index(),
+                        columnText: column ? column.text : '',
+                        isDeselect: !!isDeselect
+                    });
+                }
+
+                function onGrid1RowSelect(event, rowId) {
+                    doSelectPostBack(rowId, false);
+                }
+
+                function onGrid1RowDeselect(event, rowId) {
+                    doSelectPostBack(rowId, true);
+                }
+
+            </script>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>在行选中和取消选中时通过自定义回发显示对应记录的信息。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>对照选择事件</h3>
+                <ol>
+                    <li>在<strong class="example-control-reference" data-example-control="Grid1"
+                            title="表格（单选）">表格（单选）</strong>选中一行，再选择另一行。<br />结果：选择动作回发，后台读取对应行的信息后提示所选记录；单选切换时原行取消、新行选中分别处理。</li>
+                    <li>取消已选记录或切换到另一条记录。<br />结果：触发取消选中处理，对应行信息出现在提示或日志中；没有改变选择时不凭普通单元格点击重复生成取消事件。</li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>F.customEvent</code>（<strong>页面脚本</strong>，作用于<strong class="example-control-reference" data-example-control="Grid1"
+                            title="表格（单选）">表格（单选）</strong>）：客户端把本次选择或取消及行数据发送到同一自定义处理器。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
+</html>

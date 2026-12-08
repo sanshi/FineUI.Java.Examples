@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <title>下拉表格（跨页多选，按值查找显示文本）</title>
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="表格（单击编辑）" data-id-field="Id" data-text-field="Name"
+                allow-cell-editing="true" clicks-to-edit="1">
+                <f:columns>
+                    <f:row-number-field></f:row-number-field>
+                    <f:render-field header-text="姓名" column-id="Name" data-field="Name">
+                        <f:editor>
+                            <f:text-box id="tbxName" required="true"></f:text-box>
+                        </f:editor>
+                    </f:render-field>
+                    <f:render-field header-text="性别" column-id="Gender" data-field="Gender" field-type="Int" renderer-function="renderGender">
+                        <f:editor>
+                            <f:drop-down-list id="ddlGender" required="true">
+                                <f:list-item text="男" value="1"></f:list-item>
+                                <f:list-item text="女" value="0"></f:list-item>
+                            </f:drop-down-list>
+                        </f:editor>
+                    </f:render-field>
+                    <f:render-field header-text="入学年份" column-id="EntranceYear" data-field="EntranceYear" field-type="Int">
+                        <f:editor>
+                            <f:number-box id="nbxEntranceYear" no-decimal="true" no-negative="true" min-value="2000" max-value="2025"></f:number-box>
+                        </f:editor>
+                    </f:render-field>
+                    <f:render-field header-text="入学日期" column-id="EntranceDate" data-field="EntranceDate" field-type="Date" renderer="Date"
+                        renderer-argument="yyyy-MM-dd" width="150">
+                        <f:editor>
+                            <f:date-picker id="dpEntranceDate" required="true"></f:date-picker>
+                        </f:editor>
+                    </f:render-field>
+                    <f:render-check-field header-text="是否在校" column-id="AtSchool" data-field="AtSchool"></f:render-check-field>
+                    <f:render-field header-text="兴趣爱好" column-id="Hobby" data-field="Hobby" expand-unused-space="true" min-width="150"
+                        renderer-function="renderHobby" edit-setter-function="editSetterHobby">
+                        <f:editor>
+                            <f:drop-down-box id="DropDownBox1" empty-text="请选择" enable-multi-select="true" auto-show-clear-icon="true">
+                                <f:pop-panel>
+                                    <f:grid id="Grid2" show-border="true" show-header="false" enable-check-box-select="true" keep-current-selection="true"
+                                        hidden="true" data-id-field="Code" data-text-field="Name" enable-multi-select="true" allow-paging="true" page-size="3"
+                                        show-paging-message="false" paging-type="NumberButton">
+                                        <f:columns>
+                                            <f:row-number-field></f:row-number-field>
+                                            <f:render-field column-id="Code" data-field="Code" header-text="代码"></f:render-field>
+                                            <f:render-field column-id="Name" data-field="Name" header-text="姓名" expand-unused-space="true"></f:render-field>
+                                        </f:columns>
+                                    </f:grid>
+                                </f:pop-panel>
+                            </f:drop-down-box>
+                        </f:editor>
+                    </f:render-field>
+                </f:columns>
+            </f:grid>
+
+            <br>
+            <f:button id="btnSubmit" text="保存数据" on-click="btnSubmit_Click"></f:button>
+
+            <br>
+            <f:label id="labResult" encode-text="false"></f:label>
+
+        </th:block>
+        <th:block layout:fragment="script">
+            <script type="application/json" id="hobbyData" th:utext="${page.hobbyDataJson}"></script>
+            <script th:src="@{/res/js/grid.js}"></script>
+            <script>
+                // 分页时从完整列表查名称，数据与服务端弹出表格保持一致。
+                window.hobbyTable = JSON.parse(document.getElementById('hobbyData').textContent);
+
+                function getTextByHobbies(value) {
+                    var hobbies = value.split(',');
+
+                    // 表格分页时，需要的数据可能存在于其他分页中，所以不能从表格数据获取了
+                    var result = [];
+                    (window.hobbyTable || []).forEach(function(hobby, index) {
+                        if ((hobbies || []).indexOf(hobby.Code) >= 0) {
+                            result.push(hobby.Name);
+                        }
+                    });
+
+                    return result;
+                }
+
+                function renderHobby(value) {
+                    if (!value) {
+                        return '';
+                    }
+
+                    return getTextByHobbies(value).join(', ');
+                }
+
+                // 自定义编辑器设置函数（从单元格进入Editor）
+                function editSetterHobby(editor, val, columnId, rowId) {
+                    editor.setValue(val, getTextByHobbies(val));
+                }
+
+            </script>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>用分页下拉表格编辑多项兴趣，通过自定义设置函数恢复值与显示文字。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>跨下拉表格分页选择并回显</h3>
+                <ol>
+                    <li>打开<strong class="example-control-reference" data-example-control="Grid1"
+                            title="表格（单击编辑）">表格（单击编辑）</strong>的<strong>兴趣爱好</strong>编辑器，在弹出的表格中选中两项，可在不同分页分别选择，再结束编辑。<br />结果：单元格显示所选兴趣名称，实际值保留对应<strong>代码</strong>集合；不把名称和选项<strong>代码</strong>混为同一个字段。
+                    </li>
+                    <li>再次进入同一<strong>兴趣爱好</strong>单元格。<br />结果：自定义设置函数把原来的值及对应名称交给编辑器，即使部分选项不在当前页，显示与已选状态仍能正确恢复。</li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>enable-multi-select</code>（<strong class="example-control-reference" data-example-control="DropDownBox1"
+                            title="兴趣爱好列的下拉框">兴趣爱好列的下拉框</strong>）：初始为 <code>true</code>，允许下拉编辑器保留多项值。</li>
+                    <li><code>edit-setter-function</code>（<strong>下拉编辑器所在列</strong>，位于<strong class="example-control-reference" data-example-control="Grid1"
+                            title="表格（单击编辑）">表格（单击编辑）</strong>）：进入编辑时同时提供选项值和显示文字，不能只依靠当前页数据查名称。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
+</html>

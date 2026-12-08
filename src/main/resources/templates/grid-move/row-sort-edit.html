@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <title>行拖拽（单元格编辑）</title>
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <f:grid id="Grid1" is-fluid="true" title="学生信息" data-id-field="Id" data-text-field="Name" enable-row-move="true" allow-cell-editing="true" clicks-to-edit="1">
+                <f:columns>
+                    <f:row-number-field column-id="RowNumber"></f:row-number-field>
+                    <f:render-field header-text="姓名" column-id="Name" data-field="Name">
+                        <f:editor>
+                            <f:text-box id="tbxName" required="true" max-length="80"></f:text-box>
+                        </f:editor>
+                    </f:render-field>
+                    <f:render-field header-text="性别" column-id="Gender" data-field="Gender" field-type="Int" renderer-function="renderGender"></f:render-field>
+                    <f:render-field header-text="入学年份" column-id="EntranceYear" data-field="EntranceYear" field-type="Int"></f:render-field>
+                    <f:render-check-field header-text="是否在校" column-id="AtSchool" data-field="AtSchool" render-as-static-field="true"></f:render-check-field>
+                    <f:render-field header-text="所学专业" column-id="Major" data-field="Major" renderer-function="renderMajor" expand-unused-space="true"
+                        min-width="150"></f:render-field>
+                    <f:render-field header-text="分组" column-id="Group" data-field="Group" renderer-function="renderGroup"></f:render-field>
+                    <f:render-field header-text="注册日期" column-id="LogTime" data-field="LogTime" field-type="Date" renderer="Date"
+                        renderer-argument="yyyy-MM-dd"></f:render-field>
+                </f:columns>
+                <f:listeners>
+                    <f:listener event="afteredit" handler="onRowOrderChanged"></f:listener>
+                    <f:listener event="rowmove" handler="onRowOrderChanged"></f:listener>
+                    <f:listener event="dataload" handler="onRowOrderChanged"></f:listener>
+                </f:listeners>
+            </f:grid>
+            <br />
+            <f:button id="btnSaveToDB" text="保存数据" css-class="marginr" click-handler="onSaveToDBClick"></f:button>
+            <f:button id="btnRefresh" text="刷新本页面（请先点击保存按钮）" click-handler="onRefreshClick"></f:button>
+
+            <p id="rowSortResult" aria-live="polite"></p>
+        </th:block>
+        <th:block layout:fragment="script">
+            <script th:src="@{/res/js/grid.js}"></script>
+            <script>
+                function readStudentRows(grid) {
+                    // 按业务主键合并已修改的姓名和原始姓名，再按当前行顺序提交，单独拖动也能保存。
+                    const changedNames = new Map(grid.getModifiedData().map(row => [row.id, row.values.Name]));
+                    return grid.data.map(row => ({
+                        id: row.id,
+                        name: changedNames.get(row.id) ?? row.text
+                    }));
+                }
+
+                function onRowOrderChanged(event) {
+                    const rowIds = this.data.map(row => row.id);
+                    const modifiedCount = this.getModifiedData().length;
+                    document.getElementById('rowSortResult').textContent = '当前顺序：' + rowIds.join('、') + '，已修改 ' + modifiedCount + ' 行。';
+                }
+
+                function onSaveToDBClick(event) {
+                    // 读取当前记录的排列与字段修改，服务器按学生主键重新加载数据。
+                    const students = readStudentRows(F.ui.Grid1);
+                    F.customEvent('Grid1_RowSortEdit', F.toJSON({
+                        students: students
+                    }));
+                }
+
+                function onRefreshClick(event) {
+                    window.location.reload();
+                }
+
+            </script>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>在同一张学生表中修改姓名、调整行顺序，并一次保存这两项改动。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>修改后拖动并保存</h3>
+                <ol>
+                    <li>单击<strong class="example-control-reference" data-example-control="Grid1" title="学生信息">学生信息</strong>的姓名，输入<code>张小萍</code>，直接拖动该行最左边的手柄到下一行下方。<br />结果：姓名随记录移动，修改角标仍在原学生的姓名旁。</li>
+                    <li>清空一个姓名，再尝试拖动手柄。<br />结果：必填校验会保留输入框和行位置；填写姓名后即可继续拖动。</li>
+                    <li>点击<strong class="example-control-reference" data-example-control="btnSaveToDB" title="保存数据">保存数据</strong>，再刷新页面。<br />结果：姓名和行顺序从后台会话读回。</li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>enable-row-move</code>（<strong class="example-control-reference" data-example-control="Grid1" title="学生信息">学生信息</strong>）：初始为 <code>true</code>，为记录显示独立的拖动手柄。</li>
+                    <li><code>allow-cell-editing</code>（<strong class="example-control-reference" data-example-control="Grid1" title="学生信息">学生信息</strong>）：初始为 <code>true</code>，允许编辑姓名，输入框使用必填校验。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
+</html>

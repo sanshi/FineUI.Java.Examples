@@ -9305,9 +9305,9 @@
       "method": "setSelectionMessageRendererFunction",
       "owner": "Grid",
       "type": "void (String)",
-      "description": "设置选中信息渲染函数名（映射到 F.js selectionMessageRenderer；入参当前选中行数、返回分页栏显示的自定义统计文本）。",
+      "description": "自定义底部选择提示的 JavaScript 函数名，默认使用内置提示。函数以表格为 this 调用，首个参数为实际选中行数。 启用连续选区、底部选择提示和选区统计时，第二个参数 selection 包含 showRowCount、cellCount、numericCount、sum 和 average。函数返回整条提示文字。",
       "effect": "interaction",
-      "note": "本次响应替换分页栏的选中信息函数。启用了选中信息的分页栏在下一次选择变化时显示新统计文字。传 null 恢复默认统计文字。只传可信函数名。"
+      "note": "本次响应替换分页栏的选中信息函数，下一次选择变化时显示新文字。默认传入选中行数；企业版同时启用连续选区、选区统计和底部选择提示时，第二个参数 selection 包含 showRowCount、cellCount、numericCount、sum 和 average。返回值替换整条消息。传 null 恢复默认文字。只传可信函数名。"
     },
     {
       "control": "Grid",
@@ -9395,7 +9395,7 @@
       "method": "setShowSelectionMessage",
       "owner": "Grid",
       "type": "void (boolean)",
-      "description": "是否显示选中信息（如「已选中 N 行」；映射到 F.js showSelectionMessage，默认 true）。",
+      "description": "是否在底部工具栏显示所选行数或单元格数，两者都高亮时分别计数。默认 true。",
       "effect": "response",
       "note": "仅在普通 Grid 中支持，刷新现有表格；不覆盖含编辑器/过滤器或树、行分组、大数据、卡片等特殊模式。相关外观仍依赖对应区域或功能已启用。"
     },
@@ -9748,6 +9748,116 @@
       "description": "设置标题格式串，传 null 或空串使用固定标题。",
       "effect": "interaction",
       "note": "适用于普通表格中模板已声明的行命令，使用唯一且稳定的列 ID 和命令名称。所属表格不能使用单元格编辑、表头过滤、树、模拟树、行分组、大数据或卡片模式，列也不能带编辑器或过滤控件。设置按当前行生成标题的格式，例如 审核 {0}。与取值字段一并恢复；当轮模板必须已为表格声明这些取值字段。传 null 或空串时显示固定标题。 更新随整列下发，下次点击时生效。"
+    },
+    {
+      "control": "GridFindItem",
+      "property": "AjaxLoadingMaskText",
+      "method": "setAjaxLoadingMaskText",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置遮罩加载文字；null 恢复继承，空串保留为明确配置。",
+      "effect": "request",
+      "note": "从本控件下一次请求起使用新的页面遮罩提示文字；仅在遮罩提示启用且允许显示文字时可见。"
+    },
+    {
+      "control": "GridFindItem",
+      "property": "AjaxLoadingText",
+      "method": "setAjaxLoadingText",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置普通加载文字；null 恢复继承，空串保留为明确配置。",
+      "effect": "request",
+      "note": "从本控件下一次请求起使用新的普通加载提示文字；仅在加载提示启用且类型为 Default 时可见，提示是页面级效果。"
+    },
+    {
+      "control": "GridFindItem",
+      "property": "AjaxLoadingType",
+      "method": "setAjaxLoadingType",
+      "owner": "Component",
+      "type": "void (AjaxLoadingType)",
+      "description": "设置加载提示类型；null 取消本控件的类型覆盖。",
+      "effect": "request",
+      "note": "从本控件下一次请求起使用新的 Default 普通提示或 Mask 页面遮罩；须启用加载提示，不改变正在进行的请求。"
+    },
+    {
+      "control": "GridFindItem",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "GridFindItem",
+      "property": "Attributes",
+      "method": "setAttributes",
+      "owner": "ControlBase",
+      "type": "void (Map<String,Object>)",
+      "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
+      "effect": "response",
+      "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "GridFindItem",
+      "property": "CssClass",
+      "method": "setCssClass",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置 CSS 类名（映射到 F.js cls，桥接层调 setCls 应用）。覆盖式赋值： 传入的完整类名串整体替换旧类（对齐 Core 的 CssClass 属性语义）。",
+      "effect": "response",
+      "note": "可在后台回发事件中修改，本次响应到达浏览器后更新该属性对应的显示或当前值。"
+    },
+    {
+      "control": "GridFindItem",
+      "property": "CssStyle",
+      "method": "setCssStyle",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "effect": "response",
+      "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
+    },
+    {
+      "control": "GridFindItem",
+      "property": "EnableAjaxLoading",
+      "method": "setEnableAjaxLoading",
+      "owner": "Component",
+      "type": "void (boolean)",
+      "description": "显式设置加载提示开关，false 表示关闭。",
+      "effect": "request",
+      "note": "从本控件下一次请求起决定是否显示页面级加载提示；不改变子控件自己的请求配置。"
+    },
+    {
+      "control": "GridFindItem",
+      "property": "Enabled",
+      "method": "setEnabled",
+      "owner": "Component",
+      "type": "void (boolean)",
+      "description": "启用/禁用：映射到 F.js disabled（取反）——桥接层调 setDisabled。",
+      "effect": "response",
+      "note": "本次响应后更新禁用状态，不改变控件原有的只读设置。"
+    },
+    {
+      "control": "GridFindItem",
+      "property": "Hidden",
+      "method": "setHidden",
+      "owner": "Component",
+      "type": "void (boolean)",
+      "description": "设置是否隐藏（映射到 F.js hidden）。",
+      "effect": "response",
+      "note": "本次响应后更新控件显隐；HiddenField 按设计始终为隐藏输入，不因设置此属性而显示。"
+    },
+    {
+      "control": "GridFindItem",
+      "property": "ShowAjaxLoadingMaskText",
+      "method": "setShowAjaxLoadingMaskText",
+      "owner": "Component",
+      "type": "void (boolean)",
+      "description": "显式设置遮罩文字开关，false 表示隐藏文字。",
+      "effect": "request",
+      "note": "从本控件下一次请求起决定是否显示页面遮罩中的文字；仅在加载提示启用且类型为 Mask 时有效。"
     },
     {
       "control": "GroupField",
@@ -22208,6 +22318,16 @@
       "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
       "effect": "response",
       "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
+    },
+    {
+      "control": "Tree",
+      "property": "AutoHideExpanders",
+      "method": "setAutoHideExpanders",
+      "owner": "Tree",
+      "type": "void (boolean)",
+      "description": "是否在没有可展开节点时隐藏展开箭头及其占位。默认 false；设为 true 后，重新加载数据时自动判断。",
+      "effect": "response",
+      "note": "后台回发可开关自动占位，当前数据和后续加载的数据都会按新设置显示。"
     },
     {
       "control": "Tree",

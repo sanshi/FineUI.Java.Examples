@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.chart.data.ChannelVisitData;class:com.fineui.java.examples.chart.data.ChartDataRows" />
+        <title>饼图联动明细表</title>
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <f:panel is-fluid="true" layout="Block" block-config-space="16" show-header="false" show-border="false">
+                <f:items>
+                    <f:panel block-lg="6" height="550" layout="Fit" title="访问渠道占比" show-header="true" show-border="true" body-padding="8">
+                        <f:items>
+                            <f:chart id="ChartChannelDetails" data-category-field="Category" data-id-field="Id" on-point-click="ChartChannelDetails_PointClick">
+                                <f:chart-series key="amount" type="Pie" name="访问量" data-value-field="Amount" />
+                            </f:chart>
+                        </f:items>
+                    </f:panel>
+                    <f:grid id="GridChannelMonths" block-lg="6" title="月度访问明细" show-header="true" show-border="true" height="550">
+                        <f:toolbars>
+                            <f:toolbar position="Top">
+                                <f:items>
+                                    <f:button id="btnClear" text="清除选择" on-click="btnClear_Click" css-class="marginr" />
+                                    <f:toolbar-text id="ToolbarTextChartScope" />
+                                </f:items>
+                            </f:toolbar>
+                        </f:toolbars>
+                        <f:columns>
+                            <f:render-field data-field="Category" header-text="月份" expand-unused-space="true" />
+                            <f:render-field data-field="Amount" header-text="访问量" width="100" text-align="Right" />
+                        </f:columns>
+                    </f:grid>
+                </f:items>
+            </f:panel>
+
+
+
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>点击渠道扇区，明细表显示该渠道六个月的访问量。点击「清除选择」恢复空明细，饼图继续展示全部渠道。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>从扇区查看月度明细</h3>
+                <ol>
+                    <li>点击<strong class="example-control-reference" data-example-control="ChartChannelDetails"
+                            title="图表">图表</strong>中的一个渠道扇区。<br />结果：后台把该渠道六个月的访问量填入<strong class="example-control-reference"
+                            data-example-control="GridChannelMonths" title="月度访问明细">月度访问明细</strong>。</li>
+                    <li>点击<strong class="example-control-reference" data-example-control="btnClear" title="清除选择">清除选择</strong>。<br />结果：恢复空明细；饼图继续展示全部渠道。</li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>data-id-field</code>（<strong class="example-control-reference" data-example-control="ChartChannelDetails"
+                            title="图表">图表</strong>）：初始为 <code>Id</code>，扇区提交渠道编号，例如 search 表示搜索。</li>
+                    <li><code>on-point-click</code>（<strong class="example-control-reference" data-example-control="ChartChannelDetails"
+                            title="图表">图表</strong>）：按渠道查询月度记录，刷新 Grid 和当前选择说明。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
+</html>

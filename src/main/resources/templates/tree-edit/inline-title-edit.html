@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+<head>
+    <title>就地编辑标题</title>
+</head>
+<body>
+    <th:block layout:fragment="body">
+        <f:tree id="Tree1" is-fluid="true" show-header="true" title="地区目录" enable-check-box="true" allow-node-editing="true">
+            <f:nodes>
+                <f:tree-node node-id="china" text="中国" expanded="true">
+                    <f:tree-node node-id="henan" text="河南省" expanded="true">
+                        <f:tree-node node-id="zhumadian" text="驻马店市"></f:tree-node>
+                        <f:tree-node node-id="luohe" text="漯河市"></f:tree-node>
+                    </f:tree-node>
+                    <f:tree-node node-id="anhui" text="安徽省" expanded="true">
+                        <f:tree-node node-id="hefei" text="合肥市" expanded="true">
+                            <f:tree-node node-id="golden" text="金色池塘小区"></f:tree-node>
+                        </f:tree-node>
+                    </f:tree-node>
+                </f:tree-node>
+            </f:nodes>
+        </f:tree>
+    </th:block>
+    <th:block layout:fragment="exampleDescription">
+        <section aria-label="页面描述">
+            <p>在树中直接修改节点标题，通过角标识别尚未保存的变化。</p>
+            <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>编辑或撤销输入</h3>
+            <ol>
+                <li>双击<strong class="example-control-reference" data-example-control="Tree1" title="地区目录">地区目录</strong>中的合肥市，输入合肥并按 Enter。<br />结果：标题更新并出现修改角标。</li>
+                <li>再次编辑，输入其他文字后按 Esc，标题仍是合肥。把标题改回合肥市并确认，角标消失。</li>
+            </ol>
+            <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+            <ul class="example-description-properties">
+                <li><code>allow-node-editing</code>（<strong class="example-control-reference" data-example-control="Tree1" title="地区目录">地区目录</strong>）：初始为 <code>true</code>，允许在节点标题原位输入文字。</li>
+            </ul>
+        </section>
+    </th:block>
+</body>
+</html>

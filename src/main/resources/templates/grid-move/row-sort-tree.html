@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <title>行拖拽（树表格，同级排序）</title>
+        <meta name="sourcefiles"
+            content="res:static/res/js/grid-directory-save.js;class:com.fineui.java.examples.gridmove.DirectoryOrder;class:com.fineui.java.examples.gridurl.FileTreeData" />
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="文件目录" data-id-field="Id" data-text-field="Name"
+                data-parent-id-field="ParentId" enable-tree="true" enable-row-move="true" row-data-bound-function="expandBasicFolder" tree-column="Name">
+                <f:columns>
+                    <f:row-number-field></f:row-number-field>
+                    <f:render-field column-id="Name" header-text="名称" data-field="Name" expand-unused-space="true" min-width="150"></f:render-field>
+                    <f:render-field column-id="Type" header-text="类型" data-field="Type" width="150"></f:render-field>
+                    <f:render-field header-text="大小" data-field="Size" width="150"></f:render-field>
+                    <f:render-field header-text="修改日期" data-field="ModifyDate" field-type="Date" renderer="Date" renderer-argument="yyyy-MM-dd"
+                        width="150"></f:render-field>
+                </f:columns>
+                <f:listeners>
+                    <f:listener event="rowmove" handler="onTreeRowMoved"></f:listener>
+                </f:listeners>
+            </f:grid>
+            <br />
+            <f:button id="btnSaveDirectory" text="保存目录" css-class="marginr" click-handler="saveDirectory"></f:button>
+            <f:button id="btnRefresh" text="刷新目录" click-handler="refreshDirectory"></f:button>
+            <p id="rowSortResult" aria-live="polite">等待调整目录顺序。</p>
+
+        </th:block>
+        <th:block layout:fragment="script">
+            <script th:src="@{/res/js/grid-directory-save.js}"></script>
+            <script>
+                function expandBasicFolder(row) {
+                    markDirectoryRow(row);
+                    if (row.id === '50') {
+                        row.expanded = true;
+                    }
+                }
+
+                function onTreeRowMoved(event, sourceId, targetId, position, parentId) {
+                    const source = this.getCellValue(sourceId, 'Name');
+                    const parent = parentId === null ? '根目录' : this.getCellValue(parentId, 'Name');
+                    document.getElementById('rowSortResult').textContent = source + ' 已在 ' + parent + ' 内调整顺序。';
+                }
+            </script>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>在文件目录树表格中调整同一父目录下的顺序，原有子文件随目录一起移动。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>调整同一层的顺序</h3>
+                <ol>
+                    <li>打开<strong class="example-control-reference" data-example-control="Grid1" title="文件目录">文件目录</strong>，点击 <code>common</code> 左侧的箭头，再点击一次。<br />结果：目录展开后显示 <code>menu.xml</code>，再次点击将它收起；文件行只显示文件图标。</li>
+                    <li>拖动 <code>common</code> 的行首手柄，放在 <code>basic</code> 上边缘。<br />结果：两个根目录交换顺序，折叠的子文件跟随 <code>common</code>，下方显示根目录内的调整结果。</li>
+                    <li>把 <code>basic</code> 下的 <code>captcha</code> 拖到根目录 <code>common</code> 上。<br />结果：两个节点的父目录不同，松手后目录位置保持原样。</li>
+                    <li>点击<strong class="example-control-reference" data-example-control="btnSaveDirectory" title="保存目录">保存目录</strong>，后台校验完整的节点顺序和归属，并写入当前会话。出现“目录已保存”后，点击<strong class="example-control-reference" data-example-control="btnRefresh" title="刷新目录">刷新目录</strong>。<br />结果：根目录中的 common 仍排在 basic 前面，子项仍属于原目录。</li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>enable-row-move</code>（<strong class="example-control-reference" data-example-control="Grid1" title="文件目录">文件目录</strong>）：初始为 <code>true</code>，在行首显示拖动手柄。</li>
+                    <li><code>allow-row-reparent</code>（<strong class="example-control-reference" data-example-control="Grid1" title="文件目录">文件目录</strong>）：初始为默认值 <code>false</code>，只允许在同一父节点内排序。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
+</html>
