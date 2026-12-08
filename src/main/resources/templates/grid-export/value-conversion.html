@@ -4,18 +4,17 @@
     <head>
         <title>自定义导出值</title>
         <meta name="sourcefiles"
-            content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData" />
+            content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.DemoOrder;class:com.fineui.java.examples.gridexport.ExcelExampleData" />
     </head>
 
     <body>
         <th:block layout:fragment="body">
-            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="自定义导出值" data-id-field="Id">
+            <f:grid id="Grid1" row-type-from="rows" is-fluid="true" show-border="true" show-header="true" title="自定义导出值" data-id-field="id">
                 <f:columns>
-                    <f:render-field column-id="Phone" data-field="Phone" header-text="联系电话" width="148"></f:render-field>
-                    <f:render-field column-id="Status" data-field="Status" header-text="状态" width="148"></f:render-field>
-                    <f:render-field column-id="Approved" data-field="Approved" header-text="已审核" width="148"></f:render-field>
-                    <f:render-field column-id="ApprovalText" data-field="Approved" header-text="审核标记" width="148"
-                        renderer-function="renderExcelApproved"></f:render-field>
+                    <f:render-field for="phone" column-id="Phone" width="148"></f:render-field>
+                    <f:render-field for="status" column-id="Status" width="148"></f:render-field>
+                    <f:render-field for="approved" column-id="Approved" width="148"></f:render-field>
+                    <f:render-field for="approvalText" column-id="ApprovalText" width="148"></f:render-field>
                 </f:columns>
             </f:grid>
             <br />
@@ -29,10 +28,6 @@
                 function onExportCurrent(event) {
                     const form = document.getElementById('frmExcelExport');
                     form.submit();
-                }
-
-                function renderExcelApproved(value) {
-                    return value ? '√' : '×';
                 }
 
             </script>

@@ -4,16 +4,16 @@
     <head>
         <title>导出图片列</title>
         <meta name="sourcefiles"
-            content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
+            content="class:com.fineui.java.examples.gridexport.ExcelExamplePage;class:com.fineui.java.examples.gridexport.DemoOrder;class:com.fineui.java.examples.gridexport.ExcelExampleData;res:static/res/js/excel-export-demo.js" />
     </head>
 
     <body>
         <th:block layout:fragment="body">
-            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="导出图片列" data-id-field="Id" enable-column-move="true">
+            <f:grid id="Grid1" row-type-from="rows" is-fluid="true" show-border="true" show-header="true" title="导出图片列" data-id-field="id"
+                enable-column-move="true">
                 <f:columns>
-                    <f:render-field column-id="OrderNo" data-field="OrderNo" header-text="订单编号" width="148"></f:render-field>
-                    <f:render-field column-id="Picture" data-field="Picture" header-text="分组图片" width="148"
-                        renderer-function="renderExcelPicture"></f:render-field>
+                    <f:render-field for="orderNo" column-id="OrderNo" width="148"></f:render-field>
+                    <f:render-field for="picture" column-id="Picture" width="148" renderer-function="renderExcelPicture"></f:render-field>
                 </f:columns>
             </f:grid>
             <br />
@@ -64,8 +64,9 @@
                     F.ui.Grid1.showColumn('Picture');
                 }
 
-                function renderExcelPicture() {
-                    const url = /*[[@{/res/images/16/1.png}]]*/ '';
+                function renderExcelPicture(value) {
+                    const imageFolder = /*[[@{/res/images/16/}]]*/ '';
+                    const url = imageFolder + Number(value) + '.png';
                     return '<img src="' + url + '" width="16" height="16" alt="分组图片">';
                 }
 

@@ -1,9 +1,10 @@
 package com.fineui.java.examples.gridexport;
 
 import static com.fineui.java.examples.gridexport.ExcelExampleData.amountColumn;
+import static com.fineui.java.examples.gridexport.ExcelExampleData.customerColumn;
+import static com.fineui.java.examples.gridexport.ExcelExampleData.orderNoColumn;
 import static com.fineui.java.examples.gridexport.ExcelExampleData.orderRows;
 import static com.fineui.java.examples.gridexport.ExcelExampleData.resolveFixedColumns;
-import static com.fineui.java.examples.gridexport.ExcelExampleData.textColumn;
 
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.exporting.ExcelEngine;
@@ -19,9 +20,9 @@ public final class RowCommand extends ExcelExamplePage {
     @Override
     void download(HttpServletRequest request, HttpServletResponse response) throws IOException {
         var exportColumns = resolveFixedColumns(List.of(
-                textColumn("OrderNo"),
-                textColumn("CustomerName"),
-                amountColumn("订单金额")));
+                orderNoColumn(),
+                customerColumn(),
+                amountColumn()));
 
         // 点击第二行会提交 2，后台只在本页的数据范围内查找这条记录。
         int rowId = Integer.parseInt(request.getParameter("rowId"));
@@ -29,7 +30,7 @@ public final class RowCommand extends ExcelExamplePage {
             throw new IllegalArgumentException("请指定要导出的行。");
         }
         var rows = orderRows().stream()
-                .filter(row -> (int) row.get("Id") == rowId)
+                .filter(row -> row.getId() == rowId)
                 .toList();
         if (rows.isEmpty()) {
             ExcelDownloadController.problem(response, 404, "找不到可导出的记录。");

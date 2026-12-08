@@ -1,7 +1,8 @@
 package com.fineui.java.examples.gridexport;
 
+import static com.fineui.java.examples.gridexport.ExcelExampleData.displayName;
+import static com.fineui.java.examples.gridexport.ExcelExampleData.phoneColumn;
 import static com.fineui.java.examples.gridexport.ExcelExampleData.resolveFixedColumns;
-import static com.fineui.java.examples.gridexport.ExcelExampleData.textColumn;
 
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.exporting.ExcelColumn;
@@ -18,10 +19,10 @@ public final class ValueConversion extends ExcelExamplePage {
     @Override
     void download(HttpServletRequest request, HttpServletResponse response) throws IOException {
         var exportColumns = resolveFixedColumns(List.of(
-                textColumn("Phone"),
-                ExcelColumn.text("Status", "状态", row -> Boolean.TRUE.equals(row.get("Approved")) ? "已完成" : "待审批"),
-                ExcelColumn.bool("Approved", "已审核", row -> (Boolean) row.get("Approved")),
-                textColumn("ApprovalText")));
+                phoneColumn(),
+                ExcelColumn.text("Status", displayName("status"), row -> row.getApproved() ? "已完成" : "待审批"),
+                ExcelColumn.bool("Approved", displayName("approved"), DemoOrder::getApproved),
+                ExcelColumn.text("ApprovalText", displayName("approvalText"), DemoOrder::getApprovalText)));
 
         var rows = visibleRows();
 
