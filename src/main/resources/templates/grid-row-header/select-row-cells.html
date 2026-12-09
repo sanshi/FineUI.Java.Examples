@@ -7,7 +7,7 @@
     <body>
         <th:block layout:fragment="body">
             <f:grid id="Grid1" title="订单交接" is-fluid="true" show-header="true" show-border="true" data-id-field="Id"
-                enable-row-header="true" highlight-cell-selection-headers="true" enable-column-lines="true" cell-selection-mode="Range" enable-cell-copy="true" click-on-context-menu="false"
+                enable-row-header="true" select-cells-on-column-header-click="true" highlight-cell-selection-headers="true" enable-column-lines="true" cell-selection-mode="Range" enable-cell-copy="true" click-on-context-menu="false"
                 show-selected-row="false" show-selected-cell="true" show-selection-message="true">
                 <f:listeners>
                     <f:listener event="beforerowclick" handler="cancelExampleGridRowClick"></f:listener>
