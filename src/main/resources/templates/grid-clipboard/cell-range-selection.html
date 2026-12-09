@@ -1,18 +1,20 @@
 <!DOCTYPE html>
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
     <head>
         <meta name="sourcefiles" content="class:com.fineui.java.examples.gridclipboard.CellRangeOrders" />
         <title>连续单元格选区</title>
     </head>
+
     <body>
         <th:block layout:fragment="body">
-            <f:grid id="Grid1" title="订单明细" data-id-field="Id" is-fluid="true" show-header="true"
-                show-border="true" enable-cell-range-selection="true"
+            <f:grid id="Grid1" title="订单明细" data-id-field="Id" is-fluid="true" show-header="true" show-border="true" enable-cell-range-selection="true"
                 show-selected-row="false" show-selection-message="true">
                 <f:columns>
                     <f:render-field column-id="Code" data-field="Code" header-text="编号" width="105"></f:render-field>
                     <f:render-field column-id="Quantity" data-field="Quantity" header-text="数量" width="85"></f:render-field>
-                    <f:render-field column-id="Amount" data-field="Amount" header-text="金额" width="135" field-type="Double" renderer="Number" renderer-argument="N2"></f:render-field>
+                    <f:render-field column-id="Amount" data-field="Amount" header-text="金额" width="135" field-type="Double" renderer="Number"
+                        renderer-argument="N2"></f:render-field>
                     <f:render-field column-id="Remark" data-field="Remark" header-text="备注" width="200"></f:render-field>
                     <f:render-field column-id="Warehouse" data-field="Warehouse" header-text="仓库" width="130"></f:render-field>
                 </f:columns>
@@ -20,13 +22,22 @@
                     <f:listener event="cellrangechange" handler="onCellRangeChange"></f:listener>
                 </f:listeners>
             </f:grid>
-            <p id="selectionResult" aria-live="polite">尚未选择单元格。</p>
+            <br />
+            <div role="status">
+                <f:label id="labResult" text="尚未选择单元格。" encode-text="true"></f:label>
+            </div>
         </th:block>
         <th:block layout:fragment="script">
             <script>
                 function onCellRangeChange(event) {
-                    const result = document.getElementById('selectionResult');
-                    const titles = { Code: '编号', Quantity: '数量', Amount: '金额', Remark: '备注', Warehouse: '仓库' };
+                    const result = F.ui.labResult;
+                    const titles = {
+                        Code: '编号',
+                        Quantity: '数量',
+                        Amount: '金额',
+                        Remark: '备注',
+                        Warehouse: '仓库'
+                    };
                     const selected = [];
 
                     for (const range of this.getSelectedCellRanges()) {
@@ -38,14 +49,15 @@
                     }
 
                     if (!selected.length) {
-                        result.textContent = '尚未选择单元格。';
+                        result.setText('尚未选择单元格。');
                         return;
                     }
 
                     const anchor = this.getSelectedCell();
-                    result.textContent = '起选格：' + anchor[0] + ' / ' + titles[anchor[1]] +
-                        '。已选 ' + selected.length + ' 格：' + selected.join('、') + '。';
+                    result.setText('起选格：' + anchor[0] + ' / ' + titles[anchor[1]] +
+                        '。已选 ' + selected.length + ' 格：' + selected.join('、') + '。');
                 }
+
             </script>
         </th:block>
         <th:block layout:fragment="exampleDescription">
@@ -53,15 +65,20 @@
                 <p>在订单明细中框选一块连续的单元格，页面即时列出所选订单号和列名。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>框选并扩展选区</h3>
                 <ol>
-                    <li>在<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>从第三行“金额”拖至第一行“数量”。<br />结果：下方列出三条订单的数量和金额，共六格，起选格仍是订单 109 的金额。</li>
+                    <li>在<strong class="example-control-reference" data-example-control="Grid1"
+                            title="订单明细">订单明细</strong>从第三行“金额”拖至第一行“数量”。<br />结果：下方列出三条订单的数量和金额，共六格，起选格仍是订单 109 的金额。</li>
                     <li>松开鼠标后单击第二行“数量”，结果收为一格。按住 Shift 按右方向键，结果增至该订单的数量和金额两格；继续按左方向键，结果收回一格。</li>
                 </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>enable-cell-range-selection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>true</code>，可从当前格扩展连续矩形。</li>
-                    <li><code>cellrangechange</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：绑定到 <code>onCellRangeChange</code>，选区改变时在浏览器更新下方的单元格清单。</li>
+                    <li><code>enable-cell-range-selection</code>（<strong class="example-control-reference" data-example-control="Grid1"
+                            title="订单明细">订单明细</strong>）：初始为 <code>true</code>，可从当前格扩展连续矩形。</li>
+                    <li><code>cellrangechange</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：绑定到
+                        <code>onCellRangeChange</code>，选区改变时在浏览器更新下方的单元格清单。
+                    </li>
                 </ul>
             </section>
         </th:block>
     </body>
+
 </html>
