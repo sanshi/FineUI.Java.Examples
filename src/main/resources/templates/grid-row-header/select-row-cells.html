@@ -7,8 +7,11 @@
     <body>
         <th:block layout:fragment="body">
             <f:grid id="Grid1" title="订单交接" is-fluid="true" show-header="true" show-border="true" data-id-field="Id"
-                enable-row-header="true" enable-column-lines="true" cell-selection-mode="Range" enable-cell-copy="true" click-on-context-menu="false"
+                enable-row-header="true" highlight-cell-selection-headers="true" enable-column-lines="true" cell-selection-mode="Range" enable-cell-copy="true" click-on-context-menu="false"
                 show-selected-row="false" show-selected-cell="true" show-selection-message="true">
+                <f:listeners>
+                    <f:listener event="beforerowclick" handler="cancelExampleGridRowClick"></f:listener>
+                </f:listeners>
                 <f:columns>
                     <f:row-number-field column-id="OrderRowNumber" width="64"></f:row-number-field>
                     <f:render-field column-id="Code" data-field="Code" header-text="编号" width="105"></f:render-field>
@@ -23,6 +26,9 @@
                 <f:text-area id="txaCopyResult" label="粘贴结果" label-align="Top" width="530" height="145"
                     css-style="max-width:100%;"></f:text-area>
             </div>
+        </th:block>
+        <th:block layout:fragment="script">
+            <script th:src="@{/res/js/grid.js}"></script>
         </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">

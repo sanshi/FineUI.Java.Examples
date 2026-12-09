@@ -7,8 +7,11 @@
     <body>
         <th:block layout:fragment="body">
             <f:grid id="Grid1" title="发运队列" is-fluid="true" height="260" show-header="true" show-border="true" data-id-field="Id"
-                enable-row-header="true" enable-column-lines="true" cell-selection-mode="Range"
+                enable-row-header="true" highlight-cell-selection-headers="true" enable-column-lines="true" cell-selection-mode="Range"
                 show-selected-row="false" show-selected-cell="true" show-selection-message="true">
+                <f:listeners>
+                    <f:listener event="beforerowclick" handler="cancelExampleGridRowClick"></f:listener>
+                </f:listeners>
                 <f:columns>
                     <f:render-field column-id="Code" data-field="Code" header-text="编号" width="105"></f:render-field>
                     <f:render-field column-id="Quantity" data-field="Quantity" header-text="数量" width="85" field-type="Int"></f:render-field>
@@ -18,13 +21,16 @@
                 </f:columns>
             </f:grid>
         </th:block>
+        <th:block layout:fragment="script">
+            <script th:src="@{/res/js/grid.js}"></script>
+        </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">
                 <p>从连续的发运订单中拖选整行，在同一批次中核对所有业务字段。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-expand" aria-hidden="true"></i>上下拖选同一批订单</h3>
                 <ol>
                     <li>在<strong class="example-control-reference" data-example-control="Grid1" title="发运队列">发运队列</strong>中按住行号 <code>2</code>，向下拖到行号 <code>3</code> 后放开。<br />结果：这两笔订单的编号、数量、仓库、备注和状态一起高亮，底部显示选中了 10 个单元格。</li>
-                    <li>从行号 <code>3</code> 向上拖到行号 <code>1</code> 后放开。<br />结果：选区替换为第 1 至第 3 笔订单，底部格数变成 12。</li>
+                    <li>从行号 <code>3</code> 向上拖到行号 <code>1</code> 后放开。<br />结果：选区替换为第 1 至第 3 笔订单，底部格数变成 15。</li>
                 </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-down" aria-hidden="true"></i>继续选择下方订单</h3>
                 <ol>
