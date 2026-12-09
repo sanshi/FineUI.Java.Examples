@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+    <head>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridclipboard.CellRangeOrders" />
+        <title>点击列头追加整列</title>
+    </head>
+    <body>
+        <th:block layout:fragment="body">
+            <f:grid id="Grid1" title="待复核订单" is-fluid="true" show-header="true" show-border="true" data-id-field="Id"
+                cell-selection-mode="Multiple" select-cells-on-header-click="true"
+                enable-row-header="true" enable-column-lines="true" highlight-cell-selection-headers="true" enable-check-box-select="true" check-box-select-only="true" show-selected-row="true" show-selected-cell="true" show-selection-message="true">
+                <f:columns>
+                    <f:render-field column-id="Code" data-field="Code" header-text="编号" width="105"></f:render-field>
+                    <f:render-field column-id="Quantity" data-field="Quantity" header-text="数量" width="85" field-type="Int"></f:render-field>
+                    <f:render-field column-id="Amount" data-field="Amount" header-text="金额" width="135" field-type="Double" renderer="Number" renderer-argument="N2"></f:render-field>
+                    <f:render-field column-id="Warehouse" data-field="Warehouse" header-text="仓库" width="130"></f:render-field>
+                    <f:render-field column-id="Remark" data-field="Remark" header-text="备注" width="150"></f:render-field>
+                    <f:render-field column-id="Status" data-field="Status" header-text="报价状态" width="120"></f:render-field>
+                </f:columns>
+            </f:grid>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>把不相邻的业务列加入同一组选区，分别核对已选单元格和勾选的待复核订单。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-list" aria-hidden="true"></i>追加或移除复核字段</h3>
+                <ol>
+                    <li>勾选<strong class="example-control-reference" data-example-control="Grid1" title="待复核订单">待复核订单</strong>中编号 <code>00105</code> 的订单，再点击<strong>数量</strong>列头的空白处。<br />结果：该订单保持勾选，本页十个数量格被选中。</li>
+                    <li>按住 Ctrl（macOS 使用 ⌘）再点击<strong>仓库</strong>列头的空白处。<br />结果：原有数量列保留，数量和仓库两列共选中 20 格，中间的金额列仍可单独核对。</li>
+                    <li>按住相同按键再次点击<strong>数量</strong>列头的空白处。<br />结果：只剩十个仓库格高亮，此前勾选的订单继续显示勾选标记。</li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>cell-selection-mode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="待复核订单">待复核订单</strong>）：初始为 <code>Multiple</code>，允许组合多个不相邻的整列选区。</li>
+                    <li><code>select-cells-on-header-click</code>（<strong class="example-control-reference" data-example-control="Grid1" title="待复核订单">待复核订单</strong>）：初始为 <code>true</code>，点击列头空白处选列，配合 Ctrl 或 ⌘ 追加或移除该列。</li>
+                    <li><code>check-box-select-only</code>（<strong class="example-control-reference" data-example-control="Grid1" title="待复核订单">待复核订单</strong>）：初始为 <code>true</code>，使用复选框管理待复核订单。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+</html>

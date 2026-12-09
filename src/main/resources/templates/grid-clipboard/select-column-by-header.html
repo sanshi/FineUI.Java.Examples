@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+    <head>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridclipboard.CellRangeOrders" />
+        <title>点击列头选中本列单元格</title>
+    </head>
+    <body>
+        <th:block layout:fragment="body">
+            <f:grid id="Grid1" title="订单金额核对" is-fluid="true" show-header="true" show-border="true" data-id-field="Id"
+                cell-selection-mode="Range" select-cells-on-header-click="true"
+                allow-sorting="true" show-selected-row="false" show-selected-cell="true" show-selection-message="true">
+                <f:columns>
+                    <f:render-field column-id="Code" data-field="Code" header-text="编号" width="105"></f:render-field>
+                    <f:render-field column-id="Quantity" data-field="Quantity" header-text="数量" width="85" field-type="Int" sort-field="Quantity" enable-header-menu="false"></f:render-field>
+                    <f:render-field column-id="Amount" data-field="Amount" header-text="金额" width="135" field-type="Double" renderer="Number" renderer-argument="N2" sort-field="Amount"></f:render-field>
+                    <f:render-field column-id="Warehouse" data-field="Warehouse" header-text="仓库" width="130"></f:render-field>
+                    <f:render-field column-id="Remark" data-field="Remark" header-text="备注" width="150"></f:render-field>
+                    <f:render-field column-id="Status" data-field="Status" header-text="报价状态" width="120"></f:render-field>
+                </f:columns>
+            </f:grid>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>点击列头空白处可选中本页整列。「金额」列保留了列名菜单和排序图标，「数量」列关闭了菜单，点击列名即可排序。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-list" aria-hidden="true"></i>选取并排序金额</h3>
+                <ol>
+                    <li>点击<strong class="example-control-reference" data-example-control="Grid1" title="订单金额核对">订单金额核对</strong>的<strong>金额</strong>列头中列名旁的空白处。<br />结果：十笔订单的金额全部选中，底部显示已选择 10 个单元格，订单顺序与点击前相同。</li>
+                    <li>点击<strong>金额</strong>列头的排序图标。<br />结果：金额按升序排列，编号 <code>00118</code> 的零金额订单位于首行。</li>
+                    <li>将鼠标移到列名<strong>金额</strong>上，再点击文字。<br />结果：列菜单显示升序、降序等命令，仍可通过菜单管理这列。</li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-list" aria-hidden="true"></i>用列名排序</h3>
+                <p>点击列名<strong>数量</strong>。该列已关闭菜单，十笔订单按数量升序排列，编号 <code>00109</code> 的订单（数量 <code>1</code>）排在首行。点击列名旁的空白处，十个数量格全部选中，排序顺序保持不变。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>select-cells-on-header-click</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单金额核对">订单金额核对</strong>）：初始为 <code>true</code>，点击业务列的列头空白处选中本页该列的单元格。</li>
+                    <li><code>allow-sorting</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单金额核对">订单金额核对</strong>）：初始为 <code>true</code>，数量列和金额列均可按数值排序。</li>
+                    <li><code>enable-header-menu</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单金额核对">订单金额核对</strong>的数量列）：初始为 <code>false</code>，点击可排序的列名时执行排序。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+</html>

@@ -2,6 +2,7 @@ package com.fineui.java.examples.gridclipboard;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -20,6 +21,20 @@ public final class CellRangeOrders {
                 order("157", "00157", 8, "640.00", "送货前电话联系", "上海仓"),
                 order("163", "00163", 2, "98.00", "合并发货", "苏州仓"),
                 order("168", "00168", 5, "560.00", "分两箱装", "南京仓"));
+    }
+
+    /** 十笔订单用于核对整列选择和金额排序，零金额的订单显示为待报价。 */
+    public static List<Map<String, Object>> headerRows() {
+        var orders = new ArrayList<>(rows());
+        orders.add(order("172", "00172", 3, "216.00", "签收后回电", "苏州仓"));
+        orders.add(order("175", "00175", 7, "980.00", "整箱发运", "上海仓"));
+
+        return orders.stream().map(row -> {
+            Map<String, Object> result = new LinkedHashMap<>(row);
+            var amount = (BigDecimal) row.get("Amount");
+            result.put("Status", amount.signum() == 0 ? "待报价" : "已报价");
+            return result;
+        }).toList();
     }
 
     /** 待报价的订单没有数量和金额，框选这一行时保留格数，空值不参与平均值计算。 */

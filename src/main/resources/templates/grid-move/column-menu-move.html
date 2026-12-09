@@ -9,7 +9,7 @@
     <body>
         <th:block layout:fragment="body">
             <f:grid id="Grid1" title="学生资料" is-fluid="true" data-id-field="Id" enable-column-move="true"
-                column-menu-move="true" allow-column-locking="true">
+                enable-header-menu-move="true" allow-column-locking="true">
                 <f:columns>
                     <f:render-field column-id="Name" header-text="姓名" data-field="Name" locked="true"></f:render-field>
                     <f:render-field column-id="Gender" header-text="性别" data-field="Gender" renderer-function="renderGender"></f:render-field>
@@ -40,7 +40,7 @@
                 </ul>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>column-menu-move</code>（<strong class="example-control-reference" data-example-control="Grid1" title="学生资料">学生资料</strong>）：初始为 <code>true</code>，在表头菜单显示左右移动操作。</li>
+                    <li><code>enable-header-menu-move</code>（<strong class="example-control-reference" data-example-control="Grid1" title="学生资料">学生资料</strong>）：初始为 <code>true</code>，在表头菜单显示左右移动操作。</li>
                     <li><code>enable-column-move</code>（<strong class="example-control-reference" data-example-control="Grid1" title="学生资料">学生资料</strong>）：初始为 <code>true</code>，启用列换序，供表头菜单和拖动使用。</li>
                 </ul>
             </section>
