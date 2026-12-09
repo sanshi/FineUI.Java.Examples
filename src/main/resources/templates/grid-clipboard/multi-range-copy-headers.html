@@ -7,7 +7,7 @@
     <body>
         <th:block layout:fragment="body">
             <f:grid id="Grid1" title="订单摘录" data-id-field="Id" is-fluid="true" show-header="true"
-                show-border="true" enable-cell-range-selection="true"
+                show-border="true" cell-selection-mode="Multiple"
                 show-selected-row="false" show-selected-cell="true" show-selection-message="true" enable-cell-copy="true">
                 <f:columns>
                     <f:render-field column-id="Code" data-field="Code" header-text="编号" width="105"></f:render-field>
@@ -34,7 +34,7 @@
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
                     <li><code>enable-cell-copy</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单摘录">订单摘录</strong>）：初始为 <code>true</code>，按各块的列标识和顺序判断能否共用表头。</li>
-                    <li><code>enable-cell-range-selection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单摘录">订单摘录</strong>）：初始为 <code>true</code>，可追加不相邻订单的字段。</li>
+                    <li><code>cell-selection-mode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单摘录">订单摘录</strong>）：初始为 <code>Multiple</code>，可追加不相邻订单的字段。</li>
                 </ul>
             </section>
         </th:block>

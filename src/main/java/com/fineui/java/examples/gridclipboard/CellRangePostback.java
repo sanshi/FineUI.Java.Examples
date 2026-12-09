@@ -6,6 +6,8 @@ import com.fineui.java.core.controls.Grid;
 import com.fineui.java.core.controls.Label;
 import com.fineui.java.examples.code.PageBase;
 
+import java.util.ArrayList;
+
 @FineUIPage("grid-clipboard/cell-range-postback")
 public class CellRangePostback extends PageBase {
     Grid Grid1;
@@ -21,19 +23,24 @@ public class CellRangePostback extends PageBase {
     public void btnReadSelection_Click(Object sender, EventArgs e) {
         var ranges = Grid1.getSelectedCellRanges();
         String[] current = Grid1.getSelectedCell();
-        if (ranges.isEmpty() || current == null || current.length != 2) {
-            labResult.setText("读取结果：尚未选择单元格。");
-            return;
+        String startCell = current != null && current.length == 2 ? String.join(" / ", current) : "无";
+        var lines = new ArrayList<String>();
+        lines.add("起始单元格：" + startCell);
+        lines.add("选区数量：" + ranges.size());
+
+        // 例如行 105、118 与列 Quantity、Amount 组成四格，按行列顺序列出位置即可。
+        for (int i = 0; i < ranges.size(); i++) {
+            var range = ranges.get(i);
+            var cells = new ArrayList<String>();
+            for (String rowId : range.getRowIds()) {
+                for (String columnId : range.getColumnIds()) {
+                    cells.add(rowId + " / " + columnId);
+                }
+            }
+
+            lines.add("选区 " + (i + 1) + "（" + cells.size() + " 格）：" + String.join("、", cells));
         }
 
-        // 连续选区示例只读活动块，使起选格和下列行列标识始终对应同一块。
-        var range = ranges.get(ranges.size() - 1);
-        String result = "读取结果：起选格：" + String.join(" / ", current)
-                + "。行：" + String.join("、", range.getRowIds())
-                + "。列：" + String.join("、", range.getColumnIds()) + "。";
-        if (ranges.size() > 1) {
-            result += "另有 " + (ranges.size() - 1) + " 个选区，可在“后台读取复核选区”查看全部位置。";
-        }
-        labResult.setText(result);
+        labResult.setText(String.join("\n", lines));
     }
 }

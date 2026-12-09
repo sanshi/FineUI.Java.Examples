@@ -8,7 +8,7 @@
         <th:block layout:fragment="body">
             <f:grid id="Grid1" title="发货清单" is-fluid="true" show-header="true" show-border="true" data-id-field="Id"
                 show-selected-cell="true" show-selected-row="false" enable-cell-copy="true"
-                enable-cell-range-selection="true">
+                cell-selection-mode="Range">
                 <f:columns>
                     <f:group-field column-id="Order" header-text="订单">
                         <f:columns>
@@ -47,7 +47,7 @@
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
                     <li><code>group-field</code>（<strong class="example-control-reference" data-example-control="Grid1" title="发货清单">发货清单</strong>）：“订单”包含“订单资料”和“配送安排”，订单资料包含两列，配送安排包含三列。</li>
-                    <li><code>enable-cell-range-selection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="发货清单">发货清单</strong>）：初始为 <code>true</code>，允许选择多行多列后复制标题和数据。</li>
+                    <li><code>cell-selection-mode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="发货清单">发货清单</strong>）：初始为 <code>Range</code>，允许选择多行多列后复制标题和数据。</li>
                 </ul>
             </section>
         </th:block>

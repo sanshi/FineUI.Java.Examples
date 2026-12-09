@@ -7,7 +7,7 @@
     <body>
         <th:block layout:fragment="body">
             <f:grid id="Grid1" title="订单明细" data-id-field="Id" is-fluid="true" show-header="true"
-                show-border="true" enable-cell-range-selection="true"
+                show-border="true" cell-selection-mode="Range"
                 show-selected-row="false" show-selected-cell="true" show-selection-message="true" enable-cell-copy="true">
                 <f:columns>
                     <f:render-field column-id="Code" data-field="Code" header-text="编号" width="105"></f:render-field>
@@ -39,7 +39,7 @@
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
                     <li><code>enable-cell-copy</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>true</code>，允许用快捷键或正文菜单复制显示文本。</li>
-                    <li><code>enable-cell-range-selection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>true</code>，允许拖选后一次复制多行多列。</li>
+                    <li><code>cell-selection-mode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>Range</code>，允许拖选后一次复制多行多列。</li>
                 </ul>
             </section>
         </th:block>

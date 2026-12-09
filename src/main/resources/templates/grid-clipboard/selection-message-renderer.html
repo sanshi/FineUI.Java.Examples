@@ -7,7 +7,7 @@
     <body>
         <th:block layout:fragment="body">
             <f:grid id="Grid1" title="订单明细" data-id-field="Id" is-fluid="true" show-header="true"
-                show-border="true" enable-cell-range-selection="true" enable-cell-range-statistics="true"
+                show-border="true" cell-selection-mode="Range" enable-cell-range-statistics="true"
                 enable-check-box-select="true" check-box-select-only="true"
                 selection-message-renderer-function="renderOrderStatistics"
                 show-selected-row="true" show-selection-message="true">
