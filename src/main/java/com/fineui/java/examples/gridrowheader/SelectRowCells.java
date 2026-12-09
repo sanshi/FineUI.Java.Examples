@@ -13,7 +13,7 @@ public class SelectRowCells extends PageBase {
 
     public void Page_Load(Object sender, EventArgs e) {
         if (!isPostBack()) {
-            Grid1.setDataSource(CellMenuOrders.rows());
+            Grid1.setDataSource(CellMenuOrders.dispatchRows());
             Grid1.dataBind();
         }
     }
