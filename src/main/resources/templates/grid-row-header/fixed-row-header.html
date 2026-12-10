@@ -8,7 +8,7 @@
         <th:block layout:fragment="body">
             <f:grid id="Grid1" title="订单浏览" is-fluid="true" show-header="true" show-border="true" data-id-field="Id"
                 enable-row-header="true" enable-column-lines="true"
-                cell-selection-mode="Range" show-selected-row="false">
+                cell-selection-mode="Range">
                 <f:listeners>
                     <f:listener event="beforerowclick" handler="cancelExampleGridRowClick"></f:listener>
                 </f:listeners>
