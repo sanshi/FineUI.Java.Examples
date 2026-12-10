@@ -1454,10 +1454,6 @@
 		<TreeNode Text="单元格选区" IsEnterprise="true">
 			<TreeNode Text="连续单元格选区" NavigateUrl="/grid-clipboard/cell-range-selection" IsEnterprise="true">
 			</TreeNode>
-			<TreeNode Text="从菜单选中本列单元格" NavigateUrl="/grid-clipboard/select-column" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="点击列头选中本列单元格" NavigateUrl="/grid-clipboard/select-column-by-header" IsEnterprise="true">
-			</TreeNode>
 			<TreeNode Text="行选择与单元格选区并用" NavigateUrl="/grid-clipboard/cell-range-row-selection" IsEnterprise="true">
 			</TreeNode>
 			<TreeNode Text="后台读取当前选区" NavigateUrl="/grid-clipboard/cell-range-postback" IsEnterprise="true">
