@@ -9374,20 +9374,20 @@
       "property": "ShowSelectedCell",
       "method": "setShowSelectedCell",
       "owner": "Grid",
-      "type": "void (boolean)",
+      "type": "void (Boolean)",
       "description": "仅在 Single 模式下控制当前格高亮、左右方向键导航及只读表格的 Tab 导航。 Range 和 Multiple 始终显示选区，左右方向键和 Tab 导航独立于此属性。",
       "effect": "response",
-      "note": "仅在普通 Grid 的 Single 模式下改变单格高亮及对应键盘导航。不覆盖含编辑器/过滤器或树、行分组、大数据、卡片等特殊模式。Range 和 Multiple 的选区样式及导航由模式决定。"
+      "note": "仅在普通 Grid 的 Single 模式下改变单格高亮及对应键盘导航，设为 null 恢复自动。不覆盖含编辑器/过滤器或树、行分组、大数据、卡片等特殊模式。Range 和 Multiple 的选区样式及导航由模式决定。"
     },
     {
       "control": "Grid",
       "property": "ShowSelectedRow",
       "method": "setShowSelectedRow",
       "owner": "Grid",
-      "type": "void (boolean)",
-      "description": "是否高亮已选中的行。未设置时，Single 和卡片开启，Range 和 Multiple 的表格关闭。显式 true 或 false 优先。",
+      "type": "void (Boolean)",
+      "description": "是否高亮已选中的行。Single 和卡片默认开启，Range 和 Multiple 的表格默认关闭。设为 null 恢复自动。",
       "effect": "response",
-      "note": "仅在普通 Grid 中更新整行高亮和底部选择提示。不覆盖含编辑器、过滤器或树、行分组、大数据、卡片等特殊模式。"
+      "note": "仅在普通 Grid 中更新整行高亮和底部选择提示，设为 null 恢复自动。不覆盖含编辑器、过滤器或树、行分组、大数据、卡片等特殊模式。"
     },
     {
       "control": "Grid",
