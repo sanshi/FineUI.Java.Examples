@@ -1542,6 +1542,10 @@
 			<TreeNode Text="自定义右键菜单项" NavigateUrl="/grid-cell-menu/custom-items" IsEnterprise="true">
 			</TreeNode>
 		</TreeNode>
+		<TreeNode Text="本页查找" IsEnterprise="true">
+			<TreeNode Text="工具栏中的本页查找" NavigateUrl="/grid-find/toolbar" IsEnterprise="true" />
+			<TreeNode Text="分页栏中的本页查找" NavigateUrl="/grid-find/page-items" IsEnterprise="true" />
+		</TreeNode>
 		<TreeNode Text="表格过滤" IsEnterprise="true">
 			<TreeNode Text="过滤" NavigateUrl="/grid-filter/filter" IsEnterprise="true">
 			</TreeNode>
