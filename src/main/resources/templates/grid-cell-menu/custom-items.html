@@ -19,7 +19,7 @@
             </f:grid>
             <br />
             <f:grid id="Grid2" title="订单详情查询" is-fluid="true" show-header="true" show-border="true" data-id-field="Id"
-                show-selected-cell="true" show-selected-row="false" cell-context-menu-items-function="orderMenuItems">
+                cell-selection-mode="Single" enable-row-selection="false" cell-context-menu-items-function="orderMenuItems">
                 <f:columns>
                     <f:render-field column-id="Code" data-field="Code" header-text="编号" width="105"></f:render-field>
                     <f:render-field column-id="Quantity" data-field="Quantity" header-text="数量" width="85" field-type="Int"></f:render-field>

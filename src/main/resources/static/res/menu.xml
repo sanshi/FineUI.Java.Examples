@@ -783,7 +783,7 @@
 			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="行选择">
-			<TreeNode Text="行选择（不显示选中行）" NavigateUrl="/grid/check-all-show-selected-row" >
+			<TreeNode Text="关闭表格行选择" NavigateUrl="/grid/check-all-show-selected-row" >
 			</TreeNode>
 			<TreeNode Text="行选择（多选）" NavigateUrl="/grid/check-all">
 			</TreeNode>
@@ -1806,7 +1806,7 @@
 				</TreeNode>
 			</TreeNode>
 			<TreeNode Text="卡片选择">
-				<TreeNode Text="卡片选择（不显示选中项）" NavigateUrl="/grid-card/card-show-selected-row" >
+				<TreeNode Text="关闭卡片选择" NavigateUrl="/grid-card/card-show-selected-row" >
 				</TreeNode>
 				<TreeNode Text="卡片选择（多选）" NavigateUrl="/grid-card/card-multi-select" >
 				</TreeNode>
@@ -1831,7 +1831,7 @@
 				</TreeNode>-->
 			<TreeNode Text="显示选中单元格" NavigateUrl="/grid-nav/show-selected-cell">
 			</TreeNode>
-			<TreeNode Text="显示选中单元格（关闭行高亮）" NavigateUrl="/grid-nav/selected-cell-without-row-highlight">
+			<TreeNode Text="仅选中单元格" NavigateUrl="/grid-nav/selected-cell-without-row-highlight">
 			</TreeNode>
 			<TreeNode Text="鼠标滚轮（选中行）" NavigateUrl="/grid-nav/mouse-wheel">
 			</TreeNode>

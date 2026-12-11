@@ -33,11 +33,11 @@
         <th:block layout:fragment="script">
             <script th:src="@{/res/js/grid.js}"></script>
             <script>
-                function doSelectPostBack(rowId, isDeselect) {
+                function doSelectPostBack(rowId, columnId, isDeselect) {
                     var grid1 = F.ui.Grid1;
                     var rowData = grid1.getRowData(rowId);
-                    var cell = grid1.getSelectedCell();
-                    var column = cell ? grid1.getColumn(cell[1]) : null;
+
+                    var column = columnId ? grid1.getColumn(columnId) : null;
                     var rowEl = grid1.getRowEl(rowId);
                     F.customEvent('Grid1_RowSelect', {
                         rowId: rowData.id,
@@ -48,12 +48,12 @@
                     });
                 }
 
-                function onGrid1RowSelect(event, rowId) {
-                    doSelectPostBack(rowId, false);
+                function onGrid1RowSelect(event, rowId, rowIndex, columnId) {
+                    doSelectPostBack(rowId, columnId, false);
                 }
 
-                function onGrid1RowDeselect(event, rowId) {
-                    doSelectPostBack(rowId, true);
+                function onGrid1RowDeselect(event, rowId, rowIndex, columnId) {
+                    doSelectPostBack(rowId, columnId, true);
                 }
 
             </script>

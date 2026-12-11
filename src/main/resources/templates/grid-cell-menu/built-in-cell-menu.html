@@ -7,7 +7,7 @@
     <body>
         <th:block layout:fragment="body">
             <f:grid id="Grid1" title="启用右键菜单的订单" is-fluid="true" show-header="true" show-border="true" data-id-field="Id"
-                show-selected-cell="true" show-selected-row="false" enable-cell-copy="true">
+                cell-selection-mode="Single" enable-row-selection="false" enable-cell-copy="true">
                 <f:columns>
                     <f:render-field column-id="Code" data-field="Code" header-text="编号" width="105"></f:render-field>
                     <f:render-field column-id="Quantity" data-field="Quantity" header-text="数量" width="85" field-type="Int"></f:render-field>
@@ -18,7 +18,7 @@
             </f:grid>
             <br />
             <f:grid id="Grid2" title="关闭右键菜单的订单" is-fluid="true" show-header="true" show-border="true" data-id-field="Id"
-                show-selected-cell="true" show-selected-row="false" show-cell-context-menu="false"
+                cell-selection-mode="Single" enable-row-selection="false" show-cell-context-menu="false"
                 enable-cell-copy="true">
                 <f:columns>
                     <f:render-field column-id="Code" data-field="Code" header-text="编号" width="105"></f:render-field>

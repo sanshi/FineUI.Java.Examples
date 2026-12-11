@@ -33,11 +33,11 @@
             <script th:src="@{/res/js/grid.js}"></script>
             <script>
                 // 行双击 → 自定义事件回发（携带行/列信息）
-                function onGrid1RowClick(event, rowId, rowIndex) {
+                function onGrid1RowClick(event, rowId, rowIndex, columnId) {
                     var grid1 = F.ui.Grid1;
                     var rowData = grid1.getRowData(rowId);
-                    var cell = grid1.getSelectedCell();
-                    var column = cell ? grid1.getColumn(cell[1]) : null;
+
+                    var column = columnId ? grid1.getColumn(columnId) : null;
                     F.customEvent('Grid1_RowDblClick', {
                         rowId: rowData.id,
                         rowText: rowData.text,

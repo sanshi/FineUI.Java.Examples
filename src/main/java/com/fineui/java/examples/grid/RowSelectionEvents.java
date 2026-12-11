@@ -25,10 +25,10 @@ public class RowSelectionEvents extends PageBase {
 
         String message = String.format("你选中了第 %d 行，行ID：%s，姓名：%s", e.getRowIndex() + 1, keys[0], keys[1]);
 
-        // 选中单元格所在的列
-        String[] selectedCell = Grid1.getSelectedCell();
-        if (selectedCell != null && selectedCell.length > 1) {
-            message += String.format("，列：%s", selectedCell[1]);
+        // 当次点击的业务列
+        String columnId = e.getColumnID();
+        if (columnId != null && !columnId.isEmpty()) {
+            message += String.format("，列：%s", columnId);
         }
 
         showNotify(message);
@@ -39,10 +39,10 @@ public class RowSelectionEvents extends PageBase {
 
         String message = String.format("你取消选中了第 %d 行，行ID：%s，姓名：%s", e.getRowIndex() + 1, keys[0], keys[1]);
 
-        // 选中单元格所在的列
-        String[] selectedCell = Grid1.getSelectedCell();
-        if (selectedCell != null && selectedCell.length > 1) {
-            message += String.format("，列：%s", selectedCell[1]);
+        // 当次点击的业务列
+        String columnId = e.getColumnID();
+        if (columnId != null && !columnId.isEmpty()) {
+            message += String.format("，列：%s", columnId);
         }
 
         showNotify(message);

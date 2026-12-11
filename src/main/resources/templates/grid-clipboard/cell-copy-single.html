@@ -8,7 +8,7 @@
         <th:block layout:fragment="body">
             <f:grid id="Grid1" title="订单查询" data-id-field="Id" is-fluid="true" show-header="true"
                 show-border="true" cell-selection-mode="Single"
-                show-selected-row="false" show-selected-cell="true" show-selection-message="true" enable-cell-copy="true">
+                enable-row-selection="false" show-selection-message="true" enable-cell-copy="true">
                 <f:columns>
                     <f:render-field column-id="Code" data-field="Code" header-text="编号" width="105"></f:render-field>
                     <f:render-field column-id="Remark" data-field="Remark" header-text="备注" width="200"></f:render-field>
