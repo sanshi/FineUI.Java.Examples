@@ -51,7 +51,7 @@
                 <p>在库存盘点中一次核对三项实盘数量和备注，保留账面数量，并按整次粘贴撤销或恢复。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>校验这一批盘点数据</h3>
                 <ol>
-                    <li>全选并复制<strong class="example-control-reference" data-example-control="txaInvalidSource" title="有误的盘点数据">有误的盘点数据</strong>，单击<strong class="example-control-reference" data-example-control="Grid1" title="库存盘点">库存盘点</strong>第一行“实盘数量”，按 Ctrl+V（macOS 使用 ⌘V）。<br />结果：第三行的 <code>三件</code> 不是整数，页面指出出错的格子；三项实盘数量仍为 <code>10、20、30</code>，备注仍为待复核。</li>
+                    <li>全选并复制<strong class="example-control-reference" data-example-control="txaInvalidSource" title="有误的盘点数据">有误的盘点数据</strong>，单击<strong class="example-control-reference" data-example-control="Grid1" title="库存盘点">库存盘点</strong>第一行“实盘数量”，按 Ctrl+V（macOS 使用 ⌘V）。<br />结果：第三行的 <code>三件</code> 不是整数。表格底部提示 <code>第 3 行「实盘数量」的值无效，本次操作未改动数据。</code> 三项实盘数量仍为 <code>10、20、30</code>，备注仍为待复核。</li>
                     <li>复制<strong class="example-control-reference" data-example-control="txaValidSource" title="正确的盘点数据">正确的盘点数据</strong>，再次单击第一行“实盘数量”并粘贴。<br />结果：实盘数量变为 <code>11、19、28</code>，备注分别变为一号货架、二号货架、三号货架。中间一列的 <code>999</code> 落在只读的账面数量列，原值 <code>12、21、31</code> 保留。</li>
                 </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>撤销并恢复本次盘点</h3>
