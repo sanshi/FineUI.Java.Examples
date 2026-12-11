@@ -8,7 +8,7 @@
     <body>
         <th:block layout:fragment="body">
 
-            <f:grid id="Grid1" cell-selection-mode="Single" is-fluid="true" show-border="true" show-header="true" title="表格（跨页选中行）" data-id-field="Id" data-text-field="Name"
+            <f:grid id="Grid1" enable-cell-selection="true" cell-selection-mode="Single" is-fluid="true" show-border="true" show-header="true" title="表格（跨页选中行）" data-id-field="Id" data-text-field="Name"
                 enable-check-box-select="true" allow-paging="true" page-size="5" is-database-paging="true" on-page-index-changed="Grid1_PageIndexChanged"
                 keep-current-selection="true" keep-paged-selection="true" clear-selection-before-paging="false" clear-selection-before-binding="false">
                 <f:columns>

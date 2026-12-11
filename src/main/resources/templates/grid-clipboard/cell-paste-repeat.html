@@ -7,7 +7,7 @@
         <th:block layout:fragment="body">
             <f:grid id="Grid1" title="订单排班" is-fluid="true" show-border="true" show-header="true" data-id-field="Id"
 
-                allow-cell-editing="true" clicks-to-edit="2" enable-cell-paste="true" cell-selection-mode="Range" enable-row-selection="false">
+                allow-cell-editing="true" clicks-to-edit="2" enable-cell-paste="true" enable-cell-selection="true" cell-selection-mode="Range" enable-row-selection="false">
                 <f:columns>
                     <f:render-field column-id="OrderNo" data-field="OrderNo" header-text="订单号" width="115" enable-column-edit="false"></f:render-field>
                     <f:render-field column-id="Warehouse" data-field="Warehouse" header-text="仓库" width="150">

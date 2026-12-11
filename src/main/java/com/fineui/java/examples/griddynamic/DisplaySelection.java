@@ -27,6 +27,7 @@ public class DisplaySelection extends PageBase {
     public void Button1_Click(Object sender, EventArgs e) {
         Grid1.setEnableCheckBoxSelect(true);
         Grid1.setEnableMultiSelect(true);
+        Grid1.setEnableCellSelection(true);
         Grid1.setEnableRowLines(false);
         Grid1.setEnableAlternateRowColor(true);
     }
@@ -34,15 +35,21 @@ public class DisplaySelection extends PageBase {
     public void Button2_Click(Object sender, EventArgs e) {
         Grid1.setEnableCheckBoxSelect(false);
         Grid1.setEnableMultiSelect(false);
+        // 只读表格恢复自动规则后不再选格，点击仍可选中当前行。
+        Grid1.setEnableCellSelection(null);
         Grid1.setEnableRowLines(true);
         Grid1.setEnableAlternateRowColor(false);
     }
 
     public void Button3_Click(Object sender, EventArgs e) {
+        Boolean cellSelection = Grid1.getEnableCellSelection();
+        String[] selectedCell = Grid1.getSelectedCell();
         LabelResult.setText("复选框选择列：" + Grid1.isEnableCheckBoxSelect()
                 + "；多选：" + Grid1.isEnableMultiSelect()
                 + "；行分隔线：" + Grid1.isEnableRowLines()
-                + "；交替行颜色：" + Grid1.isEnableAlternateRowColor());
+                + "；交替行颜色：" + Grid1.isEnableAlternateRowColor()
+                + "；格选择：" + (cellSelection == null ? "自动" : cellSelection)
+                + "；选中格：" + (selectedCell == null ? "无" : String.join(", ", selectedCell)));
     }
 
     public void BusinessButton_Click(Object sender, EventArgs e) {

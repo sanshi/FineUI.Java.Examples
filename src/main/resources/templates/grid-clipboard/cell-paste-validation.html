@@ -6,7 +6,7 @@
     <body>
         <th:block layout:fragment="body">
             <f:grid id="Grid1" title="库存盘点" is-fluid="true" show-border="true" show-header="true" data-id-field="Id"
-                enable-row-selection="false" cell-selection-mode="Single"
+                enable-row-selection="false" enable-cell-selection="true" cell-selection-mode="Single"
                 allow-cell-editing="true" clicks-to-edit="2" enable-cell-paste="true">
                 <f:columns>
                     <f:render-field column-id="Product" data-field="Product" header-text="商品" width="120" enable-column-edit="false"></f:render-field>

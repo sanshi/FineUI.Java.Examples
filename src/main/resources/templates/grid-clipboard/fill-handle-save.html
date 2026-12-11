@@ -8,7 +8,7 @@
         <th:block layout:fragment="body">
             <f:grid id="Grid1" title="客服排班" is-fluid="true" show-border="true" show-header="true" data-id-field="Id"
 
-                allow-cell-editing="true" clicks-to-edit="2" cell-selection-mode="Range" enable-row-selection="false" enable-cell-fill-handle="true" on-after-edit="Grid1_AfterEdit">
+                allow-cell-editing="true" clicks-to-edit="2" enable-cell-selection="true" cell-selection-mode="Range" enable-row-selection="false" enable-cell-fill-handle="true" on-after-edit="Grid1_AfterEdit">
                 <f:columns>
                     <f:render-field column-id="Day" data-field="Day" header-text="日期" width="100" enable-column-edit="false"></f:render-field>
                     <f:render-field column-id="Shift" data-field="Shift" header-text="班次" width="140">

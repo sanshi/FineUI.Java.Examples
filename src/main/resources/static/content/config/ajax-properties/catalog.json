@@ -8511,6 +8511,16 @@
     },
     {
       "control": "Grid",
+      "property": "EnableCellSelection",
+      "method": "setEnableCellSelection",
+      "owner": "Grid",
+      "type": "void (Boolean)",
+      "description": "设置是否允许选格。null 按显式模式与编辑配置推导，false 清空已选格和选区。",
+      "effect": "response",
+      "note": "仅支持普通 Grid。关闭时清空选中格与选区；null 恢复按显式模式和编辑配置推导。"
+    },
+    {
+      "control": "Grid",
       "property": "EnableCheckBoxSelect",
       "method": "setEnableCheckBoxSelect",
       "owner": "Grid",
@@ -9385,9 +9395,9 @@
       "method": "setShowSelectedCell",
       "owner": "Grid",
       "type": "void (Boolean)",
-      "description": "仅在 Single 模式下控制当前格高亮、左右方向键导航及只读表格的 Tab 导航。 未显式设置 CellSelectionMode 时，true 启用 Single，false 使用 None。",
+      "description": "设置旧格选择开关，保留用于兼容旧页面。 未设置新开关和模式时，true 启用格选择，false 关闭格选择。",
       "effect": "response",
-      "note": "仅支持普通 Grid，显式设置 CellSelectionMode 时以模式为准。"
+      "note": "仅支持普通 Grid。显式指定新开关或选择模式时，旧配置不改变有效格选择。"
     },
     {
       "control": "Grid",

@@ -7,7 +7,7 @@
 
     <body>
         <th:block layout:fragment="body">
-            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="表格" data-id-field="Id" data-text-field="Name" cell-selection-mode="Single" enable-row-selection="false" enable-row-hover-state="false" tab-vertical-navigate="true">
+            <f:grid id="Grid1" is-fluid="true" show-border="true" show-header="true" title="表格" data-id-field="Id" data-text-field="Name" enable-cell-selection="true" cell-selection-mode="Single" enable-row-selection="false" enable-row-hover-state="false" tab-vertical-navigate="true">
                 <f:columns>
                     <f:row-number-field></f:row-number-field>
                     <f:render-field header-text="姓名" data-field="Name"></f:render-field>
