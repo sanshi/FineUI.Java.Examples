@@ -1,6 +1,5 @@
 package com.fineui.java.examples.dropdownlist;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -66,7 +65,7 @@ public class DataUrlDataController {
         }
         try {
             return ResponseEntity.ok(DataUrlCustomers.query(query, pageIndex, pageSize, selectedValues, basic, source, region));
-        } catch (JsonProcessingException | IllegalArgumentException exception) {
+        } catch (IllegalArgumentException exception) {
             return ResponseEntity.badRequest().body("客户查询参数不正确。");
         }
     }

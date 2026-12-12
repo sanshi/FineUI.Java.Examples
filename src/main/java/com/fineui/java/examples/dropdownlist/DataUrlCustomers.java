@@ -1,18 +1,16 @@
 package com.fineui.java.examples.dropdownlist;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fineui.java.examples.code.Json;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
+import tools.jackson.databind.JsonNode;
 
 /** 模拟业务范围过滤、稳定分页和按编号回显；正式项目由数据库执行查询和权限检查。 */
 public final class DataUrlCustomers {
-    private static final ObjectMapper MAPPER = new ObjectMapper();
     private static final List<Map<String, Object>> CUSTOMERS = IntStream.rangeClosed(1, 50000)
             .mapToObj(number -> {
                 Map<String, Object> customer = new LinkedHashMap<>();
@@ -55,19 +53,20 @@ public final class DataUrlCustomers {
     }
 
     public static Object query(String query, Integer pageIndex, Integer pageSize, String selectedValues,
-            boolean basic, String source, String region) throws JsonProcessingException {
+            boolean basic, String source, String region) {
         List<Map<String, Object>> matches = inScope(source, region, basic);
         if (selectedValues != null) {
-            JsonNode requested = MAPPER.readTree(selectedValues);
+            // 按编号回显时只接受字符串数组，避免把数字 123 自动转换成客户编号 "123"。
+            JsonNode requested = Json.parse(selectedValues);
             if (requested == null || !requested.isArray() || requested.size() > 200) {
                 throw new IllegalArgumentException("一次最多查询 200 个非空客户编号。");
             }
             List<String> values = new ArrayList<>();
             for (JsonNode value : requested) {
-                if (!value.isTextual() || value.asText().isEmpty()) {
+                if (!value.isString() || value.stringValue().isEmpty()) {
                     throw new IllegalArgumentException("客户编号必须是非空字符串。");
                 }
-                values.add(value.asText());
+                values.add(value.stringValue());
             }
             return Map.of("data", matches.stream().filter(item -> values.contains(item.get("Id"))).toList());
         }

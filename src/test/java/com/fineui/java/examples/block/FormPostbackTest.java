@@ -2,16 +2,17 @@ package com.fineui.java.examples.block;
 
 import com.fineui.java.core.BuildConstants;
 import com.fineui.java.core.FStateCodec;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.fineui.java.examples.code.Json;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.JsonNodeFactory;
+import tools.jackson.databind.node.ObjectNode;
 
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -30,7 +31,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @AutoConfigureMockMvc
 class FormPostbackTest {
 
-    private static final ObjectMapper JSON = new ObjectMapper();
     private static final Pattern PAGE_CONFIG = Pattern.compile(
             "<script\\b[^>]*\\bid=\"FineUIPageConfig\"[^>]*>([\\s\\S]*?)</script>");
     private static final List<String> CHILD_COLLECTIONS = List.of("items", "bars", "tools", "menu");
@@ -52,10 +52,10 @@ class FormPostbackTest {
                 .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
         Matcher config = PAGE_CONFIG.matcher(html);
         assertTrue(config.find(), "响应式表单应输出首屏控件配置");
-        JsonNode controls = JSON.readTree(config.group(1)).get("controls");
+        JsonNode controls = Json.parse(config.group(1)).get("controls");
         JsonNode buttonPath = retainButtonPath(controls, buttonId);
         assertNotNull(buttonPath, "首屏控件树应包含提交按钮及其祖先");
-        String state = JSON.writeValueAsString(buttonPath);
+        String state = Json.stringify(buttonPath);
         String encodedState = BuildConstants.LOCAL_DEBUG ? state : FStateCodec.encode(state, 23);
 
         mockMvc.perform(post("/block/form")
@@ -73,7 +73,7 @@ class FormPostbackTest {
             return null;
         }
         if (node.isArray()) {
-            ArrayNode retained = JSON.createArrayNode();
+            ArrayNode retained = JsonNodeFactory.instance.arrayNode();
             for (JsonNode child : node) {
                 JsonNode path = retainButtonPath(child, buttonId);
                 if (path != null) {
@@ -85,10 +85,10 @@ class FormPostbackTest {
         if (!node.isObject() || !node.has("id") || !node.has("type")) {
             return null;
         }
-        ObjectNode retained = JSON.createObjectNode();
+        ObjectNode retained = JsonNodeFactory.instance.objectNode();
         retained.set("type", node.get("type"));
         retained.set("id", node.get("id"));
-        boolean containsButton = buttonId.equals(node.path("id").asText());
+        boolean containsButton = buttonId.equals(node.path("id").stringValue());
         for (String collection : CHILD_COLLECTIONS) {
             JsonNode children = retainButtonPath(node.get(collection), buttonId);
             if (children != null) {

@@ -1,7 +1,7 @@
 package com.fineui.java.examples.gridexport;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fineui.java.core.PageRegistry;
+import com.fineui.java.examples.code.Json;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.RestController;
 /** 独立下载请求按页面地址定位后台模型，省去重建表格和处理页面回发。 */
 @RestController
 public final class ExcelDownloadController {
-    private static final ObjectMapper JSON = new ObjectMapper();
     private final PageRegistry pages;
 
     public ExcelDownloadController(PageRegistry pages) {
@@ -44,6 +43,7 @@ public final class ExcelDownloadController {
         response.setStatus(status);
         response.setContentType("application/problem+json");
         response.setCharacterEncoding(StandardCharsets.UTF_8.name());
-        JSON.writeValue(response.getOutputStream(), Map.of("status", status, "title", message));
+        String body = Json.stringify(Map.of("status", status, "title", message));
+        response.getOutputStream().write(body.getBytes(StandardCharsets.UTF_8));
     }
 }

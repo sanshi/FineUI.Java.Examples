@@ -42,6 +42,15 @@ public final class Json {
     }
 
     /**
+     * 为接口响应和回发状态生成原始 JSON，保留字段里的实际字符。
+     * 例如 {@code Json.stringify(java.util.List.of("A&B"))} 返回 {@code ["A&B"]}。
+     * 在网页中显示数据用 {@link #encode(Object)}，放进脚本数据块用 {@link #encodeForScriptData(Object)}。
+     */
+    public static String stringify(Object data) {
+        return MAPPER.writeValueAsString(data);
+    }
+
+    /**
      * 把任意数据（如表格的 modifiedData/mergedData）序列化为缩进 JSON 并做 HTML 转义，供安全放进 {@code <pre>} 展示。
      * 典型用法：{@code labResult.setText("用户修改的数据：<pre>" + Json.encode(grid.getModifiedData()) + "</pre>")}。
      */
@@ -55,7 +64,7 @@ public final class Json {
      * {@code </script>} 提前结束标签；HTML 实体转义会改变 JSON 的值，不能用于这种数据块。
      */
     public static String encodeForScriptData(Object data) {
-        String json = MAPPER.writeValueAsString(data);
+        String json = stringify(data);
         return json.replace("&", "\\u0026").replace("<", "\\u003C").replace(">", "\\u003E");
     }
 }

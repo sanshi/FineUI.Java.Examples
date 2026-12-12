@@ -6,8 +6,20 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class JsonScriptDataTest {
+
+    @Test
+    void responseBodyKeepsRawJsonCharacters() {
+        // 下载失败时，浏览器应能直接读取原始标题，不能收到给网页显示用的 HTML 实体。
+        String title = "客户 A&B 的金额必须 < 100";
+
+        String body = Json.stringify(Map.of("title", title));
+
+        assertTrue(body.contains(title));
+        assertEquals(title, Json.parse(body).get("title").asString());
+    }
 
     @Test
     void scriptDataKeepsOriginalValueWithoutEndingTheTag() {
