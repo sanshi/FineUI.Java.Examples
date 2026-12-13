@@ -122,12 +122,16 @@
                     <f:toolbar position="Top" css-class="business-toolbar">
                         <f:items>
                             <f:toolbar-text text="云川智造 · 员工通讯录" css-class="business-title" />
+                            <f:toolbar-text id="StaffCount" />
                             <f:toolbar-separator />
                             <f:text-box id="SearchStaff" empty-text="姓名、工号、职位或联系方式" width="235" auto-show-clear-icon="true" change-event-delay="300"
                                 on-text-changed="Filter_Changed" />
                             <f:drop-down-list id="Department" empty-text="全部部门" width="144" auto-select-first-item="false" auto-show-clear-icon="true"
                                 on-selected-index-changed="Filter_Changed">
-                                <f:list-item text="行业销售部" value="行业销售部" /><f:list-item text="渠道销售部" value="渠道销售部" />
+                                <f:list-item text="行业销售部" value="行业销售部" />
+                                <f:list-item text="渠道销售部" value="渠道销售部" />
+                                <f:list-item text="客户服务部" value="客户服务部" />
+                                <f:list-item text="项目交付部" value="项目交付部" />
                             </f:drop-down-list>
                             <f:toolbar-fill />
                             <f:button id="CardView" text="卡片" icon-font="_Gallery" enable-press="true" pressed="true" click-handler="onCardView" />
@@ -146,9 +150,12 @@
                             <f:render-field column-id="Role" data-field="Role" header-text="职位" width="108" />
                             <f:render-field column-id="Phone" data-field="Phone" header-text="手机" width="137" />
                             <f:render-field column-id="Count" data-field="Count" header-text="订单数" width="86" text-align="Right" />
-                            <f:render-field column-id="Sales" data-field="Sales" header-text="销售额" min-width="125" expand-unused-space="true"
+                            <f:render-field column-id="Sales" data-field="Sales" header-text="关联金额" min-width="125" expand-unused-space="true"
                                 text-align="Right" />
                         </f:columns>
+                        <f:listeners>
+                            <f:listener event="dataload" handler="onStaffDataLoad" />
+                        </f:listeners>
                     </f:grid>
                     <f:simple-form id="Contact" layout="AutoColumn" auto-column-config-min-column-width="238" auto-column-config-max-columns="4"
                         auto-column-config-space="8" label-width="48" body-padding="12" show-border="true" show-header="false">
@@ -198,6 +205,17 @@
                     return card;
                 }
 
+                // 视图切换和清空筛选都会重建员工列表，等选中状态恢复后再定位。
+                function onStaffDataLoad(event) {
+                    requestAnimationFrame(() => {
+                        const row = F.ui.Staff.getSelectedRowEl()?.[0];
+                        row?.scrollIntoView({
+                            block: 'nearest',
+                            inline: 'nearest'
+                        });
+                    });
+                }
+
                 function showEmployees(cards) {
                     F.ui.CardView.setPressed(cards);
                     F.ui.TableView.setPressed(!cards);
@@ -216,8 +234,8 @@
         </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">
-                <p>按部门或联系方式查找云川智造的销售员，切换员工卡片和表格，核对各自负责的客户和销售订单。</p>
-                <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>查找销售员</h3>
+                <p>在云川智造的 12 位员工中查找同事，切换卡片和表格，查看联系资料、客户和关联订单。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>查找员工</h3>
                 <ol>
                     <li>在<strong class="example-control-reference" data-example-control="Department" title="部门">部门</strong>中选择渠道销售部，再在<strong
                             class="example-control-reference" data-example-control="SearchStaff" title="员工搜索">员工搜索</strong>中输入
@@ -229,7 +247,7 @@
                     <li>选择胡敏的卡片，再点击<strong class="example-control-reference" data-example-control="TableView"
                             title="表格">表格</strong>。<br />结果：保留当前筛选和选中员工，下方显示胡敏负责的客户、订单和合计。</li>
                     <li>点击<strong class="example-control-reference" data-example-control="CardView"
-                            title="卡片">卡片</strong>，选择另一名员工。<br />结果：联系资料和订单随之更换。销售金额取自当前会话已保存的订单。</li>
+                            title="卡片">卡片</strong>，选择另一名员工。<br />结果：联系资料和订单随之更换。销售员按销售归属查看订单，客服和交付人员按跟进的客户查看订单。同一笔订单会同时出现在两人的明细中。</li>
                 </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">

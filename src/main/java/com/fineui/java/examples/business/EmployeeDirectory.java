@@ -7,6 +7,7 @@ import com.fineui.java.core.controls.DropDownList;
 import com.fineui.java.core.controls.Grid;
 import com.fineui.java.core.controls.Label;
 import com.fineui.java.core.controls.TextBox;
+import com.fineui.java.core.controls.ToolbarText;
 import com.fineui.java.examples.business.BusinessData.Customer;
 import com.fineui.java.examples.business.BusinessData.Order;
 import com.fineui.java.examples.code.PageBase;
@@ -14,11 +15,13 @@ import com.fineui.java.examples.code.PageBase;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 @FineUIPage("business/employee-directory")
 public class EmployeeDirectory extends PageBase {
+    private ToolbarText StaffCount;
     private TextBox SearchStaff;
     private DropDownList Department;
     private Grid Staff;
@@ -45,8 +48,8 @@ public class EmployeeDirectory extends PageBase {
 
     private void bindTeam(String selected) {
         var customers = BusinessData.customers(session());
-        var owners = customers.stream().collect(Collectors.toMap(Customer::id, Customer::ownerId));
-        var orders = BusinessData.orders(session()).stream().collect(Collectors.groupingBy(o -> owners.get(o.customerId())));
+        var byId = customers.stream().collect(Collectors.toMap(Customer::id, Function.identity()));
+        var orders = BusinessData.orders(session());
         String query = SearchStaff.getValue().trim().toLowerCase(Locale.ROOT);
         String team = Department.getSelectedValue();
         var employees = BusinessData.employees(customers).stream()
@@ -54,11 +57,15 @@ public class EmployeeDirectory extends PageBase {
                 .filter(p -> Stream.of(p.id(), p.name(), p.phone(), p.email(), p.role())
                         .anyMatch(s -> s.toLowerCase(Locale.ROOT).contains(query))).toList();
 
+        StaffCount.setText("共 " + employees.size() + " 人");
+
         // 每次都从筛选后的员工中选取，避免空列表旁保留上一个人的联系方式。
         var current = employees.stream().filter(p -> p.id().equals(selected)).findFirst()
                 .orElse(employees.isEmpty() ? null : employees.get(0));
+        var assignments = employees.stream().collect(Collectors.toMap(BusinessData.Employee::id,
+                p -> orders.stream().filter(o -> p.handles(byId.get(o.customerId()))).toList()));
         Staff.setDataSource(employees.stream().map(p -> {
-            var rows = orders.getOrDefault(p.id(), List.of());
+            var rows = assignments.get(p.id());
             return Map.of("Id", p.id(), "Name", p.name(), "Team", p.team(), "Role", p.role(), "Phone", p.phone(),
                     "Avatar", p.avatar(), "Count", rows.size(),
                     "Sales", BusinessData.money(rows.stream().mapToInt(Order::amount).sum()));
@@ -69,9 +76,10 @@ public class EmployeeDirectory extends PageBase {
         Person.setText(current == null ? "暂无匹配员工" : current.name() + " · " + current.id());
         Phone.setText(current == null ? "" : current.phone());
         Email.setText(current == null ? "" : current.email());
-        Accounts.setText(current == null ? "" : customers.stream().filter(c -> c.ownerId().equals(current.id()))
+        Accounts.setText(current == null ? "" : customers.stream().filter(current::handles)
                 .map(Customer::name).collect(Collectors.joining("、")));
-        List<Order> rows = current == null ? List.of() : orders.getOrDefault(current.id(), List.of());
-        BusinessData.bindOrderLines(Details, session(), rows, current == null ? "负责订单" : current.name() + "的订单");
+        List<Order> rows = current == null ? List.of() : assignments.get(current.id());
+        BusinessData.bindOrderLines(Details, session(), rows, current == null ? "关联订单"
+                : current.name() + (current.serviceCustomerId() == null ? "的订单" : "跟进的订单"));
     }
 }

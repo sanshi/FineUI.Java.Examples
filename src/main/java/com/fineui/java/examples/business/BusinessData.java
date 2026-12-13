@@ -32,17 +32,29 @@ final class BusinessData {
         }
     }
 
-    record Employee(String id, String name, String team, String role, String phone, String email, String avatar) {
+    record Employee(String id, String name, String team, String role, String phone, String email, String avatar,
+                    Integer serviceCustomerId) {
+        // 销售员按工号关联，客服和交付人员按服务的客户关联，不改变订单销售归属。
+        boolean handles(Customer customer) {
+            return serviceCustomerId == null ? id.equals(customer.ownerId()) : serviceCustomerId == customer.id();
+        }
     }
 
-    // 姓名沿用现有客户档案中的销售员，所有查询以工号关联。
     static List<Employee> employees(List<Customer> customers) {
         var names = customers.stream().collect(Collectors.toMap(Customer::ownerId, Customer::owner, (a, b) -> a));
         return List.of(
-                new Employee("S101", names.get("S101"), "行业销售部", "客户经理", "13800001101", "zhou.ning@example.com", "male/1.jpg"),
-                new Employee("S102", names.get("S102"), "渠道销售部", "渠道主管", "13800001102", "xu.ran@example.com", "female/2.jpg"),
-                new Employee("S103", names.get("S103"), "行业销售部", "销售主管", "13800001103", "lin.jia@example.com", "male/3.jpg"),
-                new Employee("S104", names.get("S104"), "渠道销售部", "渠道经理", "13800001104", "hu.min@example.com", "female/4.jpg"));
+                new Employee("S101", names.get("S101"), "行业销售部", "客户经理", "13800001101", "zhou.ning@example.com", "male/1.jpg", null),
+                new Employee("S102", names.get("S102"), "渠道销售部", "渠道主管", "13800001102", "xu.ran@example.com", "female/2.jpg", null),
+                new Employee("S103", names.get("S103"), "行业销售部", "销售主管", "13800001103", "lin.jia@example.com", "male/3.jpg", null),
+                new Employee("S104", names.get("S104"), "渠道销售部", "渠道经理", "13800001104", "hu.min@example.com", "female/4.jpg", null),
+                new Employee("S105", "方悦", "客户服务部", "服务主管", "13800001105", "fang.yue@example.com", "female/5.jpg", 1),
+                new Employee("S106", "高远", "客户服务部", "客户专员", "13800001106", "gao.yuan@example.com", "male/6.jpg", 2),
+                new Employee("S107", "沈清", "客户服务部", "售后专员", "13800001107", "shen.qing@example.com", "female/7.jpg", 3),
+                new Employee("S108", "梁辰", "客户服务部", "客户专员", "13800001108", "liang.chen@example.com", "male/8.jpg", 4),
+                new Employee("S109", "赵航", "项目交付部", "交付主管", "13800001109", "zhao.hang@example.com", "male/9.jpg", 5),
+                new Employee("S110", "罗晴", "项目交付部", "项目经理", "13800001110", "luo.qing@example.com", "female/10.jpg", 6),
+                new Employee("S111", "顾晨", "项目交付部", "实施顾问", "13800001111", "gu.chen@example.com", "male/11.jpg", 7),
+                new Employee("S112", "唐琳", "项目交付部", "项目经理", "13800001112", "tang.lin@example.com", "female/12.jpg", 8));
     }
 
     record Order(String number, int customerId, String sku, String productName, int price, int quantity, String status,
