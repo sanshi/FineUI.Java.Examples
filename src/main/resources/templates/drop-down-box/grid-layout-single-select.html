@@ -20,9 +20,9 @@
                                         <f:rows>
                                             <f:form-row>
                                                 <f:items>
-                                                    <f:twin-trigger-box id="ttbSearch" width="300" empty-text="在姓名中查找" show-label="false" show-trigger1="false"
-                                                        on-trigger1-click="ttbSearch_Trigger1Click" on-trigger2-click="ttbSearch_Trigger2Click"
-                                                        trigger1-icon="Clear" trigger2-icon="Search"></f:twin-trigger-box>
+                                                    <f:trigger-box id="tbxSearch" width="300" empty-text="在姓名中查找" show-label="false"
+                                                        on-clear-icon-click="tbxSearch_Search" on-trigger-click="tbxSearch_Search" auto-show-clear-icon="true"
+                                                        trigger-icon="Search"></f:trigger-box>
                                                     <f:radio-button-list id="rblAtSchool" label="是否在校"
                                                         on-selected-index-changed="rblAtSchool_SelectedIndexChanged">
                                                         <f:radio-item text="全部" value="-1" selected="true"></f:radio-item>

@@ -12,7 +12,7 @@ import com.fineui.java.core.controls.MenuCheckBox;
 import com.fineui.java.core.controls.MenuText;
 import com.fineui.java.core.controls.Tree;
 import com.fineui.java.core.controls.TreeNode;
-import com.fineui.java.core.controls.TwinTriggerBox;
+import com.fineui.java.core.controls.TriggerBox;
 import com.fineui.java.examples.code.PageBase;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
@@ -50,7 +50,7 @@ public class Index extends PageBase {
     MenuButton MenuDisplayMode;           // 显示模式（紧凑/普通/大字体…）
     MenuButton MenuMainTabs;              // 主选项卡标签（多/单）
     MenuButton MenuLang;                  // 语言
-    TwinTriggerBox ttbxSearch;            // 搜索框
+    TriggerBox tbxSearch;            // 搜索框
     HiddenField hfExamplesCount;          // 示例总数（客户端读取）
     MenuText menuTextCopyright;           // 版权信息项（首屏把模板里的版本占位符替换成实际版本号）
 
@@ -90,13 +90,11 @@ public class Index extends PageBase {
             cbxShowOnlyCommunity.setChecked(showOnlyCommunity);
         }
 
-        // 还原搜索文本：搜索框平时折叠成一个 24px 的放大镜，有搜索文本时要展开成 200px 并显示清空图标，
         // 否则文本框里的文字看不见、清空图标也没有，用户无法退出搜索状态回到全部示例。
-        if (!searchText.isEmpty() && ttbxSearch != null) {
-            ttbxSearch.setValue(searchText);
-            ttbxSearch.setShowTrigger1(true);
-            ttbxSearch.setWidth(200);
-            ttbxSearch.setCssClass("searchbox expanded");
+        if (!searchText.isEmpty() && tbxSearch != null) {
+            tbxSearch.setValue(searchText);
+            tbxSearch.setWidth(200);
+            tbxSearch.setCssClass("searchbox expanded");
         }
 
         buildTreeMenu();

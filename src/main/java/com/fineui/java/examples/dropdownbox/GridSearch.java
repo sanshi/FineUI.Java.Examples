@@ -6,7 +6,7 @@ import com.fineui.java.core.GridPageEventArgs;
 import com.fineui.java.core.controls.DropDownBox;
 import com.fineui.java.core.controls.Grid;
 import com.fineui.java.core.controls.Label;
-import com.fineui.java.core.controls.TwinTriggerBox;
+import com.fineui.java.core.controls.TriggerBox;
 import com.fineui.java.examples.code.PageBase;
 import com.fineui.java.examples.code.StudentGridData2;
 
@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 下拉表格（输入框过滤，路由 {@code drop-down-box/grid-search}）：弹出面板内的表格顶部工具栏放一个双触发按钮文本框，
+ * 下拉表格（输入框过滤，路由 {@code drop-down-box/grid-search}）：弹出面板内的表格顶部工具栏放一个带搜索按钮和自动清空图标的输入框，
  * 输入姓名关键字点搜索走服务端过滤 + 重新分页绑定，点清除取消过滤。
  */
 @FineUIPage("drop-down-box/grid-search")
@@ -23,7 +23,7 @@ public class GridSearch extends PageBase {
 
     DropDownBox DropDownBox1;
     Grid Grid1;
-    TwinTriggerBox ttbSearch;
+    TriggerBox tbxSearch;
     Label labResult;
 
     public void Page_Load(Object sender, EventArgs e) {
@@ -33,7 +33,7 @@ public class GridSearch extends PageBase {
     }
 
     private void loadData() {
-        String keyword = ttbSearch.getValue();
+        String keyword = tbxSearch.getValue();
         List<Map<String, Object>> filtered = search(keyword);
         // 1.设置总项数（带搜索词的过滤后总数）
         Grid1.setRecordCount(filtered.size());
@@ -74,16 +74,7 @@ public class GridSearch extends PageBase {
         loadData();
     }
 
-    public void ttbSearch_Trigger1Click(Object sender, EventArgs e) {
-        // 清除按钮：清空关键字、隐藏清除图标、重新加载
-        ttbSearch.setValue("");
-        ttbSearch.setShowTrigger1(false);
-        loadData();
-    }
-
-    public void ttbSearch_Trigger2Click(Object sender, EventArgs e) {
-        // 搜索后保留清空入口，让用户可以一键恢复完整列表。
-        ttbSearch.setShowTrigger1(true);
+    public void tbxSearch_Search(Object sender, EventArgs e) {
         loadData();
     }
 

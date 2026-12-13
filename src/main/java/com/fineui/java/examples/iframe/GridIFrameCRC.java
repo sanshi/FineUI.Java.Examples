@@ -4,7 +4,7 @@ import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.controls.Grid;
 import com.fineui.java.core.controls.Panel;
-import com.fineui.java.core.controls.TwinTriggerBox;
+import com.fineui.java.core.controls.TriggerBox;
 import com.fineui.java.core.controls.Window;
 import com.fineui.java.examples.code.PageBase;
 import com.fineui.java.examples.code.StudentGridData;
@@ -15,7 +15,7 @@ import java.time.format.DateTimeFormatter;
 
 /**
  * 客户端渲染操作列打开 IFrame 窗体（路由 {@code iframe/grid-iframe-crc}）：上方
- * 「搜索关键词 {@code ttbSearch} + 过滤条件下拉 {@code DropDownList1}」工具栏；操作列由客户端
+ * 「搜索关键词 {@code tbxSearch} + 过滤条件下拉 {@code DropDownList1}」工具栏；操作列由客户端
  * {@code RendererFunction=renderActionField} 渲染出 {@code a.editfield} / {@code a.deletefield}，
  * 编辑链接经 JS {@code openWindow(rowData)} 打开窗体（标题「详细信息 - {Name}」），删除链接弹出
  * {@code F.alert('尚未实现！')}。表格数据每次加载经 {@code autoBindGrid()} 在两张学生表间交替。
@@ -25,7 +25,7 @@ public class GridIFrameCRC extends PageBase {
 
     Panel Panel7;
     Grid Grid1;
-    TwinTriggerBox ttbSearch;
+    TriggerBox tbxSearch;
     Window Window1;
 
     public void Page_Load(Object sender, EventArgs e) {
@@ -45,15 +45,8 @@ public class GridIFrameCRC extends PageBase {
         showNotify(String.valueOf(e.getArgument()));
     }
 
-    public void ttbSearch_Trigger1Click(Object sender, EventArgs e) {
+    public void tbxSearch_Search(Object sender, EventArgs e) {
         autoBindGrid();
-        ttbSearch.setValue("");
-        ttbSearch.setShowTrigger1(false);
-    }
-
-    public void ttbSearch_Trigger2Click(Object sender, EventArgs e) {
-        autoBindGrid();
-        ttbSearch.setShowTrigger1(true);
     }
 
     public void Window1_Close(Object sender, EventArgs e) {

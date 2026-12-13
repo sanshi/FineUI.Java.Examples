@@ -17,9 +17,8 @@
                         <f:rows>
                             <f:form-row>
                                 <f:items>
-                                    <f:twin-trigger-box id="ttbSearch" empty-text="输入要搜索的关键词" show-label="false" show-trigger1="false" trigger1-icon="Clear"
-                                        trigger2-icon="Search" on-trigger1-click="ttbSearch_Trigger1Click"
-                                        on-trigger2-click="ttbSearch_Trigger2Click"></f:twin-trigger-box>
+                                    <f:trigger-box id="tbxSearch" empty-text="输入要搜索的关键词" show-label="false" auto-show-clear-icon="true" trigger-icon="Search"
+                                        on-clear-icon-click="tbxSearch_Search" on-trigger-click="tbxSearch_Search"></f:trigger-box>
                                     <f:drop-down-list id="DropDownList1" show-label="false" on-selected-index-changed="DropDownList1_SelectedIndexChanged">
                                         <f:list-items>
                                             <f:list-item text="过滤条件一" value="filter1"></f:list-item>

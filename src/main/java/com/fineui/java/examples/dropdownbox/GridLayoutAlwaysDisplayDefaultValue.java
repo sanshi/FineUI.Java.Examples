@@ -6,7 +6,7 @@ import com.fineui.java.core.controls.DropDownBox;
 import com.fineui.java.core.controls.Grid;
 import com.fineui.java.core.controls.Label;
 import com.fineui.java.core.controls.RadioButtonList;
-import com.fineui.java.core.controls.TwinTriggerBox;
+import com.fineui.java.core.controls.TriggerBox;
 import com.fineui.java.examples.code.PageBase;
 import com.fineui.java.examples.code.StudentGridData2;
 
@@ -24,7 +24,7 @@ public class GridLayoutAlwaysDisplayDefaultValue extends PageBase {
 
     DropDownBox DropDownBox1;
     Grid Grid1;
-    TwinTriggerBox ttbSearch;
+    TriggerBox tbxSearch;
     RadioButtonList rblAtSchool;
     Label labResult;
 
@@ -44,9 +44,9 @@ public class GridLayoutAlwaysDisplayDefaultValue extends PageBase {
     private List<Map<String, Object>> getSource() {
         List<Map<String, Object>> all = StudentGridData2.sortedRows(Grid1.getSortField(), Grid1.getSortDirection());
 
-        String keyword = ttbSearch.getValue();
+        String keyword = tbxSearch.getValue();
         keyword = keyword == null ? "" : keyword.trim();
-        boolean nameFilter = !keyword.isEmpty() && ttbSearch.isShowTrigger1();
+        boolean nameFilter = !keyword.isEmpty();
 
         String atSchool = rblAtSchool.getSelectedValue();
         boolean atSchoolFilter = atSchool != null && !atSchool.isEmpty() && !"-1".equals(atSchool);
@@ -85,14 +85,7 @@ public class GridLayoutAlwaysDisplayDefaultValue extends PageBase {
         bindGrid();
     }
 
-    public void ttbSearch_Trigger1Click(Object sender, EventArgs e) {
-        ttbSearch.setValue("");
-        ttbSearch.setShowTrigger1(false);
-        bindGrid();
-    }
-
-    public void ttbSearch_Trigger2Click(Object sender, EventArgs e) {
-        ttbSearch.setShowTrigger1(true);
+    public void tbxSearch_Search(Object sender, EventArgs e) {
         bindGrid();
     }
 

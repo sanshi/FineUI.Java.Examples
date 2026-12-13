@@ -86,14 +86,14 @@
                                         </div>
                                     </div>
                                     <div class="header-right">
-                                        <f:twin-trigger-box id="ttbxSearch" css-class="searchbox collapsed" show-label="false" trigger1-icon="Clear"
-                                            show-trigger1="false" empty-text="搜索示例" trigger2-icon="Search" width="24">
+                                        <f:trigger-box id="tbxSearch" css-class="searchbox collapsed" show-label="false" auto-show-clear-icon="true"
+                                            empty-text="搜索示例" trigger-icon="Search" width="24">
                                             <f:listeners>
-                                                <f:listener event="trigger1click" handler="onSearchTrigger1Click"></f:listener>
-                                                <f:listener event="trigger2click" handler="onSearchTrigger2Click"></f:listener>
+                                                <f:listener event="cleariconclick" handler="onSearchClear"></f:listener>
+                                                <f:listener event="triggerclick" handler="onSearchClick"></f:listener>
                                                 <f:listener event="blur" handler="onSearchBlur"></f:listener>
                                             </f:listeners>
-                                        </f:twin-trigger-box>
+                                        </f:trigger-box>
                                         <f:button id="btnDownload" css-class="icononlyaction btn-apply-trial" tool-tip="社区版下载" icon-align="Top"
                                             icon-font="_Download" enable-default-state="false" tab-index="-1" badge="true" badge-type="Warning"
                                             badge-animation-type="Processing" click-handler="onBaseDownloadClick"></f:button>
