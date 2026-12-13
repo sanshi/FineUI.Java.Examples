@@ -2807,5 +2807,6 @@
 		<TreeNode Text="销售订单管理" NavigateUrl="/business/sales-orders" />
 		<TreeNode Text="客户资料与授信申请" NavigateUrl="/business/customer-credit" />
 		<TreeNode Text="销售数据复核" NavigateUrl="/business/sales-review" IsEnterprise="true" />
+		<TreeNode Text="员工通讯录" NavigateUrl="/business/employee-directory" />
 	</TreeNode>
 </Tree>

@@ -32,6 +32,19 @@ final class BusinessData {
         }
     }
 
+    record Employee(String id, String name, String team, String role, String phone, String email, String avatar) {
+    }
+
+    // 姓名沿用现有客户档案中的销售员，所有查询以工号关联。
+    static List<Employee> employees(List<Customer> customers) {
+        var names = customers.stream().collect(Collectors.toMap(Customer::ownerId, Customer::owner, (a, b) -> a));
+        return List.of(
+                new Employee("S101", names.get("S101"), "行业销售部", "客户经理", "13800001101", "zhou.ning@example.com", "male/1.jpg"),
+                new Employee("S102", names.get("S102"), "渠道销售部", "渠道主管", "13800001102", "xu.ran@example.com", "female/2.jpg"),
+                new Employee("S103", names.get("S103"), "行业销售部", "销售主管", "13800001103", "lin.jia@example.com", "male/3.jpg"),
+                new Employee("S104", names.get("S104"), "渠道销售部", "渠道经理", "13800001104", "hu.min@example.com", "female/4.jpg"));
+    }
+
     record Order(String number, int customerId, String sku, String productName, int price, int quantity, String status,
                  String date, String delivery, String note, int revision) {
         String product() {
