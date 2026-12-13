@@ -1,21 +1,23 @@
 <!DOCTYPE html>
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
     <head>
         <title>触发按钮位置与显隐</title>
     </head>
+
     <body>
         <th:block layout:fragment="body">
             <f:simple-form id="SimpleForm1" is-fluid="true" body-padding="10" title="触发按钮位置与显隐" show-header="true">
                 <f:items>
                     <f:text-box id="tbxOrder" label="订单编号" auto-show-clear-icon="true">
                         <f:triggers>
-                            <f:trigger name="Recent" icon-font="History" tool-tip="最近使用" click-handler="recentOrder" position="Left"></f:trigger>
-                            <f:trigger name="Find" icon-font="Search" tool-tip="查找订单" click-handler="findOrder"></f:trigger>
-                            <f:trigger name="Shipping" icon-font="Truck" tool-tip="查看物流" click-handler="showShipping" enabled="false"></f:trigger>
+                            <f:trigger name="Recent" icon-font="History" tool-tip="最近使用" click-handler="onRecentOrderClick" position="Left"></f:trigger>
+                            <f:trigger name="Find" icon-font="Search" tool-tip="查找订单" click-handler="onFindOrderClick"></f:trigger>
+                            <f:trigger name="Shipping" icon-font="Truck" tool-tip="查看物流" click-handler="onShowShippingClick" enabled="false"></f:trigger>
                         </f:triggers>
                     </f:text-box>
-                    <f:button id="btnCancelShipment" margin-right="8" text="取消发货" click-handler="cancelShipment"></f:button>
-                    <f:button id="btnFind" text="切换查找按钮" click-handler="toggleFind"></f:button>
+                    <f:button id="btnCancelShipment" margin-right="8" text="取消发货" click-handler="onCancelShipmentClick"></f:button>
+                    <f:button id="btnFind" text="切换查找按钮" click-handler="onToggleFindClick"></f:button>
                 </f:items>
             </f:simple-form>
         </th:block>
@@ -31,12 +33,12 @@
                     return ready;
                 }
 
-                function recentOrder() {
+                function onRecentOrderClick(event) {
                     this.setValue('SO101');
                     refreshShipping();
                 }
 
-                function findOrder() {
+                function onFindOrderClick(event) {
                     if (!['SO101', 'SO102'].includes(this.getValue())) {
                         F.alert('未找到订单');
                         return;
@@ -44,26 +46,27 @@
                     F.alert(refreshShipping() ? '已发货' : '未发货');
                 }
 
-                function showShipping() {
+                function onShowShippingClick(event) {
                     if (refreshShipping()) {
                         F.alert('SO101 已到达上海转运中心');
                     }
                 }
 
-                function cancelShipment() {
+                function onCancelShipmentClick(event) {
                     shipped = false;
                     refreshShipping();
                 }
 
-                function toggleFind() {
+                function onToggleFindClick(event) {
                     showFind = !showFind;
                     F.ui.tbxOrder.getTrigger('Find').setVisible(showFind);
                 }
 
-                F.ready(function () {
+                F.ready(function() {
                     F.ui.tbxOrder.on('input', refreshShipping);
                     F.ui.tbxOrder.on('cleariconclick', refreshShipping);
                 });
+
             </script>
         </th:block>
         <th:block layout:fragment="exampleDescription">
@@ -71,14 +74,19 @@
                 <p>分别设置输入框左右两侧按钮的位置和可用状态。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>操作与结果</h3>
                 <ol>
-                    <li>点击左侧最近使用。<br />结果：回填已发货订单 <code>SO101</code>，可查看物流。<strong class="example-control-reference" data-example-control="btnCancelShipment" title="取消发货">取消发货</strong>后物流按钮禁用。</li>
-                    <li>输入未发货订单 <code>SO102</code>。<br />结果：点查找订单查看状态。<strong class="example-control-reference" data-example-control="btnFind" title="切换查找按钮">切换查找按钮</strong>只改变该按钮的可见性。</li>
+                    <li>点击左侧最近使用。<br />结果：回填已发货订单 <code>SO101</code>，可查看物流。<strong class="example-control-reference" data-example-control="btnCancelShipment"
+                            title="取消发货">取消发货</strong>后物流按钮禁用。</li>
+                    <li>输入未发货订单 <code>SO102</code>。<br />结果：点查找订单查看状态。<strong class="example-control-reference" data-example-control="btnFind"
+                            title="切换查找按钮">切换查找按钮</strong>只改变该按钮的可见性。</li>
                 </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>position</code>（<strong class="example-control-reference" data-example-control="tbxOrder" title="订单编号">订单编号</strong>）：最近使用位于 <code>Left</code>，查找和查看物流在右侧。</li>
+                    <li><code>position</code>（<strong class="example-control-reference" data-example-control="tbxOrder" title="订单编号">订单编号</strong>）：最近使用位于
+                        <code>Left</code>，查找和查看物流在右侧。
+                    </li>
                 </ul>
             </section>
         </th:block>
     </body>
+
 </html>

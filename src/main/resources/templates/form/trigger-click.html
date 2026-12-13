@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
     <head>
         <title>触发按钮点击事件</title>
     </head>
+
     <body>
         <th:block layout:fragment="body">
             <f:simple-form id="SimpleForm1" is-fluid="true" body-padding="10" title="触发按钮点击事件" show-header="true">
                 <f:items>
                     <f:text-box id="tbxBill" label="申请单号" auto-show-clear-icon="true">
                         <f:triggers>
-                            <f:trigger name="Verify" icon-font="Check" tool-tip="校验单号" click-handler="checkBill" on-click="tbxBill_Verify_Click"></f:trigger>
-                            <f:trigger name="Details" icon-font="List" tool-tip="查看明细" click-handler="checkBill" on-click="tbxBill_Details_Click"></f:trigger>
+                            <f:trigger name="Verify" icon-font="Check" tool-tip="校验单号" click-handler="onCheckBillClick" on-click="tbxBill_Verify_Click">
+                            </f:trigger>
+                            <f:trigger name="Details" icon-font="List" tool-tip="查看明细" click-handler="onCheckBillClick" on-click="tbxBill_Details_Click">
+                            </f:trigger>
                         </f:triggers>
                     </f:text-box>
                     <f:button id="btnSubmit" text="提交" on-click="btnSubmit_Click"></f:button>
@@ -19,13 +23,14 @@
         </th:block>
         <th:block layout:fragment="script">
             <script>
-                function checkBill() {
+                function onCheckBillClick(event) {
                     if (!this.getValue().trim()) {
                         F.alert('请填写申请单号');
                         return false;
                     }
                     return true;
                 }
+
             </script>
         </th:block>
         <th:block layout:fragment="exampleDescription">
@@ -39,9 +44,12 @@
                 </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>click-handler</code>（<strong class="example-control-reference" data-example-control="tbxBill" title="申请单号">申请单号</strong>）：两个按钮都先调用 <code>checkBill</code>，返回 <code>false</code> 时停止本次操作。</li>
+                    <li><code>click-handler</code>（<strong class="example-control-reference" data-example-control="tbxBill" title="申请单号">申请单号</strong>）：两个按钮都先调用
+                        <code>onCheckBillClick</code>，返回 <code>false</code> 时停止本次操作。
+                    </li>
                 </ul>
             </section>
         </th:block>
     </body>
+
 </html>

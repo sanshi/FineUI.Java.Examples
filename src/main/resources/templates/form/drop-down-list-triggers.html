@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
     <head>
         <title>下拉列表追加操作</title>
     </head>
+
     <body>
         <th:block layout:fragment="body">
             <f:simple-form id="SimpleForm1" is-fluid="true" body-padding="10" title="下拉列表追加操作" show-header="true">
@@ -13,7 +15,7 @@
                             <f:list-item text="财务部" value="D02"></f:list-item>
                         </f:items>
                         <f:triggers>
-                            <f:trigger name="Add" icon-font="Plus" tool-tip="新增部门" click-handler="addDepartment"></f:trigger>
+                            <f:trigger name="Add" icon-font="Plus" tool-tip="新增部门" click-handler="onAddDepartmentClick"></f:trigger>
                         </f:triggers>
                     </f:drop-down-list>
                 </f:items>
@@ -26,7 +28,7 @@
                     ['D02', '财务部']
                 ];
 
-                function addDepartment() {
+                function onAddDepartmentClick(event) {
                     const field = this;
                     F.prompt({
                         title: '新增部门',
@@ -44,6 +46,7 @@
                         }
                     });
                 }
+
             </script>
         </th:block>
         <th:block layout:fragment="exampleDescription">
@@ -56,9 +59,12 @@
                 </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>triggers</code>（<strong class="example-control-reference" data-example-control="ddlDepartment" title="部门">部门</strong>）：追加一个名为 <code>Add</code> 的按钮，原下拉和清空按钮保留。</li>
+                    <li><code>triggers</code>（<strong class="example-control-reference" data-example-control="ddlDepartment" title="部门">部门</strong>）：追加一个名为
+                        <code>Add</code> 的按钮，原下拉和清空按钮保留。
+                    </li>
                 </ul>
             </section>
         </th:block>
     </body>
+
 </html>

@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
     <head>
         <title>数字输入框清空与步进</title>
     </head>
+
     <body>
         <th:block layout:fragment="body">
             <f:simple-form id="SimpleForm1" is-fluid="true" body-padding="10" title="数字输入框清空与步进" show-header="true">
@@ -10,9 +12,9 @@
                     <f:number-box id="nbxPrice" label="单价" auto-show-clear-icon="true" value="12" trigger-type="Stack"></f:number-box>
                     <f:number-box id="nbxDiscount" label="折扣" auto-show-clear-icon="true" value="0" trigger-type="Tile"></f:number-box>
                     <f:number-box id="nbxCount" label="件数" auto-show-clear-icon="true" value="3" trigger-type="Separate"></f:number-box>
-                    <f:button id="btnSpin" margin-right="8" text="切换步进" click-handler="toggleSpin"></f:button>
-                    <f:button id="btnClear" margin-right="8" text="切换清空图标" click-handler="toggleClear"></f:button>
-                    <f:button id="btnTotal" text="查看汇总" click-handler="showQuote"></f:button>
+                    <f:button id="btnSpin" margin-right="8" text="切换步进" click-handler="onToggleSpinClick"></f:button>
+                    <f:button id="btnClear" margin-right="8" text="切换清空图标" click-handler="onToggleClearClick"></f:button>
+                    <f:button id="btnTotal" text="查看汇总" click-handler="onShowQuoteClick"></f:button>
                 </f:items>
             </f:simple-form>
         </th:block>
@@ -25,7 +27,7 @@
                     return [F.ui.nbxPrice, F.ui.nbxDiscount, F.ui.nbxCount];
                 }
 
-                function toggleSpin() {
+                function onToggleSpinClick(event) {
                     allowSpin = !allowSpin;
                     for (const field of quoteFields()) {
                         field.setTriggerVisible(1, allowSpin);
@@ -33,17 +35,18 @@
                     }
                 }
 
-                function toggleClear() {
+                function onToggleClearClick(event) {
                     allowClear = !allowClear;
                     for (const field of quoteFields()) {
                         field.setClearIcon(allowClear);
                     }
                 }
 
-                function showQuote() {
+                function onShowQuoteClick(event) {
                     const values = quoteFields().map(field => field.getText() || '未填写');
                     F.alert(F.htmlEncode('单价、折扣、件数依次为 ' + values.join(' / ')));
                 }
+
             </script>
         </th:block>
         <th:block layout:fragment="exampleDescription">
@@ -52,14 +55,18 @@
                 <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>操作与结果</h3>
                 <ol>
                     <li>单价初始为 <code>12</code>。<br />结果：点击向下箭头变为 <code>11</code>，再点清空后单价留空。</li>
-                    <li>点击<strong class="example-control-reference" data-example-control="btnSpin" title="切换步进">切换步进</strong>。<br />结果：箭头隐藏。折扣为 <code>0</code> 时依然可以清空。</li>
+                    <li>点击<strong class="example-control-reference" data-example-control="btnSpin" title="切换步进">切换步进</strong>。<br />结果：箭头隐藏。折扣为 <code>0</code>
+                        时依然可以清空。</li>
                     <li>点击<strong class="example-control-reference" data-example-control="btnTotal" title="查看汇总">查看汇总</strong>。<br />结果：空值显示未填写，已填的零保留。</li>
                 </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>trigger-type</code>（<strong class="example-control-reference" data-example-control="nbxPrice" title="单价">单价</strong>）：单价、折扣、件数依次为 <code>Stack</code>、<code>Tile</code>、<code>Separate</code>。</li>
+                    <li><code>trigger-type</code>（<strong class="example-control-reference" data-example-control="nbxPrice" title="单价">单价</strong>）：单价、折扣、件数依次为
+                        <code>Stack</code>、<code>Tile</code>、<code>Separate</code>。
+                    </li>
                 </ul>
             </section>
         </th:block>
     </body>
+
 </html>

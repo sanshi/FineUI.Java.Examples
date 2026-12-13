@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
     <head>
         <title>多个自定义触发按钮</title>
     </head>
+
     <body>
         <th:block layout:fragment="body">
             <f:simple-form id="SimpleForm1" is-fluid="true" body-padding="10" title="多个自定义触发按钮" show-header="true">
                 <f:items>
                     <f:text-box id="tbxCustomer" label="客户" auto-show-clear-icon="true">
                         <f:triggers>
-                            <f:trigger name="Search" icon-font="Search" tool-tip="查询客户" click-handler="searchCustomer"></f:trigger>
-                            <f:trigger name="Add" icon-font="Plus" tool-tip="新增客户" click-handler="addCustomer"></f:trigger>
-                            <f:trigger name="Details" icon-font="Info" tool-tip="查看客户详情" click-handler="showCustomer" enabled="false"></f:trigger>
+                            <f:trigger name="Search" icon-font="Search" tool-tip="查询客户" click-handler="onSearchCustomerClick"></f:trigger>
+                            <f:trigger name="Add" icon-font="Plus" tool-tip="新增客户" click-handler="onAddCustomerClick"></f:trigger>
+                            <f:trigger name="Details" icon-font="Info" tool-tip="查看客户详情" click-handler="onShowCustomerClick" enabled="false"></f:trigger>
                         </f:triggers>
                     </f:text-box>
                 </f:items>
@@ -34,7 +36,7 @@
                     }
                 }
 
-                function searchCustomer() {
+                function onSearchCustomerClick(event) {
                     const keyword = this.getValue().trim();
                     const matches = customers.filter(row => row[1].includes(keyword));
                     selectCustomer(matches.length === 1 ? matches[0] : null);
@@ -43,7 +45,7 @@
                     }
                 }
 
-                function addCustomer() {
+                function onAddCustomerClick(event) {
                     F.prompt({
                         title: '新增客户',
                         message: '客户名称',
@@ -60,17 +62,18 @@
                     });
                 }
 
-                function showCustomer() {
+                function onShowCustomerClick(event) {
                     if (currentCustomer) {
                         F.alert(F.htmlEncode(currentCustomer.join(' ')));
                     }
                 }
 
-                F.ready(function () {
+                F.ready(function() {
                     const field = F.ui.tbxCustomer;
                     field.on('input', () => selectCustomer(null));
                     field.on('cleariconclick', () => selectCustomer(null));
                 });
+
             </script>
         </th:block>
         <th:block layout:fragment="exampleDescription">
@@ -84,9 +87,11 @@
                 </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>triggers</code>（<strong class="example-control-reference" data-example-control="tbxCustomer" title="客户">客户</strong>）：按声明顺序添加查询、新增和详情，详情初始禁用。</li>
+                    <li><code>triggers</code>（<strong class="example-control-reference" data-example-control="tbxCustomer"
+                            title="客户">客户</strong>）：按声明顺序添加查询、新增和详情，详情初始禁用。</li>
                 </ul>
             </section>
         </th:block>
     </body>
+
 </html>
