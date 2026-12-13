@@ -10,8 +10,8 @@
 
             <f:simple-form id="SimpleForm1" is-fluid="true" body-padding="10" enable-collapse="false" title="表单" show-header="true">
                 <f:items>
-                    <f:twin-trigger-box id="TwinTriggerBox1" show-label="false" trigger1-icon="Clear" empty-text="搜索用户名" trigger2-icon="Search"
-                        on-trigger1-click="TwinTriggerBox1_Trigger1Click" on-trigger2-click="TwinTriggerBox1_Trigger2Click" auto-show-clear-icon="true">
+                    <f:twin-trigger-box id="TwinTriggerBox1" show-label="false" empty-text="搜索用户名" trigger2-icon="Search"
+                        on-clear-icon-click="TwinTriggerBox1_ClearIconClick" on-trigger2-click="TwinTriggerBox1_Trigger2Click" auto-show-clear-icon="true">
                         <f:listeners>
                             <f:listener event="change" handler="onTwinTriggerBox1Change"></f:listener>
                         </f:listeners>
@@ -81,7 +81,7 @@
                 <ul class="example-description-properties">
                     <li><code>auto-show-clear-icon</code>（<strong class="example-control-reference" data-example-control="TwinTriggerBox1"
                             title="搜索用户名">搜索用户名</strong>）：初始为 <code>true</code>，有内容时显示清空图标。</li>
-                    <li><code>on-trigger1-click</code>（<strong class="example-control-reference" data-example-control="TwinTriggerBox1"
+                    <li><code>on-clear-icon-click</code>（<strong class="example-control-reference" data-example-control="TwinTriggerBox1"
                             title="搜索用户名">搜索用户名</strong>）：处理清空图标点击，后台显示取消搜索提示。</li>
                     <li><code>on-trigger2-click</code>（<strong class="example-control-reference" data-example-control="TwinTriggerBox1"
                             title="搜索用户名">搜索用户名</strong>）：处理搜索图标点击，后台读取当前关键词并显示提示。</li>

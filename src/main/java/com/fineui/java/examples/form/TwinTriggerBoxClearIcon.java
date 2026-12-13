@@ -25,7 +25,7 @@ public class TwinTriggerBoxClearIcon extends PageBase {
             if (text != null && !text.isEmpty()) {
                 TwinTriggerBox1_Trigger2Click(null, null);
             } else {
-                TwinTriggerBox1_Trigger1Click(null, null);
+                TwinTriggerBox1_ClearIconClick(null, null);
             }
         }
     }
@@ -40,7 +40,7 @@ public class TwinTriggerBoxClearIcon extends PageBase {
         }
     }
 
-    public void TwinTriggerBox1_Trigger1Click(Object sender, EventArgs e) {
+    public void TwinTriggerBox1_ClearIconClick(Object sender, EventArgs e) {
         showNotify("取消搜索！");
         updateClientJsParameter("");
     }

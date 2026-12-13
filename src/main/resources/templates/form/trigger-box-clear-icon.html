@@ -10,7 +10,7 @@
 
             <f:simple-form id="SimpleForm1" is-fluid="true" body-padding="10" enable-collapse="false" show-border="true" title="表单" show-header="true">
                 <f:items>
-                    <f:trigger-box id="TriggerBox1" show-label="false" value="默认值" trigger-icon="Clear" auto-show-clear-icon="true"></f:trigger-box>
+                    <f:trigger-box id="TriggerBox1" show-label="false" value="默认值" auto-show-clear-icon="true"></f:trigger-box>
                     <f:button id="btnSubmit" text="提交表单" on-click="btnSubmit_Click"></f:button>
                 </f:items>
             </f:simple-form>
@@ -18,7 +18,7 @@
         </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">
-                <p>演示输入框有值时自动显示清空图标，点击后清空内容并隐藏图标。</p>
+                <p>演示输入框有值时自动显示清空图标，点击后清空内容并隐藏图标。独立清空不需要手工指定图标。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-close" aria-hidden="true"></i>清空再读取</h3>
                 <ol>
                     <li>
@@ -26,7 +26,7 @@
                         结果：浏览器立即清空输入，清空图标随之隐藏。
                     </li>
                     <li>
-                        关闭提示后重新输入文字。<br />
+                        重新输入文字。<br />
                         结果：清空图标再次出现，可以继续清空。
                     </li>
                 </ol>
