@@ -1,5 +1,6 @@
 package com.fineui.java.examples.business;
 
+import com.fineui.java.core.controls.Grid;
 import jakarta.servlet.http.HttpSession;
 
 import java.time.LocalDate;
@@ -7,9 +8,12 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 /**
- * 两个页面按内部编号关联客户。修改客户编码不影响历史订单。
+ * 业务页面按内部编号关联客户。修改客户编码不影响历史订单。
  * 固定的演示数据按需生成，只有改动过的记录写入当前会话。
  */
 final class BusinessData {
@@ -32,6 +36,14 @@ final class BusinessData {
                  String date, String delivery, String note, int revision) {
         String product() {
             return productName + " " + sku;
+        }
+
+        int month() {
+            return Integer.parseInt(date.substring(5, 7));
+        }
+
+        int quarter() {
+            return (month() - 1) / 3 + 1;
         }
 
         int amount() {
@@ -87,7 +99,9 @@ final class BusinessData {
         DateTimeFormatter format = DateTimeFormatter.ofPattern("yyMMdd", Locale.ROOT);
         // 固定演示日期。每轮轮换产品和状态，让每位客户都有不同阶段的订单。
         for (int i = 0; i < 48; i++) {
-            LocalDate date = LocalDate.of(2026, 12, 11).minusDays(i);
+            // 前 13 笔保留每日样本，其余按九天间隔回溯，便于核对四个季度。
+            int daysAgo = i <= 12 ? i : 12 + (i - 12) * 9;
+            LocalDate date = LocalDate.of(2026, 12, 11).minusDays(daysAgo);
             String number = "SO" + date.format(format) + String.format(Locale.ROOT, "%02d", 48 - i);
             if (session.getAttribute("Business.Order." + number) instanceof Order saved) {
                 result.add(saved);
@@ -98,6 +112,22 @@ final class BusinessData {
                     statuses[(i + i / 8) % 4], date.toString(), date.plusDays(7 + i % 5).toString(), notes[i % 4], 0));
         }
         return result;
+    }
+
+    static String money(int amount) {
+        return String.format(Locale.ROOT, "¥ %,d", amount);
+    }
+
+    // 复核、通讯录和分析页使用相同的订单明细列，按客户内部编号关联最新资料。
+    static void bindOrderLines(Grid grid, HttpSession session, List<Order> orders, String caption) {
+        var customers = customers(session).stream().collect(Collectors.toMap(Customer::id, Function.identity()));
+        grid.setTitle(caption + "　" + orders.size() + " 笔　合计 " + money(orders.stream().mapToInt(Order::amount).sum()));
+        grid.setDataSource(orders.stream().map(o -> {
+            Customer customer = customers.get(o.customerId());
+            return Map.of("Number", o.number(), "Customer", customer.name(), "Product", o.product(), "Quantity", o.quantity(),
+                    "Amount", o.amount(), "Date", o.date(), "Owner", customer.owner(), "Status", o.status());
+        }).toList());
+        grid.dataBind();
     }
 
     static void save(HttpSession session, Customer customer) {

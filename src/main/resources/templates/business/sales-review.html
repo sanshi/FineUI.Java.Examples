@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <title>销售数据复核</title>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.business.BusinessData" />
+        <style>
+            .f-toolbar.business-toolbar {
+                border-bottom-width: 0;
+                padding-bottom: 6px;
+            }
+
+            .business-title {
+                font-size: 16px;
+                font-weight: bold;
+                padding-right: 8px;
+            }
+
+        </style>
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <f:hidden-field id="Snapshot" />
+            <f:panel id="Workspace" is-view-port="true" margin="12" layout="VBox" box-config-space="12" show-header="false" show-border="false"
+                auto-scroll="true">
+                <f:toolbars>
+                    <f:toolbar position="Top" css-class="business-toolbar">
+                        <f:items>
+                            <f:toolbar-text text="云川智造 · 销售复核" css-class="business-title" />
+                            <f:toolbar-separator />
+                            <f:toolbar-text id="Annual" />
+                            <f:toolbar-fill />
+                            <f:button id="Inspect" text="查看选区明细" button-color="Primary" on-click="Inspect_Click" />
+                            <f:button id="ResetReview" text="全部订单" on-click="ResetReview_Click" />
+                        </f:items>
+                    </f:toolbar>
+                </f:toolbars>
+                <f:items>
+                    <f:grid id="Review" data-id-field="Sku" height="324" enable-column-lines="true" show-header="false" show-border="true"
+                        allow-column-locking="true" enable-row-selection="false" enable-cell-selection="true" cell-selection-mode="Multiple"
+                        enable-row-header="true" enable-column-header-cell-selection="true" enable-cell-copy="true" enable-cell-range-statistics="true"
+                        show-selection-message="true">
+                        <f:columns>
+                            <f:render-field column-id="Product" data-field="Product" header-text="产品及型号" width="179" enable-lock="true" locked="true" />
+                            <f:render-field column-id="Q1" data-field="Q1" header-text="一季度（元）" min-width="132" expand-unused-space="true" text-align="Right"
+                                field-type="Int" renderer="Number" renderer-argument="N0" />
+                            <f:render-field column-id="Q2" data-field="Q2" header-text="二季度（元）" min-width="132" expand-unused-space="true" text-align="Right"
+                                field-type="Int" renderer="Number" renderer-argument="N0" />
+                            <f:render-field column-id="Q3" data-field="Q3" header-text="三季度（元）" min-width="132" expand-unused-space="true" text-align="Right"
+                                field-type="Int" renderer="Number" renderer-argument="N0" />
+                            <f:render-field column-id="Q4" data-field="Q4" header-text="四季度（元）" min-width="132" expand-unused-space="true" text-align="Right"
+                                field-type="Int" renderer="Number" renderer-argument="N0" />
+                        </f:columns>
+                    </f:grid>
+                    <f:grid id="Details" data-id-field="Number" title="订单明细" show-header="true" show-border="true" box-flex="1" min-height="214">
+                        <f:columns>
+                            <f:render-field column-id="Number" data-field="Number" header-text="订单号" width="123" />
+                            <f:render-field column-id="Customer" data-field="Customer" header-text="客户" min-width="130" expand-unused-space="true" />
+                            <f:render-field column-id="Product" data-field="Product" header-text="产品" width="163" />
+                            <f:render-field column-id="Quantity" data-field="Quantity" header-text="数量" width="78" text-align="Right" field-type="Int" />
+                            <f:render-field column-id="Amount" data-field="Amount" header-text="金额（元）" width="128" text-align="Right" field-type="Int"
+                                renderer="Number" renderer-argument="N0" />
+                            <f:render-field column-id="Date" data-field="Date" header-text="下单日期" width="110" />
+                            <f:render-field column-id="Owner" data-field="Owner" header-text="销售员" width="80" />
+                            <f:render-field column-id="Status" data-field="Status" header-text="状态" width="88" />
+                        </f:columns>
+                    </f:grid>
+                </f:items>
+            </f:panel>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>在云川智造的季度销售表中框选金额，核对合计并追溯原始订单。行头、多选区、复制和选区统计使用企业版功能。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>复核两种产品的销售额</h3>
+                <ol>
+                    <li>在<strong class="example-control-reference" data-example-control="Review"
+                            title="季度销售额">季度销售额</strong>中，从第一行第三季度拖到第二行第四季度。<br />结果：底部显示选中格数、合计和平均值。按住 Ctrl 或 ⌘ 再选其他金额，可以追加不连续的选区。</li>
+                    <li>在选区内右击，选择复制或带表头复制。<br />结果：选中的内容可粘贴到电子表格。点击行号可以选中整行，点击季度表头空白处可以选中整列。</li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>从金额追溯订单</h3>
+                <ol>
+                    <li>点击<strong class="example-control-reference" data-example-control="Inspect" title="查看选区明细">查看选区明细</strong>。<br />结果：<strong
+                            class="example-control-reference" data-example-control="Details"
+                            title="订单明细">订单明细</strong>只列出选中产品在对应季度的订单。行号和产品名称不计入金额，重叠的选区不会重复计入订单。</li>
+                    <li>点击<strong class="example-control-reference" data-example-control="ResetReview"
+                            title="全部订单">全部订单</strong>。<br />结果：清除选区，重新读取当前会话保存的订单并计算季度金额。</li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control="Review"
+                            title="季度销售额">季度销售额</strong>）：<code>Multiple</code> 支持同时选取多块单元格，后台通过 <code>SelectedCellRanges</code> 读取每块的行和列。</li>
+                    <li><code>EnableRowHeader</code>（<strong class="example-control-reference" data-example-control="Review"
+                            title="季度销售额">季度销售额</strong>）：<code>true</code> 显示行号。向右滚动时，行号和锁定的产品列保持可见。</li>
+                    <li><code>EnableCellRangeStatistics</code>（<strong class="example-control-reference" data-example-control="Review"
+                            title="季度销售额">季度销售额</strong>）：<code>true</code> 统计选区中的数值。季度金额以元为单位，使用原始数值计算。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
+</html>
