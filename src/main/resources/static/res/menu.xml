@@ -2803,4 +2803,8 @@
 			</TreeNode>
 		</TreeNode>
 	</TreeNode>
+	<TreeNode Text="业务场景" IconFont="Briefcase">
+		<TreeNode Text="销售订单管理" NavigateUrl="/business/sales-orders" />
+		<TreeNode Text="客户资料与授信申请" NavigateUrl="/business/customer-credit" />
+	</TreeNode>
 </Tree>
