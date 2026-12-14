@@ -189,6 +189,24 @@
         </th:block>
         <th:block layout:fragment="script">
             <script>
+                F.ready(function() {
+                    const keyword = F.ui.SearchStaff;
+                    const department = F.ui.Department;
+
+                    // 按下鼠标就移走焦点，失焦查询会暂时阻止下拉框展开。
+                    // 先让部门框处理点击，再转移焦点。键盘 Tab 仍按浏览器的顺序移动。
+                    department.el.on('mousedown', function(event) {
+                        if (event.button === 0 && keyword.inputEl.is(':focus')) {
+                            event.preventDefault();
+                        }
+                    });
+                    department.el.on('click', function() {
+                        if (keyword.inputEl.is(':focus')) {
+                            department.focus();
+                        }
+                    });
+                });
+
                 // 比较上次生效的关键词，避免按回车后又点击放大镜重复查询。
                 function onSearch(event) {
                     return this.getValue().trim() !== F.ui.hfAppliedKeyword.getValue();
