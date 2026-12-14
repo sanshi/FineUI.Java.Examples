@@ -12,8 +12,8 @@ import com.fineui.java.core.controls.Label;
 import com.fineui.java.core.controls.NumberBox;
 import com.fineui.java.core.controls.SimpleForm;
 import com.fineui.java.core.controls.TextArea;
-import com.fineui.java.core.controls.TextBox;
 import com.fineui.java.core.controls.ToolbarText;
+import com.fineui.java.core.controls.TriggerBox;
 import com.fineui.java.examples.business.BusinessData.Customer;
 import com.fineui.java.examples.business.BusinessData.Order;
 import com.fineui.java.examples.code.PageBase;
@@ -27,7 +27,8 @@ import java.util.stream.Collectors;
 
 @FineUIPage("business/sales-orders")
 public class SalesOrders extends PageBase {
-    private TextBox Keyword;
+    private HiddenField hfAppliedKeyword;
+    private TriggerBox Keyword;
     private DropDownList FilterStatus;
     private DropDownList FilterOwner;
     private Grid Orders;
@@ -65,7 +66,7 @@ public class SalesOrders extends PageBase {
     private void bindOrders(String selected) {
         Map<Integer, Customer> customers = BusinessData.customers(session()).stream()
                 .collect(Collectors.toMap(Customer::id, Function.identity()));
-        String keyword = Keyword.getText().trim().toLowerCase(Locale.ROOT);
+        String keyword = hfAppliedKeyword.getText().toLowerCase(Locale.ROOT);
         String status = FilterStatus.getSelectedValue();
         String owner = FilterOwner.getSelectedValue();
         var matches = BusinessData.orders(session()).stream().filter(order -> {
@@ -127,6 +128,8 @@ public class SalesOrders extends PageBase {
         if (isPostBack()) {
             Quantity.clearInvalid();
             Note.clearInvalid();
+            // 以本次加载的订单为准，供前端判断是否还有未保存的修改。
+            Details.clearDirty();
         }
     }
 
@@ -153,6 +156,8 @@ public class SalesOrders extends PageBase {
     }
 
     public void Filters_Changed(Object sender, EventArgs e) {
+        // 记录生效的关键词，供翻页、排序和保存后重新查询时使用。
+        hfAppliedKeyword.setText(Keyword.getText().trim());
         Orders.setPageIndex(0);
         bindOrders(null);
     }
