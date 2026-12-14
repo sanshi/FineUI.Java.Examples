@@ -4995,7 +4995,7 @@
       "method": "setValue",
       "owner": "RealTextField",
       "type": "void (String)",
-      "description": "设置字段的值（映射到 F.js value，回发由客户端 getValue 收集）；null 保留为「明确清空」（对齐 Core 的 Text setter：仅 getter 归一，setter 不归一）。",
+      "description": "设置字段的值，传入 null 明确清空。普通输入框推荐调用 setText。上传控件不能通过此方法指定文件。",
       "effect": "response",
       "note": "写入当前文字，沿用控件的 Text/value 规则。日期和时间传入控件格式允许的文本；隐藏字段更新提交值，标签按原有文字或可信 HTML 方式显示。传 null 清空。"
     },
@@ -6081,6 +6081,16 @@
     },
     {
       "control": "DropDownList",
+      "property": "Editable",
+      "method": "setEditable",
+      "owner": "DropDownList",
+      "type": "void (boolean)",
+      "description": "设置是否可编辑（输入时自动过滤下拉项；映射到 F.js editable）。",
+      "effect": "response",
+      "note": "与 setEnableEdit 共用同一设置，不解除只读或禁用。"
+    },
+    {
+      "control": "DropDownList",
       "property": "EmptyText",
       "method": "setEmptyText",
       "owner": "DropDownList",
@@ -6122,10 +6132,10 @@
     {
       "control": "DropDownList",
       "property": "EnableEdit",
-      "method": "setEditable",
+      "method": "setEnableEdit",
       "owner": "DropDownList",
       "type": "void (boolean)",
-      "description": "设置是否可编辑（输入时自动过滤下拉项；映射到 F.js editable）。",
+      "description": "设置是否允许输入过滤。允许输入后，能否保留列表外的文字仍由强制选择设置决定。 例如执行 ddlCity.setEnableEdit(true) 后，ddlCity.isEditable() 也返回 true。",
       "effect": "response",
       "note": "本次响应后更新输入区是否允许编辑；不会解除已有的只读或禁用设置。"
     },
@@ -7221,16 +7231,6 @@
     },
     {
       "control": "FileUpload",
-      "property": "Text",
-      "method": "setValue",
-      "owner": "RealTextField",
-      "type": "void (String)",
-      "description": "设置字段的值（映射到 F.js value，回发由客户端 getValue 收集）；null 保留为「明确清空」（对齐 Core 的 Text setter：仅 getter 归一，setter 不归一）。",
-      "effect": "response",
-      "note": "可在后台回发事件中修改，本次响应到达浏览器后更新该属性对应的显示或当前值。"
-    },
-    {
-      "control": "FileUpload",
       "property": "ValidateForValue",
       "method": "setValidateForValue",
       "owner": "TextField",
@@ -7248,6 +7248,16 @@
       "description": "设置自定义校验函数名（客户端函数引用；映射到 F.js validator）。",
       "effect": "validation",
       "note": "本次响应替换具名客户端校验函数，参与校验的字段在下一次校验时使用新函数。传 null 清除自定义规则。只传可信函数名。"
+    },
+    {
+      "control": "FileUpload",
+      "property": "Value",
+      "method": "setValue",
+      "owner": "RealTextField",
+      "type": "void (String)",
+      "description": "设置字段的值，传入 null 明确清空。普通输入框推荐调用 setText。上传控件不能通过此方法指定文件。",
+      "effect": "response",
+      "note": "仅兼容文件名显示值更新，不能通过后台赋值选择文件。读取实际上传文件请使用 getPostedFiles()。"
     },
     {
       "control": "FileUpload",
@@ -10755,7 +10765,7 @@
       "method": "setValue",
       "owner": "RealTextField",
       "type": "void (String)",
-      "description": "设置字段的值（映射到 F.js value，回发由客户端 getValue 收集）；null 保留为「明确清空」（对齐 Core 的 Text setter：仅 getter 归一，setter 不归一）。",
+      "description": "设置字段的值，传入 null 明确清空。普通输入框推荐调用 setText。上传控件不能通过此方法指定文件。",
       "effect": "response",
       "note": "写入当前文字，沿用控件的 Text/value 规则。日期和时间传入控件格式允许的文本；隐藏字段更新提交值，标签按原有文字或可信 HTML 方式显示。传 null 清空。"
     },
@@ -15012,12 +15022,12 @@
     {
       "control": "NumberBox",
       "property": "Text",
-      "method": "setValue",
-      "owner": "RealTextField",
+      "method": "setText",
+      "owner": "NumberBox",
       "type": "void (String)",
-      "description": "设置字段的值（映射到 F.js value，回发由客户端 getValue 收集）；null 保留为「明确清空」（对齐 Core 的 Text setter：仅 getter 归一，setter 不归一）。",
+      "description": "设置数字输入框的文字，传入 null 明确清空。与 #setValue(String) 共用同一个值。 例如调用 nbAmount.setText(\"1234.5\") 后，nbAmount.getValue() 返回 \"1234.5\"。",
       "effect": "response",
-      "note": "可在后台回发事件中修改，本次响应到达浏览器后更新该属性对应的显示或当前值。"
+      "note": "本次响应更新输入内容，传 null 清空。"
     },
     {
       "control": "NumberBox",
@@ -15058,6 +15068,16 @@
       "description": "设置自定义校验函数名（客户端函数引用；映射到 F.js validator）。",
       "effect": "validation",
       "note": "本次响应替换具名客户端校验函数，参与校验的字段在下一次校验时使用新函数。传 null 清除自定义规则。只传可信函数名。"
+    },
+    {
+      "control": "NumberBox",
+      "property": "Value",
+      "method": "setValue",
+      "owner": "RealTextField",
+      "type": "void (String)",
+      "description": "设置字段的值，传入 null 明确清空。普通输入框推荐调用 setText。上传控件不能通过此方法指定文件。",
+      "effect": "response",
+      "note": "与 setText 共用同一份输入值，传 null 清空。"
     },
     {
       "control": "NumberBox",
@@ -19772,12 +19792,12 @@
     {
       "control": "TextArea",
       "property": "Text",
-      "method": "setValue",
-      "owner": "RealTextField",
+      "method": "setText",
+      "owner": "TextArea",
       "type": "void (String)",
-      "description": "设置字段的值（映射到 F.js value，回发由客户端 getValue 收集）；null 保留为「明确清空」（对齐 Core 的 Text setter：仅 getter 归一，setter 不归一）。",
+      "description": "设置多行输入框的文字，传入 null 明确清空。与 #setValue(String) 共用同一个值。 例如调用 taAddress.setText(\"上海\\n浦东新区\") 后，taAddress.getValue() 返回 \"上海\\n浦东新区\"。",
       "effect": "response",
-      "note": "可在后台回发事件中修改，本次响应到达浏览器后更新该属性对应的显示或当前值。"
+      "note": "本次响应更新输入内容，传 null 清空。"
     },
     {
       "control": "TextArea",
@@ -19798,6 +19818,16 @@
       "description": "设置自定义校验函数名（客户端函数引用；映射到 F.js validator）。",
       "effect": "validation",
       "note": "本次响应替换具名客户端校验函数，参与校验的字段在下一次校验时使用新函数。传 null 清除自定义规则。只传可信函数名。"
+    },
+    {
+      "control": "TextArea",
+      "property": "Value",
+      "method": "setValue",
+      "owner": "RealTextField",
+      "type": "void (String)",
+      "description": "设置字段的值，传入 null 明确清空。普通输入框推荐调用 setText。上传控件不能通过此方法指定文件。",
+      "effect": "response",
+      "note": "与 setText 共用同一份输入值，传 null 清空。"
     },
     {
       "control": "TextArea",
@@ -20392,12 +20422,12 @@
     {
       "control": "TextBox",
       "property": "Text",
-      "method": "setValue",
-      "owner": "RealTextField",
+      "method": "setText",
+      "owner": "TextBox",
       "type": "void (String)",
-      "description": "设置字段的值（映射到 F.js value，回发由客户端 getValue 收集）；null 保留为「明确清空」（对齐 Core 的 Text setter：仅 getter 归一，setter 不归一）。",
+      "description": "设置单行文本框的文字，传入 null 明确清空。与 #setValue(String) 共用同一个值。 例如调用 tbxName.setText(\"张三\") 后，tbxName.getValue() 返回 \"张三\"。",
       "effect": "response",
-      "note": "可在后台回发事件中修改，本次响应到达浏览器后更新该属性对应的显示或当前值。"
+      "note": "本次响应更新输入内容，传 null 清空。"
     },
     {
       "control": "TextBox",
@@ -20428,6 +20458,16 @@
       "description": "设置自定义校验函数名（客户端函数引用；映射到 F.js validator）。",
       "effect": "validation",
       "note": "本次响应替换具名客户端校验函数，参与校验的字段在下一次校验时使用新函数。传 null 清除自定义规则。只传可信函数名。"
+    },
+    {
+      "control": "TextBox",
+      "property": "Value",
+      "method": "setValue",
+      "owner": "RealTextField",
+      "type": "void (String)",
+      "description": "设置字段的值，传入 null 明确清空。普通输入框推荐调用 setText。上传控件不能通过此方法指定文件。",
+      "effect": "response",
+      "note": "与 setText 共用同一份输入值，传 null 清空。"
     },
     {
       "control": "TextBox",
@@ -21105,7 +21145,7 @@
       "method": "setValue",
       "owner": "RealTextField",
       "type": "void (String)",
-      "description": "设置字段的值（映射到 F.js value，回发由客户端 getValue 收集）；null 保留为「明确清空」（对齐 Core 的 Text setter：仅 getter 归一，setter 不归一）。",
+      "description": "设置字段的值，传入 null 明确清空。普通输入框推荐调用 setText。上传控件不能通过此方法指定文件。",
       "effect": "response",
       "note": "写入当前文字，沿用控件的 Text/value 规则。日期和时间传入控件格式允许的文本；隐藏字段更新提交值，标签按原有文字或可信 HTML 方式显示。传 null 清空。"
     },
@@ -23452,12 +23492,12 @@
     {
       "control": "TriggerBox",
       "property": "Text",
-      "method": "setValue",
-      "owner": "RealTextField",
+      "method": "setText",
+      "owner": "TriggerBox",
       "type": "void (String)",
-      "description": "设置字段的值（映射到 F.js value，回发由客户端 getValue 收集）；null 保留为「明确清空」（对齐 Core 的 Text setter：仅 getter 归一，setter 不归一）。",
+      "description": "设置单触发输入框的文字，传入 null 明确清空。与 #setValue(String) 共用同一个值。 例如调用 tbxSearch.setText(\"上海\") 后，tbxSearch.getValue() 返回 \"上海\"。",
       "effect": "response",
-      "note": "可在后台回发事件中修改，本次响应到达浏览器后更新该属性对应的显示或当前值。"
+      "note": "本次响应更新输入内容，传 null 清空。"
     },
     {
       "control": "TriggerBox",
@@ -23498,6 +23538,16 @@
       "description": "设置自定义校验函数名（客户端函数引用；映射到 F.js validator）。",
       "effect": "validation",
       "note": "本次响应替换具名客户端校验函数，参与校验的字段在下一次校验时使用新函数。传 null 清除自定义规则。只传可信函数名。"
+    },
+    {
+      "control": "TriggerBox",
+      "property": "Value",
+      "method": "setValue",
+      "owner": "RealTextField",
+      "type": "void (String)",
+      "description": "设置字段的值，传入 null 明确清空。普通输入框推荐调用 setText。上传控件不能通过此方法指定文件。",
+      "effect": "response",
+      "note": "与 setText 共用同一份输入值，传 null 清空。"
     },
     {
       "control": "TriggerBox",
@@ -24152,12 +24202,12 @@
     {
       "control": "TwinTriggerBox",
       "property": "Text",
-      "method": "setValue",
-      "owner": "RealTextField",
+      "method": "setText",
+      "owner": "TwinTriggerBox",
       "type": "void (String)",
-      "description": "设置字段的值（映射到 F.js value，回发由客户端 getValue 收集）；null 保留为「明确清空」（对齐 Core 的 Text setter：仅 getter 归一，setter 不归一）。",
+      "description": "设置双触发输入框的文字，传入 null 明确清空。与 #setValue(String) 共用同一个值。 例如调用 tbxCustomer.setText(\"客户甲\") 后，tbxCustomer.getValue() 返回 \"客户甲\"。",
       "effect": "response",
-      "note": "可在后台回发事件中修改，本次响应到达浏览器后更新该属性对应的显示或当前值。"
+      "note": "本次响应更新输入内容，传 null 清空。"
     },
     {
       "control": "TwinTriggerBox",
@@ -24178,6 +24228,16 @@
       "description": "设置自定义校验函数名（客户端函数引用；映射到 F.js validator）。",
       "effect": "validation",
       "note": "本次响应替换具名客户端校验函数，参与校验的字段在下一次校验时使用新函数。传 null 清除自定义规则。只传可信函数名。"
+    },
+    {
+      "control": "TwinTriggerBox",
+      "property": "Value",
+      "method": "setValue",
+      "owner": "RealTextField",
+      "type": "void (String)",
+      "description": "设置字段的值，传入 null 明确清空。普通输入框推荐调用 setText。上传控件不能通过此方法指定文件。",
+      "effect": "response",
+      "note": "与 setText 共用同一份输入值，传 null 清空。"
     },
     {
       "control": "TwinTriggerBox",

@@ -27,10 +27,10 @@ public class HtmlEditor extends ThirdPartyEditorPageBase {
     }
 
     public void Button1_Click(Object sender, EventArgs e) {
-        TextArea1.setValue(HtmlEditor1.getText());
+        TextArea1.setText(HtmlEditor1.getText());
     }
 
     public void Button2_Click(Object sender, EventArgs e) {
-        HtmlEditor1.setText(TextArea1.getValue());
+        HtmlEditor1.setText(TextArea1.getText());
     }
 }

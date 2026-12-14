@@ -33,7 +33,7 @@ public class GridSearch extends PageBase {
     }
 
     private void loadData() {
-        String keyword = tbxSearch.getValue();
+        String keyword = tbxSearch.getText();
         List<Map<String, Object>> filtered = search(keyword);
         // 1.设置总项数（带搜索词的过滤后总数）
         Grid1.setRecordCount(filtered.size());

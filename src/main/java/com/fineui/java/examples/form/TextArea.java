@@ -17,7 +17,7 @@ public class TextArea extends PageBase {
 
     public void Page_Load(Object sender, EventArgs e) {
         if (!isPostBack()) {
-            TextArea1.setValue("北京时间2018年6月4日晚间，随着微软的一则公告，刚刚过完10岁的全球最大的社交编程及代码托管网站 GitHub正式卖身给微软。"
+            TextArea1.setText("北京时间2018年6月4日晚间，随着微软的一则公告，刚刚过完10岁的全球最大的社交编程及代码托管网站 GitHub正式卖身给微软。"
                     + "\n\n让业界吃惊的是，这一次微软的慷慨。"
                     + "\n\n按照上述公告，老牌科技公司微软最终以75亿美元的价格收购了GitHub，要知道GitHub在2015年时的最新估值只有20亿美元。"
                     + "\n\n事实上，在微软正式宣布收购之前，市场一直预测微软收购GitHub的交易价值是 50 亿美元。而50亿美元相比此前 20 亿美元的估值已经要高上一倍多。"

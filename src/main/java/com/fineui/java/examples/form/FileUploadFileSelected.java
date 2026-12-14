@@ -48,8 +48,8 @@ public class FileUploadFileSelected extends UploadPageBase {
         }
 
         // 结果保留头像等固定 HTML，用户名和邮箱先编码，避免用户输入被当作标签解析。
-        labResult.setText("用户名：" + htmlEncode(tbxUserName.getValue()) + "<br/>"
-                + "邮箱：" + htmlEncode(tbxEmail.getValue()) + "<br/>"
+        labResult.setText("用户名：" + htmlEncode(tbxUserName.getText()) + "<br/>"
+                + "邮箱：" + htmlEncode(tbxEmail.getText()) + "<br/>"
                 + "<p>头像：<br /><img src=\"" + url + "\" /></p>");
 
         // 清空表单字段（清空上传控件，否则提交表单时会再次上传！）

@@ -19,13 +19,13 @@ public class FormValidateBlur extends PageBase {
     }
 
     public void btnRegister_Click(Object sender, EventArgs e) {
-        if (validateForm(tbxUserName.getValue())) {
-            showNotify("用户名：" + tbxUserName.getValue() + " 密码：" + tbxPassword.getValue());
+        if (validateForm(tbxUserName.getText())) {
+            showNotify("用户名：" + tbxUserName.getText() + " 密码：" + tbxPassword.getText());
         }
     }
 
     public void tbxUserName_Blur(Object sender, EventArgs e) {
-        if (validateForm(tbxUserName.getValue())) {
+        if (validateForm(tbxUserName.getText())) {
             tbxPassword.focus();
         }
     }

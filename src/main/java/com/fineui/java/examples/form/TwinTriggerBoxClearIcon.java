@@ -21,7 +21,7 @@ public class TwinTriggerBoxClearIcon extends PageBase {
 
     public void Page_CustomEvent(Object sender, CustomEventArgs e) {
         if ("TwinTriggerBox1_Change".equals(e.getEventName())) {
-            String text = TwinTriggerBox1.getValue();
+            String text = TwinTriggerBox1.getText();
             if (text != null && !text.isEmpty()) {
                 TwinTriggerBox1_Trigger2Click(null, null);
             } else {
@@ -31,7 +31,7 @@ public class TwinTriggerBoxClearIcon extends PageBase {
     }
 
     public void TwinTriggerBox1_Trigger2Click(Object sender, EventArgs e) {
-        String text = TwinTriggerBox1.getValue();
+        String text = TwinTriggerBox1.getText();
         if (text != null && !text.isEmpty()) {
             showNotify("在关键词“" + text + "”中搜索");
             updateClientJsParameter(text);

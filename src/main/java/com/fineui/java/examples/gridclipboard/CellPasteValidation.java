@@ -20,10 +20,10 @@ public class CellPasteValidation extends PageBase {
             Grid1.setDataSource(rows());
             Grid1.dataBind();
 
-            txaInvalidSource.setValue("11\t999\t一号货架\n"
+            txaInvalidSource.setText("11\t999\t一号货架\n"
                     + "19\t999\t二号货架\n"
                     + "三件\t999\t三号货架");
-            txaValidSource.setValue("11\t999\t一号货架\n"
+            txaValidSource.setText("11\t999\t一号货架\n"
                     + "19\t999\t二号货架\n"
                     + "28\t999\t三号货架");
         }

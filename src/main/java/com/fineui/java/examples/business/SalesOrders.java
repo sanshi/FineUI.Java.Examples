@@ -65,7 +65,7 @@ public class SalesOrders extends PageBase {
     private void bindOrders(String selected) {
         Map<Integer, Customer> customers = BusinessData.customers(session()).stream()
                 .collect(Collectors.toMap(Customer::id, Function.identity()));
-        String keyword = Keyword.getValue().trim().toLowerCase(Locale.ROOT);
+        String keyword = Keyword.getText().trim().toLowerCase(Locale.ROOT);
         String status = FilterStatus.getSelectedValue();
         String owner = FilterOwner.getSelectedValue();
         var matches = BusinessData.orders(session()).stream().filter(order -> {
@@ -115,10 +115,10 @@ public class SalesOrders extends PageBase {
         SalesRep.setText(customer == null ? "" : customer.owner());
         Product.setText(order == null ? "" : order.product());
         UnitPrice.setText(order == null ? "" : money(order.price()));
-        Quantity.setValue(order == null ? "" : String.valueOf(order.quantity()));
+        Quantity.setText(order == null ? "" : String.valueOf(order.quantity()));
         Total.setText(order == null ? "" : money(order.amount()));
         Delivery.setText(order == null ? "" : order.delivery());
-        Note.setValue(order == null ? "" : order.note());
+        Note.setText(order == null ? "" : order.note());
         Quantity.setEnabled(editable);
         Note.setEnabled(editable);
         SaveOrder.setEnabled(editable);
@@ -175,15 +175,15 @@ public class SalesOrders extends PageBase {
         }
 
         // 只接收数量和交付要求，金额由原订单的单价计算。
-        if (!Quantity.getValue().matches("[1-9][0-9]{0,2}")) {
+        if (!Quantity.getText().matches("[1-9][0-9]{0,2}")) {
             Quantity.markInvalid("请输入 1 至 999 之间的整数。");
             return;
         }
-        if (Note.getValue().length() > 120) {
+        if (Note.getText().length() > 120) {
             Note.markInvalid("交付要求不能超过 120 字。");
             return;
         }
-        BusinessData.save(session(), order.edit(Integer.parseInt(Quantity.getValue()), Note.getValue().trim()));
+        BusinessData.save(session(), order.edit(Integer.parseInt(Quantity.getText()), Note.getText().trim()));
         bindOrders(order.number());
         OrderFeedback.setText("已保存");
     }

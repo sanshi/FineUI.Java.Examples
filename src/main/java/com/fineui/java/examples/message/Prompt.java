@@ -42,27 +42,27 @@ public class Prompt extends PageBase {
         Target target = target(rblTarget.getSelectedValue());
 
         boolean multiLine = cbxIsMultiLine.isChecked();
-        Integer multiLineHeight = multiLine ? intOrNull(nbMultiLineHeight.getValue()) : null;
+        Integer multiLineHeight = multiLine ? intOrNull(nbMultiLineHeight.getText()) : null;
         String inputType = null;
         if (!multiLine && cbxIsPassword.isChecked()) {
             inputType = "password";
         }
 
         com.fineui.java.core.Prompt prompt = new com.fineui.java.core.Prompt();
-        prompt.setMessage(tbxMessage.getValue());
-        prompt.setTitle(tbxTitle.getValue());
+        prompt.setMessage(tbxMessage.getText());
+        prompt.setTitle(tbxTitle.getText());
         prompt.setMessageBoxIcon(icon);
         prompt.setTarget(target);
         prompt.setMultiLine(multiLine);
         prompt.setMultiLineHeight(multiLineHeight);
         prompt.setInputType(inputType);
-        prompt.setDefaultValue(tbxDefaultValue.getValue());
+        prompt.setDefaultValue(tbxDefaultValue.getText());
         prompt.setRequired(cbxRequired.isChecked());
-        prompt.setId(tbxID.getValue());
+        prompt.setId(tbxID.getText());
         prompt.setEnableClose(cbxEnableClose.isChecked());
-        prompt.setWidth(intOrNull(nbWidth.getValue()));
-        prompt.setMinWidth(intOrNull(nbMinWidth.getValue()));
-        prompt.setMaxWidth(intOrNull(nbMaxWidth.getValue()));
+        prompt.setWidth(intOrNull(nbWidth.getText()));
+        prompt.setMinWidth(intOrNull(nbMinWidth.getText()));
+        prompt.setMaxWidth(intOrNull(nbMaxWidth.getText()));
         prompt.setOkFunction("promptOKCallback");
         prompt.show();
     }

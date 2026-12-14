@@ -1,26 +1,27 @@
 <!DOCTYPE html>
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
     <head>
         <meta name="sourcefiles" content="class:com.fineui.java.examples.gridclipboard.CellRangeOrders" />
         <title>复制连续选区</title>
     </head>
+
     <body>
         <th:block layout:fragment="body">
-            <f:grid id="Grid1" title="订单明细" data-id-field="Id" is-fluid="true" show-header="true"
-                show-border="true" enable-cell-selection="true" cell-selection-mode="Range" enable-row-selection="false"
- show-selection-message="true" enable-cell-copy="true">
+            <f:grid id="Grid1" title="订单明细" data-id-field="Id" is-fluid="true" show-header="true" show-border="true" enable-cell-selection="true"
+                cell-selection-mode="Range" enable-row-selection="false" show-selection-message="true" enable-cell-copy="true">
                 <f:columns>
                     <f:render-field column-id="Code" data-field="Code" header-text="编号" width="105"></f:render-field>
                     <f:render-field column-id="Quantity" data-field="Quantity" header-text="数量" width="85"></f:render-field>
-                    <f:render-field column-id="Amount" data-field="Amount" header-text="金额" width="135" field-type="Double" renderer="Number" renderer-argument="N2"></f:render-field>
+                    <f:render-field column-id="Amount" data-field="Amount" header-text="金额" width="135" field-type="Double" renderer="Number"
+                        renderer-argument="N2"></f:render-field>
                     <f:render-field column-id="Remark" data-field="Remark" header-text="备注" width="200"></f:render-field>
                     <f:render-field column-id="Warehouse" data-field="Warehouse" header-text="仓库" width="130"></f:render-field>
                 </f:columns>
             </f:grid>
             <br />
             <div style="display:flex; flex-direction:column;">
-                <f:text-area id="txaCopyResult" label="粘贴结果" label-align="Top" width="520" height="130"
-                    css-style="max-width:100%;"></f:text-area>
+                <f:text-area id="txaCopyResult" label="粘贴结果" label-align="Top" width="520" height="130" css-style="max-width:100%;"></f:text-area>
             </div>
         </th:block>
         <th:block layout:fragment="exampleDescription">
@@ -28,20 +29,28 @@
                 <p>将订单中的一个金额或一块带列标题的数据复制到本页文本框，查看粘贴的实际内容。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>复制金额</h3>
                 <ol>
-                    <li>单击<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>第一行“金额”，按 Ctrl+C（macOS 使用 ⌘C）。<br />结果：剪贴板取得该格显示的金额。</li>
-                    <li>单击<strong class="example-control-reference" data-example-control="txaCopyResult" title="粘贴结果">粘贴结果</strong>，按 Ctrl+V（macOS 使用 ⌘V）。<br />结果：文本框显示 <code>1,234.50</code>。</li>
+                    <li>单击<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>第一行“金额”，按 Ctrl+C（macOS 使用
+                        ⌘C）。<br />结果：剪贴板取得该格显示的金额。</li>
+                    <li>单击<strong class="example-control-reference" data-example-control="txaCopyResult" title="粘贴结果">粘贴结果</strong>，按 Ctrl+V（macOS 使用
+                        ⌘V）。<br />结果：文本框显示 <code>1,234.50</code>。</li>
                 </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>复制带列标题的数据</h3>
                 <ol>
                     <li>从第一行“数量”拖至第二行“金额”，在选区内右击并选择<strong>复制（含表头）</strong>。<br />结果：复制两列标题与两笔订单的数据。</li>
-                    <li>在<strong class="example-control-reference" data-example-control="txaCopyResult" title="粘贴结果">粘贴结果</strong>中全选原内容并粘贴。<br />结果：第一行是数量和金额，后两行是两笔订单的数值，列之间为制表符。使用快捷键复制选区时只包含数据行。</li>
+                    <li>在<strong class="example-control-reference" data-example-control="txaCopyResult"
+                            title="粘贴结果">粘贴结果</strong>中全选原内容并粘贴。<br />结果：第一行是数量和金额，后两行是两笔订单的数值，列之间为制表符。使用快捷键复制选区时只包含数据行。</li>
                 </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>enable-cell-copy</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>true</code>，允许用快捷键或正文菜单复制显示文本。</li>
-                    <li><code>cell-selection-mode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>Range</code>，允许拖选后一次复制多行多列。</li>
+                    <li><code>enable-cell-copy</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为
+                        <code>true</code>，允许用快捷键或正文菜单复制显示文本。
+                    </li>
+                    <li><code>cell-selection-mode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为
+                        <code>Range</code>，允许拖选后一次复制多行多列。
+                    </li>
                 </ul>
             </section>
         </th:block>
     </body>
+
 </html>

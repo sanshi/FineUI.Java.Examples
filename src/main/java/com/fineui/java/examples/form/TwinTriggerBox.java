@@ -17,7 +17,7 @@ public class TwinTriggerBox extends PageBase {
     }
 
     public void TwinTriggerBox1_Trigger2Click(Object sender, EventArgs e) {
-        String text = TwinTriggerBox1.getValue();
+        String text = TwinTriggerBox1.getText();
         if (text != null && !text.isEmpty()) {
             showNotify("在关键词“" + text + "”中搜索");
             TwinTriggerBox1.setShowTrigger1(true);
@@ -28,7 +28,7 @@ public class TwinTriggerBox extends PageBase {
 
     public void TwinTriggerBox1_Trigger1Click(Object sender, EventArgs e) {
         showNotify("取消搜索！");
-        TwinTriggerBox1.setValue("");
+        TwinTriggerBox1.setText("");
         TwinTriggerBox1.setShowTrigger1(false);
     }
 }

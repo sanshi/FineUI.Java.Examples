@@ -17,7 +17,7 @@ public class CellPasteFromExcel extends PageBase {
             Grid1.dataBind();
 
             // 样本文本保留编号 00123 的前导零，粘贴时按制表符分列、换行符分行。
-            txaPasteSource.setValue("00123\t12\t1234.50\t上海仓\n"
+            txaPasteSource.setText("00123\t12\t1234.50\t上海仓\n"
                     + "00124\t8\t260.00\t杭州仓\n"
                     + "00125\t5\t99.50\t苏州仓");
         }

@@ -18,13 +18,13 @@ public class NumberBoxRate extends PageBase {
     }
 
     public void Button1_Click(Object sender, EventArgs e) {
-        int currentNum = Integer.parseInt(NumberBox12.getValue());
+        int currentNum = Integer.parseInt(NumberBox12.getText());
 
         currentNum++;
         if (currentNum > 5) {
             currentNum = 0;
         }
 
-        NumberBox12.setValue(String.valueOf(currentNum));
+        NumberBox12.setText(String.valueOf(currentNum));
     }
 }

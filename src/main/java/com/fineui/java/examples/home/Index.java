@@ -92,7 +92,7 @@ public class Index extends PageBase {
 
         // 否则文本框里的文字看不见、清空图标也没有，用户无法退出搜索状态回到全部示例。
         if (!searchText.isEmpty() && tbxSearch != null) {
-            tbxSearch.setValue(searchText);
+            tbxSearch.setText(searchText);
             tbxSearch.setWidth(200);
             tbxSearch.setCssClass("searchbox expanded");
         }

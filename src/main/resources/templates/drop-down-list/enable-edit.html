@@ -2,7 +2,7 @@
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
 
     <head>
-        <title>FineUI.Java · EnableEdit</title>
+        <title>下拉列表（可编辑，强制选择）</title>
     </head>
 
     <body>
@@ -24,7 +24,8 @@
                         <f:list-item text="普通型1 < L > 1.5" value="普通型1 < L > 1.5"></f:list-item>
                     </f:drop-down-list>
                     <f:button id="btnSelectItem6" text="选中[可选项6]" css-class="marginr" on-click="btnSelectItem6_Click"></f:button>
-                    <f:button id="btnGetSelection" text="获取此下拉列表的选中项" on-click="btnGetSelection_Click"></f:button>
+                    <f:button id="btnGetSelection" text="获取此下拉列表的选中项" css-class="marginr" on-click="btnGetSelection_Click"></f:button>
+                    <f:button id="btnToggleEdit" text="禁止键入" on-click="btnToggleEdit_Click"></f:button>
                 </f:items>
             </f:simple-form>
             <br />
@@ -35,29 +36,31 @@
         </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">
-                <p>在下拉面板中单项选择，键入文字筛选并匹配已有项。</p>
+                <p>在下拉列表中键入文字筛选已有项，回发切换能否键入时仍保留当前选择。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>输入筛选并匹配</h3>
-                <ol>
-                    <li>
-                        在输入区清除原文字，输入<code>可选项5</code>，再确认匹配项。<br />
-                        结果：可匹配的第五项成为选择；列表外文字不能成为有效选项。
-                    </li>
-                </ol>
-                <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>补充说明</h3>
-                <p>注：<strong class="example-control-reference" data-example-control="DropDownList1" title="下拉列表">下拉列表</strong>的属性设置为
-                    <code>EnableEdit</code>=<code>true</code>（<code>ForceSelection</code> 默认为 <code>true</code>），可以在输入文本以过滤下拉项。 <br /> <br />
-                    测试用例（初始文本："可选项<code>1</code>"）：
-                </p>
+                <p>以下操作分别从<strong class="example-control-reference" data-example-control="DropDownList1"
+                        title="下拉列表">下拉列表</strong>初始选中的<code>可选项1</code>开始。浏览器匹配文字后，点击<strong class="example-control-reference"
+                        data-example-control="btnGetSelection" title="获取此下拉列表的选中项">获取此下拉列表的选中项</strong>，后台读取当前文字和值，显示以下结果：</p>
                 <ul>
-                    <li> 依次删除："<code>1</code>项"；然后在页面上点击一下，使得文本框失去焦点；点击获取选中项按钮："选中项：可选项<code>1</code>（值：<code>Value1</code>）" </li>
-                    <li> 依次删除全部文本；然后在页面上点击一下，使得文本框失去焦点；点击获取选中项按钮："无选中项" </li>
-                    <li> 依次删除："<code>1</code>项"；然后再依次输入："项<code>5</code>"；按回车键；点击获取选中项按钮："选中项：可选项<code>5</code>（值：<code>Value5</code>）" </li>
-                    <li> 依次删除："<code>1</code>项"；然后再依次输入："项<code>5</code>"；然后在页面上点击一下，使得文本框失去焦点；点击获取选中项按钮："选中项：可选项<code>5</code>（值：<code>Value5</code>）" </li>
+                    <li>删除末尾的<code>项1</code>，点击空白处。输入框恢复为<code>可选项1</code>，回发显示<code>选中项：可选项1（值：Value1）</code>。</li>
+                    <li>清空全部文字再点击空白处，输入框保持为空，回发显示<code>无选中项</code>。</li>
+                    <li>删除末尾的<code>项1</code>后输入<code>项5</code>，按回车或点击空白处。输入框显示<code>可选项5</code>，回发显示<code>选中项：可选项5（值：Value5）</code>。</li>
                 </ul>
+                <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>切换键入权限</h3>
+                <ol>
+                    <li>点击<strong class="example-control-reference" data-example-control="btnToggleEdit" title="禁止键入">禁止键入</strong>，后台关闭文字输入，按钮变为允许键入，当前选项不变。
+                    </li>
+                    <li>点击<strong class="example-control-reference" data-example-control="btnSelectItem6"
+                            title="选中[可选项6]">选中[可选项6]</strong>，后台选中<code>可选项6</code>，输入区仍不能键入。</li>
+                    <li>点击允许键入，按钮变回禁止键入。输入区保留<code>可选项6</code>，可继续键入筛选。</li>
+                </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>enable-edit</code>（<strong class="example-control-reference" data-example-control="DropDownList1"
-                            title="下拉列表">下拉列表</strong>）：允许直接在输入区键入筛选文本。 本页声明值为 <code>true</code>。</li>
+                    <li><code>enable-edit</code>（<strong class="example-control-reference" data-example-control="DropDownList1" title="下拉列表">下拉列表</strong>）：初始为
+                        <code>true</code>，允许键入筛选文字。后台通过 <code>isEnableEdit()</code> 读取，用 <code>setEnableEdit(...)</code> 切换。
+                    </li>
+                    <li><code>force-selection</code>（<strong class="example-control-reference" data-example-control="DropDownList1"
+                            title="下拉列表">下拉列表</strong>）：默认 <code>true</code>，仅接受已有选项，列表外的文字不能成为选中值。</li>
                 </ul>
             </section>
         </th:block>

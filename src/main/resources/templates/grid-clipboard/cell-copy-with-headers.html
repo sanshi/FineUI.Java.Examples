@@ -1,19 +1,21 @@
 <!DOCTYPE html>
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
     <head>
         <meta name="sourcefiles" content="class:com.fineui.java.examples.gridclipboard.CellRangeOrders" />
         <title>复制选区（含表头）</title>
     </head>
+
     <body>
         <th:block layout:fragment="body">
-            <f:grid id="Grid1" title="发货交接" data-id-field="Id" is-fluid="true" show-header="true"
-                show-border="true" enable-cell-selection="true" cell-selection-mode="Range" enable-row-selection="false"
- show-selection-message="true" enable-cell-copy="true">
+            <f:grid id="Grid1" title="发货交接" data-id-field="Id" is-fluid="true" show-header="true" show-border="true" enable-cell-selection="true"
+                cell-selection-mode="Range" enable-row-selection="false" show-selection-message="true" enable-cell-copy="true">
                 <f:columns>
                     <f:render-field column-id="Code" data-field="Code" header-text="编号" width="105"></f:render-field>
                     <f:render-field column-id="Quantity" data-field="Quantity" header-text="数量" width="85"></f:render-field>
                     <f:render-field column-id="Remark" data-field="Remark" header-text="备注" width="200"></f:render-field>
-                    <f:render-field column-id="Amount" data-field="Amount" header-text="金额" width="132" field-type="Double" renderer="Number" renderer-argument="N2"></f:render-field>
+                    <f:render-field column-id="Amount" data-field="Amount" header-text="金额" width="132" field-type="Double" renderer="Number"
+                        renderer-argument="N2"></f:render-field>
                     <f:render-field column-id="Warehouse" data-field="Warehouse" header-text="仓库" width="130"></f:render-field>
                 </f:columns>
             </f:grid>
@@ -21,8 +23,7 @@
             <f:button id="btnCopyHandover" text="复制交接单（含表头）" click-handler="onCopyHandoverClick"></f:button>
             <br />
             <div style="display:flex; flex-direction:column;">
-                <f:text-area id="txaCopyResult" label="粘贴结果" label-align="Top" width="520" height="130"
-                    css-style="max-width:100%;"></f:text-area>
+                <f:text-area id="txaCopyResult" label="粘贴结果" label-align="Top" width="520" height="130" css-style="max-width:100%;"></f:text-area>
             </div>
         </th:block>
         <th:block layout:fragment="script">
@@ -39,6 +40,7 @@
 
                     grid.copySelectedCells(true);
                 }
+
             </script>
         </th:block>
         <th:block layout:fragment="exampleDescription">
@@ -46,16 +48,25 @@
                 <p>用发货交接表的专用按钮，把所选订单连同编号、数量和备注的列标题一次交给收货同事。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>制作两笔订单的交接清单</h3>
                 <ol>
-                    <li>初次打开时，直接点击<strong class="example-control-reference" data-example-control="btnCopyHandover" title="复制交接单（含表头）">复制交接单（含表头）</strong>。<br />结果：本页提示“请先选择要交接的单元格。”</li>
-                    <li>在<strong class="example-control-reference" data-example-control="Grid1" title="发货交接">发货交接</strong>从第一行“编号”拖至第二行“备注”，再点击<strong class="example-control-reference" data-example-control="btnCopyHandover" title="复制交接单（含表头）">复制交接单（含表头）</strong>。<br />结果：剪贴板包含表头和选中的两笔订单。</li>
-                    <li>单击<strong class="example-control-reference" data-example-control="txaCopyResult" title="粘贴结果">粘贴结果</strong>，按 Ctrl+V（macOS 使用 ⌘V）。<br />结果：第一行是编号、数量、备注；第二行含 <code>00105</code>、<code>2</code> 和“分批发货”，第三行含 <code>00118</code>、<code>3</code> 和空备注。</li>
+                    <li>初次打开时，直接点击<strong class="example-control-reference" data-example-control="btnCopyHandover"
+                            title="复制交接单（含表头）">复制交接单（含表头）</strong>。<br />结果：本页提示“请先选择要交接的单元格。”</li>
+                    <li>在<strong class="example-control-reference" data-example-control="Grid1" title="发货交接">发货交接</strong>从第一行“编号”拖至第二行“备注”，再点击<strong
+                            class="example-control-reference" data-example-control="btnCopyHandover"
+                            title="复制交接单（含表头）">复制交接单（含表头）</strong>。<br />结果：剪贴板包含表头和选中的两笔订单。</li>
+                    <li>单击<strong class="example-control-reference" data-example-control="txaCopyResult" title="粘贴结果">粘贴结果</strong>，按 Ctrl+V（macOS 使用
+                        ⌘V）。<br />结果：第一行是编号、数量、备注；第二行含 <code>00105</code>、<code>2</code> 和“分批发货”，第三行含 <code>00118</code>、<code>3</code> 和空备注。</li>
                 </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>cell-selection-mode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="发货交接">发货交接</strong>）：初始为 <code>Range</code>，可框选要交接的订单及字段。</li>
-                    <li><code>enable-cell-copy</code>（<strong class="example-control-reference" data-example-control="Grid1" title="发货交接">发货交接</strong>）：初始为 <code>true</code>，交接按钮可调用浏览器端的 <code>copySelectedCells(true)</code>，把所选列的标题一同写入剪贴板。</li>
+                    <li><code>cell-selection-mode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="发货交接">发货交接</strong>）：初始为
+                        <code>Range</code>，可框选要交接的订单及字段。
+                    </li>
+                    <li><code>enable-cell-copy</code>（<strong class="example-control-reference" data-example-control="Grid1" title="发货交接">发货交接</strong>）：初始为
+                        <code>true</code>，交接按钮可调用浏览器端的 <code>copySelectedCells(true)</code>，把所选列的标题一同写入剪贴板。
+                    </li>
                 </ul>
             </section>
         </th:block>
     </body>
+
 </html>

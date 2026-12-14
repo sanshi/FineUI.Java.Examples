@@ -80,20 +80,20 @@ public class CustomerCredit extends PageBase {
         Account.setText(customer.tier() + "　客户经理 " + customer.owner());
         FullName.setText(customer.name() + "有限公司");
         InvoiceName.setText(customer.name() + "有限公司");
-        CustomerCode.setValue(customer.code());
-        ContactName.setValue(customer.contact());
-        Mobile.setValue(customer.phone());
-        Address.setValue(customer.address());
+        CustomerCode.setText(customer.code());
+        ContactName.setText(customer.contact());
+        Mobile.setText(customer.phone());
+        Address.setText(customer.address());
         SameAddress.setChecked(customer.sameAddress());
-        Billing.setValue(customer.billing());
+        Billing.setText(customer.billing());
         Billing.setEnabled(!customer.sameAddress() && !customer.pending());
         CurrentLimit.setText(money(customer.limit()));
         Used.setText(money(customer.used()) + String.format(Locale.ROOT, "　占 %.1f%%", customer.used() * 100.0 / customer.limit()));
         Available.setText(money(customer.limit() - customer.used()));
         RangeHint.setText(money(customer.used()) + " 至 " + money(customer.ceiling()));
-        Requested.setValue(String.valueOf(customer.requested()));
+        Requested.setText(String.valueOf(customer.requested()));
         Term.setSelectedValue(customer.term());
-        Reason.setValue(customer.reason());
+        Reason.setText(customer.reason());
         Confirmed.setChecked(customer.pending());
         Requested.setEnabled(!customer.pending());
         Term.setEnabled(!customer.pending());
@@ -127,7 +127,7 @@ public class CustomerCredit extends PageBase {
     }
 
     private boolean validateProfile(Customer customer) {
-        String code = CustomerCode.getValue().trim().toUpperCase(Locale.ROOT);
+        String code = CustomerCode.getText().trim().toUpperCase(Locale.ROOT);
         boolean valid = true;
         if (!code.matches("[A-Z][A-Z0-9]{2,11}")) {
             CustomerCode.markInvalid("请输入 3 至 12 位字母或数字，以字母开头。");
@@ -136,21 +136,21 @@ public class CustomerCredit extends PageBase {
             CustomerCode.markInvalid("该客户编号已被使用。");
             valid = false;
         }
-        String name = ContactName.getValue().trim();
+        String name = ContactName.getText().trim();
         if (name.isEmpty() || name.length() > 24) {
             ContactName.markInvalid("请输入联系人姓名，最多 24 字。");
             valid = false;
         }
-        if (!Mobile.getValue().trim().matches("1[3-9][0-9]{9}")) {
+        if (!Mobile.getText().trim().matches("1[3-9][0-9]{9}")) {
             Mobile.markInvalid("请输入 11 位手机号码。");
             valid = false;
         }
-        int addressLength = Address.getValue().trim().length();
+        int addressLength = Address.getText().trim().length();
         if (addressLength < 5 || addressLength > 100) {
             Address.markInvalid("请填写完整注册地址，长度为 5 至 100 字。");
             valid = false;
         }
-        int billingLength = Billing.getValue().trim().length();
+        int billingLength = Billing.getText().trim().length();
         if (!SameAddress.isChecked() && (billingLength < 5 || billingLength > 100)) {
             Billing.markInvalid("请填写完整开票地址，长度为 5 至 100 字。");
             valid = false;
@@ -169,7 +169,7 @@ public class CustomerCredit extends PageBase {
             Term.markInvalid("标准客户可选 30 天或 60 天，战略客户还可选 90 天。");
             valid = false;
         }
-        int length = Reason.getValue().trim().length();
+        int length = Reason.getText().trim().length();
         if (length < 5 || length > 160) {
             Reason.markInvalid("请用 5 至 160 字说明申请理由。");
             valid = false;
@@ -188,7 +188,7 @@ public class CustomerCredit extends PageBase {
         }
         clearErrors();
         boolean valid = validateProfile(current);
-        String rawAmount = Requested.getValue();
+        String rawAmount = Requested.getText();
         int amount = rawAmount.matches("[0-9]{1,8}") ? Integer.parseInt(rawAmount) : 0;
         // 一次显示两组错误，避免客户先修完资料才看到授信问题。
         if (submit && !validateApplication(current, amount)) {
@@ -199,12 +199,12 @@ public class CustomerCredit extends PageBase {
             return;
         }
 
-        String address = Address.getValue().trim();
-        Customer saved = new Customer(current.id(), current.name(), CustomerCode.getValue().trim().toUpperCase(Locale.ROOT),
-                ContactName.getValue().trim(), Mobile.getValue().trim(), address, SameAddress.isChecked(),
-                SameAddress.isChecked() ? address : Billing.getValue().trim(), current.ownerId(), current.owner(), current.limit(), current.used(),
+        String address = Address.getText().trim();
+        Customer saved = new Customer(current.id(), current.name(), CustomerCode.getText().trim().toUpperCase(Locale.ROOT),
+                ContactName.getText().trim(), Mobile.getText().trim(), address, SameAddress.isChecked(),
+                SameAddress.isChecked() ? address : Billing.getText().trim(), current.ownerId(), current.owner(), current.limit(), current.used(),
                 submit ? amount : current.requested(), submit ? Term.getSelectedValue() : current.term(),
-                submit ? Reason.getValue().trim() : current.reason(), submit || current.pending(), current.revision() + 1);
+                submit ? Reason.getText().trim() : current.reason(), submit || current.pending(), current.revision() + 1);
         BusinessData.save(session(), saved);
         if (submit) {
             loadCustomer("已提交，当前额度不变。");
@@ -213,8 +213,8 @@ public class CustomerCredit extends PageBase {
 
         // 单独保存资料时保留右侧尚未提交的申请草稿。
         ProfileVersion.setText(saved.id() + "/" + saved.revision());
-        CustomerCode.setValue(saved.code());
-        Billing.setValue(saved.billing());
+        CustomerCode.setText(saved.code());
+        Billing.setText(saved.billing());
         Feedback.setText("客户资料已保存。");
     }
 
@@ -230,7 +230,7 @@ public class CustomerCredit extends PageBase {
         Billing.setEnabled(!SameAddress.isChecked());
         Billing.clearInvalid();
         if (SameAddress.isChecked()) {
-            Billing.setValue(Address.getValue());
+            Billing.setText(Address.getText());
         }
     }
 

@@ -19,6 +19,6 @@ public class FormValidateValidator extends PageBase {
     }
 
     public void btnRegister_Click(Object sender, EventArgs e) {
-        showNotify("用户名：" + tbxUserName.getValue() + " 密码：" + tbxPassword.getValue());
+        showNotify("用户名：" + tbxUserName.getText() + " 密码：" + tbxPassword.getText());
     }
 }

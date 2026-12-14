@@ -54,6 +54,6 @@ public class FormDynamic extends PageBase {
 
     public void Button1_Click(Object sender, EventArgs e) {
         // 故意从动态控件读取普通属性 label：它只在首屏 Page_Load 设置，回发时必须由 __FSTATE 恢复。
-        showNotify(tbxUserName.getLabel() + "：" + tbxUserName.getValue() + "  性别：" + ddlGender.getText());
+        showNotify(tbxUserName.getLabel() + "：" + tbxUserName.getText() + "  性别：" + ddlGender.getText());
     }
 }

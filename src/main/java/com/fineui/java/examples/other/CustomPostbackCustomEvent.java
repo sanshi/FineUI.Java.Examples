@@ -22,7 +22,7 @@ public class CustomPostbackCustomEvent extends PageBase {
 
     public void Page_CustomEvent(Object sender, CustomEventArgs e) {
         if ("TextBox1_ENTER".equals(e.getEventName())) {
-            TextBox2.setValue(TextBox1.getValue());
+            TextBox2.setText(TextBox1.getText());
             TextBox2.focus();
         }
     }

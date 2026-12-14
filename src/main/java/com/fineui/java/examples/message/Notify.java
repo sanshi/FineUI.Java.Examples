@@ -45,30 +45,30 @@ public class Notify extends PageBase {
 
     public void btnSubmit_Click(Object sender, EventArgs e) {
         boolean showHeader = cbxShowHeader.isChecked();
-        String title = showHeader ? tbxTitle.getValue() : null;
+        String title = showHeader ? tbxTitle.getText() : null;
         boolean enableDrag = showHeader && cbxEnableDrag.isChecked();
         boolean enableClose = showHeader && cbxEnableClose.isChecked();
 
         com.fineui.java.core.Notify notify = new com.fineui.java.core.Notify();
-        notify.setMessage(tbxMessage.getValue());
+        notify.setMessage(tbxMessage.getText());
         notify.setTitle(title);
         notify.setMessageBoxIcon(messageBoxIcon(ddlMessageBoxIcon.getSelectedValue()));
         notify.setTarget(target(ddlTarget.getSelectedValue()));
         notify.setShowHeader(showHeader);
         notify.setEnableDrag(enableDrag);
         notify.setEnableClose(enableClose);
-        notify.setDisplayMilliseconds(intValue(nbDisplayMilliseconds.getValue(), 5000));
+        notify.setDisplayMilliseconds(intValue(nbDisplayMilliseconds.getText(), 5000));
         notify.setDisplayProgress(cbxDisplayProgress.isChecked());
         notify.setPositionX(position(ddlPositionX.getSelectedValue(), Position.Right));
         notify.setPositionY(position(ddlPositionY.getSelectedValue(), Position.Bottom));
         notify.setModal(cbxIsModal.isChecked());
-        notify.setBodyPadding(tbxBodyPadding.getValue());
+        notify.setBodyPadding(tbxBodyPadding.getText());
         notify.setMessageAlign(textAlign(ddlMessageAlign.getSelectedValue()));
         notify.setShowLoading(cbxShowLoading.isChecked());
-        notify.setWidth(intOrNull(nbWidth.getValue()));
-        notify.setMinWidth(intOrNull(nbMinWidth.getValue()));
-        notify.setMaxWidth(intOrNull(nbMaxWidth.getValue()));
-        notify.setId(tbxID.getValue());
+        notify.setWidth(intOrNull(nbWidth.getText()));
+        notify.setMinWidth(intOrNull(nbMinWidth.getText()));
+        notify.setMaxWidth(intOrNull(nbMaxWidth.getText()));
+        notify.setId(tbxID.getText());
         notify.setHideFunction("notifyHideCallback");
         notify.show();
     }

@@ -39,7 +39,7 @@ public class FormDynamicPostback extends PageBase {
     }
 
     public void btnConfirm_Click(Object sender, EventArgs e) {
-        String remark = tbxRemark.getValue();
+        String remark = tbxRemark.getText();
         labResult.setText(remark == null || remark.isBlank() ? "请填写备注" : "已提交：" + remark);
     }
 }

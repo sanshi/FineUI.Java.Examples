@@ -23,14 +23,14 @@ public class TriggerBoxIconUrl extends PageBase {
 
     public void btnCloseWindow_Click(Object sender, EventArgs e) {
         Window1.setHidden(true);
-        TriggerBox1.setValue("弹出窗口被关闭了");
+        TriggerBox1.setText("弹出窗口被关闭了");
     }
 
     public void TwinTriggerBox1_Trigger2Click(Object sender, EventArgs e) {
         // 点击 TwinTriggerBox 的搜索按钮
-        if (!TwinTriggerBox1.getValue().isEmpty()) {
+        if (!TwinTriggerBox1.getText().isEmpty()) {
             // 执行搜索动作
-            showNotify("在关键词“" + TwinTriggerBox1.getValue() + "”中搜索");
+            showNotify("在关键词“" + TwinTriggerBox1.getText() + "”中搜索");
             TwinTriggerBox1.setShowTrigger1(true);
         } else {
             showNotify("请输入你要搜索的关键词！");
@@ -41,7 +41,7 @@ public class TriggerBoxIconUrl extends PageBase {
         // 点击 TwinTriggerBox 的取消按钮
         showNotify("取消搜索！");
         // 执行清空动作
-        TwinTriggerBox1.setValue("");
+        TwinTriggerBox1.setText("");
         TwinTriggerBox1.setShowTrigger1(false);
     }
 }

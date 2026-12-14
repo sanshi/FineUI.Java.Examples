@@ -13,17 +13,17 @@ public class TriggerClick extends PageBase {
     TextBox tbxBill;
 
     public void tbxBill_Verify_Click(Object sender, TriggerClickEventArgs e) {
-        String value = tbxBill.getValue();
+        String value = tbxBill.getText();
         Alert.show("BX101".equals(value == null ? null : value.trim()) ? "校验通过" : "无权查看");
     }
 
     public void tbxBill_Details_Click(Object sender, TriggerClickEventArgs e) {
-        String value = tbxBill.getValue();
+        String value = tbxBill.getText();
         Alert.show("BX101".equals(value == null ? null : value.trim()) ? "交通费 80 元" : "无权查看");
     }
 
     public void btnSubmit_Click(Object sender, EventArgs e) {
-        String value = tbxBill.getValue();
+        String value = tbxBill.getText();
         Alert.show("当前单号 " + value);
     }
 }

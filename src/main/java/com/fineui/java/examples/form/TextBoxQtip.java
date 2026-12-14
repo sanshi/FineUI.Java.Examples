@@ -21,6 +21,6 @@ public class TextBoxQtip extends PageBase {
     }
 
     public void btnSubmit_Click(Object sender, EventArgs e) {
-        labResult.setText("用户名：" + tbxUserName.getValue() + " 密码：" + tbxPassword.getValue());
+        labResult.setText("用户名：" + tbxUserName.getText() + " 密码：" + tbxPassword.getText());
     }
 }

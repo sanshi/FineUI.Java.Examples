@@ -43,7 +43,7 @@ public class GridLayoutAlwaysDisplay extends PageBase {
     private List<Map<String, Object>> getSource() {
         List<Map<String, Object>> all = StudentGridData2.sortedRows(Grid1.getSortField(), Grid1.getSortDirection());
 
-        String keyword = tbxSearch.getValue();
+        String keyword = tbxSearch.getText();
         keyword = keyword == null ? "" : keyword.trim();
         boolean nameFilter = !keyword.isEmpty();
 

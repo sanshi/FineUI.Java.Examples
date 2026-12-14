@@ -10,7 +10,7 @@ import com.fineui.java.examples.code.PageBase;
  * 「登录」按钮在客户端完成必填校验后回发、服务端读回输入值并回填到结果标签；「重置」在客户端清空表单。
  *
  * <p>由真实 F.js 渲染、纯 JSON 回发：点「登录」时 F.js 先校验 {@code SimpleForm1} 的必填项，通过后才回发；
- * 服务端 {@link #btnSubmit_Click} 用 {@code getValue()} 读回用户名/密码并 {@code setText} 写入标签，增量推回客户端。
+ * 服务端 {@link #btnSubmit_Click} 用 {@code getText()} 读回用户名/密码并 {@code setText} 写入标签，增量推回客户端。
  */
 @FineUIPage("form/text-box")
 public class TextBox extends PageBase {
@@ -24,6 +24,6 @@ public class TextBox extends PageBase {
     }
 
     public void btnSubmit_Click(Object sender, EventArgs e) {
-        labResult.setText("用户名：" + tbxUserName.getValue() + " 密码：" + tbxPassword.getValue());
+        labResult.setText("用户名：" + tbxUserName.getText() + " 密码：" + tbxPassword.getText());
     }
 }

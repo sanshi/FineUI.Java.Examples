@@ -21,8 +21,8 @@ public class CellPasteRepeat extends PageBase {
             Grid1.setDataSource(rows());
             Grid1.dataBind();
 
-            txaWarehouseSource.setValue("上海仓");
-            txaShiftSource.setValue("早班\n"
+            txaWarehouseSource.setText("上海仓");
+            txaShiftSource.setText("早班\n"
                     + "晚班");
         }
     }

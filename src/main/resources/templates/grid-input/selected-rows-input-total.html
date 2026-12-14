@@ -147,7 +147,7 @@
                     event.stopPropagation();
                 }
 
-                F.ready(function () {
+                F.ready(function() {
                     const grid = F.ui.Grid1;
                     // 把监听绑在表格上，重建行后，新数量框仍能触发小计和总计的更新。
                     grid.el.on('input', numberSelector, onQuantityInput);

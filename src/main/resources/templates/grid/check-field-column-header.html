@@ -81,13 +81,15 @@
                 F.ready(function() {
                     var grid1 = F.ui.Grid1;
 
-                    grid1.el.on('click', '.f-grid-colheader.myheadercheckbox .f-grid-checkbox', function () {
+                    grid1.el.on('click', '.f-grid-colheader.myheadercheckbox .f-grid-checkbox', function() {
                         const columnId = grid1.getColumnId(this.closest('.f-grid-colheader'));
                         const checked = this.classList.contains('f-checked');
 
                         // 三个表头分别控制各自的列，点击时只更新当前列。
                         for (const row of grid1.getRowEls()) {
-                            grid1.updateCellValue(row, { [columnId]: checked }, true);
+                            grid1.updateCellValue(row, {
+                                [columnId]: checked
+                            }, true);
                         }
                     });
                 });

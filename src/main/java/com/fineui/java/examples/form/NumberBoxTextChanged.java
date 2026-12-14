@@ -18,10 +18,10 @@ public class NumberBoxTextChanged extends PageBase {
     }
 
     public void NumberBox3_TextChanged(Object sender, EventArgs e) {
-        showNotify("数字输入框的值（NumberBox3_TextChanged）：" + NumberBox3.getValue());
+        showNotify("数字输入框的值（NumberBox3_TextChanged）：" + NumberBox3.getText());
     }
 
     public void btnSubmit_Click(Object sender, EventArgs e) {
-        showNotify("数字输入框的值（btnSubmit_Click）：" + NumberBox3.getValue());
+        showNotify("数字输入框的值（btnSubmit_Click）：" + NumberBox3.getText());
     }
 }

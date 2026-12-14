@@ -20,6 +20,6 @@ public class TriggerBox extends PageBase {
 
     public void btnCloseWindow_Click(Object sender, EventArgs e) {
         Window1.setHidden(true);
-        TriggerBox1.setValue("弹出窗口被关闭了");
+        TriggerBox1.setText("弹出窗口被关闭了");
     }
 }

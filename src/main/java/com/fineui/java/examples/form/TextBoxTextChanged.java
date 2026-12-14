@@ -23,10 +23,10 @@ public class TextBoxTextChanged extends PageBase {
     }
 
     public void TextBox1_TextChanged(Object sender, EventArgs e) {
-        labResult1.setText("文本框一：" + TextBox1.getValue());
+        labResult1.setText("文本框一：" + TextBox1.getText());
     }
 
     public void TextBox2_Blur(Object sender, EventArgs e) {
-        labResult2.setText("文本框二：" + TextBox2.getValue());
+        labResult2.setText("文本框二：" + TextBox2.getText());
     }
 }

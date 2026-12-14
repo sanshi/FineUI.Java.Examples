@@ -2,6 +2,7 @@ package com.fineui.java.examples.dropdownlist;
 
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
+import com.fineui.java.core.controls.Button;
 import com.fineui.java.core.controls.DropDownList;
 import com.fineui.java.core.controls.Label;
 import com.fineui.java.examples.code.PageBase;
@@ -14,6 +15,7 @@ import com.fineui.java.examples.code.PageBase;
 public class EnableEdit extends PageBase {
 
     DropDownList DropDownList1;
+    Button btnToggleEdit;
     Label labResult;
 
     public void Page_Load(Object sender, EventArgs e) {
@@ -21,6 +23,13 @@ public class EnableEdit extends PageBase {
 
     public void btnSelectItem6_Click(Object sender, EventArgs e) {
         DropDownList1.setSelectedValue("Value6");
+    }
+
+    // 只切换能否键入筛选文字，保留当前选中项，也不放宽必须选择已有项的限制。
+    public void btnToggleEdit_Click(Object sender, EventArgs e) {
+        boolean allowTyping = !DropDownList1.isEnableEdit();
+        DropDownList1.setEnableEdit(allowTyping);
+        btnToggleEdit.setText(allowTyping ? "禁止键入" : "允许键入");
     }
 
     public void btnGetSelection_Click(Object sender, EventArgs e) {

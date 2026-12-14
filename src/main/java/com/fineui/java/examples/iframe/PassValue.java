@@ -26,7 +26,7 @@ public class PassValue extends PageBase {
 
     public void Button1_Click(Object sender, EventArgs e) {
         String openUrl = "/iframe/pass-value/iframe-window?selected="
-                + URLEncoder.encode(tbxProvince.getValue(), StandardCharsets.UTF_8);
+                + URLEncoder.encode(tbxProvince.getText(), StandardCharsets.UTF_8);
         Window1.saveStateControlIds("tbxProvince");
         Window1.show(openUrl, "编辑");
     }

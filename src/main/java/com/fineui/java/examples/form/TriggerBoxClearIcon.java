@@ -19,6 +19,6 @@ public class TriggerBoxClearIcon extends PageBase {
     }
 
     public void btnSubmit_Click(Object sender, EventArgs e) {
-        Alert.show("文本框的输入值：" + TriggerBox1.getValue());
+        Alert.show("文本框的输入值：" + TriggerBox1.getText());
     }
 }

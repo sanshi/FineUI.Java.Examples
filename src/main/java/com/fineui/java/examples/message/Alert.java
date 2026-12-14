@@ -35,15 +35,15 @@ public class Alert extends PageBase {
         MessageBoxIcon icon = messageBoxIcon(rblMessageBoxIcon.getSelectedValue());
         Target target = target(rblTarget.getSelectedValue());
 
-        String id = tbxID.getValue();
+        String id = tbxID.getText();
         boolean enableClose = cbxEnableClose.isChecked();
-        Integer width = intOrNull(nbWidth.getValue());
-        Integer minWidth = intOrNull(nbMinWidth.getValue());
-        Integer maxWidth = intOrNull(nbMaxWidth.getValue());
+        Integer width = intOrNull(nbWidth.getText());
+        Integer minWidth = intOrNull(nbMinWidth.getText());
+        Integer maxWidth = intOrNull(nbMaxWidth.getText());
 
         com.fineui.java.core.Alert alert = new com.fineui.java.core.Alert();
-        alert.setMessage(tbxMessage.getValue());
-        alert.setTitle(tbxTitle.getValue());
+        alert.setMessage(tbxMessage.getText());
+        alert.setTitle(tbxTitle.getText());
         alert.setMessageBoxIcon(icon);
         alert.setTarget(target);
         alert.setId(id);

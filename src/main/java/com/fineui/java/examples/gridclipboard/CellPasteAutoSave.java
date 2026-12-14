@@ -27,7 +27,7 @@ public class CellPasteAutoSave extends PageBase {
             Grid1.dataBind();
 
             // 样本文本保留编号 00011 的前导零，粘贴时按制表符分列、换行符分行。
-            txaPasteSource.setValue("00011\t11\t110.25\t上海仓\n"
+            txaPasteSource.setText("00011\t11\t110.25\t上海仓\n"
                     + "00012\t12\t120.25\t南京仓\n"
                     + "00013\t13\t130.25\t杭州仓\n"
                     + "00014\t14\t140.25\t苏州仓\n"

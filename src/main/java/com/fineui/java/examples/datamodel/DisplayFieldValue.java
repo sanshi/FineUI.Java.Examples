@@ -63,7 +63,7 @@ public class DisplayFieldValue extends PageBase {
                         + "② 提交型 TextBox（姓名）：<b>%s</b><br/>"
                         + "③ 绑定根 student.getGroup()：<b>%s</b>",
                 HtmlUtils.htmlEscape(lblGroup.getValue()),
-                HtmlUtils.htmlEscape(tbxName.getValue()),
+                HtmlUtils.htmlEscape(tbxName.getText()),
                 student.getGroup()), MessageBoxIcon.Information);
         // ③ 是 0（空壳的 int 默认值）——回发时绑定根只承载表单里回传得来的值，分组不在其中。
         // ① 却是首屏那个真实分组：Label 的初值在首屏被记为服务端状态，随 __FSTATE 往返保住了。

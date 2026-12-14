@@ -94,7 +94,9 @@
                     const currentRow = this.getRowEl(rowId)[0];
                     for (const row of Array.from(this.getRowEls())) {
                         if (row !== currentRow) {
-                            this.updateCellValue(row, { [columnId]: false }, true);
+                            this.updateCellValue(row, {
+                                [columnId]: false
+                            }, true);
                         }
                     }
                 }

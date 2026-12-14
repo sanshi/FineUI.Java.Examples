@@ -18,7 +18,7 @@ public class NumberBoxDecimalPrecision extends PageBase {
     }
 
     public void btnSubmit_Click(Object sender, EventArgs e) {
-        showNotify("数字输入框的值：" + NumberBox1.getValue());
+        showNotify("数字输入框的值：" + NumberBox1.getText());
     }
 
     public void Button1_Click(Object sender, EventArgs e) {

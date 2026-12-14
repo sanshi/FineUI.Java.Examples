@@ -25,8 +25,8 @@ public class Login extends MultilangPageBase {
     }
 
     public void btnLogin_Click(Object sender, EventArgs e) {
-        String userName = trim(tbxUserName.getValue());
-        String password = trim(tbxPassword.getValue());
+        String userName = trim(tbxUserName.getText());
+        String password = trim(tbxPassword.getText());
 
         if ("admin".equals(userName) && "admin888".equals(password)) {
             showNotify(_R("multilang.login.success"), MessageBoxIcon.Success);

@@ -23,7 +23,7 @@ public class ConditionalRequiredField extends PageBase {
     public void btnSubmit_Click(Object sender, EventArgs e) {
         labResult.setHidden(false);
         if ("courier".equals(ddlDelivery.getSelectedValue())) {
-            String address = tbxAddress.getValue();
+            String address = tbxAddress.getText();
             labResult.setText(address == null || address.isBlank()
                     ? "请填写收货地址"
                     : "订单已提交：快递配送，收货地址：" + address.strip());

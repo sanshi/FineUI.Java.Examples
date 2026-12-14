@@ -15,6 +15,6 @@ public class AutoCompleteInlineWindow extends PageBase {
     }
 
     public void Button1_Click(Object sender, EventArgs e) {
-        showNotify("用户输入值：" + TextBox1.getValue());
+        showNotify("用户输入值：" + TextBox1.getText());
     }
 }

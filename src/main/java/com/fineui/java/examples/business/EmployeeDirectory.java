@@ -50,7 +50,7 @@ public class EmployeeDirectory extends PageBase {
         var customers = BusinessData.customers(session());
         var byId = customers.stream().collect(Collectors.toMap(Customer::id, Function.identity()));
         var orders = BusinessData.orders(session());
-        String query = SearchStaff.getValue().trim().toLowerCase(Locale.ROOT);
+        String query = SearchStaff.getText().trim().toLowerCase(Locale.ROOT);
         String team = Department.getSelectedValue();
         var employees = BusinessData.employees(customers).stream()
                 .filter(p -> team == null || team.isEmpty() || p.team().equals(team))

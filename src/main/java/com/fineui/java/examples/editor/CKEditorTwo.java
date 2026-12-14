@@ -26,7 +26,7 @@ public class CKEditorTwo extends ThirdPartyEditorPageBase {
         if (HtmlEditor1.getText() == null || HtmlEditor1.getText().isEmpty()) {
             showNotify("文章正文不能为空！");
         } else {
-            showNotify(new RawHtml("文章标题：" + htmlEncode(tbxTitle.getValue()) + "<br/>文章正文："
+            showNotify(new RawHtml("文章标题：" + htmlEncode(tbxTitle.getText()) + "<br/>文章正文："
                     + htmlEncode(HtmlEditor1.getText()) + "<br/>文章摘要：" + htmlEncode(HtmlEditor2.getText())));
         }
     }

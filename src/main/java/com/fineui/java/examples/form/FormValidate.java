@@ -19,10 +19,10 @@ public class FormValidate extends PageBase {
     }
 
     public void btnRegister_Click(Object sender, EventArgs e) {
-        if ("admin".equals(tbxUserName.getValue())) {
-            tbxUserName.markInvalid(tbxUserName.getValue() + " 是保留字，请另外选择！");
+        if ("admin".equals(tbxUserName.getText())) {
+            tbxUserName.markInvalid(tbxUserName.getText() + " 是保留字，请另外选择！");
         } else {
-            showNotify("用户名：" + tbxUserName.getValue() + " 密码：" + tbxPassword.getValue());
+            showNotify("用户名：" + tbxUserName.getText() + " 密码：" + tbxPassword.getText());
         }
     }
 }

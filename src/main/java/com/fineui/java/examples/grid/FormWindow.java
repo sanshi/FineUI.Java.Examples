@@ -104,11 +104,11 @@ public class FormWindow extends PageBase {
         }
 
         // 姓名
-        rowData.put("Name", tbxFormUserName.getValue().trim());
+        rowData.put("Name", tbxFormUserName.getText().trim());
         // 性别（1 男 / 0 女）
         rowData.put("Gender", Integer.parseInt(rblFormGender.getSelectedValue()));
         // 入学年份
-        rowData.put("EntranceYear", Integer.parseInt(nbFormEntranceYear.getValue()));
+        rowData.put("EntranceYear", Integer.parseInt(nbFormEntranceYear.getText()));
         // 入学日期
         rowData.put("EntranceDate", dpFormEntranceDate.getValue());
         // 是否在校

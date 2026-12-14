@@ -27,10 +27,10 @@ public class FormAjaxComplete extends PageBase {
             } catch (InterruptedException ie) {
                 Thread.currentThread().interrupt();
             }
-            showNotify(new RawHtml("表单字段值：<ul class=\"result\"><li>电子邮箱: " + esc(TextBox2.getValue())
+            showNotify(new RawHtml("表单字段值：<ul class=\"result\"><li>电子邮箱: " + esc(TextBox2.getText())
                     + "</li><li>审批人: " + esc(DropDownList3.getText())
-                    + "</li><li>申请数量: " + esc(NumberBox1.getValue())
-                    + "</li><li>描述: " + esc(TextArea1.getValue()) + "</li></ul>"));
+                    + "</li><li>申请数量: " + esc(NumberBox1.getText())
+                    + "</li><li>描述: " + esc(TextArea1.getText()) + "</li></ul>"));
         }
     }
 

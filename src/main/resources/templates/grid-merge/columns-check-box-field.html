@@ -57,7 +57,9 @@
                         if (row.values.GroupB !== group) {
                             return false;
                         }
-                        grid.updateCellValue(row.id, { [columnId]: false }, true);
+                        grid.updateCellValue(row.id, {
+                            [columnId]: false
+                        }, true);
                         return true;
                     }
 

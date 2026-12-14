@@ -57,7 +57,9 @@
                     // 折叠的子行仍在表格中；遇到同级或上级行即到达这个分支的末尾。
                     let childRow = parentRow.nextElementSibling;
                     while (childRow && getRowLevel(childRow) > parentLevel) {
-                        this.updateCellValue(childRow, { [columnId]: checked }, true);
+                        this.updateCellValue(childRow, {
+                            [columnId]: checked
+                        }, true);
                         childRow = childRow.nextElementSibling;
                     }
                 }

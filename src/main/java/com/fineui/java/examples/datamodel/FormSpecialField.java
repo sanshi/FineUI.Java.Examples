@@ -42,7 +42,7 @@ public class FormSpecialField extends PageBase {
         }
 
         // 单独处理 ViewPowerId：从文本框文本反查
-        String name = tbxViewPower.getValue();
+        String name = tbxViewPower.getText();
         if (name == null || name.isBlank()) {
             power.setViewPowerId(null);
         } else if ("系统管理员".equals(name)) {

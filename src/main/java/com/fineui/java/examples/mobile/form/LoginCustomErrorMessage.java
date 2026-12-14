@@ -20,7 +20,7 @@ public class LoginCustomErrorMessage extends MobilePageBase {
     }
 
     public void btnLogin_Click(Object sender, EventArgs e) {
-        if ("admin".equals(tbxPassword.getValue())) {
+        if ("admin".equals(tbxPassword.getText())) {
             showCenterNotify("成功登录！", MessageBoxIcon.Success);
         } else {
             showCenterNotify("用户名或密码错误！", MessageBoxIcon.Error);

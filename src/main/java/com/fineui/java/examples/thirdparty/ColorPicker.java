@@ -17,6 +17,6 @@ public class ColorPicker extends PageBase {
     }
 
     public void btnSubmit_Click(Object sender, EventArgs e) {
-        showNotify("日期一：" + DatePicker1.getText() + " 颜色值：" + tbxMyBox.getValue());
+        showNotify("日期一：" + DatePicker1.getText() + " 颜色值：" + tbxMyBox.getText());
     }
 }

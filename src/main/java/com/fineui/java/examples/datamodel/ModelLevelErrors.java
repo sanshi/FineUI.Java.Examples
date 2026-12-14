@@ -83,8 +83,8 @@ public class ModelLevelErrors extends PageBase {
         getModelState().clear();
         loadedVersion = latestVersion();
         input = readDemoRecord();
-        tbxCustomerCode.setValue(input.getCustomerCode());
-        nbxCreditLimit.setValue(input.getCreditLimit().toPlainString());
+        tbxCustomerCode.setText(input.getCustomerCode());
+        nbxCreditLimit.setText(input.getCreditLimit().toPlainString());
         showVersions();
         labResult.setText("已重新加载客户资料。");
     }

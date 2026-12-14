@@ -1,19 +1,21 @@
 <!DOCTYPE html>
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
     <head>
         <meta name="sourcefiles" content="class:com.fineui.java.examples.gridclipboard.CellRangeOrders" />
         <title>追加整行与整列选区</title>
     </head>
+
     <body>
         <th:block layout:fragment="body">
-            <f:grid id="Grid1" title="待复核订单" is-fluid="true" show-header="true" show-border="true" data-id-field="Id"
-                enable-cell-selection="true" cell-selection-mode="Multiple"
-                enable-row-header="true" enable-row-selection="false" enable-column-lines="true" show-selection-message="true">
+            <f:grid id="Grid1" title="待复核订单" is-fluid="true" show-header="true" show-border="true" data-id-field="Id" enable-cell-selection="true"
+                cell-selection-mode="Multiple" enable-row-header="true" enable-row-selection="false" enable-column-lines="true" show-selection-message="true">
 
                 <f:columns>
                     <f:render-field column-id="Code" data-field="Code" header-text="编号" width="105"></f:render-field>
                     <f:render-field column-id="Quantity" data-field="Quantity" header-text="数量" width="85" field-type="Int"></f:render-field>
-                    <f:render-field column-id="Amount" data-field="Amount" header-text="金额" width="135" field-type="Double" renderer="Number" renderer-argument="N2"></f:render-field>
+                    <f:render-field column-id="Amount" data-field="Amount" header-text="金额" width="135" field-type="Double" renderer="Number"
+                        renderer-argument="N2"></f:render-field>
                     <f:render-field column-id="Warehouse" data-field="Warehouse" header-text="仓库" width="130"></f:render-field>
                     <f:render-field column-id="Remark" data-field="Remark" header-text="备注" width="150"></f:render-field>
                     <f:render-field column-id="Status" data-field="Status" header-text="报价状态" width="120"></f:render-field>
@@ -28,7 +30,8 @@
                 <p>核对订单时，可按行号和列头空白处追加或移除整行、整列的单元格。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-list" aria-hidden="true"></i>追加或移除不相邻的行</h3>
                 <ol>
-                    <li>在<strong class="example-control-reference" data-example-control="Grid1" title="待复核订单">待复核订单</strong>中点击行号 <code>2</code>，再按住 Ctrl（macOS 使用 ⌘）点击行号 <code>4</code>。<br />结果：第 2 行和第 4 行各选中六格，第 3 行保持原样。</li>
+                    <li>在<strong class="example-control-reference" data-example-control="Grid1" title="待复核订单">待复核订单</strong>中点击行号 <code>2</code>，再按住 Ctrl（macOS
+                        使用 ⌘）点击行号 <code>4</code>。<br />结果：第 2 行和第 4 行各选中六格，第 3 行保持原样。</li>
                     <li>按住相同按键再次点击行号 <code>2</code>。<br />结果：第 2 行的六格移除，第 4 行保持选中。</li>
                     <li>再次按住 Ctrl（macOS 使用 ⌘）点击行号 <code>2</code>。<br />结果：第 2 行再次加入选区。</li>
                 </ol>
@@ -50,10 +53,14 @@
                 </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>cell-selection-mode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="待复核订单">待复核订单</strong>）：初始为 <code>Multiple</code>，按 Ctrl 或 ⌘ 点击行号或业务列头的空白处可追加整行或整列，再次点击完整入选的行号或列头空白可移除相应单元格。</li>
-                    <li><code>enable-row-header</code>（<strong class="example-control-reference" data-example-control="Grid1" title="待复核订单">待复核订单</strong>）：初始为 <code>true</code>，通过固定行号选择本行的单元格。</li>
+                    <li><code>cell-selection-mode</code>（<strong class="example-control-reference" data-example-control="Grid1"
+                            title="待复核订单">待复核订单</strong>）：初始为 <code>Multiple</code>，按 Ctrl 或 ⌘ 点击行号或业务列头的空白处可追加整行或整列，再次点击完整入选的行号或列头空白可移除相应单元格。</li>
+                    <li><code>enable-row-header</code>（<strong class="example-control-reference" data-example-control="Grid1" title="待复核订单">待复核订单</strong>）：初始为
+                        <code>true</code>，通过固定行号选择本行的单元格。
+                    </li>
                 </ul>
             </section>
         </th:block>
     </body>
+
 </html>
