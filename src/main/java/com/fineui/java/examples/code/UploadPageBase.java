@@ -16,8 +16,7 @@ public abstract class UploadPageBase extends PageBase {
         if (upload == null || !upload.hasFile()) {
             return "文件为空！";
         }
-        UploadedFile f = upload.getPostedFile();
-        return UploadStorage.validate(f.fileName(), f.size());
+        return UploadStorage.validate(upload.getFileName(), upload.getPostedFile().size());
     }
 
     /** 校验一个上传文件（多文件场景逐个校验）：通过返回 {@code null}，否则返回错误原因。 */
