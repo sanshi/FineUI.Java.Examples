@@ -95,9 +95,11 @@
 			</TreeNode>
 			<TreeNode Text="触发器输入框（清空图标）" NavigateUrl="/form/trigger-box-clear-icon">
 			</TreeNode>
+			<TreeNode Text="触发器输入框（失焦搜索）" NavigateUrl="/form/trigger-box-blur">
+			</TreeNode>
 			<TreeNode Text="两个触发器输入框" NavigateUrl="/form/twin-trigger-box">
 			</TreeNode>
-			<TreeNode Text="两个触发器输入框（失去焦点事件）" NavigateUrl="/form/twin-trigger-box-blur">
+			<TreeNode Text="两个触发器输入框（失焦搜索）" NavigateUrl="/form/twin-trigger-box-blur">
 			</TreeNode>
 			<TreeNode Text="两个触发器输入框（清空图标）" NavigateUrl="/form/twin-trigger-box-clear-icon">
 			</TreeNode>
