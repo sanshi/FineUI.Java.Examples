@@ -6,8 +6,9 @@ import com.fineui.java.core.GridRowEventArgs;
 import com.fineui.java.core.controls.DropDownList;
 import com.fineui.java.core.controls.Grid;
 import com.fineui.java.core.controls.Label;
-import com.fineui.java.core.controls.TextBox;
+import com.fineui.java.core.controls.HiddenField;
 import com.fineui.java.core.controls.ToolbarText;
+import com.fineui.java.core.controls.TriggerBox;
 import com.fineui.java.examples.business.BusinessData.Customer;
 import com.fineui.java.examples.business.BusinessData.Order;
 import com.fineui.java.examples.code.PageBase;
@@ -22,7 +23,8 @@ import java.util.stream.Stream;
 @FineUIPage("business/employee-directory")
 public class EmployeeDirectory extends PageBase {
     private ToolbarText StaffCount;
-    private TextBox SearchStaff;
+    private HiddenField hfAppliedKeyword;
+    private TriggerBox SearchStaff;
     private DropDownList Department;
     private Grid Staff;
     private Grid Details;
@@ -38,6 +40,13 @@ public class EmployeeDirectory extends PageBase {
     }
 
     public void Filter_Changed(Object sender, EventArgs e) {
+        // 点击员工卡片只切换详情，搜索和切换部门才更新已应用的关键词。
+        hfAppliedKeyword.setText(SearchStaff.getText().trim());
+        if (sender == Department) {
+            // 同步输入框的比较基准，让键盘删空后离开仍能恢复该部门的全部员工。
+            SearchStaff.setText(hfAppliedKeyword.getText());
+        }
+
         String[] ids = Staff.getSelectedRowIDArray();
         bindTeam(ids.length == 0 ? null : ids[0]);
     }
@@ -50,7 +59,7 @@ public class EmployeeDirectory extends PageBase {
         var customers = BusinessData.customers(session());
         var byId = customers.stream().collect(Collectors.toMap(Customer::id, Function.identity()));
         var orders = BusinessData.orders(session());
-        String query = SearchStaff.getText().trim().toLowerCase(Locale.ROOT);
+        String query = hfAppliedKeyword.getText().toLowerCase(Locale.ROOT);
         String team = Department.getSelectedValue();
         var employees = BusinessData.employees(customers).stream()
                 .filter(p -> team == null || team.isEmpty() || p.team().equals(team))

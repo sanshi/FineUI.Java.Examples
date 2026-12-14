@@ -116,6 +116,7 @@
 
     <body>
         <th:block layout:fragment="body">
+            <f:hidden-field id="hfAppliedKeyword" />
             <f:panel id="Workspace" is-view-port="true" margin="12" layout="VBox" box-config-space="12" show-header="false" show-border="false"
                 auto-scroll="true">
                 <f:toolbars>
@@ -124,8 +125,12 @@
                             <f:toolbar-text text="云川智造 · 员工通讯录" css-class="business-title" />
                             <f:toolbar-text id="StaffCount" />
                             <f:toolbar-separator />
-                            <f:text-box id="SearchStaff" empty-text="姓名、工号、职位或联系方式" width="235" auto-show-clear-icon="true" change-event-delay="300"
-                                on-text-changed="Filter_Changed" />
+                            <f:trigger-box id="SearchStaff" empty-text="姓名、工号或职位等" width="220" trigger-icon="Search" auto-show-clear-icon="true"
+                                enable-blur-action="true" on-clear-icon-click="Filter_Changed" on-trigger-click="Filter_Changed">
+                                <f:listeners>
+                                    <f:listener event="triggerclick" handler="onSearch" />
+                                </f:listeners>
+                            </f:trigger-box>
                             <f:drop-down-list id="Department" empty-text="全部部门" width="144" auto-select-first-item="false" auto-show-clear-icon="true"
                                 on-selected-index-changed="Filter_Changed">
                                 <f:list-item text="行业销售部" value="行业销售部" />
@@ -184,6 +189,11 @@
         </th:block>
         <th:block layout:fragment="script">
             <script>
+                // 比较上次生效的关键词，避免按回车后又点击放大镜重复查询。
+                function onSearch(event) {
+                    return this.getValue().trim() !== F.ui.hfAppliedKeyword.getValue();
+                }
+
                 // 卡片和表格读取同一行的原始值，头像来自示例项目的本地资源。
                 function renderEmployee(params) {
                     const row = params.rowData;
@@ -239,7 +249,8 @@
                 <ol>
                     <li>在<strong class="example-control-reference" data-example-control="Department" title="部门">部门</strong>中选择渠道销售部，再在<strong
                             class="example-control-reference" data-example-control="SearchStaff" title="员工搜索">员工搜索</strong>中输入
-                        S102。<br />结果：只显示许然，联系资料列出苏州嘉禾自动化和宁波华茂机电。</li>
+                        <code>S102</code>，按一次 <code>Tab</code> 将焦点移到部门框，也可以按回车或点击放大镜。<br />结果：只显示许然，联系资料列出苏州嘉禾自动化和宁波华茂机电。
+                    </li>
                     <li>点击搜索框的清空图标。<br />结果：恢复该部门两名员工。也可以输入姓名、职位、手机号或邮箱，未找到时资料和订单一并清空。</li>
                 </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>查看负责的订单</h3>
@@ -256,8 +267,11 @@
                     </li>
                     <li><code>Layout</code>（<strong class="example-control-reference" data-example-control="Contact"
                             title="联系资料">联系资料</strong>）：<code>AutoColumn</code> 按可用宽度排列员工、手机、邮箱和客户信息，最多排四列。</li>
-                    <li><code>ChangeEventDelay</code>（<strong class="example-control-reference" data-example-control="SearchStaff"
-                            title="员工搜索">员工搜索</strong>）：设置为 300 毫秒，连续输入后自动查询。</li>
+                    <li><code>enable-blur-action</code>（<strong class="example-control-reference" data-example-control="SearchStaff"
+                            title="员工搜索">员工搜索</strong>）：设置为 <code>true</code>，修改文字后离开搜索框时查询。输入和选字期间不查询。回车或点击放大镜后，离开时不会重复查询。</li>
+                    <li><code>auto-show-clear-icon</code>（<strong class="example-control-reference" data-example-control="SearchStaff"
+                            title="员工搜索">员工搜索</strong>）：设置为 <code>true</code>，有内容时显示清空图标。配合失焦搜索，按 <code>Tab</code> 跳过清空图标，按 <code>Esc</code>
+                        清空并刷新列表。用退格键删空后离开搜索框也能恢复列表。</li>
                 </ul>
             </section>
         </th:block>
