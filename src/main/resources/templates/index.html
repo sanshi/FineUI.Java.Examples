@@ -77,8 +77,9 @@
                                                 <span class="breadcrumb-last">首页</span>
                                             </div>
                                             <div class="breadcrumb-icons">
-                                                <a id="breadcrumbSourceCode" data-qtip="查看页面描述和源代码" href="#"><i
-                                                        class="f-icon f-iconfont f-iconfont-code"></i></a>
+                                                <button type="button" class="f-tool f-tool-icon-only" data-source-code-toggle aria-label="页面描述和源代码"
+                                                    aria-pressed="false" id="breadcrumbSourceCode" data-qtip="查看页面描述和源代码"><i
+                                                        class="f-icon f-iconfont f-iconfont-code"></i></button>
                                                 <a id="breadcrumbRefresh" data-qtip="刷新本页" href="#"><i class="f-icon f-iconfont f-iconfont-refresh"></i></a>
                                                 <a id="breadcrumbNewWindow" data-qtip="在新标签页中打开" href="#"><i
                                                         class="f-icon f-iconfont f-iconfont-new-tab"></i></a>
@@ -197,7 +198,7 @@
                                             <f:tab id="tabHomepage" title="首页" icon-font="_Home" enable-iframe="true" iframe-url="/basic/main"></f:tab>
                                         </f:tabs>
                                         <f:tools>
-                                            <f:tool id="toolSourceCode" icon-font="_Code" css-class="tabtool viewcode" tool-tip="查看页面描述和源代码"
+                                            <f:tool id="toolSourceCode" enable-press="true" icon-font="_Code" css-class="tabtool viewcode" tool-tip="查看页面描述和源代码"
                                                 click-handler="onToolSourceCodeClick"></f:tool>
                                             <f:tool id="toolRefresh" icon-font="_Refresh" css-class="tabtool" tool-tip="刷新本页"
                                                 click-handler="onToolRefreshClick">
@@ -255,6 +256,7 @@
                 var PARAMS = {
                     mainPanel: 'mainPanel',
                     mainTabStrip: 'mainTabStrip',
+                    toolSourceCode: 'toolSourceCode',
                     treeMenu: 'treeMenu',
                     sidebarRegion: 'sidebarRegion',
                     btnCollapseSidebar: 'btnCollapseSidebar',
