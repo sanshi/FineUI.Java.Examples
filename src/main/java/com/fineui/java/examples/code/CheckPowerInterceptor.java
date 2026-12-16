@@ -4,6 +4,7 @@ import com.fineui.java.core.PageRegistry;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
@@ -35,6 +36,14 @@ public class CheckPowerInterceptor implements WebMvcConfigurer, HandlerIntercept
         }
 
         response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+        // 首次打开页面时直接返回独立的 403 页面，保留原地址。回发仍返回纯文本，避免把整页 HTML 交给回发脚本。
+        if ("GET".equals(request.getMethod())) {
+            ClassPathResource deniedPage = new ClassPathResource("templates/shared/access-denied.html");
+            response.setContentType("text/html; charset=UTF-8");
+            response.getOutputStream().write(deniedPage.getContentAsByteArray());
+            return false;
+        }
+
         response.setContentType("text/plain; charset=UTF-8");
         response.getWriter().write("您无权访问此页面！");
         return false;

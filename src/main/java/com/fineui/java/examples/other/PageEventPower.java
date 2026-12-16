@@ -12,6 +12,11 @@ import com.fineui.java.examples.code.PageBase;
 public class PageEventPower extends PageBase {
     Label labResult;
 
+    @CheckPower("Preview")
+    public void btnPreview_Click(Object sender, EventArgs e) {
+        labResult.setText("预览事件已执行");
+    }
+
     @CheckPower("Publish")
     public void btnPublish_Click(Object sender, EventArgs e) {
         labResult.setText("发布事件已执行");
