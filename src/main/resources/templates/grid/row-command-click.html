@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+    <head>
+        <title>FineUI.Java · 行命令绑定后台方法</title>
+    </head>
+    <body>
+        <th:block layout:fragment="body">
+            <f:grid id="Grid1" title="学生名单" data-id-field="Id" data-text-field="Name" height="275">
+                <f:columns>
+                    <f:render-field header-text="姓名" data-field="Name" expand-unused-space="true"></f:render-field>
+                    <f:render-field header-text="操作" column-id="Actions" width="180">
+                        <f:commands>
+                            <f:command command-name="View" text="查看" on-click="Grid1_View"></f:command>
+                            <f:command command-name="Mark" text="标记" on-click="Grid1_Mark"></f:command>
+                        </f:commands>
+                    </f:render-field>
+                </f:columns>
+            </f:grid>
+            <br />
+            <f:label id="labResult" text="等待操作"></f:label>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>为行命令直接指定后台方法，点击后由对应方法处理当前行。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>触发后台事件</h3>
+                <p>点击<strong class="example-control-reference" data-example-control="Grid1" title="学生名单">学生名单</strong>中任一行的<strong>查看</strong>或<strong>标记</strong>。<br />结果：<strong class="example-control-reference" data-example-control="labResult" title="结果区">结果区</strong>显示对应操作和行 ID。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>on-click</code>（<strong>行命令</strong>）：分别绑定 <code>Grid1_View</code> 和 <code>Grid1_Mark</code>。本页没有统一行命令事件。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+</html>

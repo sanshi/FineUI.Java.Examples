@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+    <head>
+        <title>FineUI.Java · 自定义事件同名映射</title>
+    </head>
+    <body>
+        <th:block layout:fragment="body">
+            <f:button id="btnPreview" text="预览" css-class="marginr" click-handler="onPreview"></f:button>
+            <f:button id="btnCheck" text="检查" click-handler="onCheck"></f:button>
+            <br />
+            <br />
+            <f:label id="labResult" text="等待操作"></f:label>
+        </th:block>
+        <th:block layout:fragment="script">
+            <script>
+                function onPreview() {
+                    F.customEvent('Preview');
+                }
+
+                function onCheck() {
+                    F.customEvent('Check');
+                }
+            </script>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>使用自定义事件名直接选择本页的同名后台方法。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>触发后台事件</h3>
+                <p>点击<strong class="example-control-reference" data-example-control="btnPreview" title="预览">预览</strong>或<strong class="example-control-reference" data-example-control="btnCheck" title="检查">检查</strong>。<br />结果：<strong class="example-control-reference" data-example-control="labResult" title="结果区">结果区</strong>显示对应方法收到的事件名。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>fineui.enable-custom-event-method-mapping</code>（<strong>全局配置</strong>）：库默认关闭，本项目已开启。<code>F.customEvent</code> 发送的名称区分大小写，方法必须使用专用的 <code>CustomEventArgs</code> 参数。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+</html>
