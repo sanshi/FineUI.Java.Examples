@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <title>FineUI.Java · 记录被拒绝的事件</title>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.code.AuditPower;class:com.fineui.java.examples.code.AuditPowerAuthorizer" />
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <f:button id="btnDelete" text="删除当前记录" css-class="marginr" on-click="btnDelete_Click"></f:button>
+            <f:button id="btnDeleteSelected" text="删除选中记录" css-class="marginr" on-click="btnDeleteSelected_Click"></f:button>
+            <f:button id="btnRead" text="读取最近记录" on-click="btnRead_Click"></f:button>
+            <br />
+            <br />
+            <f:label id="labResult" text="等待读取"></f:label>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>两个删除入口声明同一个权限，授权失败时记录实际事件方法，静默中止后可在当前会话中回看最近一条记录。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-check" aria-hidden="true"></i>对比相同权限的两个事件入口</h3>
+                <ol>
+                    <li>点击<strong class="example-control-reference" data-example-control="btnDelete" title="删除当前记录">删除当前记录</strong>，再点击<strong
+                            class="example-control-reference" data-example-control="btnRead" title="读取最近记录">读取最近记录</strong>。<br />结果：删除被拒绝时没有弹窗，读取后<strong
+                            class="example-control-reference" data-example-control="labResult" title="结果区">结果区</strong>显示权限 <code>Delete</code>、页面类名和事件方法
+                        <code>btnDelete_Click</code>。
+                    </li>
+                    <li>点击<strong class="example-control-reference" data-example-control="btnDeleteSelected" title="删除选中记录">删除选中记录</strong>，再次点击<strong
+                            class="example-control-reference" data-example-control="btnRead" title="读取最近记录">读取最近记录</strong>。<br />结果：权限仍为
+                        <code>Delete</code>，事件方法变为 <code>btnDeleteSelected_Click</code>，两个删除方法都没有执行。
+                    </li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>getHandlerMethod()</code>（<strong>授权失败上下文</strong>）：由服务器提供当前被拒绝的事件方法，日志可据此区分同一权限的两个入口。</li>
+                    <li><code>ClientCommand.empty()</code>（<strong>授权失败回调</strong>）：仅记录拒绝结果，不显示通知或对话框。会话只供演示回看，正式应用应限制日志访问。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
+</html>

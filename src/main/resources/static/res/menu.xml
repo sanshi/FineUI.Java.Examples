@@ -2679,6 +2679,8 @@
 			<TreeNode Text="按钮事件权限" NavigateUrl="/other/event-power" />
 			<TreeNode Text="页面访问与操作权限" NavigateUrl="/other/page-event-power" />
 			<TreeNode Text="后台事件权限声明错误" NavigateUrl="/other/event-authorization-validation" />
+			<TreeNode Text="自定义权限不足提示" NavigateUrl="/other/authorization-feedback" />
+			<TreeNode Text="记录被拒绝的事件" NavigateUrl="/other/authorization-audit" />
 		</TreeNode>
 		<TreeNode Text="事件与回发">
 			<TreeNode Text="枚举属性设回默认（回发）" NavigateUrl="/other/enum-reset-postback">
