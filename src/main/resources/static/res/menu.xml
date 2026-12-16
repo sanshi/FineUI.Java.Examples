@@ -56,6 +56,10 @@
 				</TreeNode>
 				<TreeNode Text="按钮分组（按下状态分组）" NavigateUrl="/button/button-group-press">
 				</TreeNode>
+				<TreeNode Text="按钮分组（按下状态，垂直显示）" NavigateUrl="/button/button-group-press-vertical">
+				</TreeNode>
+				<TreeNode Text="按钮分组（分段显示）" NavigateUrl="/button/button-group-segmented">
+				</TreeNode>
 				<TreeNode Text="按钮分组（布局）" NavigateUrl="/button/button-group-layout">
 				</TreeNode>
 				<TreeNode Text="按钮分组（改变按钮文本）" NavigateUrl="/button/button-group-change-text">

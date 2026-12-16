@@ -1671,6 +1671,16 @@
     },
     {
       "control": "ButtonGroup",
+      "property": "DisplayType",
+      "method": "setDisplayType",
+      "owner": "ButtonGroup",
+      "type": "void (ButtonGroupDisplayType)",
+      "description": "设置按钮组外观，传入 null 恢复默认的连边显示。",
+      "effect": "response",
+      "note": "切换已有按钮组的连边或分段外观，保留按钮的排列方向、按下状态和选择规则。"
+    },
+    {
+      "control": "ButtonGroup",
       "property": "EnableAjaxLoading",
       "method": "setEnableAjaxLoading",
       "owner": "Component",
