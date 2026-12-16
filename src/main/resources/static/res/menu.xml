@@ -2665,10 +2665,15 @@
 			<TreeNode Text="自定义事件专用方法">
 				<TreeNode Text="自定义事件同名映射" NavigateUrl="/other/custom-event-mapping" />
 				<TreeNode Text="自定义事件统一处理后跳过专用事件" NavigateUrl="/other/custom-event-handled" />
+				<TreeNode Text="自定义回发和按钮共用业务方法" NavigateUrl="/other/custom-event-shared-operation" />
 			</TreeNode>
 		</TreeNode>
+		<TreeNode Text="页面与事件权限">
+			<TreeNode Text="按钮事件权限" NavigateUrl="/other/event-power" />
+			<TreeNode Text="页面访问与操作权限" NavigateUrl="/other/page-event-power" />
+			<TreeNode Text="后台事件权限声明错误" NavigateUrl="/other/event-authorization-validation" />
+		</TreeNode>
 		<TreeNode Text="事件与回发">
-			<TreeNode Text="检查后台事件权限声明" NavigateUrl="/other/event-authorization-validation" />
 			<TreeNode Text="枚举属性设回默认（回发）" NavigateUrl="/other/enum-reset-postback">
 			</TreeNode>
 			<TreeNode Text="Label 的 Text 属性（回发）" NavigateUrl="/other/label-text-postback">
