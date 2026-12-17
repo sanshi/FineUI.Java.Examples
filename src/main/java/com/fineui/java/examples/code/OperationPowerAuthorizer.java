@@ -1,5 +1,6 @@
 package com.fineui.java.examples.code;
 
+import com.fineui.java.core.Alert;
 import com.fineui.java.core.ClientCommand;
 import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.web.EventAuthorizationFailedContext;
@@ -21,8 +22,14 @@ public final class OperationPowerAuthorizer implements FineUIEventAuthorizer<Ope
             OperationPower rule, EventAuthorizationFailedContext context) {
         // 只返回希望浏览器执行的动作，FineUI 负责中止回发，丢弃其它更新。
         ClientCommand command = switch (rule.value()) {
-            case "Preview" -> ClientCommand.notify("您没有预览权限！");
-            case "Publish" -> ClientCommand.alert("发布需要编辑权限，请联系管理员。", MessageBoxKind.Warning);
+            case "Preview" -> ClientCommand.alert("您没有预览权限。", MessageBoxKind.Warning);
+            case "Publish" -> {
+                Alert publishAlert = new Alert();
+                publishAlert.setTitle("无法发布");
+                publishAlert.setMessage("请联系管理员申请编辑权限。");
+                publishAlert.setMessageBoxKind(MessageBoxKind.Warning);
+                yield ClientCommand.alert(publishAlert);
+            }
             case "Export" -> ClientCommand.redirect("~/res/operation-denied.html");
             default -> ClientCommand.alert("您无权进行此操作！", MessageBoxKind.Warning);
         };
