@@ -3,7 +3,7 @@ package com.fineui.java.examples.basic;
 import com.fineui.java.core.Alert;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.examples.code.PageBase;
 
 /**
@@ -17,10 +17,10 @@ public class Hello extends PageBase {
     }
 
     public void btnHello_Click(Object sender, EventArgs e) {
-        Alert.show("你好 FineUI！", null, MessageBoxIcon.Warning);
+        Alert.show("你好 FineUI！", MessageBoxKind.Warning);
     }
 
     public void btnHello2_Click(Object sender, EventArgs e) {
-        Alert.showInTop("你好 FineUI！", null, MessageBoxIcon.Information);
+        Alert.showInTop("你好 FineUI！", MessageBoxKind.Information);
     }
 }

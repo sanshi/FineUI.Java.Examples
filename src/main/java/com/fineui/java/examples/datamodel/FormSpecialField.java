@@ -3,7 +3,7 @@ package com.fineui.java.examples.datamodel;
 import com.fineui.java.binding.BindProperty;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.core.controls.TextBox;
 import com.fineui.java.examples.code.PageBase;
 import com.fineui.java.examples.datamodel.model.PowerForm;
@@ -50,6 +50,6 @@ public class FormSpecialField extends PageBase {
         } else {
             power.setViewPowerId(0);
         }
-        showNotify("保存成功！ViewPowerId=" + power.getViewPowerId(), MessageBoxIcon.Success);
+        showNotify("保存成功！ViewPowerId=" + power.getViewPowerId(), MessageBoxKind.Success);
     }
 }

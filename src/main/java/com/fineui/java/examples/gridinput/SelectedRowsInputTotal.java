@@ -5,7 +5,7 @@ import tools.jackson.databind.JsonNode;
 import com.fineui.java.core.CustomEventArgs;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.core.controls.Grid;
 import com.fineui.java.examples.code.Json;
 import com.fineui.java.examples.code.PageBase;
@@ -46,7 +46,7 @@ public class SelectedRowsInputTotal extends PageBase {
             }
             sb.append("</ol><hr/>");
             sb.append(String.format("<div style=\"text-align:center;\">共 %d 件商品，总计 ¥%.2f</div>", count, total));
-            showNotify(new RawHtml(sb.toString()), MessageBoxIcon.Information);
+            showNotify(new RawHtml(sb.toString()), MessageBoxKind.Information);
         }
     }
 }

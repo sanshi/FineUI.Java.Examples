@@ -2,7 +2,7 @@ package com.fineui.java.examples.mobile.message;
 
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.examples.mobile.MobilePageBase;
 
 /**
@@ -62,7 +62,7 @@ public class Prompt extends MobilePageBase {
         com.fineui.java.core.Prompt prompt = new com.fineui.java.core.Prompt();
         prompt.setMessage(message);
         prompt.setTitle("请输入");
-        prompt.setMessageBoxIcon(MessageBoxIcon.Question);
+        prompt.setMessageBoxKind(MessageBoxKind.Question);
         prompt.setOkFunction("notifyit");
         return prompt;
     }

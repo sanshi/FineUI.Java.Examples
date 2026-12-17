@@ -1,6 +1,6 @@
 package com.fineui.java.examples.mobile;
 
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.core.PageContext;
 import com.fineui.java.examples.code.PageBase;
 
@@ -25,13 +25,13 @@ public abstract class MobilePageBase extends PageBase {
     protected static final String DATALIST_SIMPLE_ITEM_TEMPLATE =
             "<table class=\"item-table\"><tr><td><img class=\"item-img\" src=\"%s\"><div class=\"item-text\">%s</div></td></tr></table>";
 
-    /** 居中通知（无图标）。 */
+    /** 不带类别配色和图标的居中通知。 */
     protected void showCenterNotify(String message) {
-        showCenterNotify(message, MessageBoxIcon.None);
+        showCenterNotify(message, MessageBoxKind.None);
     }
 
-    /** 居中通知（带图标）。回发后由客户端全局函数 {@code showCenterNotify(message, messageIcon)} 显示。 */
-    protected void showCenterNotify(String message, MessageBoxIcon icon) {
-        PageContext.invokeFunction("showCenterNotify", message, icon == null ? "" : icon.clientName());
+    /** 指定消息类别的居中通知。回发后由客户端全局函数 {@code showCenterNotify(message, messageKind)} 显示。 */
+    protected void showCenterNotify(String message, MessageBoxKind kind) {
+        PageContext.invokeFunction("showCenterNotify", message, kind == null ? "none" : kind.clientName());
     }
 }

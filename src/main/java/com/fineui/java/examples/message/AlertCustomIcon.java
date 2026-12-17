@@ -4,7 +4,7 @@ import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.IconHelper;
 import com.fineui.java.core.Alert;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.core.enums.IconFont;
 import com.fineui.java.core.enums.Target;
 import com.fineui.java.examples.code.PageBase;
@@ -41,7 +41,7 @@ public class AlertCustomIcon extends PageBase {
     private static Alert createAlert(Target target) {
         Alert alert = new Alert();
         alert.setMessage("你好 FineUI！");
-        alert.setMessageBoxIcon(MessageBoxIcon.None);
+        alert.setMessageBoxKind(MessageBoxKind.None);
         alert.setTarget(target);
         return alert;
     }

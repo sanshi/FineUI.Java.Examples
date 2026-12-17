@@ -56,7 +56,7 @@
                 function onCloseRefreshClick(event) {
                     F.alert({
                         message: '保存成功！',
-                        messageIcon: 'success',
+                        messageKind: 'success',
                         ok: function() {
                             var parentTabId = new URLSearchParams(location.search).get('parenttabid');
                             parent.activeTabAndUpdate(parentTabId, F.ui.DatePicker1.getText());

@@ -5,7 +5,7 @@ import com.fineui.java.core.PageContext;
 import com.fineui.java.core.ActiveWindow;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.examples.code.PageBase;
 import com.fineui.java.examples.datamodel.model.Student;
 import com.fineui.java.examples.datamodel.model.StudentStore;
@@ -64,6 +64,6 @@ public class EditBoundEntity extends PageBase {
         storedStudent.setEntranceDate(student.getEntranceDate());
 
         StudentStore.update(storedStudent);
-        showNotify("保存成功！ID=" + storedStudent.getId() + "，姓名=" + storedStudent.getName(), MessageBoxIcon.Success);
+        showNotify("保存成功！ID=" + storedStudent.getId() + "，姓名=" + storedStudent.getName(), MessageBoxKind.Success);
     }
 }

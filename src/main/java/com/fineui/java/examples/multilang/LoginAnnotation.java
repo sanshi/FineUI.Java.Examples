@@ -3,7 +3,7 @@ package com.fineui.java.examples.multilang;
 import com.fineui.java.binding.BindProperty;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.examples.code.MultilangPageBase;
 import com.fineui.java.examples.multilang.model.User;
 import org.springframework.context.MessageSource;
@@ -32,10 +32,10 @@ public class LoginAnnotation extends MultilangPageBase {
             return;
         }
         if ("admin".equals(currentUser.getUserName()) && "admin888".equals(currentUser.getPassword())) {
-            showNotify(_R("multilang.login.success"), MessageBoxIcon.Success);
+            showNotify(_R("multilang.login.success"), MessageBoxKind.Success);
         } else {
             showNotify(_R("multilang.login.errorFormat", currentUser.getUserName(), currentUser.getPassword()),
-                    MessageBoxIcon.Error);
+                    MessageBoxKind.Error);
         }
     }
 }

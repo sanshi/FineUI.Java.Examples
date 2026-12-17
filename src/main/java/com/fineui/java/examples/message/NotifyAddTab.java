@@ -3,7 +3,7 @@ package com.fineui.java.examples.message;
 import com.fineui.java.core.RawHtml;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.core.Notify;
 import com.fineui.java.core.enums.Position;
 import com.fineui.java.examples.code.PageBase;
@@ -29,7 +29,7 @@ public class NotifyAddTab extends PageBase {
                 + notifyId + "\">向父页面添加选项卡</a></div>";
         Notify notify = new Notify();
         notify.setMessageRawHtml(new RawHtml(html));
-        notify.setMessageBoxIcon(MessageBoxIcon.None);
+        notify.setMessageBoxKind(MessageBoxKind.None);
         notify.setId(notifyId);
         notify.setPositionX(Position.Right);
         notify.setPositionY(Position.Bottom);

@@ -4,7 +4,7 @@ import com.fineui.java.core.CustomEventArgs;
 import com.fineui.java.core.Confirm;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.core.controls.Window;
 import com.fineui.java.examples.code.PageBase;
 
@@ -32,7 +32,7 @@ public class AlertDownloadHide extends PageBase {
         Window1.hide();
         Confirm confirm = new Confirm();
         confirm.setMessage("操作成功！点击确定按钮开始下载文件，点取消按钮弹出对话框");
-        confirm.setMessageBoxIcon(MessageBoxIcon.Question);
+        confirm.setMessageBoxKind(MessageBoxKind.Question);
         confirm.setOkFunction("confirmOKCallback");
         confirm.setCancelFunction("confirmCancelCallback");
         confirm.show();

@@ -4,7 +4,7 @@ import com.fineui.java.binding.BindProperty;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIControl;
 import com.fineui.java.core.FineUIPage;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.core.RawHtml;
 import com.fineui.java.core.controls.Label;
 import com.fineui.java.core.controls.TextBox;
@@ -64,7 +64,7 @@ public class DisplayFieldValue extends PageBase {
                         + "③ 绑定根 student.getGroup()：<b>%s</b>",
                 HtmlUtils.htmlEscape(lblGroup.getValue()),
                 HtmlUtils.htmlEscape(tbxName.getText()),
-                student.getGroup()), MessageBoxIcon.Information);
+                student.getGroup()), MessageBoxKind.Information);
         // ③ 是 0（空壳的 int 默认值）——回发时绑定根只承载表单里回传得来的值，分组不在其中。
         // ① 却是首屏那个真实分组：Label 的初值在首屏被记为服务端状态，随 __FSTATE 往返保住了。
         // 换句话说，读展示型字段要读控件（①），不要读绑定根（③）。
@@ -76,6 +76,6 @@ public class DisplayFieldValue extends PageBase {
         // 服务端改展示型字段：改动经本次响应下发客户端，并被客户端累积、随下次回发带回。
         // 所以再点「读取服务端当前值」，读到的是这个新值而不是首屏值。
         lblGroup.setValue("9");
-        showNotify("已把分组改为 9。再点「读取服务端当前值」，服务端读到的就是 9。", MessageBoxIcon.Success);
+        showNotify("已把分组改为 9。再点「读取服务端当前值」，服务端读到的就是 9。", MessageBoxKind.Success);
     }
 }

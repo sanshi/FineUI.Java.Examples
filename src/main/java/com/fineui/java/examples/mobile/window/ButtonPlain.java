@@ -2,7 +2,7 @@ package com.fineui.java.examples.mobile.window;
 
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.core.controls.TextBox;
 import com.fineui.java.examples.mobile.MobilePageBase;
 
@@ -21,9 +21,9 @@ public class ButtonPlain extends MobilePageBase {
 
     public void btnLogin_Click(Object sender, EventArgs e) {
         if ("admin".equals(tbxUserName.getText()) && "admin".equals(tbxPassword.getText())) {
-            showCenterNotify("成功登录！", MessageBoxIcon.Success);
+            showCenterNotify("成功登录！", MessageBoxKind.Success);
         } else {
-            showCenterNotify("用户名或密码错误！", MessageBoxIcon.Error);
+            showCenterNotify("用户名或密码错误！", MessageBoxKind.Error);
         }
     }
 }

@@ -2,7 +2,7 @@ package com.fineui.java.examples.mobile.message;
 
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.examples.mobile.MobilePageBase;
 
 /**
@@ -16,7 +16,7 @@ public class Alert extends MobilePageBase {
 
     public void Button1_Click(Object sender, EventArgs e) {
         com.fineui.java.core.Alert.show("这是提示对话框的内容！", "标题文字",
-                MessageBoxIcon.Information);
+                MessageBoxKind.Information);
     }
 
     public void Button2_Click(Object sender, EventArgs e) {
@@ -41,7 +41,7 @@ public class Alert extends MobilePageBase {
         com.fineui.java.core.Alert alert = new com.fineui.java.core.Alert();
         alert.setMessage("这是提示对话框的内容！");
         alert.setTitle("标题文字");
-        alert.setMessageBoxIcon(MessageBoxIcon.Information);
+        alert.setMessageBoxKind(MessageBoxKind.Information);
         return alert;
     }
 }

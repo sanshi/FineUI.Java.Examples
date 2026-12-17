@@ -2,7 +2,7 @@ package com.fineui.java.examples.mobile.message;
 
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.examples.mobile.MobilePageBase;
 
 /**
@@ -19,7 +19,7 @@ public class Notify extends MobilePageBase {
         com.fineui.java.core.Notify notify = new com.fineui.java.core.Notify();
         notify.setMessage("数据保存成功！");
         notify.setTitle("通知");
-        notify.setMessageBoxIcon(MessageBoxIcon.Information);
+        notify.setMessageBoxKind(MessageBoxKind.Information);
         notify.show();
     }
 }

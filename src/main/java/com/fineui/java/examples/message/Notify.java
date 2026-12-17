@@ -2,7 +2,7 @@ package com.fineui.java.examples.message;
 
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.core.controls.CheckBox;
 import com.fineui.java.core.controls.DropDownList;
 import com.fineui.java.core.controls.NumberBox;
@@ -14,7 +14,7 @@ import com.fineui.java.examples.code.PageBase;
 
 /**
  * 通知对话框演示页（路由 {@code message/notify}）：表单里配置「消息 / 显示毫秒数 / 进度条 / 加载图 /
- * 模态 / 位置 / 内边距 / 标题栏 / 可移动可关闭 / 图标 / ID / 宽高限制」等属性，点击按钮回发后由服务端
+ * 模态 / 位置 / 内边距 / 标题栏 / 可移动可关闭 / 消息类别 / ID / 宽高限制」等属性，点击按钮回发后由服务端
  * 弹出 {@code F.notify} 通知框，消失时调用页面回调 {@code notifyHideCallback}。
  */
 @FineUIPage("message/notify")
@@ -37,7 +37,7 @@ public class Notify extends PageBase {
     protected NumberBox nbWidth;
     protected NumberBox nbMinWidth;
     protected NumberBox nbMaxWidth;
-    protected DropDownList ddlMessageBoxIcon;
+    protected DropDownList ddlMessageBoxKind;
     protected DropDownList ddlTarget;
 
     public void Page_Load(Object sender, EventArgs e) {
@@ -52,7 +52,7 @@ public class Notify extends PageBase {
         com.fineui.java.core.Notify notify = new com.fineui.java.core.Notify();
         notify.setMessage(tbxMessage.getText());
         notify.setTitle(title);
-        notify.setMessageBoxIcon(messageBoxIcon(ddlMessageBoxIcon.getSelectedValue()));
+        notify.setMessageBoxKind(messageBoxKind(ddlMessageBoxKind.getSelectedValue()));
         notify.setTarget(target(ddlTarget.getSelectedValue()));
         notify.setShowHeader(showHeader);
         notify.setEnableDrag(enableDrag);
@@ -73,17 +73,17 @@ public class Notify extends PageBase {
         notify.show();
     }
 
-    /** 下拉值（如 "Warning"）→ 消息框图标枚举；无法识别回落无图标。 */
-    private static MessageBoxIcon messageBoxIcon(String name) {
+    /** 下拉值（如 "Warning"）→ 消息类别。无法识别时使用 None，不显示内置图标或类别配色。 */
+    private static MessageBoxKind messageBoxKind(String name) {
         if (name == null) {
-            return MessageBoxIcon.None;
+            return MessageBoxKind.None;
         }
-        for (MessageBoxIcon icon : MessageBoxIcon.values()) {
-            if (icon.name().equalsIgnoreCase(name)) {
-                return icon;
+        for (MessageBoxKind kind : MessageBoxKind.values()) {
+            if (kind.name().equalsIgnoreCase(name)) {
+                return kind;
             }
         }
-        return MessageBoxIcon.None;
+        return MessageBoxKind.None;
     }
 
     /** 下拉值（如 "Top"）→ 弹出位置枚举；无法识别回落指定默认值。 */

@@ -3,7 +3,7 @@ package com.fineui.java.examples.mobile.message;
 import com.fineui.java.core.CustomEventArgs;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.examples.mobile.MobilePageBase;
 
 /**
@@ -28,7 +28,7 @@ public class Confirm extends MobilePageBase {
 
     public void Button1_Click(Object sender, EventArgs e) {
         com.fineui.java.core.Confirm.show("您真的要执行删除操作吗？", "确认操作",
-                MessageBoxIcon.Question);
+                MessageBoxKind.Question);
     }
 
     public void Button2_Click(Object sender, EventArgs e) {
@@ -63,7 +63,7 @@ public class Confirm extends MobilePageBase {
         com.fineui.java.core.Confirm confirm = new com.fineui.java.core.Confirm();
         confirm.setMessage("您真的要执行删除操作吗？");
         confirm.setTitle("确认操作");
-        confirm.setMessageBoxIcon(MessageBoxIcon.Question);
+        confirm.setMessageBoxKind(MessageBoxKind.Question);
         return confirm;
     }
 }

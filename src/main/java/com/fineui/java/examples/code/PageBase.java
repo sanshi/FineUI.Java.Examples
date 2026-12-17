@@ -1,7 +1,7 @@
 package com.fineui.java.examples.code;
 
 import com.fineui.java.core.FineUIPageBase;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.core.Notify;
 import com.fineui.java.core.RawHtml;
 import com.fineui.java.core.enums.Position;
@@ -26,42 +26,42 @@ public abstract class PageBase extends FineUIPageBase {
 
     /** 用示例站统一样式显示普通文本通知。 */
     protected void showNotify(String message) {
-        showNotify(message, MessageBoxIcon.Information);
+        showNotify(message, MessageBoxKind.Information);
     }
 
-    /** 用示例站统一样式显示普通文本通知，并指定图标。 */
-    protected void showNotify(String message, MessageBoxIcon icon) {
-        showNotify(message, icon, Target.Top);
+    /** 用示例站统一样式显示普通文本通知，并指定消息类别。 */
+    protected void showNotify(String message, MessageBoxKind kind) {
+        showNotify(message, kind, Target.Top);
     }
 
     /** 用示例站统一样式显示普通文本通知，并指定目标窗口。 */
-    protected void showNotify(String message, MessageBoxIcon icon, Target target) {
-        Notify notify = createNotify(icon, target);
+    protected void showNotify(String message, MessageBoxKind kind, Target target) {
+        Notify notify = createNotify(kind, target);
         notify.setMessage(message);
         notify.show();
     }
 
     /** 用示例站统一样式显示可信 HTML 通知。 */
     protected void showNotify(RawHtml message) {
-        showNotify(message, MessageBoxIcon.Information);
+        showNotify(message, MessageBoxKind.Information);
     }
 
-    /** 用示例站统一样式显示可信 HTML 通知，并指定图标。 */
-    protected void showNotify(RawHtml message, MessageBoxIcon icon) {
-        showNotify(message, icon, Target.Top);
+    /** 用示例站统一样式显示可信 HTML 通知，并指定消息类别。 */
+    protected void showNotify(RawHtml message, MessageBoxKind kind) {
+        showNotify(message, kind, Target.Top);
     }
 
     /** 用示例站统一样式显示可信 HTML 通知，并指定目标窗口。 */
-    protected void showNotify(RawHtml message, MessageBoxIcon icon, Target target) {
-        Notify notify = createNotify(icon, target);
+    protected void showNotify(RawHtml message, MessageBoxKind kind, Target target) {
+        Notify notify = createNotify(kind, target);
         notify.setMessageRawHtml(message);
         notify.show();
     }
 
-    private static Notify createNotify(MessageBoxIcon icon, Target target) {
+    private static Notify createNotify(MessageBoxKind kind, Target target) {
         Notify notify = new Notify();
         notify.setTarget(target);
-        notify.setMessageBoxIcon(icon);
+        notify.setMessageBoxKind(kind);
         notify.setPositionX(Position.Center);
         notify.setPositionY(Position.Top);
         notify.setDisplayMilliseconds(3000);

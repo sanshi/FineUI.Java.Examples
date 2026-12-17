@@ -4,7 +4,7 @@ import com.fineui.java.core.CustomEventArgs;
 import com.fineui.java.core.Confirm;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.examples.code.PageBase;
 
 /**
@@ -42,7 +42,7 @@ public class ConfirmCancel extends PageBase {
         Confirm confirm = new Confirm();
         confirm.setMessage("确认执行操作四？");
         confirm.setTitle("服务端确认框");
-        confirm.setMessageBoxIcon(MessageBoxIcon.Question);
+        confirm.setMessageBoxKind(MessageBoxKind.Question);
         confirm.setOkFunction("onOperation4Confirmed");
         confirm.setCancelFunction("onOperation4Cancelled");
         confirm.show();

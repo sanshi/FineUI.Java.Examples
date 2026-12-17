@@ -4,7 +4,7 @@ import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.ActiveWindow;
 import com.fineui.java.core.Alert;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.core.enums.Target;
 import com.fineui.java.examples.code.PageBase;
 
@@ -26,7 +26,7 @@ public class IFrameWindow extends PageBase {
         // 2. 先弹出提示对话框，再回发父窗体
         Alert alert = new Alert();
         alert.setMessage("保存成功！");
-        alert.setMessageBoxIcon(MessageBoxIcon.Success);
+        alert.setMessageBoxKind(MessageBoxKind.Success);
         alert.setTarget(Target.Top);
         alert.setOkCommand(ActiveWindow.hidePostBackCommand(
                 "参数 - " + LocalTime.now().getNano() / 1_000_000));

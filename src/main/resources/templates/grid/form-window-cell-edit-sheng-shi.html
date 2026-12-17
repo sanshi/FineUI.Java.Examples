@@ -173,7 +173,7 @@
                     if (commandName === 'Delete') {
                         F.confirm({
                             message: '删除选中行？',
-                            messageIcon: 'question',
+                            messageKind: 'question',
                             ok: function() {
                                 F.ui.Grid1.deleteRow(rowId);
                             }

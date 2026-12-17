@@ -5,7 +5,7 @@ import com.fineui.java.core.Confirm;
 import com.fineui.java.core.CustomEventArgs;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.core.PageContext;
 import com.fineui.java.core.enums.Target;
 import com.fineui.java.examples.code.PageBase;
@@ -32,7 +32,7 @@ public class IFrameWindow extends PageBase {
         Confirm confirm = new Confirm();
         confirm.setMessage("顶层显示，回调留在子页");
         confirm.setTitle("跨窗体回调");
-        confirm.setMessageBoxIcon(MessageBoxIcon.Question);
+        confirm.setMessageBoxKind(MessageBoxKind.Question);
         confirm.setTarget(Target.Top);
         confirm.setOkFunction("onTopDialogConfirmed");
         confirm.show();

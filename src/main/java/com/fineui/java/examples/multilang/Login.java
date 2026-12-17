@@ -2,7 +2,7 @@ package com.fineui.java.examples.multilang;
 
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.core.controls.TextBox;
 import com.fineui.java.examples.code.MultilangPageBase;
 import org.springframework.context.MessageSource;
@@ -29,9 +29,9 @@ public class Login extends MultilangPageBase {
         String password = trim(tbxPassword.getText());
 
         if ("admin".equals(userName) && "admin888".equals(password)) {
-            showNotify(_R("multilang.login.success"), MessageBoxIcon.Success);
+            showNotify(_R("multilang.login.success"), MessageBoxKind.Success);
         } else {
-            showNotify(_R("multilang.login.errorFormat", userName, password), MessageBoxIcon.Error);
+            showNotify(_R("multilang.login.errorFormat", userName, password), MessageBoxKind.Error);
         }
     }
 

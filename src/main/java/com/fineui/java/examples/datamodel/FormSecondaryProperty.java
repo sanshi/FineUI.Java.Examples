@@ -3,7 +3,7 @@ package com.fineui.java.examples.datamodel;
 import com.fineui.java.binding.BindProperty;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.examples.code.PageBase;
 import com.fineui.java.examples.datamodel.model.StudentForm;
 
@@ -31,7 +31,7 @@ public class FormSecondaryProperty extends PageBase {
         if (getModelState().isValid()) {
             student.setGroup(1);
             student.setEntranceYear(student.getEntranceDate() == null ? null : student.getEntranceDate().getYear());
-            showNotify("用户提交的数据：" + student.getName() + "，数学=" + student.getScore().getMath(), MessageBoxIcon.Success);
+            showNotify("用户提交的数据：" + student.getName() + "，数学=" + student.getScore().getMath(), MessageBoxKind.Success);
         }
     }
 }

@@ -4,7 +4,7 @@ import com.fineui.java.binding.BindProperty;
 import com.fineui.java.binding.HiddenProperty;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.core.RawHtml;
 import com.fineui.java.examples.code.PageBase;
 import com.fineui.java.examples.datamodel.model.StudentForm;
@@ -57,7 +57,7 @@ public class FormHiddenProperty extends PageBase {
     public void btnSubmit_Click(Object sender, EventArgs e) {
         if (getModelState().isValid()) {
             showNotify(new RawHtml("隐藏属性：<br/>UserRoleId：%d<br/>UserRoleName：%s", userRoleId, userRoleName),
-                    MessageBoxIcon.Success);
+                    MessageBoxKind.Success);
         }
     }
 }

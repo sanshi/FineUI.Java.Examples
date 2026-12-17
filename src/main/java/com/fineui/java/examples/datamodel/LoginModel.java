@@ -3,7 +3,7 @@ package com.fineui.java.examples.datamodel;
 import com.fineui.java.binding.BindProperty;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.examples.code.PageBase;
 import com.fineui.java.examples.datamodel.model.LoginForm;
 
@@ -29,7 +29,7 @@ public class LoginModel extends PageBase {
                 getModelState().addFieldError("currentUser.userName", "用户名或密码错误！");
                 return;
             }
-            showNotify("成功登录！", MessageBoxIcon.Success);
+            showNotify("成功登录！", MessageBoxKind.Success);
         }
     }
 }

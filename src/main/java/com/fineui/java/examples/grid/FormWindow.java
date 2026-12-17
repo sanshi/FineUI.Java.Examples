@@ -5,7 +5,7 @@ import com.fineui.java.core.CustomEventArgs;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.GridCommandEventArgs;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.core.controls.CheckBox;
 import com.fineui.java.core.controls.DatePicker;
 import com.fineui.java.core.controls.DropDownList;
@@ -98,7 +98,7 @@ public class FormWindow extends PageBase {
             rowData = findRowById(source, rowId);
             if (rowData == null) {
                 // 会话里的数据被别的页面改过（比如刚被删除）时会走到这里，此时按新增处理会把行标识算错，故直接提示
-                showNotify("要保存的数据已不存在，请重新选择！", MessageBoxIcon.Error);
+                showNotify("要保存的数据已不存在，请重新选择！", MessageBoxKind.Error);
                 return;
             }
         }
