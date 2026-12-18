@@ -33,12 +33,12 @@
                     </f:render-field>
                     <f:render-field header-text="">
                         <f:commands>
-                            <f:command command-name="Action2" icon="Delete" confirm-text="你确定要这么做吗？" confirm-target="Top"></f:command>
+                            <f:command command-name="Action2" icon="Delete" confirm-text="你确定要这么做吗？" confirm-kind="Warning" confirm-target="Top"></f:command>
                         </f:commands>
                     </f:render-field>
                     <f:render-field header-text="">
                         <f:commands>
-                            <f:command command-name="Action3" icon-font="Remove" css-class="mybtn3" confirm-text="你确定要这么做吗？" confirm-target="Top"></f:command>
+                            <f:command command-name="Action3" icon-font="Remove" css-class="mybtn3" confirm-text="你确定要这么做吗？" confirm-kind="Warning" confirm-target="Top"></f:command>
                         </f:commands>
                     </f:render-field>
                 </f:columns>
@@ -72,6 +72,8 @@
                 <ul class="example-description-properties">
                     <li><code>command-name</code>（<strong>行命令</strong>，位于<strong class="example-control-reference" data-example-control="Grid1"
                             title="表格">表格</strong>）：为各个命令提供独立的业务标识，回调按本次名称区分动作。</li>
+                    <li><code>confirm-kind</code>（<strong>行命令</strong>，位于<strong class="example-control-reference" data-example-control="Grid1"
+                            title="表格">表格</strong>）：两个图标命令初始为 <code>Warning</code>，点击后显示警告图标，开启配色时使用警告底色。</li>
                     <li><code>getRowData</code>（<strong class="example-control-reference" data-example-control="Grid1"
                             title="表格">表格</strong>）：事件发生时读取当前行数据，不使用首次渲染时缓存的行位置。</li>
                 </ul>
