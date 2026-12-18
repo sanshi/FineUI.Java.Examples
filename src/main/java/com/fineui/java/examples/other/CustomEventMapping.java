@@ -10,11 +10,11 @@ import com.fineui.java.examples.code.PageBase;
 public class CustomEventMapping extends PageBase {
     Label labResult;
 
-    public void Preview(Object sender, CustomEventArgs e) {
+    public void Page_Preview(Object sender, CustomEventArgs e) {
         labResult.setText("收到事件：" + e.getEventName());
     }
 
-    public void Check(Object sender, CustomEventArgs e) {
+    public void Page_Check(Object sender, CustomEventArgs e) {
         labResult.setText("收到事件：" + e.getEventName());
     }
 }

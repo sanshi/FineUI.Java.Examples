@@ -13,18 +13,18 @@ public class CustomEventHandled extends PageBase {
 
     public void Page_CustomEvent(Object sender, CustomEventArgs e) {
         trace = "统一事件";
-        if ("Check".equals(e.getEventName())) {
+        if ("Page_Check".equals(e.getEventName())) {
             // 本次操作已经完成，保留结果并跳过专用方法。普通返回仍会继续执行专用方法。
             e.setHandled(true);
             labResult.setText(trace + "已处理");
         }
     }
 
-    public void Preview(Object sender, CustomEventArgs e) {
+    public void Page_Preview(Object sender, CustomEventArgs e) {
         labResult.setText(trace + " → 专用事件");
     }
 
-    public void Check(Object sender, CustomEventArgs e) {
+    public void Page_Check(Object sender, CustomEventArgs e) {
         labResult.setText(trace + " → 专用事件");
     }
 }
