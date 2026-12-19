@@ -30,7 +30,7 @@ public final class OperationPowerAuthorizer implements FineUIEventAuthorizer<Ope
                 publishAlert.setMessageBoxKind(MessageBoxKind.Warning);
                 yield ClientCommand.alert(publishAlert);
             }
-            case "Export" -> ClientCommand.redirect("~/res/operation-denied.html");
+            case "Export" -> ClientCommand.redirect("~/content/other/authorization-feedback/operation-denied.html");
             default -> ClientCommand.alert("您无权进行此操作！", MessageBoxKind.Warning);
         };
         return CompletableFuture.completedFuture(command);
