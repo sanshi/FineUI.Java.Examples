@@ -7,6 +7,7 @@ import com.fineui.java.web.EventAuthorizationFailedContext;
 import com.fineui.java.web.FineUIEventAuthorizer;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Future;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -18,21 +19,22 @@ public final class OperationPowerAuthorizer implements FineUIEventAuthorizer<Ope
     }
 
     @Override
-    public CompletableFuture<ClientCommand> onAuthorizationFailed(
+    public Future<ClientCommand> onAuthorizationFailed(
             OperationPower rule, EventAuthorizationFailedContext context) {
-        // 只返回希望浏览器执行的动作，FineUI 负责中止回发，丢弃其它更新。
-        ClientCommand command = switch (rule.value()) {
-            case "Preview" -> ClientCommand.alert("您没有预览权限。", MessageBoxKind.Warning);
+        // 未单独处理的操作沿用 FineUI 的多语言警告。
+        return switch (rule.value()) {
+            case "Preview" -> CompletableFuture.completedFuture(
+                    ClientCommand.alert("您没有预览权限。", MessageBoxKind.Warning));
             case "Publish" -> {
                 Alert publishAlert = new Alert();
                 publishAlert.setTitle("无法发布");
                 publishAlert.setMessage("请联系管理员申请编辑权限。");
                 publishAlert.setMessageBoxKind(MessageBoxKind.Warning);
-                yield ClientCommand.alert(publishAlert);
+                yield CompletableFuture.completedFuture(ClientCommand.alert(publishAlert));
             }
-            case "Export" -> ClientCommand.redirect("~/other/permission/operation-denied");
-            default -> ClientCommand.alert("您无权进行此操作！", MessageBoxKind.Warning);
+            case "Export" -> CompletableFuture.completedFuture(
+                    ClientCommand.redirect("~/other/permission/operation-denied"));
+            default -> FineUIEventAuthorizer.super.onAuthorizationFailed(rule, context);
         };
-        return CompletableFuture.completedFuture(command);
     }
 }
