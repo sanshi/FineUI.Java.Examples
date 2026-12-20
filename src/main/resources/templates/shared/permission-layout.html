@@ -4,7 +4,7 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>403 · 无权访问此页面</title>
+        <title>权限提示</title>
         <style>
             body {
                 margin: 0;
@@ -63,11 +63,9 @@
                     <rect x="4" y="10" width="16" height="12" rx="3" />
                     <path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v4" />
                 </svg>
-                HTTP 403
+                <span layout:fragment="status"></span>
             </div>
-            <h1>您无权访问此页面！</h1>
-            <p>当前身份为访客，没有页面访问权限。</p>
-            <a href="?guest=0">返回示例</a>
+            <th:block layout:fragment="body"></th:block>
         </main>
     </body>
 

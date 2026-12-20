@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-CN" layout:decorate="~{shared/permission-layout}">
+
+    <head>
+        <title>403 · 无权访问此页面</title>
+    </head>
+
+    <body>
+        <span layout:fragment="status">HTTP 403</span>
+        <th:block layout:fragment="body">
+            <h1>您无权访问此页面！</h1>
+            <p>当前身份为访客，没有页面访问权限。</p>
+            <a th:href="@{/other/page-event-power}">返回示例</a>
+        </th:block>
+    </body>
+
+</html>

@@ -1,10 +1,14 @@
 package com.fineui.java.examples.code;
 
+import com.fineui.java.autoconfigure.StateCodec;
+import com.fineui.java.core.ClientCommand;
+import com.fineui.java.core.MessageBoxKind;
+import com.fineui.java.core.PageContext;
 import com.fineui.java.core.PageRegistry;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import org.springframework.core.io.ClassPathResource;
+import java.util.Map;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
@@ -14,9 +18,11 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @Component
 public class CheckPowerInterceptor implements WebMvcConfigurer, HandlerInterceptor {
     private final PageRegistry pages;
+    private final StateCodec codec;
 
-    public CheckPowerInterceptor(PageRegistry pages) {
+    public CheckPowerInterceptor(PageRegistry pages, StateCodec codec) {
         this.pages = pages;
+        this.codec = codec;
     }
 
     @Override
@@ -35,17 +41,26 @@ public class CheckPowerInterceptor implements WebMvcConfigurer, HandlerIntercept
             return true;
         }
 
-        response.setStatus(HttpServletResponse.SC_FORBIDDEN);
-        // 首次打开页面时直接返回独立的 403 页面，保留原地址。回发仍返回纯文本，避免把整页 HTML 交给回发脚本。
+        // 页面访问失败时才跳转。回发只提示权限变化，不替换当前页面。
         if ("GET".equals(request.getMethod())) {
-            ClassPathResource deniedPage = new ClassPathResource("templates/shared/access-denied.html");
-            response.setContentType("text/html; charset=UTF-8");
-            response.getOutputStream().write(deniedPage.getContentAsByteArray());
-            return false;
+            response.sendRedirect(request.getContextPath() + "/access-denied");
+        } else if ("POST".equals(request.getMethod()) && "true".equals(request.getHeader("X-FineUI-Ajax"))) {
+            writePageDeniedAlert(response);
+        } else {
+            response.setStatus(HttpServletResponse.SC_FORBIDDEN);
         }
-
-        response.setContentType("text/plain; charset=UTF-8");
-        response.getWriter().write("您无权访问此页面！");
         return false;
+    }
+
+    private void writePageDeniedAlert(HttpServletResponse response) throws IOException {
+        // 拦截器先于回发控制器运行，单独创建命令上下文，避免执行页面和控件事件。
+        PageContext.begin(null, true);
+        try {
+            PageContext.execute(ClientCommand.alert("您已无权访问此页面，请联系管理员。", MessageBoxKind.Warning));
+            response.setContentType("application/json;charset=UTF-8");
+            response.getWriter().write(codec.write(Map.of("commands", PageContext.current().commands())));
+        } finally {
+            PageContext.clear();
+        }
     }
 }
