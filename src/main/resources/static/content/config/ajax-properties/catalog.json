@@ -22821,6 +22821,16 @@
     },
     {
       "control": "Tree",
+      "property": "SearchText",
+      "method": "setSearchText",
+      "owner": "Tree",
+      "type": "void (String)",
+      "description": "已应用的关键词，默认空字符串显示全部节点。搜索不回发，后续回发可读取，后台赋值或清空会同步更新搜索框和结果。",
+      "effect": "response",
+      "note": "已应用的关键词，默认空字符串显示全部节点。搜索不回发，后续回发可读取，后台赋值或清空会同步更新搜索框和结果。"
+    },
+    {
+      "control": "Tree",
       "property": "SelectedNodeId",
       "method": "setSelectedNodeId",
       "owner": "Tree",
