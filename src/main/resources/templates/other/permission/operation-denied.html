@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" layout:decorate="~{shared/permission-layout}">
+<html lang="zh-CN" layout:decorate="~{other/permission/permission-layout}">
 
     <head>
         <title>导出权限不足</title>
@@ -10,7 +10,7 @@
         <th:block layout:fragment="body">
             <h1>导出权限不足</h1>
             <p>当前账号无法导出数据，请联系管理员申请权限。</p>
-            <a th:href="@{/other/authorization-feedback}">返回示例</a>
+            <a th:href="@{/other/permission/authorization-feedback}">返回示例</a>
         </th:block>
     </body>
 

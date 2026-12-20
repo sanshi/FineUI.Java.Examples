@@ -1,4 +1,4 @@
-package com.fineui.java.examples.other;
+package com.fineui.java.examples.other.clientcommand;
 
 import com.fineui.java.core.ClientCommand;
 import com.fineui.java.core.EventArgs;
@@ -8,8 +8,8 @@ import com.fineui.java.core.controls.Label;
 import com.fineui.java.examples.code.PageBase;
 
 /** 中止回发后的确认动作。 */
-@FineUIPage("other/client-command-abort")
-public class ClientCommandAbort extends PageBase {
+@FineUIPage("other/client-command/abort")
+public class Abort extends PageBase {
     Label labResult;
 
     public void btnSubmit_Click(Object sender, EventArgs e) {

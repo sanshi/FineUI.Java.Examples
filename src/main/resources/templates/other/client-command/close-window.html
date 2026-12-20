@@ -3,7 +3,7 @@
 
     <head>
         <title>FineUI.Java · 确认后关闭窗体并回发</title>
-        <meta name="sourcefiles" content="route:other/client-command-editor" />
+        <meta name="sourcefiles" content="route:other/client-command/editor" />
     </head>
 
     <body>
@@ -12,7 +12,7 @@
             <br />
             <br />
             <f:label id="labResult" text="等待窗体回发"></f:label>
-            <f:window id="Window1" title="编辑窗体" hidden="true" enable-iframe="true" iframe-url="/other/client-command-editor" width="420" height="240"
+            <f:window id="Window1" title="编辑窗体" hidden="true" enable-iframe="true" iframe-url="/other/client-command/editor" width="420" height="240"
                 is-modal="true" close-action="HidePostBack" on-close="Window1_Close"></f:window>
         </th:block>
         <th:block layout:fragment="script">

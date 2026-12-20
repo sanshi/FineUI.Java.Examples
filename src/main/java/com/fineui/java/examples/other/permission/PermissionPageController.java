@@ -1,4 +1,4 @@
-package com.fineui.java.examples.web;
+package com.fineui.java.examples.other.permission;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
@@ -9,14 +9,14 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 @Controller
 public class PermissionPageController {
 
-    @GetMapping("/access-denied")
+    @GetMapping("/other/permission/access-denied")
     @ResponseStatus(HttpStatus.FORBIDDEN)
     public String accessDenied() {
-        return "access-denied";
+        return "other/permission/access-denied";
     }
 
-    @GetMapping("/other/operation-denied")
+    @GetMapping("/other/permission/operation-denied")
     public String operationDenied() {
-        return "other/operation-denied";
+        return "other/permission/operation-denied";
     }
 }

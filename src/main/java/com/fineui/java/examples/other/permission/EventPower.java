@@ -1,4 +1,4 @@
-package com.fineui.java.examples.other;
+package com.fineui.java.examples.other.permission;
 
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
@@ -6,8 +6,8 @@ import com.fineui.java.core.controls.Label;
 import com.fineui.java.examples.code.CheckPower;
 import com.fineui.java.examples.code.PageBase;
 
-/** 按钮事件权限。 */
-@FineUIPage("other/event-power")
+/** 为按钮事件分别声明权限。 */
+@FineUIPage("other/permission/event-power")
 public class EventPower extends PageBase {
     Label labResult;
 

@@ -1,4 +1,4 @@
-package com.fineui.java.examples.other;
+package com.fineui.java.examples.other.permission;
 
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
@@ -6,8 +6,8 @@ import com.fineui.java.core.controls.Label;
 import com.fineui.java.examples.code.OperationPower;
 import com.fineui.java.examples.code.PageBase;
 
-/** 自定义权限不足提示。 */
-@FineUIPage("other/authorization-feedback")
+/** 权限不足时弹框或跳转。 */
+@FineUIPage("other/permission/authorization-feedback")
 public class AuthorizationFeedback extends PageBase {
     Label labResult;
 

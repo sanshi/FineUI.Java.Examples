@@ -1,4 +1,4 @@
-package com.fineui.java.examples.other;
+package com.fineui.java.examples.other.permission;
 
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
@@ -7,8 +7,8 @@ import com.fineui.java.examples.code.CheckPower;
 import com.fineui.java.examples.code.PageBase;
 import com.fineui.java.web.FineUIEventAuthorization;
 
-/** 后台事件权限声明错误。 */
-@FineUIPage("other/event-authorization-validation")
+/** 普通方法不能声明事件权限。 */
+@FineUIPage("other/permission/event-authorization-validation")
 public class EventAuthorizationValidation extends PageBase {
     Label labException;
     Label labResult;

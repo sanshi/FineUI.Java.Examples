@@ -1,4 +1,4 @@
-package com.fineui.java.examples.other;
+package com.fineui.java.examples.other.permission;
 
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
@@ -7,8 +7,8 @@ import com.fineui.java.examples.code.AuditPower;
 import com.fineui.java.examples.code.AuditPowerAuthorizer;
 import com.fineui.java.examples.code.PageBase;
 
-/** 记录被拒绝的事件。 */
-@FineUIPage("other/authorization-audit")
+/** 授权失败时记录权限名和事件方法名。 */
+@FineUIPage("other/permission/authorization-audit")
 public class AuthorizationAudit extends PageBase {
     Label labResult;
 

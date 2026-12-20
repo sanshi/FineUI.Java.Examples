@@ -1,4 +1,4 @@
-package com.fineui.java.examples.other;
+package com.fineui.java.examples.other.clientcommand;
 
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
@@ -7,8 +7,8 @@ import com.fineui.java.core.controls.Window;
 import com.fineui.java.examples.code.PageBase;
 
 /** 确认后关闭窗体并回发。 */
-@FineUIPage("other/client-command-window")
-public class ClientCommandWindow extends PageBase {
+@FineUIPage("other/client-command/close-window")
+public class CloseWindow extends PageBase {
     Label labResult;
 
     Window Window1;

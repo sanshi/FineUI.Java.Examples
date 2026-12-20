@@ -43,7 +43,7 @@ public class CheckPowerInterceptor implements WebMvcConfigurer, HandlerIntercept
 
         // 页面访问失败时才跳转。回发只提示权限变化，不替换当前页面。
         if ("GET".equals(request.getMethod())) {
-            response.sendRedirect(request.getContextPath() + "/access-denied");
+            response.sendRedirect(request.getContextPath() + "/other/permission/access-denied");
         } else if ("POST".equals(request.getMethod()) && "true".equals(request.getHeader("X-FineUI-Ajax"))) {
             writePageDeniedAlert(response);
         } else {

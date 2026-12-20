@@ -1,4 +1,4 @@
-package com.fineui.java.examples.other;
+package com.fineui.java.examples.other.clientcommand;
 
 import com.fineui.java.core.ClientCommand;
 import com.fineui.java.core.EventArgs;
@@ -9,8 +9,8 @@ import com.fineui.java.core.controls.Label;
 import com.fineui.java.examples.code.PageBase;
 
 /** 创建与执行客户端命令。 */
-@FineUIPage("other/client-command-execute")
-public class ClientCommandExecute extends PageBase {
+@FineUIPage("other/client-command/execute")
+public class Execute extends PageBase {
     Label labResult;
 
     public void btnCreate_Click(Object sender, EventArgs e) {
