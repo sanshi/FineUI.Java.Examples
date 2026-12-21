@@ -7,11 +7,12 @@
 
     <body>
         <th:block layout:fragment="body">
-            <f:tree id="Tree1" title="按名称或编号过滤树节点" is-fluid="true" show-header="true" enable-collapse="false" selected-node-id="zhumadian" filter-function="filterRegion" highlight-filter-text="false">
+            <f:tree id="Tree1" title="按名称或编号过滤树节点" is-fluid="true" show-header="true" enable-collapse="false" selected-node-id="zhumadian"
+                filter-function="filterRegion" highlight-filter-text="false">
                 <f:toolbars>
                     <f:toolbar>
                         <f:items>
-                            <f:tree-filter-box id="TreeFilterBox1" empty-text="输入地区名称或编号"></f:tree-filter-box>
+                            <f:tree-filter-box id="TreeFilterBox1" width="300" empty-text="输入地区名称或编号"></f:tree-filter-box>
                         </f:items>
                     </f:toolbar>
                 </f:toolbars>
@@ -63,7 +64,12 @@
                 </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>mode</code>（<strong class="example-control-reference" data-example-control="TreeFilterBox1" title="节点过滤框">节点过滤框</strong>）：初始为 <code>Normal</code>，确认过滤后按自定义规则筛选。</li>
+                    <li><code>width</code>（<strong class="example-control-reference" data-example-control="TreeFilterBox1" title="节点过滤框">节点过滤框</strong>）：初始为
+                        <code>300</code> 像素，方便输入较长的地区名称或编号。
+                    </li>
+                    <li><code>mode</code>（<strong class="example-control-reference" data-example-control="TreeFilterBox1" title="节点过滤框">节点过滤框</strong>）：初始为
+                        <code>Normal</code>，确认过滤后按自定义规则筛选。
+                    </li>
                     <li><code>filter-function</code>（<strong class="example-control-reference" data-example-control="Tree1"
                             title="按名称或编号过滤树节点">按名称或编号过滤树节点</strong>）：使用 <code>filterRegion</code> 比较节点名称和编号，忽略英文大小写。</li>
                     <li><code>highlight-filter-text</code>（<strong class="example-control-reference" data-example-control="Tree1"
