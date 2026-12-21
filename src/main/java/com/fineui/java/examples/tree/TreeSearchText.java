@@ -12,15 +12,15 @@ public class TreeSearchText extends PageBase {
     Label labResult;
 
     public void btnRead_Click(Object sender, EventArgs e) {
-        String keyword = Tree1.getSearchText();
+        String keyword = Tree1.getFilterText();
         labResult.setText("当前关键词：" + (keyword.isEmpty() ? "（空）" : keyword));
     }
 
     public void btnSet_Click(Object sender, EventArgs e) {
-        Tree1.setSearchText("陈庄");
+        Tree1.setFilterText("陈庄");
     }
 
     public void btnClear_Click(Object sender, EventArgs e) {
-        Tree1.setSearchText("");
+        Tree1.setFilterText("");
     }
 }

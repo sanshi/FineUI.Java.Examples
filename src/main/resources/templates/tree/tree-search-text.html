@@ -2,13 +2,19 @@
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
 
     <head>
-        <title>FineUI.Java · 读取和设置树搜索关键词</title>
+        <title>FineUI.Java · 读取和设置树过滤条件</title>
     </head>
 
     <body>
         <th:block layout:fragment="body">
-            <f:tree id="Tree1" title="读取和设置树搜索关键词" is-fluid="true" show-header="true" enable-collapse="false" selected-node-id="zhumadian"
-                search-box-mode="Normal" height="390" search-text="大学" persist-nodes="false">
+            <f:tree id="Tree1" title="读取和设置树过滤条件" is-fluid="true" show-header="true" enable-collapse="false" selected-node-id="zhumadian" height="390" filter-text="大学" persist-nodes="false">
+                <f:toolbars>
+                    <f:toolbar>
+                        <f:items>
+                            <f:tree-filter-box id="TreeFilterBox1"></f:tree-filter-box>
+                        </f:items>
+                    </f:toolbar>
+                </f:toolbars>
                 <f:nodes>
                     <f:tree-node text="中国" expanded="true" node-id="china">
                         <f:tree-node text="河南省" expanded="true" node-id="henan">
@@ -32,32 +38,32 @@
             </f:tree>
             <br />
             <f:button id="btnRead" text="读取关键词" css-class="marginr" on-click="btnRead_Click" />
-            <f:button id="btnSet" text="搜索陈庄" css-class="marginr" on-click="btnSet_Click" />
-            <f:button id="btnClear" text="清空搜索" on-click="btnClear_Click" />
+            <f:button id="btnSet" text="过滤陈庄" css-class="marginr" on-click="btnSet_Click" />
+            <f:button id="btnClear" text="清空过滤" on-click="btnClear_Click" />
             <br />
             <f:label id="labResult" />
         </th:block>
 
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">
-                <p>树在浏览器中搜索，只有点击操作按钮才回发，由后台读取或更新已生效的关键词。</p>
+                <p>树在浏览器中过滤，只有点击操作按钮才回发，由后台读取或更新已生效的关键词。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>读取和更新关键词</h3>
                 <ol>
-                    <li>在<strong class="example-control-reference" data-example-control="Tree1" title="读取和设置树搜索关键词">读取和设置树搜索关键词</strong>中将初始的 <code>大学</code> 改为
+                    <li>在<strong class="example-control-reference" data-example-control="Tree1" title="读取和设置树过滤条件">读取和设置树过滤条件</strong>中将初始的 <code>大学</code> 改为
                         <code>合肥</code>，直接点击<strong class="example-control-reference" data-example-control="btnRead"
                             title="读取关键词">读取关键词</strong>。<br />结果：失焦后应用新条件，后台读取并显示当前关键词为合肥。
                     </li>
                     <li>点击<strong class="example-control-reference" data-example-control="btnSet"
-                            title="搜索陈庄">搜索陈庄</strong>。<br />结果：后台将关键词设为陈庄，搜索框和结果同步更新，展开到陈庄村。</li>
-                    <li>点击<strong class="example-control-reference" data-example-control="btnClear" title="清空搜索">清空搜索</strong>，再点击<strong
+                            title="过滤陈庄">过滤陈庄</strong>。<br />结果：后台将关键词设为陈庄，过滤框和结果同步更新，展开到陈庄村。</li>
+                    <li>点击<strong class="example-control-reference" data-example-control="btnClear" title="清空过滤">清空过滤</strong>，再点击<strong
                             class="example-control-reference" data-example-control="btnRead" title="读取关键词">读取关键词</strong>。<br />结果：恢复完整树并显示当前关键词为空。</li>
                 </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>search-text</code>（<strong class="example-control-reference" data-example-control="Tree1"
-                            title="读取和设置树搜索关键词">读取和设置树搜索关键词</strong>）：初始为 <code>大学</code>，打开页面时直接显示中国科学技术大学及其上级。</li>
+                    <li><code>filter-text</code>（<strong class="example-control-reference" data-example-control="Tree1"
+                            title="读取和设置树过滤条件">读取和设置树过滤条件</strong>）：初始为 <code>大学</code>，打开页面时直接显示中国科学技术大学及其上级。</li>
                     <li><code>persist-nodes</code>（<strong class="example-control-reference" data-example-control="Tree1"
-                            title="读取和设置树搜索关键词">读取和设置树搜索关键词</strong>）：初始为 <code>false</code>，回发时无需提交完整节点数据即可读取关键词。</li>
+                            title="读取和设置树过滤条件">读取和设置树过滤条件</strong>）：初始为 <code>false</code>，回发时无需提交完整节点数据即可读取关键词。</li>
                 </ul>
             </section>
         </th:block>
