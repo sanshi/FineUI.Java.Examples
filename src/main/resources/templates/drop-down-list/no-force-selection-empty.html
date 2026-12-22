@@ -11,8 +11,7 @@
             <f:simple-form id="SimpleForm1" is-fluid="true" body-padding="10" enable-collapse="false" show-border="true" title="下拉列表（用户输入值，初始值，下拉选项为空）"
                 show-header="true">
                 <f:items>
-                    <f:drop-down-list id="DropDownList1" enable-edit="true" auto-select-first-item="false" force-selection="false"
-                        text="初始自定义值"></f:drop-down-list>
+                    <f:drop-down-list id="DropDownList1" enable-edit="true" auto-select-first-item="false" force-selection="false"></f:drop-down-list>
                     <f:button id="btnRebindData" text="重新绑定数据" css-class="marginr" on-click="btnRebindData_Click"></f:button>
                     <f:button id="btnSetText" text="更新为[用户输入值]" css-class="marginr" on-click="btnSetText_Click"></f:button>
                     <f:button id="btnGetSelection" text="获取此下拉列表的选中项" on-click="btnGetSelection_Click"></f:button>
@@ -24,38 +23,33 @@
         </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">
-                <p>演示列表没有选项时仍可显示自定义初始文字，并在填充或清空选项后核对状态。</p>
-                <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>核对自定义初始文字</h3>
+                <p>演示选项为空时显示自定义文字，绑定列表后再切换到自由输入。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>从列表选择切换到自由输入</h3>
                 <ol>
-                    <li>
-                        打开页面后查看输入区。<br />
-                        结果：初始显示“初始自定义值”，可保留不在现有列表中的文字。
+                    <li>初次打开时，<strong class="example-control-reference" data-example-control="DropDownList1" title="下拉列表">下拉列表</strong>显示
+                        <code>初始自定义值</code>。点击<strong class="example-control-reference" data-example-control="btnGetSelection"
+                            title="获取此下拉列表的选中项">获取此下拉列表的选中项</strong>，后台将这段文字识别为用户输入。
                     </li>
-                </ol>
-                <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>填充选项后选择并读取</h3>
-                <ol>
-                    <li>
-                        从刚打开、下拉选项为空的状态开始，点击<strong class="example-control-reference" data-example-control="btnRebindData"
-                            title="重新绑定数据">重新绑定数据</strong>，再展开列表。<br />
-                        结果：后台绑定可选项<code>1</code>至可选择项<code>9</code>，原本为空的列表可以选择。
+                    <li>点击<strong class="example-control-reference" data-example-control="btnRebindData" title="重新绑定数据">重新绑定数据</strong>，后台加载九项。展开列表并选中
+                        <code>可选项6</code>，再次获取时结果显示当前选项。再点一次重新绑定数据可清空列表。
                     </li>
-                    <li>
-                        选择<code>可选项6</code>。<br />
-                        结果：输入区显示“可选项<code>6</code>”，当前值来自列表选项。
-                    </li>
-                    <li>
-                        点击<strong class="example-control-reference" data-example-control="btnGetSelection" title="获取此下拉列表的选中项">获取此下拉列表的选中项</strong>。<br />
-                        结果：回发后由后台显示当前文字和选中值；后台读取本次选择。
-                    </li>
-                    <li>
-                        再次点击<strong class="example-control-reference" data-example-control="btnRebindData" title="重新绑定数据">重新绑定数据</strong>，再展开列表。<br />
-                        结果：后台清空全部选项；再次点击同一按钮可重新填充。
+                    <li>选中列表项后点击<strong class="example-control-reference" data-example-control="btnSetText" title="更新为[用户输入值]">更新为[用户输入值]</strong>，后台取消原有选择并显示
+                        <code>用户输入值</code>。再次点击<strong class="example-control-reference" data-example-control="btnGetSelection"
+                            title="获取此下拉列表的选中项">获取此下拉列表的选中项</strong>。<br />
+                        结果：显示 <code>用户输入值：用户输入值</code>。
                     </li>
                 </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>text</code>（<strong class="example-control-reference" data-example-control="DropDownList1"
-                            title="下拉列表">下拉列表</strong>）：初始没有绑定列表项，仍可直接提供显示文字；文字不要求来自当前列表。</li>
+                    <li><code>auto-select-first-item</code>（<strong class="example-control-reference" data-example-control="DropDownList1"
+                            title="下拉列表">下拉列表</strong>）：初始为 <code>false</code>，不自动选择第一项。</li>
+                    <li><code>enable-edit</code>（<strong class="example-control-reference" data-example-control="DropDownList1" title="下拉列表">下拉列表</strong>）：初始为
+                        <code>true</code>，允许编辑文字。
+                    </li>
+                    <li><code>force-selection</code>（<strong class="example-control-reference" data-example-control="DropDownList1"
+                            title="下拉列表">下拉列表</strong>）：初始为 <code>false</code>，允许输入列表以外的文字。</li>
+                    <li><code>replaceSelectionWithUserInput()</code>（<strong class="example-control-reference" data-example-control="DropDownList1"
+                            title="下拉列表">下拉列表</strong>）：替换原有选择并取消选中值，保留列表中的候选项。</li>
                 </ul>
             </section>
         </th:block>

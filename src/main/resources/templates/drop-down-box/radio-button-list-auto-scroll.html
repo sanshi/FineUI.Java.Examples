@@ -2,7 +2,7 @@
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
 
     <head>
-        <title>FineUI.Java · RadioButtonListAutoScroll</title>
+        <title>下拉单选框列表（滚动条）</title>
     </head>
 
     <body>
@@ -49,13 +49,16 @@
                 <ol>
                     <li>
                         展开面板，找到末尾的<code>Swift</code>；面板内容超出可见范围时向下滚动，再选择它。<br />
-                        结果：仍能选中末尾项；读取结果包含 <code>Swift</code> 和 <code>swift</code>。
+                        结果：选中末尾项。点击<strong class="example-control-reference" data-example-control="btnGetSelection"
+                            title="获取下拉框的选中值">获取下拉框的选中值</strong>后，后台返回的结果包含 <code>Swift</code> 和 <code>swift</code>。
                     </li>
                 </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
+                    <li><code>getPopPanel()</code>（<strong class="example-control-reference" data-example-control="DropDownBox1"
+                            title="下拉框">下拉框</strong>）：后台首次加载时取得内嵌表单，将高度设为 <code>180</code> 像素。</li>
                     <li><code>auto-scroll</code>（<strong class="example-control-reference" data-example-control="SimpleForm2" title="第 2 个表单">第 2
-                            个表单</strong>）：弹出容器内容超出可见范围时允许内部滚动；是否出现滚动条取决于当前可用高度。</li>
+                            个表单</strong>）：初始为 <code>true</code>，选项超出表单高度时允许内部滚动。</li>
                 </ul>
             </section>
         </th:block>

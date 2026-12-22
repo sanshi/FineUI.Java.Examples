@@ -20,7 +20,7 @@ public class RadioButtonListEnableEditDefault extends PageBase {
 
     public void Page_Load(Object sender, EventArgs e) {
         if (!isPostBack()) {
-            DropDownBox1.setUserInput("初始自定义值");
+            DropDownBox1.replaceSelectionWithUserInput("初始自定义值");
         }
     }
 
@@ -29,20 +29,19 @@ public class RadioButtonListEnableEditDefault extends PageBase {
     }
 
     public void btnSetText_Click(Object sender, EventArgs e) {
-        DropDownBox1.setUserInput("用户输入值");
+        DropDownBox1.replaceSelectionWithUserInput("用户输入值");
     }
 
     public void btnGetSelection_Click(Object sender, EventArgs e) {
+        // 结果标签允许显示 HTML，先编码用户输入和选项文字。
+        String text = htmlEncode(DropDownBox1.getText());
         String value = DropDownBox1.getValue();
-        // 空字符串也可以是选中项的 ID；只有 null 表示没有选择。
-        if (value != null) {
-            // 用户输入按文字回显，先编码动态文字，避免结果区把输入当作 HTML 标签解析。
-            labResult.setText(String.format(
-                "下拉框文本：%s（值：%s）",
-                htmlEncode(DropDownBox1.getText()),
-                htmlEncode(value)));
+        if (DropDownBox1.isUserInput()) {
+            labResult.setText("用户输入值：" + text);
+        } else if (value != null) {
+            labResult.setText(String.format("下拉框文本：%s（值：%s）", text, htmlEncode(value)));
         } else {
-            labResult.setText(String.format("用户输入值：%s", htmlEncode(DropDownBox1.getText())));
+            labResult.setText("下拉框为空");
         }
     }
 }

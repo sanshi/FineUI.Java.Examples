@@ -11,7 +11,7 @@ import java.util.List;
 
 /**
  * 下拉复选框列表（用户输入值）演示页（路由 {@code drop-down-box/check-box-list-enable-edit}）：下拉框多选并开启
- * {@code enable-edit}，用户可在输入框直接键入自定义文本。回发时若有选中值则视为选中项，否则视为用户自输入值。
+ * {@code enable-edit}，用户可在输入框直接键入自定义文本。回发时区分已有选项、自由输入和空选择。
  */
 @FineUIPage("drop-down-box/check-box-list-enable-edit")
 public class CheckBoxListEnableEdit extends PageBase {
@@ -23,15 +23,15 @@ public class CheckBoxListEnableEdit extends PageBase {
     }
 
     public void btnGetSelection_Click(Object sender, EventArgs e) {
+        // 结果标签允许显示 HTML，先编码用户输入和选项文字。
+        String text = htmlEncode(DropDownBox1.getText());
         List<String> values = DropDownBox1.getValues();
-        if (values != null && !values.isEmpty()) {
-            // 用户输入按文字回显，先编码动态文字，避免结果区把输入当作 HTML 标签解析。
-            labResult.setText(String.format(
-                "下拉框文本：%s（值：%s）",
-                htmlEncode(DropDownBox1.getText()),
-                htmlEncode(String.join(", ", values))));
+        if (DropDownBox1.isUserInput()) {
+            labResult.setText("用户输入值：" + text);
+        } else if (!values.isEmpty()) {
+            labResult.setText(String.format("下拉框文本：%s（值：%s）", text, htmlEncode(String.join(", ", values))));
         } else {
-            labResult.setText(String.format("用户输入值：%s", htmlEncode(DropDownBox1.getText())));
+            labResult.setText("下拉框为空");
         }
     }
 

@@ -2,7 +2,7 @@
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
 
     <head>
-        <title>FineUI.Java · NumberBox 星级评分</title>
+        <title>数字输入框（评分）</title>
     </head>
 
     <body>
@@ -36,7 +36,7 @@
             <br />
             <f:number-box id="NumberBox8" display-type="Rate" value="6" rate-icon-font="_ThumbsUp" rate-count="10"></f:number-box>
             <br />
-            <f:number-box id="NumberBox9" display-type="Rate" value="7" rate-icon-font="_Heart" rate-count="10"></f:number-box>
+            <f:number-box id="NumberBox9" display-type="Rate" value="7" rate-icon-font-class="f-iconfont f-iconfont-heart" rate-count="10"></f:number-box>
             <br />
             <br />
             评分文本：
@@ -92,12 +92,15 @@
                         结果：回发后，后台将最后一组评分加 <code>1</code>，超过 <code>5</code> 后回到 <code>0</code>。
                     </li>
                     <li>
-                        对照字母、汉字、笑脸等评分与带文字评分。<br />
+                        对照字母、汉字、笑脸等评分与带文字评分。点击<strong class="example-control-reference" data-example-control="NumberBox9" title="第 9 组评分">第 9 组评分</strong>的第 6
+                        颗心，前 6 颗心亮起。<br />
                         结果：评分可使用自定义字符或图标，带文字评分显示数值或自定义描述，例如初始 <code>3</code> 分显示 <code>normal</code>。
                     </li>
                 </ul>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
+                    <li><code>rate-icon-font-class</code>（<strong class="example-control-reference" data-example-control="NumberBox9" title="第 9 组评分">第 9
+                            组评分</strong>）：初始为 <code>f-iconfont f-iconfont-heart</code>，用心形图标显示评分。</li>
                     <li><code>display-type</code>（本页全部评分控件，如<strong class="example-control-reference" data-example-control="NumberBox1" title="第 1 组评分">第 1
                             组评分</strong>）：初始为 <code>Rate</code>，显示评分。</li>
                     <li><code>rate-allow-half</code>（<strong class="example-control-reference" data-example-control="NumberBox2" title="第 2 组评分">第 2

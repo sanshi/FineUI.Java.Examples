@@ -9,7 +9,7 @@ import com.fineui.java.examples.code.StudentGridData;
 
 /**
  * 下拉表格（单选，用户输入值）演示页（路由 {@code drop-down-box/grid-enable-edit}）：下拉框 {@code enable-edit=true}
- * 允许用户在输入框直接键入。回发时若有选中值（{@code value} 非空）说明是从表格选的，否则是用户自行输入的文本。
+ * 允许用户在输入框直接键入。回发时区分表格选项、自由输入和清空选择。
  */
 @FineUIPage("drop-down-box/grid-enable-edit")
 public class GridEnableEdit extends PageBase {
@@ -26,17 +26,15 @@ public class GridEnableEdit extends PageBase {
     }
 
     public void btnGetSelection_Click(Object sender, EventArgs e) {
+        // 结果标签允许显示 HTML，先编码用户输入和选项文字。
+        String text = htmlEncode(DropDownBox1.getText());
         String value = DropDownBox1.getValue();
-        if (value != null && !value.isEmpty()) {
-            // 有值 → 从表格中选中的
-            // 用户输入按文字回显，先编码动态文字，避免结果区把输入当作 HTML 标签解析。
-            labResult.setText(String.format(
-                "下拉框文本：%s（值：%s）",
-                htmlEncode(DropDownBox1.getText()),
-                htmlEncode(value)));
+        if (DropDownBox1.isUserInput()) {
+            labResult.setText("用户输入值：" + text);
+        } else if (value != null) {
+            labResult.setText(String.format("下拉框文本：%s（值：%s）", text, htmlEncode(value)));
         } else {
-            // 无值 → 用户手工输入的文本
-            labResult.setText(String.format("用户输入值：%s", htmlEncode(DropDownBox1.getText())));
+            labResult.setText("下拉框为空");
         }
     }
 }

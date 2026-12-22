@@ -48,11 +48,11 @@ public class TagsCheckBoxListEnableEditDefault extends PageBase {
     }
 
     public void btnSetText_Click(Object sender, EventArgs e) {
-        DropDownBox1.setUserInput("用户输入值");
+        DropDownBox1.replaceSelectionWithUserInput("用户输入值");
     }
 
     public void btnSetCommaText_Click(Object sender, EventArgs e) {
-        DropDownBox1.setUserInput("研发, 华东");
+        DropDownBox1.replaceSelectionWithUserInput("研发, 华东");
     }
 
     public void btnClearSelection_Click(Object sender, EventArgs e) {

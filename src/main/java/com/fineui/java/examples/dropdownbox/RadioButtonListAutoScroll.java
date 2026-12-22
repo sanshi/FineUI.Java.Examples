@@ -4,6 +4,7 @@ import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.controls.DropDownBox;
 import com.fineui.java.core.controls.Label;
+import com.fineui.java.core.controls.SimpleForm;
 import com.fineui.java.examples.code.PageBase;
 
 /**
@@ -17,6 +18,10 @@ public class RadioButtonListAutoScroll extends PageBase {
     Label labResult;
 
     public void Page_Load(Object sender, EventArgs e) {
+        // 本页在下拉框内声明了一个表单。限制它的高度后，可在面板内滚动选择末尾的语言。
+        if (!isPostBack() && DropDownBox1.getPopPanel().get(0) instanceof SimpleForm panel) {
+            panel.setHeight(180);
+        }
     }
 
     public void btnGetSelection_Click(Object sender, EventArgs e) {

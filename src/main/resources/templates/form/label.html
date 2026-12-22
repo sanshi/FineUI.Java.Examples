@@ -2,7 +2,7 @@
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
 
     <head>
-        <title>FineUI.Java · Label</title>
+        <title>文本标签</title>
     </head>
 
     <body>
@@ -13,13 +13,16 @@
             <br />
             <f:label id="Label2" css-class="customlabel" text="修改文本的样式（CssClass）"></f:label>
             <br />
+            <f:label id="labSchedule" height="48" auto-scroll="true"
+                text-raw-html="培训安排&lt;br /&gt;09:00 签到&lt;br /&gt;09:30 课程介绍&lt;br /&gt;10:00 上机练习&lt;br /&gt;11:30 答疑"></f:label>
+            <br />
             <f:label id="Label3" enabled="false" text-raw-html="<span style='color:red;font-weight:bold;'>修改文本的样式（内嵌HTML）</span>"></f:label>
             <br />
             <f:button id="btnChangeEnable" text="启用/禁用最后一个标签" on-click="btnChangeEnable_Click"></f:button>
         </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">
-                <p>演示文本标签显示普通文字、可信 HTML 和自定义样式，并切换可用状态。</p>
+                <p>演示文本标签显示普通文字、可信 HTML 和自定义样式，滚动查看长内容并切换可用状态。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>对比文字与 HTML</h3>
                 <ul>
                     <li>
@@ -27,6 +30,9 @@
                         结果：第一段中的 &lt;<code>strong</code>&gt;&lt;/<code>strong</code>&gt; 按文字显示；允许 HTML 的标签显示真正的链接和内嵌样式。
                     </li>
                 </ul>
+                <h3><i class="f-icon f-iconfont f-iconfont-list" aria-hidden="true"></i>滚动查看长内容</h3>
+                <p>在<strong class="example-control-reference" data-example-control="labSchedule" title="培训安排">培训安排</strong>内向下滚动，最后一行显示<code>11:30
+                        答疑</code>，标签的高度保持不变。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-check" aria-hidden="true"></i>切换标签状态</h3>
                 <ul>
                     <li>
@@ -36,12 +42,15 @@
                 </ul>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
+                    <li><code>auto-scroll</code>（<strong class="example-control-reference" data-example-control="labSchedule" title="培训安排">培训安排</strong>）：初始为
+                        <code>true</code>，在 <code>48</code> 像素高的区域内滚动查看完整安排。
+                    </li>
                     <li><code>encode-text</code>（本页全部标签，如<strong class="example-control-reference" data-example-control="Label1"
                             title="普通的 Label 标签，会自动编码字符串（比如：）">普通的 Label 标签，会自动编码字符串（比如：）</strong>）：默认编码文字；设为 <code>false</code> 时按可信 HTML 显示链接或内嵌样式。</li>
                     <li><code>css-class</code>（<strong class="example-control-reference" data-example-control="Label2"
                             title="修改文本的样式（CssClass）">修改文本的样式（CssClass）</strong>）：给标签设置自定义样式类。</li>
-                    <li><code>enabled</code>（<strong class="example-control-reference" data-example-control="Label3" title="第 4 个标签">第 4
-                            个标签</strong>）：控制标签的可用状态。</li>
+                    <li><code>enabled</code>（<strong class="example-control-reference" data-example-control="Label3" title="内嵌样式标签">内嵌样式标签</strong>）：控制标签的可用状态。
+                    </li>
                 </ul>
             </section>
         </th:block>

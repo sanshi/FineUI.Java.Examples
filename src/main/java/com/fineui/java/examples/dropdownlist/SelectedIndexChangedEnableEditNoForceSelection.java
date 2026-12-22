@@ -32,15 +32,15 @@ public class SelectedIndexChangedEnableEditNoForceSelection extends PageBase {
     }
 
     private void showResult() {
+        // 结果标签允许显示 HTML，先编码用户输入和选项文字。
+        String text = htmlEncode(DropDownList1.getText());
         String value = DropDownList1.getSelectedValue();
-        if (value != null && !value.isEmpty()) {
-            // 用户输入按文字回显，先编码动态文字，避免结果区把输入当作 HTML 标签解析。
-            labResult.setText(String.format(
-                "选中项：%s（值：%s）",
-                htmlEncode(DropDownList1.getText()),
-                htmlEncode(value)));
+        if (DropDownList1.isUserInput()) {
+            labResult.setText("用户输入值：" + text);
+        } else if (value != null) {
+            labResult.setText(String.format("选中项：%s（值：%s）", text, htmlEncode(value)));
         } else {
-            labResult.setText(String.format("用户输入值：%s", htmlEncode(DropDownList1.getText())));
+            labResult.setText("无选中项");
         }
     }
 }

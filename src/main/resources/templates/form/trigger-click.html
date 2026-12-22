@@ -11,7 +11,8 @@
                 <f:items>
                     <f:trigger-box id="tbxProduct" label="商品编号">
                         <f:triggers>
-                            <f:trigger name="Search" is-default="true" icon-font="_Search" tool-tip="查询" click-handler="onCheckProductClick" on-click="tbxProduct_Search_Click">
+                            <f:trigger name="Search" is-default="true" icon-font="_Search" tool-tip="查询" click-handler="onCheckProductClick"
+                                on-click="tbxProduct_Search_Click">
                             </f:trigger>
                             <f:trigger name="Details" icon-font="_Info" tool-tip="详情" click-handler="onCheckProductClick" on-click="tbxProduct_Details_Click">
                             </f:trigger>
@@ -48,7 +49,9 @@
                     结果：页面回发一次，后台提示<code>查询：P303</code>，不会执行详情操作。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>is-default</code>（<strong class="example-control-reference" data-example-control="tbxProduct" title="商品编号">商品编号</strong>的查询按钮）：设为 <code>true</code>，将查询指定为输入框的默认操作。多个按钮只能指定一个默认操作。</li>
+                    <li><code>is-default</code>（<strong class="example-control-reference" data-example-control="tbxProduct" title="商品编号">商品编号</strong>的查询按钮）：设为
+                        <code>true</code>，将查询指定为输入框的默认操作。多个按钮只能指定一个默认操作。
+                    </li>
                     <li><code>click-handler</code>（<strong class="example-control-reference" data-example-control="tbxProduct"
                             title="商品编号">商品编号</strong>的两个触发按钮）：都先执行<code>onCheckProductClick</code>，输入为空或只有空格时返回<code>false</code>，取消回发。</li>
                     <li><code>on-click</code>（<strong class="example-control-reference" data-example-control="tbxProduct"

@@ -13,7 +13,7 @@
                 <f:items>
                     <f:number-box id="NumberBox1" label="0 到 9 的整数" max-value="9" min-value="0" no-decimal="true" no-negative="true" required="true"
                         empty-text="比如 8" show-red-star="true"></f:number-box>
-                    <f:number-box id="NumberBox3" label="非负整数" empty-text="比如 99" no-decimal="true" no-negative="true" required="true"
+                    <f:number-box id="NumberBox3" label="非负整数" no-wheel="true" empty-text="比如 99" no-decimal="true" no-negative="true" required="true"
                         show-red-star="true"></f:number-box>
                     <f:number-box id="NumberBox4" label="0 到 1 之间的小数（Increment=0.01）" empty-text="精度为 2，比如 0.35" max-value="1" min-value="0" no-decimal="false"
                         no-negative="true" decimal-precision="2" required="true" show-red-star="true" increment="0.01"></f:number-box>
@@ -58,6 +58,8 @@
                             title="任意整数（ShowTrigger=false）">任意整数（ShowTrigger=false）</strong>中输入<code>-8</code>。<br />
                         结果：可以输入负整数，输入框不显示增减图标。
                     </li>
+                    <li>在<strong class="example-control-reference" data-example-control="NumberBox3"
+                            title="非负整数">非负整数</strong>中输入<code>8</code>，保持焦点并滚动鼠标滚轮。数值仍为<code>8</code>，点击向上图标可改为<code>9</code>。</li>
                 </ul>
                 <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>后台设置和取消范围</h3>
                 <ol>
@@ -77,6 +79,9 @@
                 </ul>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
+                    <li><code>no-wheel</code>（<strong class="example-control-reference" data-example-control="NumberBox3" title="非负整数">非负整数</strong>）：初始为
+                        <code>true</code>，滚动页面时防止误改数值。
+                    </li>
                     <li><code>min-value</code>（<strong class="example-control-reference" data-example-control="NumberBox1" title="0 到 9 的整数">0 到 9
                             的整数</strong>）：设置下限；<strong class="example-control-reference" data-example-control="NumberBox1"
                             title="0 到 9 的整数">第一个字段</strong>和小数字段均为 <code>0</code>。</li>

@@ -26,6 +26,10 @@ public class MultiSelectTagsNoForceSelectionInitValue extends PageBase {
         DropDownList1.setSelectedValue("Value6");
     }
 
+    public void btnReplaceSelection_Click(Object sender, EventArgs e) {
+        DropDownList1.replaceSelectionWithUserInput("研发, 华东");
+    }
+
     public void btnGetSelection_Click(Object sender, EventArgs e) {
         String text = DropDownList1.getText();
         if (text != null && !text.isEmpty()) {

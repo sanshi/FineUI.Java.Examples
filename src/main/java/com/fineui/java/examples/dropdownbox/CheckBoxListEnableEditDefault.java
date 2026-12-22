@@ -20,20 +20,20 @@ public class CheckBoxListEnableEditDefault extends PageBase {
 
     public void Page_Load(Object sender, EventArgs e) {
         if (!isPostBack()) {
-            DropDownBox1.setUserInput("初始自定义值");
+            DropDownBox1.replaceSelectionWithUserInput("初始自定义值");
         }
     }
 
     public void btnGetSelection_Click(Object sender, EventArgs e) {
+        // 结果标签允许显示 HTML，先编码用户输入和选项文字。
+        String text = htmlEncode(DropDownBox1.getText());
         List<String> values = DropDownBox1.getValues();
-        if (values != null && !values.isEmpty()) {
-            // 用户输入按文字回显，先编码动态文字，避免结果区把输入当作 HTML 标签解析。
-            labResult.setText(String.format(
-                "下拉框文本：%s（值：%s）",
-                htmlEncode(DropDownBox1.getText()),
-                htmlEncode(String.join(", ", values))));
+        if (DropDownBox1.isUserInput()) {
+            labResult.setText("用户输入值：" + text);
+        } else if (!values.isEmpty()) {
+            labResult.setText(String.format("下拉框文本：%s（值：%s）", text, htmlEncode(String.join(", ", values))));
         } else {
-            labResult.setText(String.format("用户输入值：%s", htmlEncode(DropDownBox1.getText())));
+            labResult.setText("下拉框为空");
         }
     }
 
@@ -44,12 +44,12 @@ public class CheckBoxListEnableEditDefault extends PageBase {
     }
 
     public void btnSetText_Click(Object sender, EventArgs e) {
-        DropDownBox1.setUserInput("用户输入值");
+        DropDownBox1.replaceSelectionWithUserInput("用户输入值");
     }
 
     public void btnSetCommaText_Click(Object sender, EventArgs e) {
         // 逗号属于用户输入的文字，不能拆成两个选项。
-        DropDownBox1.setUserInput("研发, 华东");
+        DropDownBox1.replaceSelectionWithUserInput("研发, 华东");
     }
 
     public void btnClearSelection_Click(Object sender, EventArgs e) {

@@ -8,7 +8,7 @@ import com.fineui.java.examples.code.PageBase;
 
 /**
  * 下拉单选框列表（用户输入值）演示页（路由 {@code drop-down-box/radio-button-list-enable-edit}）：下拉框开启
- * {@code enable-edit}，用户可在输入框直接键入自定义文本。回发时若有对应的值则视为选中项，否则视为用户自输入值。
+ * {@code enable-edit}，用户可在输入框直接键入自定义文本。回发时区分已有选项、自由输入和空选择。
  */
 @FineUIPage("drop-down-box/radio-button-list-enable-edit")
 public class RadioButtonListEnableEdit extends PageBase {
@@ -20,15 +20,15 @@ public class RadioButtonListEnableEdit extends PageBase {
     }
 
     public void btnGetSelection_Click(Object sender, EventArgs e) {
+        // 结果标签允许显示 HTML，先编码用户输入和选项文字。
+        String text = htmlEncode(DropDownBox1.getText());
         String value = DropDownBox1.getValue();
-        if (value != null && !value.isEmpty()) {
-            // 用户输入按文字回显，先编码动态文字，避免结果区把输入当作 HTML 标签解析。
-            labResult.setText(String.format(
-                "下拉框文本：%s（值：%s）",
-                htmlEncode(DropDownBox1.getText()),
-                htmlEncode(value)));
+        if (DropDownBox1.isUserInput()) {
+            labResult.setText("用户输入值：" + text);
+        } else if (value != null) {
+            labResult.setText(String.format("下拉框文本：%s（值：%s）", text, htmlEncode(value)));
         } else {
-            labResult.setText(String.format("用户输入值：%s", htmlEncode(DropDownBox1.getText())));
+            labResult.setText("下拉框为空");
         }
     }
 }
