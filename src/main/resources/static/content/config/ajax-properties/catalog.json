@@ -205,7 +205,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -615,7 +615,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -1155,7 +1155,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -1675,7 +1675,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -1985,7 +1985,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -2365,7 +2365,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -2625,7 +2625,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -3125,7 +3125,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -3605,7 +3605,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -4035,7 +4035,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -4505,7 +4505,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -5275,7 +5275,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -5955,7 +5955,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -6925,7 +6925,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -7475,7 +7475,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -7875,7 +7875,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -8375,7 +8375,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -10115,7 +10115,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -10585,7 +10585,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -10985,7 +10985,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -11345,7 +11345,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -11805,7 +11805,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -12285,7 +12285,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -12815,7 +12815,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -13195,7 +13195,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -13385,7 +13385,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -13645,7 +13645,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -13845,7 +13845,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -14055,7 +14055,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -14175,7 +14175,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -14565,7 +14565,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -15315,7 +15315,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -15595,7 +15595,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -16025,7 +16025,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -16455,7 +16455,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -16895,7 +16895,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -17315,7 +17315,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -18255,7 +18255,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -18665,7 +18665,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -19095,7 +19095,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -19515,7 +19515,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -20145,7 +20145,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -20785,7 +20785,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -21355,7 +21355,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -21745,7 +21745,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -21955,7 +21955,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -22065,7 +22065,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -22175,7 +22175,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -22485,7 +22485,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -23125,7 +23125,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -23445,7 +23445,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -24135,7 +24135,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
@@ -24755,7 +24755,7 @@
       "method": "setCssStyle",
       "owner": "Component",
       "type": "void (String)",
-      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 桥接层直接更新元素 style 属性（F.js 无 setStyle 方法，对齐 Core 的 F.applyStyles 效果）。",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
