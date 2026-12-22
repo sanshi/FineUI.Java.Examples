@@ -6,6 +6,7 @@ import com.fineui.java.core.GridPageEventArgs;
 import com.fineui.java.core.controls.Grid;
 import com.fineui.java.core.controls.TriggerBox;
 import com.fineui.java.core.controls.HiddenField;
+import com.fineui.java.core.enums.ClientModule;
 import com.fineui.java.examples.code.PageBase;
 import java.util.List;
 import java.util.Map;
@@ -37,6 +38,7 @@ public class PageItems extends PageBase {
 
     public void Page_Load(Object sender, EventArgs e) {
         if (!isPostBack()) {
+            getPageManager().requireModules(ClientModule.GridFind);
             bindPage();
         }
     }
