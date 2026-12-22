@@ -15,14 +15,12 @@ public class UEditorConfig extends ThirdPartyEditorPageBase {
     public void Page_Load(Object sender, EventArgs e) {
         if (!isPostBack()) {
             HtmlEditor1.setText(EditorSample.BASE_TEXT);
-        java.util.Map<String, Object> opts = new java.util.LinkedHashMap<>();
-        opts.put("lang", "en");
-        opts.put("toolbars", java.util.List.of(java.util.List.of(
-                "bold", "italic", "underline", "strikethrough", "|",
-                "insertorderedlist", "insertunorderedlist", "|",
-                "justifyleft", "justifycenter", "justifyright", "|",
-                "link", "unlink", "|", "source")));
-        HtmlEditor1.setEditorOptions(opts);
+            HtmlEditor1.setOption("lang", "en");
+            HtmlEditor1.setOption("toolbars", java.util.List.of(java.util.List.of(
+                    "bold", "italic", "underline", "strikethrough", "|",
+                    "insertorderedlist", "insertunorderedlist", "|",
+                    "justifyleft", "justifycenter", "justifyright", "|",
+                    "link", "unlink", "|", "source")));
         }
     }
 

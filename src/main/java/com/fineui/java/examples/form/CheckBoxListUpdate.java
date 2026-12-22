@@ -3,9 +3,11 @@ package com.fineui.java.examples.form;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.controls.CheckBoxList;
+import com.fineui.java.core.controls.CheckItem;
 import com.fineui.java.examples.code.PageBase;
 
 import java.util.List;
+import java.util.StringJoiner;
 
 /**
  * 复选框列表 - 运行时更新演示页（路由 {@code form/check-box-list-update}）：在回发事件里重新绑定列表项与选中项
@@ -38,19 +40,20 @@ public class CheckBoxListUpdate extends PageBase {
     }
 
     public void btnCheckedItemsList1_Click(Object sender, EventArgs e) {
-        showNotify("列表一的选中项：" + String.join(", ", CheckBoxList1.getSelectedValueArray()));
+        showNotify("列表一的选中项：" + selectedValues(CheckBoxList1));
     }
 
     public void btnCheckedItemsList2_Click(Object sender, EventArgs e) {
+        // 列表二的初始项目仅在首屏绑定。回发读取提交值时无需重新查询这些项目。
         showNotify("列表二的选中项：" + String.join(", ", CheckBoxList2.getSelectedValueArray()));
     }
 
     public void btnCheckedItemsList3_Click(Object sender, EventArgs e) {
-        showNotify("列表三的选中项：" + String.join(", ", CheckBoxList3.getSelectedValueArray()));
+        showNotify("列表三的选中项：" + selectedValues(CheckBoxList3));
     }
 
     public void btnCheckedItemsList4_Click(Object sender, EventArgs e) {
-        showNotify("列表四的选中项：" + String.join(", ", CheckBoxList4.getSelectedValueArray()));
+        showNotify("列表四的选中项：" + selectedValues(CheckBoxList4));
     }
 
     public void btnUpdateList1_Click(Object sender, EventArgs e) {
@@ -91,8 +94,8 @@ public class CheckBoxListUpdate extends PageBase {
     }
 
     public void btnUpdateList4_Click(Object sender, EventArgs e) {
-        if (CheckBoxList4.getItemCount() > 0) {
-            CheckBoxList4.clearItems();
+        if (!CheckBoxList4.getItems().isEmpty()) {
+            CheckBoxList4.getItems().clear();
         } else {
             List<TestClass> dataSource = List.of(
                     new TestClass("value1", "数据绑定值 1"),
@@ -104,6 +107,14 @@ public class CheckBoxListUpdate extends PageBase {
             );
             rebind(CheckBoxList4, dataSource, List.of("value1", "value2"));
         }
+    }
+
+    private static String selectedValues(CheckBoxList list) {
+        StringJoiner values = new StringJoiner(", ");
+        for (CheckItem item : list.getSelectedItemArray()) {
+            values.add(item.getValue());
+        }
+        return values.toString();
     }
 
     /** 绑定数据时才指定字段：name 显示为选项文本，id 作为提交和选中的值。 */

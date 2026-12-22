@@ -72,11 +72,12 @@
                 </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>clearItems()</code>（<strong class="example-control-reference" data-example-control="RadioButtonList4"
-                            title="列表四">列表四</strong>）：重新填充前清除旧选项；<strong class="example-control-reference" data-example-control="RadioButtonList4"
-                            title="列表四">列表四</strong>的清空操作也使用此方法。</li>
-                    <li><code>addRadioItem()</code>（本页全部单选框列表，如<strong class="example-control-reference" data-example-control="RadioButtonList1"
-                            title="列表一">列表一</strong>）：逐项加入稳定值 <code>value1</code>、<code>value2</code> 等及对应显示文字，重建本页各列表。</li>
+                    <li><code>getSelectedItem()</code>（<strong class="example-control-reference" data-example-control="RadioButtonList1"
+                            title="列表一">列表一</strong>）：后台从当前选中项读取提交值，未选中时返回 <code>null</code>。</li>
+                    <li><code>getItems().clear()</code>（<strong class="example-control-reference" data-example-control="RadioButtonList4"
+                            title="列表四">列表四</strong>）：只清空选项，本次后台事件仍可读取已提交的值。再次填充时由后台指定新的选择。</li>
+                    <li><code>getItems().add()</code>（本页全部单选框列表，如<strong class="example-control-reference" data-example-control="RadioButtonList1"
+                            title="列表一">列表一</strong>）：按显示文字、提交值的顺序逐项加入选项，重建本页各列表。</li>
                     <li><code>setSelectedValue()</code>（<strong class="example-control-reference" data-example-control="RadioButtonList3"
                             title="列表三">列表三</strong>）：填充完成后设置选中值，例如<strong class="example-control-reference" data-example-control="RadioButtonList3"
                             title="列表三">列表三</strong>改选 <code>value3</code>；获取按钮只读取当前选择。</li>

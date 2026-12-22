@@ -4,6 +4,7 @@ import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.RadioItemEventArgs;
 import com.fineui.java.core.RawHtml;
+import com.fineui.java.core.controls.RadioItem;
 import com.fineui.java.examples.code.PageBase;
 
 import java.util.ArrayList;
@@ -14,8 +15,8 @@ import java.util.List;
  * 的 HTML 片段，以列表项 {@code textRaw} 信任标记原样输出、不转义。
  *
  * <p>三个列表演示同一效果的三种等价数据供给方式：① 数据绑定 + {@code DataTextRaw}（整列文本按可信 HTML 输出）；
- * ② {@code OnItemDataBound}（逐项事件回调里 {@code setTextRawHtml}）；③ 手工构建 {@code addRadioItemRaw}。
- * 三者都只信任图标模板骨架与 URL，名称为安全字面量，杜绝 XSS。
+ * ② {@code OnItemDataBound}（逐项事件回调里 {@code setTextRawHtml}）；③ 构造 {@code RadioItem} 后通过 {@code getItems().add(item)} 加入列表。
+ * 三组共用固定国家代码和名称生成图标。
  */
 @FineUIPage("form/radio-button-list-image-item")
 public class RadioButtonListImageItem extends PageBase {
@@ -46,8 +47,7 @@ public class RadioButtonListImageItem extends PageBase {
     private void loadDataBind() {
         List<Country> list = new ArrayList<>();
         for (Country c : getCountries()) {
-            // 后端预拼好每一项的可信 HTML（图标 + 名称），放到 Display 字段；名称为安全字面量
-            c.setDisplay("<img src=\"/res/icon/flag_" + c.getCode() + ".png\" style=\"vertical-align:middle;\" />&nbsp;" + c.getName());
+            c.setDisplay(flagHtml(c).getValue());
             list.add(c);
         }
 
@@ -60,7 +60,7 @@ public class RadioButtonListImageItem extends PageBase {
         RadioButtonList1.setSelectedValue("cn");
     }
 
-    // ② OnItemDataBound（逐项事件回调；三种方式安全性等价）
+    // ② 绑定时逐项指定国旗图标。
     private void loadItemDataBound() {
         RadioButtonList2.setDataValueField("code");
         RadioButtonList2.setDataTextField("name");
@@ -71,21 +71,25 @@ public class RadioButtonListImageItem extends PageBase {
     }
 
     public void RadioButtonList2_ItemDataBound(Object sender, RadioItemEventArgs e) {
-        Country c = (Country) e.getDataItem();
-
-        // 只信任图标模板骨架 + URL；数据字段（名称）为安全字面量，杜绝 XSS
-        e.getItem().setTextRawHtml(new RawHtml("<img src=\"/res/icon/flag_" + c.getCode() + ".png\" style=\"vertical-align:middle;\" />&nbsp;" + c.getName()));
+        Country country = (Country) e.getDataItem();
+        e.getItem().setTextRawHtml(flagHtml(country));
     }
 
-    // ③ 手工构建 Items（直接 addRadioItemRaw，TextRawHtml）
+    // ③ 直接构造列表项。提交国家代码，显示国旗和名称。
     private void loadManualItems() {
-        for (Country c : getCountries()) {
-            // 只信任图标模板骨架 + 图标 URL；名称为安全字面量。列表项 textRaw 信任标记 → 原样输出不转义
-            String html = "<img src=\"/res/icon/flag_" + c.getCode() + ".png\" style=\"vertical-align:middle;\" />&nbsp;" + c.getName();
-            RadioButtonList3.addRadioItemRaw(c.getCode(), html, true, false);
+        for (Country country : getCountries()) {
+            RadioItem item = new RadioItem();
+            item.setValue(country.getCode());
+            item.setTextRawHtml(flagHtml(country));
+            RadioButtonList3.getItems().add(item);
         }
-
         RadioButtonList3.setSelectedValue("ru");
+    }
+
+    private static RawHtml flagHtml(Country country) {
+        // 代码和名称取自本页固定名单。换成外部数据时应先校验图标路径并编码名称。
+        return new RawHtml("<img src=\"/res/icon/flag_%s.png\" style=\"vertical-align:middle;\" />&nbsp;%s",
+                country.getCode(), country.getName());
     }
 
     public void btnSubmit_Click(Object sender, EventArgs e) {

@@ -24,10 +24,9 @@ public class RadioButtonListAutoColumnWidth extends PageBase {
     }
 
     private void loadData() {
-        RadioButtonList2.addRadioItem("item1", "数据绑定值 1", true, false);
-        RadioButtonList2.addRadioItem("item2", "数据绑定值 2", true, false);
-        RadioButtonList2.addRadioItem("item3", "数据绑定值 3", true, false);
-        RadioButtonList2.addRadioItem("item4", "数据绑定值 4", true, false);
+        for (int i = 1; i <= 4; i++) {
+            RadioButtonList2.getItems().add("数据绑定值 " + i, "item" + i);
+        }
         RadioButtonList2.setSelectedValue("item3");
     }
 

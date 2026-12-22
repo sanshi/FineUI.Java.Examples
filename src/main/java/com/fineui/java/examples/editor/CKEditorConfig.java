@@ -15,16 +15,14 @@ public class CKEditorConfig extends ThirdPartyEditorPageBase {
     public void Page_Load(Object sender, EventArgs e) {
         if (!isPostBack()) {
             HtmlEditor1.setText(EditorSample.BASE_TEXT);
-        java.util.Map<String, Object> opts = new java.util.LinkedHashMap<>();
-        opts.put("uiColor", "#aed0ea");
-        opts.put("language", "zh");
-        opts.put("toolbar", java.util.List.of(
-                java.util.List.of("Bold", "Italic", "Underline", "Strike"),
-                java.util.List.of("NumberedList", "BulletedList"),
-                java.util.List.of("JustifyLeft", "JustifyCenter", "JustifyRight"),
-                java.util.List.of("Link", "Unlink"),
-                java.util.List.of("Source")));
-        HtmlEditor1.setEditorOptions(opts);
+            HtmlEditor1.setOption("uiColor", "#aed0ea");
+            HtmlEditor1.setOption("language", "zh");
+            HtmlEditor1.setOption("toolbar", java.util.List.of(
+                    java.util.List.of("Bold", "Italic", "Underline", "Strike"),
+                    java.util.List.of("NumberedList", "BulletedList"),
+                    java.util.List.of("JustifyLeft", "JustifyCenter", "JustifyRight"),
+                    java.util.List.of("Link", "Unlink"),
+                    java.util.List.of("Source")));
         }
     }
 

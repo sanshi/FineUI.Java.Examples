@@ -3,6 +3,7 @@ package com.fineui.java.examples.form;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.controls.RadioButtonList;
+import com.fineui.java.core.controls.RadioItem;
 import com.fineui.java.examples.code.PageBase;
 
 /**
@@ -29,19 +30,21 @@ public class RadioButtonListUpdate extends PageBase {
     }
 
     public void btnCheckedItemsList1_Click(Object sender, EventArgs e) {
-        showNotify("列表一的选中项：" + nullToEmpty(RadioButtonList1.getSelectedValue()));
+        showNotify("列表一的选中项：" + selectedValue(RadioButtonList1));
     }
 
     public void btnCheckedItemsList2_Click(Object sender, EventArgs e) {
-        showNotify("列表二的选中项：" + nullToEmpty(RadioButtonList2.getSelectedValue()));
+        // 列表二的初始项目仅在首屏绑定。回发读取提交值时无需重新查询这些项目。
+        String value = RadioButtonList2.getSelectedValue();
+        showNotify("列表二的选中项：" + (value == null ? "" : value));
     }
 
     public void btnCheckedItemsList3_Click(Object sender, EventArgs e) {
-        showNotify("列表三的选中项：" + nullToEmpty(RadioButtonList3.getSelectedValue()));
+        showNotify("列表三的选中项：" + selectedValue(RadioButtonList3));
     }
 
     public void btnCheckedItemsList4_Click(Object sender, EventArgs e) {
-        showNotify("列表四的选中项：" + nullToEmpty(RadioButtonList4.getSelectedValue()));
+        showNotify("列表四的选中项：" + selectedValue(RadioButtonList4));
     }
 
     public void btnUpdateList1_Click(Object sender, EventArgs e) {
@@ -57,22 +60,23 @@ public class RadioButtonListUpdate extends PageBase {
     }
 
     public void btnUpdateList4_Click(Object sender, EventArgs e) {
-        if (RadioButtonList4.getItemCount() > 0) {
-            RadioButtonList4.clearItems();
+        if (!RadioButtonList4.getItems().isEmpty()) {
+            RadioButtonList4.getItems().clear();
         } else {
             rebind(RadioButtonList4, 6, "数据绑定值 ", "value2");
         }
     }
 
     private static void rebind(RadioButtonList list, int count, String textPrefix, String selected) {
-        list.clearItems();
+        list.getItems().clear();
         for (int i = 1; i <= count; i++) {
-            list.addRadioItem("value" + i, textPrefix + i, true, false);
+            list.getItems().add(textPrefix + i, "value" + i);
         }
         list.setSelectedValue(selected);
     }
 
-    private static String nullToEmpty(String s) {
-        return s == null ? "" : s;
+    private static String selectedValue(RadioButtonList list) {
+        RadioItem item = list.getSelectedItem();
+        return item == null ? "" : item.getValue();
     }
 }

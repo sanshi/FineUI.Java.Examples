@@ -10,6 +10,7 @@ import com.fineui.java.core.controls.DropDownList;
 import com.fineui.java.core.controls.GridColumnFilteredData;
 import com.fineui.java.core.controls.GridColumnFilteredItem;
 import com.fineui.java.core.controls.Label;
+import com.fineui.java.core.controls.ListItem;
 import com.fineui.java.examples.code.PageBase;
 import com.fineui.java.examples.code.StudentGridData;
 
@@ -46,9 +47,9 @@ public class FilterMixedFieldTypesInitValue extends PageBase {
             Grid1.findColumn("Group").setColumnFilteredData(group);
 
             // 下拉项在面板中显示分组图标，提交值仍为 1—5，与显示 HTML 分开。
-            for (int index = 0; index < groupList.getItemCount(); index++) {
-                String imageUrl = IconHelper.resolveUrl("/res/images/16/" + (index + 1) + ".png");
-                groupList.setItemDisplay(index, "<img src=\"" + imageUrl + "\">&nbsp;分组" + (index + 1));
+            for (ListItem item : groupList.getItems()) {
+                String imageUrl = IconHelper.resolveUrl("/res/images/16/" + item.getValue() + ".png");
+                item.setDisplay("<img src=\"" + imageUrl + "\">&nbsp;分组" + item.getValue());
             }
             bindGrid();
 

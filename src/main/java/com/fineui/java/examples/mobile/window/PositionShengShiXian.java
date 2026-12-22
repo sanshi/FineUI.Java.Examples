@@ -3,6 +3,7 @@ package com.fineui.java.examples.mobile.window;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.controls.DropDownList;
+import com.fineui.java.core.controls.ListItem;
 import com.fineui.java.core.controls.Window;
 import com.fineui.java.examples.code.ProvinceCityCountyData;
 import com.fineui.java.examples.mobile.MobilePageBase;
@@ -32,7 +33,7 @@ public class PositionShengShiXian extends MobilePageBase {
     private void bindSheng() {
         ProvinceCityCountyData.bind(ddlSheng, ProvinceCityCountyData.provinces());
 
-        ddlSheng.insertListItem(0, "-1", "选择省份", true);
+        ddlSheng.getItems().insert(0, new ListItem("选择省份", "-1"));
         ddlSheng.setSelectedValue("-1");
     }
 
@@ -46,11 +47,11 @@ public class PositionShengShiXian extends MobilePageBase {
             }
         }
 
-        ddlShi.insertListItem(0, "-1", "选择地区市", true);
+        ddlShi.getItems().insert(0, new ListItem("选择地区市", "-1"));
         ddlShi.setSelectedValue("-1");
 
         // 是否禁用
-        ddlShi.setEnabled(ddlShi.getItemCount() != 1);
+        ddlShi.setEnabled(ddlShi.getItems().getCount() != 1);
     }
 
     private void bindXian() {
@@ -63,23 +64,23 @@ public class PositionShengShiXian extends MobilePageBase {
             }
         }
 
-        ddlXian.insertListItem(0, "-1", "选择县级市", true);
+        ddlXian.getItems().insert(0, new ListItem("选择县级市", "-1"));
         ddlXian.setSelectedValue("-1");
 
         // 是否禁用
-        ddlXian.setEnabled(ddlXian.getItemCount() != 1);
+        ddlXian.setEnabled(ddlXian.getItems().getCount() != 1);
     }
 
     public void ddlSheng_SelectedIndexChanged(Object sender, EventArgs e) {
-        ddlShi.clearItems();
+        ddlShi.getItems().clear();
         bindShi();
 
-        ddlXian.clearItems();
+        ddlXian.getItems().clear();
         bindXian();
     }
 
     public void ddlShi_SelectedIndexChanged(Object sender, EventArgs e) {
-        ddlXian.clearItems();
+        ddlXian.getItems().clear();
         bindXian();
     }
 

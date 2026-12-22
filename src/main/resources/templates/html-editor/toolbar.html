@@ -51,7 +51,7 @@
                     </li>
                 </ul>
                 <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>工具栏配置参考</h3>
-                <p>通过 <code>setEditorOptions</code> 参数中的 <code>toolbar</code> 列表 选择按钮，本例的配置如下：</p>
+                <p>通过 <code>setOption</code> 设置 <code>toolbar</code>，本页按以下顺序显示按钮。</p>
                 <p><code>["bold", "italic", "underline", "|", "bulletList", "link", "source"]</code></p>
                 <p>显式配置会替换 <code>ToolbarSet</code> 预设，按钮按数组顺序显示；<code>"|"</code> 表示分隔线，需要源码按钮时将 <code>source</code> 放在最后。不设置此数组时使用 <code>Basic</code> 或
                     <code>Full</code> 预设。
@@ -78,7 +78,7 @@
                     <li><code>toolbar-set</code>（<strong class="example-control-reference" data-example-control="HtmlEditor1" title="正文">正文</strong>）：本页预设为
                         <code>Basic</code>；<code>Full</code> 额外提供字体、字号、颜色、对齐等命令。
                     </li>
-                    <li><code>setEditorOptions()</code>（<strong class="example-control-reference" data-example-control="HtmlEditor1"
+                    <li><code>setOption()</code>（<strong class="example-control-reference" data-example-control="HtmlEditor1"
                             title="正文">正文</strong>）：<code>toolbar</code> 数组为
                         <code>bold</code>、<code>italic</code>、<code>underline</code>、|、<code>bulletList</code>、<code>link</code>、<code>source</code>；|
                         为分隔线，<code>source</code> 放最后。

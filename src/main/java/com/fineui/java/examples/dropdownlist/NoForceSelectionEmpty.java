@@ -21,16 +21,15 @@ public class NoForceSelectionEmpty extends PageBase {
     }
 
     public void btnRebindData_Click(Object sender, EventArgs e) {
-        // PersistItems 默认 true，回发时客户端把当前列表项随 __FSTATE 带回，getItemCount() 即为
-        // 点击时下拉列表的真实项数——按此在“绑定 9 项”与“清空”间切换（Items 已随回发恢复到服务端，
-        // 直接读取即可，无需从客户端另取参数）。
-        if (DropDownList1.getItemCount() == 0) {
+        // 下拉列表默认回传当前选项，后台可以据此在有数据和空列表之间切换。
+        if (DropDownList1.getItems().isEmpty()) {
             DropDownList1.setDataSource(List.of(
                     "可选项1", "可选项2", "可选项3", "可选项4", "可选项5", "可选项6",
                     "可选择项7", "可选择项8", "可选择项9"));
             DropDownList1.dataBind();
         } else {
-            DropDownList1.clearItems();
+            // 只清空候选项，保留用户输入的文字。需要全部重置时再调用 clearSelection()。
+            DropDownList1.getItems().clear();
         }
     }
 

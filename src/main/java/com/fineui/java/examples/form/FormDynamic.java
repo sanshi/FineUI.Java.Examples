@@ -40,8 +40,8 @@ public class FormDynamic extends PageBase {
         DropDownList ddl = new DropDownList();
         ddl.setId("ddlGender");
         ddl.setLabel("性别（回发事件）");
-        ddl.addListItem("0", "男", true);
-        ddl.addListItem("1", "女", true);
+        ddl.getItems().add("男", "0");
+        ddl.getItems().add("女", "1");
         ddl.setAutoSelectFirstItem(false);
         // 添加后台事件处理函数
         ddl.setOnSelectedIndexChanged("ddlGender_SelectedIndexChanged");

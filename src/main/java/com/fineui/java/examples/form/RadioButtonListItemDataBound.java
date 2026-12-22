@@ -21,9 +21,9 @@ public class RadioButtonListItemDataBound extends PageBase {
     public void Page_Load(Object sender, EventArgs e) {
         if (!isPostBack()) {
             // 手工设置单选按钮列表项的提示信息（列表一的项在模板声明，此处按索引补属性）
-            RadioButtonList1.setItemAttribute(0, "data-qtip", "这是第一个选项的提示信息");
-            RadioButtonList1.setItemAttribute(1, "data-qtip", "这是第二个选项的提示信息");
-            RadioButtonList1.setItemAttribute(2, "data-qtip", "这是第三个选项的提示信息");
+            RadioButtonList1.getItems().get(0).getAttributes().put("data-qtip", "这是第一个选项的提示信息");
+            RadioButtonList1.getItems().get(1).getAttributes().put("data-qtip", "这是第二个选项的提示信息");
+            RadioButtonList1.getItems().get(2).getAttributes().put("data-qtip", "这是第三个选项的提示信息");
 
             loadData();
         }

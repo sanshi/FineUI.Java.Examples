@@ -21,9 +21,9 @@ public class CheckBoxListItemDataBound extends PageBase {
     public void Page_Load(Object sender, EventArgs e) {
         if (!isPostBack()) {
             // 手工设置复选框列表项的提示信息（列表一的项在模板声明，此处按索引补属性）
-            CheckBoxList1.setItemAttribute(0, "data-qtip", "这是第一个选项的提示信息");
-            CheckBoxList1.setItemAttribute(1, "data-qtip", "这是第二个选项的提示信息");
-            CheckBoxList1.setItemAttribute(2, "data-qtip", "这是第三个选项的提示信息");
+            CheckBoxList1.getItems().get(0).getAttributes().put("data-qtip", "这是第一个选项的提示信息");
+            CheckBoxList1.getItems().get(1).getAttributes().put("data-qtip", "这是第二个选项的提示信息");
+            CheckBoxList1.getItems().get(2).getAttributes().put("data-qtip", "这是第三个选项的提示信息");
 
             loadData();
         }

@@ -81,15 +81,16 @@
                 </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
+                    <li><code>getSelectedItemArray()</code>（<strong class="example-control-reference" data-example-control="CheckBoxList1"
+                            title="列表一">列表一</strong>）：后台按选项顺序读取勾选项的提交值，未勾选时返回空数组。</li>
                     <li><code>data-text-field</code>（本页全部复选框列表，如<strong class="example-control-reference" data-example-control="CheckBoxList1"
                             title="列表一">列表一</strong>）：指定显示文字字段，本例为 <code>name</code>。</li>
                     <li><code>data-value-field</code>（本页全部复选框列表，如<strong class="example-control-reference" data-example-control="CheckBoxList1"
                             title="列表一">列表一</strong>）：指定选项值字段，本例为 <code>id</code>。</li>
                     <li><code>data-source</code>（本页全部复选框列表，如<strong class="example-control-reference" data-example-control="CheckBoxList1"
                             title="列表一">列表一</strong>）：提供新数据，绑定后替换原来的选项。</li>
-                    <li><code>clearItems()</code>（<strong class="example-control-reference" data-example-control="CheckBoxList4"
-                            title="列表四">列表四</strong>）：<strong class="example-control-reference" data-example-control="CheckBoxList4"
-                            title="列表四">列表四</strong>已有内容时清空全部选项。</li>
+                    <li><code>getItems().clear()</code>（<strong class="example-control-reference" data-example-control="CheckBoxList4"
+                            title="列表四">列表四</strong>）：只清空选项，本次后台事件仍可读取已提交的值。再次填充时由后台指定新的选择。</li>
                 </ul>
             </section>
         </th:block>

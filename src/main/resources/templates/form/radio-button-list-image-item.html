@@ -43,12 +43,16 @@
                     </li>
                 </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>补充说明</h3>
-                <p>注：三种方式实现的功能与安全性完全等价，区别只是数据供给方式。三者都只信任图标模板骨架与 <code>URL</code>，名称字段为安全字面量，杜绝 <code>XSS</code>。</p>
+                <p>三组列表共用固定的国家代码和名称。图标使用可信 HTML，接入外部数据时应先校验图标路径并编码名称。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
                     <li><code>setDataTextRaw()</code>（<strong class="example-control-reference" data-example-control="RadioButtonList1"
                             title="① DataBind + DataTextRaw（自动绑定）">① DataBind + DataTextRaw（自动绑定）</strong>）：固定国旗 HTML 按可信内容输出，动态国家名称仍应先编码；普通字符串不会因此自动获得可信身份。
                     </li>
+                    <li><code>setTextRawHtml()</code>（<strong class="example-control-reference" data-example-control="RadioButtonList2"
+                            title="② OnItemDataBound（逐项事件回调）">第二组</strong>）：在每项绑定事件中指定国旗和名称。</li>
+                    <li><code>getItems().add(item)</code>（<strong class="example-control-reference" data-example-control="RadioButtonList3"
+                            title="③ 手工构建 Items（TextRawHtml）">第三组</strong>）：逐项添加设置了图标和国家代码的 <code>RadioItem</code>，初始选中俄罗斯。</li>
                 </ul>
             </section>
         </th:block>

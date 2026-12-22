@@ -15,11 +15,10 @@ public class TinyMCEConfig extends ThirdPartyEditorPageBase {
     public void Page_Load(Object sender, EventArgs e) {
         if (!isPostBack()) {
             HtmlEditor1.setText(EditorSample.BASE_TEXT);
-        java.util.Map<String, Object> opts = new java.util.LinkedHashMap<>();
-        opts.put("menubar", false);
-        opts.put("plugins", java.util.List.of("link", "code", "textcolor colorpicker"));
-        opts.put("toolbar1", "bold italic underline strikethrough | numlist bullist | alignleft aligncenter alignright | link unlink | code");
-        HtmlEditor1.setEditorOptions(opts);
+            HtmlEditor1.setOption("menubar", false);
+            HtmlEditor1.setOption("plugins", java.util.List.of("link", "code", "textcolor colorpicker"));
+            HtmlEditor1.setOption("toolbar1",
+                    "bold italic underline strikethrough | numlist bullist | alignleft aligncenter alignright | link unlink | code");
         }
     }
 

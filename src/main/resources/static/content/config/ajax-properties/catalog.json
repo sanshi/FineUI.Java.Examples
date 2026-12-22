@@ -6165,7 +6165,7 @@
       "method": "setEnableGroup",
       "owner": "DropDownList",
       "type": "void (boolean)",
-      "description": "设置是否启用分组显示（映射到 F.js group；配合各项的 #setItemGroup(int, String)）。",
+      "description": "设置是否启用分组显示（映射到 F.js group；配合各项的 ListItem#setGroup(String)）。",
       "effect": "binding",
       "note": "先修改分组开关，再重新绑定数据后生效；关闭分组也须重新绑定，不能只修改配置后沿用已经分组的旧项目。"
     },

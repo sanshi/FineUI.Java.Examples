@@ -15,9 +15,7 @@ public class UEditorWindow extends ThirdPartyEditorPageBase {
     public void Page_Load(Object sender, EventArgs e) {
         if (!isPostBack()) {
             HtmlEditor1.setText(EditorSample.BASE_TEXT);
-        java.util.Map<String, Object> opts = new java.util.LinkedHashMap<>();
-        opts.put("zIndex", 99999);
-        HtmlEditor1.setEditorOptions(opts);
+            HtmlEditor1.setOption("zIndex", 99999);
         }
     }
 

@@ -3,6 +3,7 @@ package com.fineui.java.examples.form;
 import com.fineui.java.core.RawHtml;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
+import com.fineui.java.core.controls.RadioItem;
 import com.fineui.java.examples.code.PageBase;
 
 /**
@@ -21,12 +22,12 @@ public class RadioButtonListDisabled extends PageBase {
         }
     }
 
-    // 数据绑定列表二：item1/item2 禁用（按数据字段控制可选性），选中 item3
     private void loadData() {
-        RadioButtonList2.addRadioItem("item1", "数据绑定值 1", false, false);
-        RadioButtonList2.addRadioItem("item2", "数据绑定值 2", false, false);
-        RadioButtonList2.addRadioItem("item3", "数据绑定值 3", true, false);
-        RadioButtonList2.addRadioItem("item4", "数据绑定值 4", true, false);
+        for (int i = 1; i <= 4; i++) {
+            RadioItem item = new RadioItem("数据绑定值 " + i, "item" + i);
+            item.setEnabled(i > 2);
+            RadioButtonList2.getItems().add(item);
+        }
         RadioButtonList2.setSelectedValue("item3");
     }
 
