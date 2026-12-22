@@ -11,6 +11,7 @@
                 <f:items>
                     <f:text-box id="tbxCustomer" label="客户" auto-show-clear-icon="true">
                         <f:triggers>
+                            <f:trigger name="Count" type="Label" text="0 字"></f:trigger>
                             <f:trigger name="Search" icon-font="_Search" tool-tip="查询" click-handler="onTriggerClick"></f:trigger>
                             <f:trigger name="Add" icon-font="_Plus" tool-tip="新增" click-handler="onTriggerClick"></f:trigger>
                             <f:trigger name="Details" icon-font="_Info" tool-tip="详情" click-handler="onTriggerClick"></f:trigger>
@@ -21,6 +22,16 @@
         </th:block>
         <th:block layout:fragment="script">
             <script>
+                F.ready(function() {
+                    const field = F('tbxCustomer');
+                    field.on('input', updateLength);
+                    field.on('cleariconclick', updateLength);
+                });
+
+                function updateLength() {
+                    this.getTrigger('Count').setText(Array.from(this.getValue() || '').length + ' 字');
+                }
+
                 function onTriggerClick(event, trigger) {
                     F.alert('点击了按钮：' + trigger.name);
                 }
@@ -29,7 +40,7 @@
         </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">
-                <p>在同一个输入框中添加三个触发按钮，用一个客户端函数识别点击的是哪一个。</p>
+                <p>在同一个输入框中显示字数提示和三个触发按钮，用客户端函数更新字数并识别点击的是哪一个按钮。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>按名称识别按钮</h3>
                 <ul>
                     <li>依次点击<strong class="example-control-reference" data-example-control="tbxCustomer"
@@ -38,10 +49,17 @@
                     <li>输入<code>华东</code>，再点击<strong>详情</strong>。<br />
                         结果：提示的名称仍为<code>Details</code>，输入内容保持不变。点击清空图标后，三个按钮仍然可用。</li>
                 </ul>
+                <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>查看字数提示</h3>
+                <ul>
+                    <li>在<strong class="example-control-reference" data-example-control="tbxCustomer" title="客户">客户</strong>中输入<code>华东</code>，右侧显示<code>2 字</code>。点击清空后显示<code>0 字</code>。字数提示本身不可点击。</li>
+                    <li>缩窄窗口，按钮空间不足时进入<strong>更多操作</strong>菜单，字数提示仍显示在输入框内。</li>
+                </ul>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
+                    <li><code>type</code>（<strong class="example-control-reference" data-example-control="tbxCustomer" title="客户">客户</strong>的 Count 触发项）：设为<code>Label</code>，展示只读文字。</li>
+                    <li><code>text</code>（<strong class="example-control-reference" data-example-control="tbxCustomer" title="客户">客户</strong>的 Count 触发项）：初始为<code>0 字</code>，输入时调用<code>getTrigger('Count').setText()</code>更新。</li>
                     <li><code>triggers</code>（<strong class="example-control-reference" data-example-control="tbxCustomer"
-                            title="客户">客户</strong>）：按声明顺序在右侧添加三个按钮，空间不足时，其余按钮收进<strong>更多操作</strong>菜单。</li>
+                            title="客户">客户</strong>）：按声明顺序在右侧添加字数提示和三个按钮，空间不足时，按钮收进<strong>更多操作</strong>菜单。</li>
                     <li><code>name</code>（<strong class="example-control-reference" data-example-control="tbxCustomer"
                             title="客户">客户</strong>的三个触发按钮）：分别为<code>Search</code>、<code>Add</code>和<code>Details</code>，在当前输入框内唯一。</li>
                     <li><code>click-handler</code>（<strong class="example-control-reference" data-example-control="tbxCustomer"
