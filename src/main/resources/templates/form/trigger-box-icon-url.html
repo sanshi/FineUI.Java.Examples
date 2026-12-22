@@ -4,26 +4,6 @@
     <head>
         <title>FineUI.Java · 自定义触发图标</title>
 
-        <style th:inline="css">
-            .triggerbox-icon-app-edit {
-                background-image: url([(@{/res/icon/application_edit.png})]);
-                background-repeat: no-repeat;
-                background-position: center;
-            }
-
-            .triggerbox-icon-bullet-cross {
-                background-image: url([(@{/res/icon/bullet_cross.png})]);
-                background-repeat: no-repeat;
-                background-position: center;
-            }
-
-            .triggerbox-icon-zoom {
-                background-image: url([(@{/res/icon/zoom.png})]);
-                background-repeat: no-repeat;
-                background-position: center;
-            }
-
-        </style>
     </head>
 
     <body>
@@ -31,17 +11,18 @@
 
             <f:simple-form id="SimpleForm1" is-fluid="true" body-padding="10" enable-collapse="false" title="表单" show-header="true" label-width="150">
                 <f:items>
-                    <!--/* 自定义图标用 trigger-cls（CSS 类，本页 head 里定义背景图）——与内置 trigger-icon 图标类同机制 */-->
-                    <f:trigger-box id="TriggerBox1" label="TriggerBox" trigger-cls="triggerbox-icon-app-edit" empty-text="打开弹出窗口">
+                    <f:trigger-box id="TriggerBox1" label="TriggerBox" trigger-icon-url="~/res/icon/application_edit.png" empty-text="打开弹出窗口">
                         <f:listeners>
                             <f:listener event="triggerclick" handler="onTriggerBox1TriggerClick"></f:listener>
                         </f:listeners>
                     </f:trigger-box>
                     <f:twin-trigger-box id="TwinTriggerBox1" label="TwinTriggerBox" on-trigger1-click="TwinTriggerBox1_Trigger1Click"
-                        on-trigger2-click="TwinTriggerBox1_Trigger2Click" show-trigger1="false" empty-text="搜索用户名" trigger-1-cls="triggerbox-icon-bullet-cross"
-                        trigger-2-cls="triggerbox-icon-zoom"></f:twin-trigger-box>
+                        on-trigger2-click="TwinTriggerBox1_Trigger2Click" show-trigger1="false" empty-text="搜索用户名"
+                        trigger1-icon-url="~/res/icon/bullet_cross.png" trigger2-icon-url="~/res/icon/zoom.png"></f:twin-trigger-box>
                 </f:items>
             </f:simple-form>
+            <br />
+            <f:button id="btnToggleIcon" text="切换触发图标" on-click="btnToggleIcon_Click"></f:button>
 
             <f:window id="Window1" title="弹出窗口" body-padding="10" is-modal="true" hidden="true" target="Top" width="450" height="300">
                 <f:items>
@@ -69,14 +50,24 @@
                         结果：单触发器、搜索和取消使用本页指定的图片，原有触发动作继续可用。
                     </li>
                 </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>切换单触发框的图标</h3>
+                <ol>
+                    <li>点击<strong class="example-control-reference" data-example-control="btnToggleIcon" title="切换触发图标">切换触发图标</strong>。<br />
+                        结果：后台为<strong class="example-control-reference" data-example-control="TriggerBox1"
+                            title="TriggerBox">TriggerBox</strong>指定铅笔图片和内置列表图标。优先显示列表图标，点击它仍能打开弹窗。</li>
+                    <li>再次点击<strong class="example-control-reference" data-example-control="btnToggleIcon" title="切换触发图标">切换触发图标</strong>。<br />
+                        结果：后台将内置图标设为<code>None</code>，显示上次回发指定的铅笔图片，双触发框的两个图标保持不变。</li>
+                </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>trigger-cls</code>（<strong class="example-control-reference" data-example-control="TriggerBox1"
-                            title="TriggerBox">TriggerBox</strong>）：单触发器的自定义 CSS 类，用背景图片显示图标。</li>
-                    <li><code>trigger-1-cls</code>（<strong class="example-control-reference" data-example-control="TwinTriggerBox1"
-                            title="TwinTriggerBox">TwinTriggerBox</strong>）：双触发器第一个图标使用清空图片样式。</li>
-                    <li><code>trigger-2-cls</code>（<strong class="example-control-reference" data-example-control="TwinTriggerBox1"
-                            title="TwinTriggerBox">TwinTriggerBox</strong>）：双触发器第二个图标使用搜索图片样式。</li>
+                    <li><code>setTriggerIconType</code>（<strong class="example-control-reference" data-example-control="TriggerBox1"
+                            title="TriggerBox">TriggerBox</strong>）：切换时设为<code>List</code>，再次点击恢复为<code>None</code>。</li>
+                    <li><code>trigger-icon-url</code>（<strong class="example-control-reference" data-example-control="TriggerBox1"
+                            title="TriggerBox">TriggerBox</strong>）：初始使用<code>~/res/icon/application_edit.png</code>打开弹窗。</li>
+                    <li><code>trigger1-icon-url</code>（<strong class="example-control-reference" data-example-control="TwinTriggerBox1"
+                            title="TwinTriggerBox">TwinTriggerBox</strong>）：第一个按钮使用<code>~/res/icon/bullet_cross.png</code>取消搜索。</li>
+                    <li><code>trigger2-icon-url</code>（<strong class="example-control-reference" data-example-control="TwinTriggerBox1"
+                            title="TwinTriggerBox">TwinTriggerBox</strong>）：第二个按钮使用<code>~/res/icon/zoom.png</code>搜索。</li>
                 </ul>
             </section>
         </th:block>

@@ -20941,13 +20941,23 @@
     },
     {
       "control": "TimePicker",
+      "property": "MaxTime",
+      "method": "setMaxTime",
+      "owner": "TimePicker",
+      "type": "void (LocalDateTime)",
+      "description": "指定时间上限。例如设为 2030-01-02T09:30:45 后，列表按 09:30 计算，后台仍能读到原日期和秒数。 传入 null 后恢复 getMaxTimeText() 读取的备用文本。",
+      "effect": "response",
+      "note": "按时分更新候选上限，保留当前输入。传 null 恢复备用文本，两者均为空时解除上限。"
+    },
+    {
+      "control": "TimePicker",
       "property": "MaxTimeText",
       "method": "setMaxTimeText",
       "owner": "TimePicker",
       "type": "void (String)",
-      "description": "设置可选时间上限文本（如 20:30；映射到 F.js maxValue）。",
+      "description": "设置备用上限，例如 09:30。仅在未指定类型化上限时生效。",
       "effect": "response",
-      "note": "按新的最晚时间刷新候选列表。原输入保留，要求从列表选择时提示重选；同次明确指定时间时使用新值。"
+      "note": "更新备用上限文本。没有类型化上限时，本次响应按新文本刷新候选，保留当前输入。"
     },
     {
       "control": "TimePicker",
@@ -20981,13 +20991,23 @@
     },
     {
       "control": "TimePicker",
+      "property": "MinTime",
+      "method": "setMinTime",
+      "owner": "TimePicker",
+      "type": "void (LocalDateTime)",
+      "description": "指定时间下限。例如设为 2030-01-02T09:30:45 后，列表按 09:30 计算，后台仍能读到原日期和秒数。 传入 null 后恢复 getMinTimeText() 读取的备用文本。",
+      "effect": "response",
+      "note": "按时分更新候选下限，保留当前输入。传 null 恢复备用文本，两者均为空时解除下限。"
+    },
+    {
+      "control": "TimePicker",
       "property": "MinTimeText",
       "method": "setMinTimeText",
       "owner": "TimePicker",
       "type": "void (String)",
-      "description": "设置可选时间下限文本（如 8:30；映射到 F.js minValue）。",
+      "description": "设置备用下限，例如 09:30。仅在未指定类型化下限时生效。",
       "effect": "response",
-      "note": "按新的最早时间刷新候选列表。原输入保留，要求从列表选择时提示重选；同次明确指定时间时使用新值。"
+      "note": "更新备用下限文本。没有类型化下限时，本次响应按新文本刷新候选，保留当前输入。"
     },
     {
       "control": "TimePicker",
@@ -23825,19 +23845,29 @@
       "method": "setTriggerCls",
       "owner": "TriggerBox",
       "type": "void (String)",
-      "description": "设置自定义触发图标 CSS 类（如背景图样式类；原样映射到 F.js triggerCls，与 #setTriggerIcon 二选一）。",
+      "description": "设置业务按钮 CSS 类并取消内置图标。保留旧写法，传 null 或空字符串时两者都清除。",
       "effect": "response",
       "note": "本次响应后更新业务按钮样式类，保留显隐开关和只读条件，不影响独立清空按钮。"
     },
     {
       "control": "TriggerBox",
       "property": "TriggerIcon",
-      "method": "setTriggerIcon",
+      "method": "setTriggerIconType",
       "owner": "TriggerBox",
-      "type": "void (String)",
-      "description": "设置内置触发图标；保留枚举原值供回发恢复，同时把图标类用于浏览器显示。",
+      "type": "void (TriggerIcon)",
+      "description": "设置非空内置图标时清除自定义类。传 null 或 None 只取消内置图标，已有自定义类优先于图片。",
       "effect": "response",
       "note": "本次响应后更新业务按钮图标，保留显隐开关和只读条件，不影响独立清空按钮。"
+    },
+    {
+      "control": "TriggerBox",
+      "property": "TriggerIconUrl",
+      "method": "setTriggerIconUrl",
+      "owner": "TriggerBox",
+      "type": "void (String)",
+      "description": "设置业务按钮的备用图片，例如 ~/res/images/search.png。传 null 或空字符串取消图片。",
+      "effect": "response",
+      "note": "没有自定义类和内置图标时，更新业务按钮图片。传空地址取消图片，不影响独立清空按钮。"
     },
     {
       "control": "TriggerBox",
