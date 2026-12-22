@@ -2,7 +2,7 @@
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
 
     <head>
-        <title>分页栏中的本页查找</title>
+        <title>数据库分页中的本页查找</title>
     </head>
 
     <body>
@@ -19,6 +19,8 @@
                                     <f:trigger name="Search" icon-font="_Search" tool-tip="查询" click-handler="hasNewYear" on-click="tbxYear_Search" />
                                 </f:triggers>
                             </f:trigger-box>
+                            <f:toolbar-fill></f:toolbar-fill>
+                            <f:grid-find-box id="GridFindBox1" mode="Popup" show-button-text="true"></f:grid-find-box>
                         </f:items>
                     </f:toolbar>
                 </f:toolbars>
@@ -29,10 +31,6 @@
                     <f:render-field column-id="ClassName" data-field="ClassName" header-text="班级" width="125"></f:render-field>
                     <f:render-field column-id="StudyStatus" data-field="StudyStatus" header-text="学籍状态" width="115"></f:render-field>
                 </f:columns>
-                <f:page-items>
-                    <f:toolbar-fill></f:toolbar-fill>
-                    <f:grid-find-box id="GridFindBox1"></f:grid-find-box>
-                </f:page-items>
             </f:grid>
         </th:block>
         <th:block layout:fragment="script">
@@ -46,9 +44,9 @@
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">
                 <p>对照翻页和按入学年份查询，核对当前页学生专业中的命中数。入学年份初始为空，首次加载全部 16 条记录中的第一页。</p>
-                <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>在不同页定位物理系学生</h3>
+                <h3><i class="f-icon f-iconfont f-iconfont-text-search" aria-hidden="true"></i>在不同页定位物理系学生</h3>
                 <ol>
-                    <li>在分页栏的<strong class="example-control-reference" data-example-control="GridFindBox1" title="在本页查找">在本页查找</strong>中输入
+                    <li>点击顶部工具栏右侧的<strong class="example-control-reference" data-example-control="GridFindBox1" title="在本页查找">在本页查找</strong>，在展开的查找框中输入
                         <code>物理</code>。<br />结果：第一页显示 <code>0 / 0</code>。
                     </li>
                     <li>点击分页栏的下一页。第二页有三处匹配，点击下一处会从唐超跳到杨婷婷。返回第一页后显示 <code>0 / 0</code>，总数仍为 16 条。</li>
@@ -56,9 +54,12 @@
                     <li>点击入学年份输入框内的清空图标或按 Esc，入学年份清空，表格恢复全部 16 条记录的第一页。查找词仍为物理，计数回到
                         <code>0 / 0</code>。
                     </li>
+                    <li>拖动查找框左侧的手柄可调整位置，点击右侧关闭图标后，查找词和所有命中高亮同时清除。再次打开时可重新输入查找词。</li>
                 </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
+                    <li><code>mode</code>（<strong class="example-control-reference" data-example-control="GridFindBox1" title="在本页查找">在本页查找</strong>）：初始为 <code>Popup</code>，点击按钮打开浮动查找框。</li>
+                    <li><code>show-button-text</code>（<strong class="example-control-reference" data-example-control="GridFindBox1" title="在本页查找">在本页查找</strong>）：初始为 <code>true</code>，按钮同时显示查找图标和“在本页查找”文字。</li>
                     <li><code>page-size</code>（<strong class="example-control-reference" data-example-control="Grid1" title="学生资料">学生资料</strong>）：初始为
                         <code>8</code>，每次翻页最多加载八名学生。
                     </li>
