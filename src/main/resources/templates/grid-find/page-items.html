@@ -11,16 +11,14 @@
             <f:grid id="Grid1" title="学生资料" is-fluid="true" data-id-field="Id" allow-paging="true" is-database-paging="true" page-size="8"
                 on-page-index-changed="Grid1_PageIndexChanged">
                 <f:toolbars>
-                    <f:toolbar position="Top" layout="HBox">
+                    <f:toolbar position="Top">
                         <f:items>
-                            <f:simple-form id="FormQuery" box-flex="1" max-width="360" show-header="false" show-border="false" layout="HBox" body-padding="0"
-                                box-config-space="4" remove-fields-margin="true">
-                                <f:items>
-                                    <f:text-box id="tbxYear" label="入学年份" label-width="76" box-flex="1" empty-text="例如 2004"></f:text-box>
-                                    <f:button id="btnSearch" text="查询" on-click="btnSearch_Click"></f:button>
-                                    <f:button id="btnClear" text="清空" on-click="btnClear_Click"></f:button>
-                                </f:items>
-                            </f:simple-form>
+                            <f:trigger-box id="tbxYear" label="入学年份" label-width="76" width="250" empty-text="例如 2004"
+                                auto-show-clear-icon="true" enable-blur-action="true" on-clear-icon-click="tbxYear_Search">
+                                <f:triggers>
+                                    <f:trigger name="Search" icon-font="_Search" tool-tip="查询" click-handler="hasNewYear" on-click="tbxYear_Search" />
+                                </f:triggers>
+                            </f:trigger-box>
                         </f:items>
                     </f:toolbar>
                 </f:toolbars>
@@ -37,6 +35,14 @@
                 </f:page-items>
             </f:grid>
         </th:block>
+        <th:block layout:fragment="script">
+            <script>
+                // 例如 2004 已经生效时，再次按回车或点击放大镜无需重新查询。
+                function hasNewYear() {
+                    return F.ui.tbxYear.getValue().trim() !== F.ui.hfYear.getValue();
+                }
+            </script>
+        </th:block>
         <th:block layout:fragment="exampleDescription">
             <section aria-label="页面描述">
                 <p>对照翻页和按入学年份查询，核对当前页学生专业中的命中数。入学年份初始为空，首次加载全部 16 条记录中的第一页。</p>
@@ -46,10 +52,8 @@
                         <code>物理</code>。<br />结果：第一页显示 <code>0 / 0</code>。
                     </li>
                     <li>点击分页栏的下一页。第二页有三处匹配，点击下一处会从唐超跳到杨婷婷。返回第一页后显示 <code>0 / 0</code>，总数仍为 16 条。</li>
-                    <li>在顶部工具栏的<strong class="example-control-reference" data-example-control="tbxYear" title="入学年份">入学年份</strong>输入 <code>2004</code> 并点击<strong
-                            class="example-control-reference" data-example-control="btnSearch"
-                            title="查询">查询</strong>。后台按已提交的年份筛选样例数据，返回本页学生和总记录数，第一页显示唐超、杨婷婷、董国三人。查找词仍为物理，显示 <code>1 / 2</code>。</li>
-                    <li>点击<strong class="example-control-reference" data-example-control="btnClear" title="清空">清空</strong>，入学年份清空，表格恢复全部 16 条记录的第一页。查找词仍为物理，计数回到
+                    <li>在顶部工具栏的<strong class="example-control-reference" data-example-control="tbxYear" title="入学年份">入学年份</strong>输入 <code>2004</code>，点击放大镜或按回车，也可以直接离开输入框。后台按已提交的年份筛选样例数据，返回本页学生和总记录数，第一页显示唐超、杨婷婷、董国三人。查找词仍为物理，显示 <code>1 / 2</code>。</li>
+                    <li>点击入学年份输入框内的清空图标或按 Esc，入学年份清空，表格恢复全部 16 条记录的第一页。查找词仍为物理，计数回到
                         <code>0 / 0</code>。
                     </li>
                 </ol>

@@ -4,7 +4,7 @@ import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.GridPageEventArgs;
 import com.fineui.java.core.controls.Grid;
-import com.fineui.java.core.controls.TextBox;
+import com.fineui.java.core.controls.TriggerBox;
 import com.fineui.java.core.controls.HiddenField;
 import com.fineui.java.examples.code.PageBase;
 import java.util.List;
@@ -13,7 +13,7 @@ import java.util.Map;
 @FineUIPage("grid-find/page-items")
 public class PageItems extends PageBase {
     Grid Grid1;
-    TextBox tbxYear;
+    TriggerBox tbxYear;
     HiddenField hfYear;
 
     private static final List<Map<String, String>> STUDENTS = List.of(
@@ -41,7 +41,7 @@ public class PageItems extends PageBase {
         }
     }
 
-    // 先按查询按钮已经提交的年份取总数，再只绑定当前页的学生。
+    // 先按已生效的查询年份取总数，再只绑定当前页的学生。
     private void bindPage() {
         String year = hfYear.getText();
         var students = STUDENTS.stream()
@@ -59,17 +59,9 @@ public class PageItems extends PageBase {
         bindPage();
     }
 
-    public void btnSearch_Click(Object sender, EventArgs e) {
-        applyYear(tbxYear.getValue().trim());
-    }
-
-    public void btnClear_Click(Object sender, EventArgs e) {
-        tbxYear.setValue("");
-        applyYear("");
-    }
-
-    private void applyYear(String year) {
-        hfYear.setText(year);
+    public void tbxYear_Search(Object sender, EventArgs e) {
+        // 回车、放大镜、失焦或清空图标都使用当前年份重新查询。
+        hfYear.setText(tbxYear.getText().trim());
         Grid1.setPageIndex(0);
         bindPage();
     }
