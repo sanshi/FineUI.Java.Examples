@@ -6,8 +6,8 @@ import com.fineui.java.core.controls.Label;
 import com.fineui.java.core.controls.Tree;
 import com.fineui.java.examples.code.PageBase;
 
-@FineUIPage("tree/tree-search-text")
-public class TreeSearchText extends PageBase {
+@FineUIPage("tree/tree-filter-text")
+public class TreeFilterText extends PageBase {
     Tree Tree1;
     Label labResult;
 

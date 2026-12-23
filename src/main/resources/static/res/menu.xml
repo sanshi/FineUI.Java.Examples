@@ -1990,11 +1990,11 @@
 				</TreeNode>
 			</TreeNode>
 			<TreeNode Text="节点过滤">
-				<TreeNode Text="过滤树节点" NavigateUrl="/tree/tree-search" />
-				<TreeNode Text="过滤树节点（即时过滤）" NavigateUrl="/tree/tree-search-instant" />
-				<TreeNode Text="按名称或编号过滤树节点" NavigateUrl="/tree/tree-search-custom" />
-				<TreeNode Text="读取和设置树过滤条件" NavigateUrl="/tree/tree-search-text" />
-				<TreeNode Text="外部输入框过滤树节点" NavigateUrl="/tree/tree-search-external" />
+				<TreeNode Text="过滤树节点" NavigateUrl="/tree/tree-filter" />
+				<TreeNode Text="按名称或编号过滤树节点" NavigateUrl="/tree/tree-filter-custom" />
+				<TreeNode Text="读取和设置树过滤条件" NavigateUrl="/tree/tree-filter-text" />
+				<TreeNode Text="外部输入框即时过滤" NavigateUrl="/tree/tree-filter-external-instant" />
+				<TreeNode Text="外部输入框回车或失焦过滤" NavigateUrl="/tree/tree-filter-external-trigger" />
 			</TreeNode>
 			<TreeNode Text="节点查找" IsEnterprise="true">
 				<TreeNode Text="工具栏中的节点查找" NavigateUrl="/tree-find/toolbar" IsEnterprise="true" />
