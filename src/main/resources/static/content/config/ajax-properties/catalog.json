@@ -9081,6 +9081,16 @@
     },
     {
       "control": "Grid",
+      "property": "QuickFilterText",
+      "method": "setQuickFilterText",
+      "owner": "Grid",
+      "type": "void (String)",
+      "description": "已应用的关键词，默认空字符串显示全部记录。过滤不回发，后续回发可读取，后台赋值或清空会同步更新过滤框和结果。",
+      "effect": "response",
+      "note": "已应用的关键词，默认空字符串显示全部记录。过滤不回发，后续回发可读取，后台赋值或清空会同步更新过滤框和结果。"
+    },
+    {
+      "control": "Grid",
       "property": "QuickPaging",
       "method": "setQuickPaging",
       "owner": "Grid",
@@ -10051,6 +10061,246 @@
     },
     {
       "control": "GridFindBox",
+      "property": "Width",
+      "method": "setWidth",
+      "owner": "BoxComponent",
+      "type": "void (Integer)",
+      "description": "设置宽度（像素）；传 null 可清除旧宽度，不会把“未指定”误写成 0。",
+      "effect": "response",
+      "note": "更新控件显式宽度并重新布局；null 撤销显式宽度，按仍有效的业务 CSS、控件默认值和父布局计算。百分比、伸缩和锚定等父布局约束继续生效，窗口再次显示或最大化后还原也保留。"
+    },
+    {
+      "control": "GridQuickFilterBox",
+      "property": "AbsoluteX",
+      "method": "setAbsoluteX",
+      "owner": "BoxComponent",
+      "type": "void (Integer)",
+      "description": "设置 Absolute 布局的 X 坐标；传 null 可清除旧值。",
+      "effect": "response",
+      "note": "在绝对定位的父容器中重新定位当前子项，清空坐标撤销该方向的定位值。"
+    },
+    {
+      "control": "GridQuickFilterBox",
+      "property": "AbsoluteY",
+      "method": "setAbsoluteY",
+      "owner": "BoxComponent",
+      "type": "void (Integer)",
+      "description": "设置 Absolute 布局的 Y 坐标；传 null 可清除旧值。",
+      "effect": "response",
+      "note": "在绝对定位的父容器中重新定位当前子项，清空坐标撤销该方向的定位值。"
+    },
+    {
+      "control": "GridQuickFilterBox",
+      "property": "AjaxLoadingMaskText",
+      "method": "setAjaxLoadingMaskText",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置遮罩加载文字；null 恢复继承，空串保留为明确配置。",
+      "effect": "request",
+      "note": "从本控件下一次请求起使用新的页面遮罩提示文字；仅在遮罩提示启用且允许显示文字时可见。"
+    },
+    {
+      "control": "GridQuickFilterBox",
+      "property": "AjaxLoadingText",
+      "method": "setAjaxLoadingText",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置普通加载文字；null 恢复继承，空串保留为明确配置。",
+      "effect": "request",
+      "note": "从本控件下一次请求起使用新的普通加载提示文字；仅在加载提示启用且类型为 Default 时可见，提示是页面级效果。"
+    },
+    {
+      "control": "GridQuickFilterBox",
+      "property": "AjaxLoadingType",
+      "method": "setAjaxLoadingType",
+      "owner": "Component",
+      "type": "void (AjaxLoadingType)",
+      "description": "设置加载提示类型；null 取消本控件的类型覆盖。",
+      "effect": "request",
+      "note": "从本控件下一次请求起使用新的 Default 普通提示或 Mask 页面遮罩；须启用加载提示，不改变正在进行的请求。"
+    },
+    {
+      "control": "GridQuickFilterBox",
+      "property": "AnchorValue",
+      "method": "setAnchorValue",
+      "owner": "BoxComponent",
+      "type": "void (String)",
+      "description": "设置 Anchor 布局的锚定串（如 \"60% 30%\"；映射到 F.js anchor）。",
+      "effect": "response",
+      "note": "父容器使用 Anchor 布局时按新锚点重新定位尺寸。撤销某个方向的锚点后恢复该方向最近显式设置的尺寸。"
+    },
+    {
+      "control": "GridQuickFilterBox",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置控件元素的自定义标识。例如写入 customer-105 后，客户端可用 getAttr(\"data-tag\") 读取。 只修改属性表中的这一项，保留 title 等其它属性；传 null 清除页面上的 data-tag。",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "GridQuickFilterBox",
+      "property": "Attributes",
+      "method": "setAttributes",
+      "owner": "ControlBase",
+      "type": "void (Map<String,Object>)",
+      "description": "整份替换普通 HTML 属性并记脏。菜单项的 data-tag 与其它自定义属性共用 attrs； 回发时恢复整份对象，避免只恢复 data-tag 而丢失其它属性。",
+      "effect": "response",
+      "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "GridQuickFilterBox",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否在当前可见子项后结束这一行，默认 false；隐藏项不执行换行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "GridQuickFilterBox",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "子项占用的 AutoColumn 列数，默认 1；父布局列数不足时限制为当前列数。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "GridQuickFilterBox",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "void (boolean)",
+      "description": "是否跨父 AutoColumn 的全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
+    },
+    {
+      "control": "GridQuickFilterBox",
+      "property": "Block",
+      "method": "setBlock",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "设置超小屏（XS）占用的块数（映射到 F.js block）。",
+      "effect": "response",
+      "note": "块布局按当前屏幕档位重新分配宽度并换行，其他档位在切到相应屏宽时生效。"
+    },
+    {
+      "control": "GridQuickFilterBox",
+      "property": "BlockLG",
+      "method": "setBlockLG",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "设置大屏（LG）占用的块数（映射到 F.js blockLG）。",
+      "effect": "response",
+      "note": "块布局按当前屏幕档位重新分配宽度并换行，其他档位在切到相应屏宽时生效。"
+    },
+    {
+      "control": "GridQuickFilterBox",
+      "property": "BlockMD",
+      "method": "setBlockMD",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "设置中屏（MD）占用的块数（映射到 F.js blockMD）。",
+      "effect": "response",
+      "note": "块布局按当前屏幕档位重新分配宽度并换行，其他档位在切到相应屏宽时生效。"
+    },
+    {
+      "control": "GridQuickFilterBox",
+      "property": "BlockSM",
+      "method": "setBlockSM",
+      "owner": "BoxComponent",
+      "type": "void (int)",
+      "description": "设置小屏（SM）占用的块数（映射到 F.js blockSM）。",
+      "effect": "response",
+      "note": "块布局按当前屏幕档位重新分配宽度并换行，其他档位在切到相应屏宽时生效。"
+    },
+    {
+      "control": "GridQuickFilterBox",
+      "property": "ColumnWidth",
+      "method": "setColumnWidth",
+      "owner": "BoxComponent",
+      "type": "void (String)",
+      "description": "设置 Column 布局的列宽（\"60%\"→0.6、\"200px\"/\"200\"→200；映射到 F.js columnWidth）。",
+      "effect": "response",
+      "note": "父容器使用 Column 布局时按新比例重新分配宽度。父容器指定的列宽优先，清除比例后按布局恢复子项自身宽度。"
+    },
+    {
+      "control": "GridQuickFilterBox",
+      "property": "CssClass",
+      "method": "setCssClass",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置 CSS 类名（映射到 F.js cls，桥接层调 setCls 应用）。覆盖式赋值： 传入的完整类名串整体替换旧类（对齐 Core 的 CssClass 属性语义）。",
+      "effect": "response",
+      "note": "可在后台回发事件中修改，本次响应到达浏览器后更新该属性对应的显示或当前值。"
+    },
+    {
+      "control": "GridQuickFilterBox",
+      "property": "CssStyle",
+      "method": "setCssStyle",
+      "owner": "Component",
+      "type": "void (String)",
+      "description": "设置 CSS 内联样式（映射到 F.js style，如 \"font-size:1.5em;font-weight:bold;color:red\"）。 替换业务样式时保留布局所需的尺寸和可见性。",
+      "effect": "response",
+      "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
+    },
+    {
+      "control": "GridQuickFilterBox",
+      "property": "EnableAjaxLoading",
+      "method": "setEnableAjaxLoading",
+      "owner": "Component",
+      "type": "void (boolean)",
+      "description": "显式设置加载提示开关，false 表示关闭。",
+      "effect": "request",
+      "note": "从本控件下一次请求起决定是否显示页面级加载提示；不改变子控件自己的请求配置。"
+    },
+    {
+      "control": "GridQuickFilterBox",
+      "property": "Enabled",
+      "method": "setEnabled",
+      "owner": "ControlBase",
+      "type": "void (boolean)",
+      "description": "设置是否启用。普通组件禁用后不能操作，重新启用时保留原有的只读设置。 表格列只在创建时输出启用标记，行命令沿用自身的命令配置。",
+      "effect": "response",
+      "note": "本次响应后更新禁用状态，不改变控件原有的只读设置。"
+    },
+    {
+      "control": "GridQuickFilterBox",
+      "property": "Height",
+      "method": "setHeight",
+      "owner": "BoxComponent",
+      "type": "void (Integer)",
+      "description": "设置高度（像素）；传 null 可清除旧高度，不会把“未指定”误写成 0。",
+      "effect": "response",
+      "note": "更新控件显式高度并重新布局；null 撤销显式高度，按仍有效的业务 CSS、控件默认值和父布局计算。隐藏控件重新显示时使用新设置，窗口再次显示或最大化后还原也保留。"
+    },
+    {
+      "control": "GridQuickFilterBox",
+      "property": "Hidden",
+      "method": "setHidden",
+      "owner": "ControlBase",
+      "type": "void (boolean)",
+      "description": "设置是否隐藏。传入 true 隐藏，传入 false 显示。",
+      "effect": "response",
+      "note": "本次响应后更新控件显隐；HiddenField 按设计始终为隐藏输入，不因设置此属性而显示。"
+    },
+    {
+      "control": "GridQuickFilterBox",
+      "property": "ShowAjaxLoadingMaskText",
+      "method": "setShowAjaxLoadingMaskText",
+      "owner": "Component",
+      "type": "void (boolean)",
+      "description": "显式设置遮罩文字开关，false 表示隐藏文字。",
+      "effect": "request",
+      "note": "从本控件下一次请求起决定是否显示页面遮罩中的文字；仅在加载提示启用且类型为 Mask 时有效。"
+    },
+    {
+      "control": "GridQuickFilterBox",
       "property": "Width",
       "method": "setWidth",
       "owner": "BoxComponent",
@@ -22901,16 +23151,6 @@
     },
     {
       "control": "Tree",
-      "property": "FilterText",
-      "method": "setFilterText",
-      "owner": "Tree",
-      "type": "void (String)",
-      "description": "已应用的关键词，默认空字符串显示全部节点。过滤不回发，后续回发可读取，后台赋值或清空会同步更新过滤框和结果。",
-      "effect": "response",
-      "note": "已应用的关键词，默认空字符串显示全部节点。过滤不回发，后续回发可读取，后台赋值或清空会同步更新过滤框和结果。"
-    },
-    {
-      "control": "Tree",
       "property": "HeaderStyle",
       "method": "setHeaderStyle",
       "owner": "Tree",
@@ -23071,6 +23311,16 @@
     },
     {
       "control": "Tree",
+      "property": "QuickFilterText",
+      "method": "setQuickFilterText",
+      "owner": "Tree",
+      "type": "void (String)",
+      "description": "已应用的关键词，默认空字符串显示全部节点。过滤不回发，后续回发可读取，后台赋值或清空会同步更新过滤框和结果。",
+      "effect": "response",
+      "note": "已应用的关键词，默认空字符串显示全部节点。过滤不回发，后续回发可读取，后台赋值或清空会同步更新过滤框和结果。"
+    },
+    {
+      "control": "Tree",
       "property": "RegionPercent",
       "method": "setRegionPercent",
       "owner": "BoxComponent",
@@ -23220,7 +23470,7 @@
       "note": "更新控件显式宽度并重新布局；null 撤销显式宽度，按仍有效的业务 CSS、控件默认值和父布局计算。百分比、伸缩和锚定等父布局约束继续生效，窗口再次显示或最大化后还原也保留。"
     },
     {
-      "control": "TreeFilterBox",
+      "control": "TreeFindBox",
       "property": "AbsoluteX",
       "method": "setAbsoluteX",
       "owner": "BoxComponent",
@@ -23230,7 +23480,7 @@
       "note": "在绝对定位的父容器中重新定位当前子项，清空坐标撤销该方向的定位值。"
     },
     {
-      "control": "TreeFilterBox",
+      "control": "TreeFindBox",
       "property": "AbsoluteY",
       "method": "setAbsoluteY",
       "owner": "BoxComponent",
@@ -23240,7 +23490,7 @@
       "note": "在绝对定位的父容器中重新定位当前子项，清空坐标撤销该方向的定位值。"
     },
     {
-      "control": "TreeFilterBox",
+      "control": "TreeFindBox",
       "property": "AjaxLoadingMaskText",
       "method": "setAjaxLoadingMaskText",
       "owner": "Component",
@@ -23250,7 +23500,7 @@
       "note": "从本控件下一次请求起使用新的页面遮罩提示文字；仅在遮罩提示启用且允许显示文字时可见。"
     },
     {
-      "control": "TreeFilterBox",
+      "control": "TreeFindBox",
       "property": "AjaxLoadingText",
       "method": "setAjaxLoadingText",
       "owner": "Component",
@@ -23260,7 +23510,7 @@
       "note": "从本控件下一次请求起使用新的普通加载提示文字；仅在加载提示启用且类型为 Default 时可见，提示是页面级效果。"
     },
     {
-      "control": "TreeFilterBox",
+      "control": "TreeFindBox",
       "property": "AjaxLoadingType",
       "method": "setAjaxLoadingType",
       "owner": "Component",
@@ -23270,7 +23520,7 @@
       "note": "从本控件下一次请求起使用新的 Default 普通提示或 Mask 页面遮罩；须启用加载提示，不改变正在进行的请求。"
     },
     {
-      "control": "TreeFilterBox",
+      "control": "TreeFindBox",
       "property": "AnchorValue",
       "method": "setAnchorValue",
       "owner": "BoxComponent",
@@ -23280,7 +23530,7 @@
       "note": "父容器使用 Anchor 布局时按新锚点重新定位尺寸。撤销某个方向的锚点后恢复该方向最近显式设置的尺寸。"
     },
     {
-      "control": "TreeFilterBox",
+      "control": "TreeFindBox",
       "property": "AttributeDataTag",
       "method": "setAttributeDataTag",
       "owner": "Component",
@@ -23290,7 +23540,7 @@
       "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
-      "control": "TreeFilterBox",
+      "control": "TreeFindBox",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -23300,7 +23550,7 @@
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
     },
     {
-      "control": "TreeFilterBox",
+      "control": "TreeFindBox",
       "property": "AutoColumnBreakAfter",
       "method": "setAutoColumnBreakAfter",
       "owner": "BoxComponent",
@@ -23310,7 +23560,7 @@
       "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
     },
     {
-      "control": "TreeFilterBox",
+      "control": "TreeFindBox",
       "property": "AutoColumnSpan",
       "method": "setAutoColumnSpan",
       "owner": "BoxComponent",
@@ -23320,7 +23570,7 @@
       "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
     },
     {
-      "control": "TreeFilterBox",
+      "control": "TreeFindBox",
       "property": "AutoColumnSpanAll",
       "method": "setAutoColumnSpanAll",
       "owner": "BoxComponent",
@@ -23330,7 +23580,7 @@
       "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
     },
     {
-      "control": "TreeFilterBox",
+      "control": "TreeFindBox",
       "property": "Block",
       "method": "setBlock",
       "owner": "BoxComponent",
@@ -23340,7 +23590,7 @@
       "note": "块布局按当前屏幕档位重新分配宽度并换行，其他档位在切到相应屏宽时生效。"
     },
     {
-      "control": "TreeFilterBox",
+      "control": "TreeFindBox",
       "property": "BlockLG",
       "method": "setBlockLG",
       "owner": "BoxComponent",
@@ -23350,7 +23600,7 @@
       "note": "块布局按当前屏幕档位重新分配宽度并换行，其他档位在切到相应屏宽时生效。"
     },
     {
-      "control": "TreeFilterBox",
+      "control": "TreeFindBox",
       "property": "BlockMD",
       "method": "setBlockMD",
       "owner": "BoxComponent",
@@ -23360,7 +23610,7 @@
       "note": "块布局按当前屏幕档位重新分配宽度并换行，其他档位在切到相应屏宽时生效。"
     },
     {
-      "control": "TreeFilterBox",
+      "control": "TreeFindBox",
       "property": "BlockSM",
       "method": "setBlockSM",
       "owner": "BoxComponent",
@@ -23370,7 +23620,7 @@
       "note": "块布局按当前屏幕档位重新分配宽度并换行，其他档位在切到相应屏宽时生效。"
     },
     {
-      "control": "TreeFilterBox",
+      "control": "TreeFindBox",
       "property": "ColumnWidth",
       "method": "setColumnWidth",
       "owner": "BoxComponent",
@@ -23380,7 +23630,7 @@
       "note": "父容器使用 Column 布局时按新比例重新分配宽度。父容器指定的列宽优先，清除比例后按布局恢复子项自身宽度。"
     },
     {
-      "control": "TreeFilterBox",
+      "control": "TreeFindBox",
       "property": "CssClass",
       "method": "setCssClass",
       "owner": "Component",
@@ -23390,7 +23640,7 @@
       "note": "可在后台回发事件中修改，本次响应到达浏览器后更新该属性对应的显示或当前值。"
     },
     {
-      "control": "TreeFilterBox",
+      "control": "TreeFindBox",
       "property": "CssStyle",
       "method": "setCssStyle",
       "owner": "Component",
@@ -23400,7 +23650,7 @@
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
     {
-      "control": "TreeFilterBox",
+      "control": "TreeFindBox",
       "property": "EnableAjaxLoading",
       "method": "setEnableAjaxLoading",
       "owner": "Component",
@@ -23410,7 +23660,7 @@
       "note": "从本控件下一次请求起决定是否显示页面级加载提示；不改变子控件自己的请求配置。"
     },
     {
-      "control": "TreeFilterBox",
+      "control": "TreeFindBox",
       "property": "Enabled",
       "method": "setEnabled",
       "owner": "ControlBase",
@@ -23420,7 +23670,7 @@
       "note": "本次响应后更新禁用状态，不改变控件原有的只读设置。"
     },
     {
-      "control": "TreeFilterBox",
+      "control": "TreeFindBox",
       "property": "Height",
       "method": "setHeight",
       "owner": "BoxComponent",
@@ -23430,7 +23680,7 @@
       "note": "更新控件显式高度并重新布局；null 撤销显式高度，按仍有效的业务 CSS、控件默认值和父布局计算。隐藏控件重新显示时使用新设置，窗口再次显示或最大化后还原也保留。"
     },
     {
-      "control": "TreeFilterBox",
+      "control": "TreeFindBox",
       "property": "Hidden",
       "method": "setHidden",
       "owner": "ControlBase",
@@ -23440,7 +23690,7 @@
       "note": "本次响应后更新控件显隐；HiddenField 按设计始终为隐藏输入，不因设置此属性而显示。"
     },
     {
-      "control": "TreeFilterBox",
+      "control": "TreeFindBox",
       "property": "ShowAjaxLoadingMaskText",
       "method": "setShowAjaxLoadingMaskText",
       "owner": "Component",
@@ -23450,7 +23700,7 @@
       "note": "从本控件下一次请求起决定是否显示页面遮罩中的文字；仅在加载提示启用且类型为 Mask 时有效。"
     },
     {
-      "control": "TreeFilterBox",
+      "control": "TreeFindBox",
       "property": "Width",
       "method": "setWidth",
       "owner": "BoxComponent",
@@ -23460,7 +23710,7 @@
       "note": "更新控件显式宽度并重新布局；null 撤销显式宽度，按仍有效的业务 CSS、控件默认值和父布局计算。百分比、伸缩和锚定等父布局约束继续生效，窗口再次显示或最大化后还原也保留。"
     },
     {
-      "control": "TreeFindBox",
+      "control": "TreeQuickFilterBox",
       "property": "AbsoluteX",
       "method": "setAbsoluteX",
       "owner": "BoxComponent",
@@ -23470,7 +23720,7 @@
       "note": "在绝对定位的父容器中重新定位当前子项，清空坐标撤销该方向的定位值。"
     },
     {
-      "control": "TreeFindBox",
+      "control": "TreeQuickFilterBox",
       "property": "AbsoluteY",
       "method": "setAbsoluteY",
       "owner": "BoxComponent",
@@ -23480,7 +23730,7 @@
       "note": "在绝对定位的父容器中重新定位当前子项，清空坐标撤销该方向的定位值。"
     },
     {
-      "control": "TreeFindBox",
+      "control": "TreeQuickFilterBox",
       "property": "AjaxLoadingMaskText",
       "method": "setAjaxLoadingMaskText",
       "owner": "Component",
@@ -23490,7 +23740,7 @@
       "note": "从本控件下一次请求起使用新的页面遮罩提示文字；仅在遮罩提示启用且允许显示文字时可见。"
     },
     {
-      "control": "TreeFindBox",
+      "control": "TreeQuickFilterBox",
       "property": "AjaxLoadingText",
       "method": "setAjaxLoadingText",
       "owner": "Component",
@@ -23500,7 +23750,7 @@
       "note": "从本控件下一次请求起使用新的普通加载提示文字；仅在加载提示启用且类型为 Default 时可见，提示是页面级效果。"
     },
     {
-      "control": "TreeFindBox",
+      "control": "TreeQuickFilterBox",
       "property": "AjaxLoadingType",
       "method": "setAjaxLoadingType",
       "owner": "Component",
@@ -23510,7 +23760,7 @@
       "note": "从本控件下一次请求起使用新的 Default 普通提示或 Mask 页面遮罩；须启用加载提示，不改变正在进行的请求。"
     },
     {
-      "control": "TreeFindBox",
+      "control": "TreeQuickFilterBox",
       "property": "AnchorValue",
       "method": "setAnchorValue",
       "owner": "BoxComponent",
@@ -23520,7 +23770,7 @@
       "note": "父容器使用 Anchor 布局时按新锚点重新定位尺寸。撤销某个方向的锚点后恢复该方向最近显式设置的尺寸。"
     },
     {
-      "control": "TreeFindBox",
+      "control": "TreeQuickFilterBox",
       "property": "AttributeDataTag",
       "method": "setAttributeDataTag",
       "owner": "Component",
@@ -23530,7 +23780,7 @@
       "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
     },
     {
-      "control": "TreeFindBox",
+      "control": "TreeQuickFilterBox",
       "property": "Attributes",
       "method": "setAttributes",
       "owner": "ControlBase",
@@ -23540,7 +23790,7 @@
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
     },
     {
-      "control": "TreeFindBox",
+      "control": "TreeQuickFilterBox",
       "property": "AutoColumnBreakAfter",
       "method": "setAutoColumnBreakAfter",
       "owner": "BoxComponent",
@@ -23550,7 +23800,7 @@
       "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
     },
     {
-      "control": "TreeFindBox",
+      "control": "TreeQuickFilterBox",
       "property": "AutoColumnSpan",
       "method": "setAutoColumnSpan",
       "owner": "BoxComponent",
@@ -23560,7 +23810,7 @@
       "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
     },
     {
-      "control": "TreeFindBox",
+      "control": "TreeQuickFilterBox",
       "property": "AutoColumnSpanAll",
       "method": "setAutoColumnSpanAll",
       "owner": "BoxComponent",
@@ -23570,7 +23820,7 @@
       "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
     },
     {
-      "control": "TreeFindBox",
+      "control": "TreeQuickFilterBox",
       "property": "Block",
       "method": "setBlock",
       "owner": "BoxComponent",
@@ -23580,7 +23830,7 @@
       "note": "块布局按当前屏幕档位重新分配宽度并换行，其他档位在切到相应屏宽时生效。"
     },
     {
-      "control": "TreeFindBox",
+      "control": "TreeQuickFilterBox",
       "property": "BlockLG",
       "method": "setBlockLG",
       "owner": "BoxComponent",
@@ -23590,7 +23840,7 @@
       "note": "块布局按当前屏幕档位重新分配宽度并换行，其他档位在切到相应屏宽时生效。"
     },
     {
-      "control": "TreeFindBox",
+      "control": "TreeQuickFilterBox",
       "property": "BlockMD",
       "method": "setBlockMD",
       "owner": "BoxComponent",
@@ -23600,7 +23850,7 @@
       "note": "块布局按当前屏幕档位重新分配宽度并换行，其他档位在切到相应屏宽时生效。"
     },
     {
-      "control": "TreeFindBox",
+      "control": "TreeQuickFilterBox",
       "property": "BlockSM",
       "method": "setBlockSM",
       "owner": "BoxComponent",
@@ -23610,7 +23860,7 @@
       "note": "块布局按当前屏幕档位重新分配宽度并换行，其他档位在切到相应屏宽时生效。"
     },
     {
-      "control": "TreeFindBox",
+      "control": "TreeQuickFilterBox",
       "property": "ColumnWidth",
       "method": "setColumnWidth",
       "owner": "BoxComponent",
@@ -23620,7 +23870,7 @@
       "note": "父容器使用 Column 布局时按新比例重新分配宽度。父容器指定的列宽优先，清除比例后按布局恢复子项自身宽度。"
     },
     {
-      "control": "TreeFindBox",
+      "control": "TreeQuickFilterBox",
       "property": "CssClass",
       "method": "setCssClass",
       "owner": "Component",
@@ -23630,7 +23880,7 @@
       "note": "可在后台回发事件中修改，本次响应到达浏览器后更新该属性对应的显示或当前值。"
     },
     {
-      "control": "TreeFindBox",
+      "control": "TreeQuickFilterBox",
       "property": "CssStyle",
       "method": "setCssStyle",
       "owner": "Component",
@@ -23640,7 +23890,7 @@
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
     },
     {
-      "control": "TreeFindBox",
+      "control": "TreeQuickFilterBox",
       "property": "EnableAjaxLoading",
       "method": "setEnableAjaxLoading",
       "owner": "Component",
@@ -23650,7 +23900,7 @@
       "note": "从本控件下一次请求起决定是否显示页面级加载提示；不改变子控件自己的请求配置。"
     },
     {
-      "control": "TreeFindBox",
+      "control": "TreeQuickFilterBox",
       "property": "Enabled",
       "method": "setEnabled",
       "owner": "ControlBase",
@@ -23660,7 +23910,7 @@
       "note": "本次响应后更新禁用状态，不改变控件原有的只读设置。"
     },
     {
-      "control": "TreeFindBox",
+      "control": "TreeQuickFilterBox",
       "property": "Height",
       "method": "setHeight",
       "owner": "BoxComponent",
@@ -23670,7 +23920,7 @@
       "note": "更新控件显式高度并重新布局；null 撤销显式高度，按仍有效的业务 CSS、控件默认值和父布局计算。隐藏控件重新显示时使用新设置，窗口再次显示或最大化后还原也保留。"
     },
     {
-      "control": "TreeFindBox",
+      "control": "TreeQuickFilterBox",
       "property": "Hidden",
       "method": "setHidden",
       "owner": "ControlBase",
@@ -23680,7 +23930,7 @@
       "note": "本次响应后更新控件显隐；HiddenField 按设计始终为隐藏输入，不因设置此属性而显示。"
     },
     {
-      "control": "TreeFindBox",
+      "control": "TreeQuickFilterBox",
       "property": "ShowAjaxLoadingMaskText",
       "method": "setShowAjaxLoadingMaskText",
       "owner": "Component",
@@ -23690,7 +23940,7 @@
       "note": "从本控件下一次请求起决定是否显示页面遮罩中的文字；仅在加载提示启用且类型为 Mask 时有效。"
     },
     {
-      "control": "TreeFindBox",
+      "control": "TreeQuickFilterBox",
       "property": "Width",
       "method": "setWidth",
       "owner": "BoxComponent",

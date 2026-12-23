@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <title>快速过滤树表格</title>
+        <meta name="sourcefiles" content="class:com.fineui.java.examples.gridurl.FileTreeData" />
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <f:grid id="Grid1" title="文件目录" is-fluid="true" height="360" data-id-field="Id" enable-tree="true" tree-column="Name"
+                data-parent-id-field="ParentId">
+                <f:toolbars>
+                    <f:toolbar position="Top">
+                        <f:items>
+                            <f:grid-quick-filter-box id="GridQuickFilterBox1"></f:grid-quick-filter-box>
+                        </f:items>
+                    </f:toolbar>
+                </f:toolbars>
+                <f:columns>
+                    <f:render-field column-id="Name" data-field="Name" header-text="名称" expand-unused-space="true" min-width="180"></f:render-field>
+                    <f:render-field column-id="Type" data-field="Type" header-text="类型" width="140"></f:render-field>
+                </f:columns>
+            </f:grid>
+        </th:block>
+
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>树表格会匹配已加载的折叠行，保留通向匹配文件的目录。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>定位折叠目录中的文件</h3>
+                <ol>
+                    <li>在<strong class="example-control-reference" data-example-control="Grid1" title="文件目录">文件目录</strong>的<strong
+                            class="example-control-reference" data-example-control="GridQuickFilterBox1" title="快速过滤框">快速过滤框</strong>中输入
+                        <code>CaptchaService.java</code>。<br />结果：显示并展开 <code>basic</code> 和 <code>captcha</code>，只保留匹配的文件。
+                    </li>
+                    <li>将关键词改成 <code>basic</code>。<br />结果：仅显示该目录，不带出名称不匹配的下级文件。</li>
+                    <li>清空关键词。<br />结果：恢复过滤前的展开状态。</li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>tree-column</code>（<strong class="example-control-reference" data-example-control="Grid1" title="文件目录">文件目录</strong>）：初始为
+                        <code>Name</code>，名称列展示文件及其上级目录。
+                    </li>
+                    <li><code>data-parent-id-field</code>（<strong class="example-control-reference" data-example-control="Grid1" title="文件目录">文件目录</strong>）：初始为
+                        <code>ParentId</code>，按父行编号组织目录层级。
+                    </li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
+</html>

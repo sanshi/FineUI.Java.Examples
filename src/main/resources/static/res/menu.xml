@@ -1549,6 +1549,15 @@
 			<TreeNode Text="标题栏中的本页查找" NavigateUrl="/grid-find/title-tool" IsEnterprise="true" />
 			<TreeNode Text="数据库分页中的本页查找" NavigateUrl="/grid-find/page-items" IsEnterprise="true" />
 		</TreeNode>
+		<TreeNode Text="表格快速过滤">
+			<TreeNode Text="快速过滤表格" NavigateUrl="/grid-quick-filter/basic" />
+			<TreeNode Text="快速过滤树表格" NavigateUrl="/grid-quick-filter/tree" />
+			<TreeNode Text="快速过滤后在内存中分页" NavigateUrl="/grid-quick-filter/memory-paging" />
+			<TreeNode Text="数据库分页的本页过滤" NavigateUrl="/grid-quick-filter/database-paging" />
+			<TreeNode Text="自定义行匹配条件" NavigateUrl="/grid-quick-filter/custom" />
+			<TreeNode Text="读取和设置表格快速过滤条件" NavigateUrl="/grid-quick-filter/text" />
+			<TreeNode Text="外部输入框过滤表格" NavigateUrl="/grid-quick-filter/external" />
+		</TreeNode>
 		<TreeNode Text="表格过滤" IsEnterprise="true">
 			<TreeNode Text="过滤" NavigateUrl="/grid-filter/filter" IsEnterprise="true">
 			</TreeNode>
@@ -1989,12 +1998,12 @@
 				<TreeNode Text="展开折叠事件" NavigateUrl="/tree/tree-node-expand">
 				</TreeNode>
 			</TreeNode>
-			<TreeNode Text="节点过滤">
-				<TreeNode Text="过滤树节点" NavigateUrl="/tree/tree-filter" />
-				<TreeNode Text="按名称或编号过滤树节点" NavigateUrl="/tree/tree-filter-custom" />
-				<TreeNode Text="读取和设置树过滤条件" NavigateUrl="/tree/tree-filter-text" />
-				<TreeNode Text="外部输入框即时过滤" NavigateUrl="/tree/tree-filter-external-instant" />
-				<TreeNode Text="外部输入框回车或失焦过滤" NavigateUrl="/tree/tree-filter-external-trigger" />
+			<TreeNode Text="节点快速过滤">
+				<TreeNode Text="快速过滤树节点" NavigateUrl="/tree-quick-filter/basic" />
+				<TreeNode Text="按名称或编号快速过滤" NavigateUrl="/tree-quick-filter/custom" />
+				<TreeNode Text="读取和设置树快速过滤条件" NavigateUrl="/tree-quick-filter/text" />
+				<TreeNode Text="外部输入框即时过滤" NavigateUrl="/tree-quick-filter/external-instant" />
+				<TreeNode Text="外部输入框回车或失焦过滤" NavigateUrl="/tree-quick-filter/external-trigger" />
 			</TreeNode>
 			<TreeNode Text="节点查找" IsEnterprise="true">
 				<TreeNode Text="工具栏中的节点查找" NavigateUrl="/tree-find/toolbar" IsEnterprise="true" />

@@ -2,17 +2,17 @@
 <html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
 
     <head>
-        <title>FineUI.Java · 读取和设置树过滤条件</title>
+        <title>FineUI.Java · 读取和设置树快速过滤条件</title>
     </head>
 
     <body>
         <th:block layout:fragment="body">
-            <f:tree id="Tree1" title="读取和设置树过滤条件" is-fluid="true" show-header="true" enable-collapse="false" selected-node-id="zhumadian" height="390"
-                filter-text="大学" persist-nodes="false">
+            <f:tree id="Tree1" title="读取和设置树快速过滤条件" is-fluid="true" show-header="true" enable-collapse="false" selected-node-id="zhumadian" height="390"
+                quick-filter-text="大学" persist-nodes="false">
                 <f:toolbars>
                     <f:toolbar>
                         <f:items>
-                            <f:tree-filter-box id="TreeFilterBox1"></f:tree-filter-box>
+                            <f:tree-quick-filter-box id="TreeQuickFilterBox1"></f:tree-quick-filter-box>
                         </f:items>
                     </f:toolbar>
                 </f:toolbars>
@@ -50,7 +50,8 @@
                 <p>树在浏览器中过滤，只有点击操作按钮才回发，由后台读取或更新已生效的关键词。</p>
                 <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>读取和更新关键词</h3>
                 <ol>
-                    <li>在<strong class="example-control-reference" data-example-control="Tree1" title="读取和设置树过滤条件">读取和设置树过滤条件</strong>中将初始的 <code>大学</code> 改为
+                    <li>在<strong class="example-control-reference" data-example-control="Tree1" title="读取和设置树快速过滤条件">读取和设置树快速过滤条件</strong>中将初始的 <code>大学</code>
+                        改为
                         <code>合肥</code>，等树只显示合肥市和上级路径后，点击<strong class="example-control-reference" data-example-control="btnRead"
                             title="读取关键词">读取关键词</strong>。<br />结果：后台读取并显示当前关键词为合肥。
                     </li>
@@ -61,10 +62,10 @@
                 </ol>
                 <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
                 <ul class="example-description-properties">
-                    <li><code>filter-text</code>（<strong class="example-control-reference" data-example-control="Tree1"
-                            title="读取和设置树过滤条件">读取和设置树过滤条件</strong>）：初始为 <code>大学</code>，打开页面时直接显示中国科学技术大学及其上级。</li>
+                    <li><code>quick-filter-text</code>（<strong class="example-control-reference" data-example-control="Tree1"
+                            title="读取和设置树快速过滤条件">读取和设置树快速过滤条件</strong>）：初始为 <code>大学</code>，打开页面时直接显示中国科学技术大学及其上级。</li>
                     <li><code>persist-nodes</code>（<strong class="example-control-reference" data-example-control="Tree1"
-                            title="读取和设置树过滤条件">读取和设置树过滤条件</strong>）：初始为 <code>false</code>，回发时无需提交完整节点数据即可读取关键词。</li>
+                            title="读取和设置树快速过滤条件">读取和设置树快速过滤条件</strong>）：初始为 <code>false</code>，回发时无需提交完整节点数据即可读取关键词。</li>
                 </ul>
             </section>
         </th:block>
