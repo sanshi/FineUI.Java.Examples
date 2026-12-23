@@ -22,7 +22,7 @@ function markDirectoryRow(row) {
  */
 function onSaveDirectoryClick(event) {
     const rows = [];
-    F.ui.Grid1.resolveRow(function (row, path, index, siblings, parent) {
+    F.ui.Grid1.forEachRow(function (row, path, index, siblings, parent) {
         rows.push({ id: String(row.id), parentId: parent ? String(parent.id) : null });
     });
     F.doPostBack({
