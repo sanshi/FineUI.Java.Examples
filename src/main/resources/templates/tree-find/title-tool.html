@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:f="http://fineui.com/java" layout:decorate="~{shared/layout}">
+
+    <head>
+        <title>FineUI.Java · 标题栏中的节点查找</title>
+    </head>
+
+    <body>
+        <th:block layout:fragment="body">
+            <f:tree id="Tree1" title="标题栏中的节点查找" is-fluid="true" show-header="true" enable-collapse="false" selected-node-id="zhumadian">
+                <f:tools>
+                    <f:tool id="toolFind" icon-font="_TextSearch" tool-tip="在树中查找" click-handler="onFindClick"></f:tool>
+                </f:tools>
+                <f:nodes>
+                    <f:tree-node text="中国" expanded="true" node-id="china">
+                        <f:tree-node text="河南省" expanded="true" node-id="henan">
+                            <f:tree-node text="驻马店市" node-id="zhumadian">
+                                <f:tree-node text="遂平县" node-id="suiping">
+                                    <f:tree-node text="槐树乡" node-id="huaishu">
+                                        <f:tree-node text="陈庄村" node-id="chenzhuang"></f:tree-node>
+                                    </f:tree-node>
+                                </f:tree-node>
+                            </f:tree-node>
+                            <f:tree-node text="漯河市" node-id="luohe"></f:tree-node>
+                        </f:tree-node>
+                        <f:tree-node text="安徽省" expanded="true" node-id="anhui">
+                            <f:tree-node text="合肥市" expanded="true" node-id="hefei">
+                                <f:tree-node text="金色池塘小区" node-id="golden"></f:tree-node>
+                                <f:tree-node text="中国科学技术大学" node-id="ustc"></f:tree-node>
+                            </f:tree-node>
+                        </f:tree-node>
+                    </f:tree-node>
+                </f:nodes>
+            </f:tree>
+        </th:block>
+
+        <th:block layout:fragment="script">
+            <script>
+                function onFindClick(event) {
+                    F('Tree1').showFindBox(F('toolFind'));
+                }
+
+            </script>
+        </th:block>
+        <th:block layout:fragment="exampleDescription">
+            <section aria-label="页面描述">
+                <p>通过树标题栏的工具图标打开浮动查找条，平时不占用工具栏空间。</p>
+                <h3><i class="f-icon f-iconfont f-iconfont-text-search" aria-hidden="true"></i>打开和关闭浮动查找条</h3>
+                <ol>
+                    <li>点击标题栏右侧的<strong class="example-control-reference" data-example-control="toolFind"
+                            title="在树中查找">在树中查找</strong>图标。<br />结果：查找条在图标旁展开，输入框自动获得焦点。</li>
+                    <li>输入 <code>市</code>，按一次回车。<br />结果：当前项移到漯河市，计数为 <code>2 / 3</code>。再次点击标题栏图标仍停留在这一处。</li>
+                    <li>拖动左侧手柄，再点击查找条右侧的关闭图标。<br />结果：查找条先移动到新位置，关闭后查找词和高亮一起清除。</li>
+                </ol>
+                <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+                <ul class="example-description-properties">
+                    <li><code>icon-font</code>（<strong class="example-control-reference" data-example-control="toolFind" title="在树中查找">在树中查找</strong>）：使用
+                        <code>_TextSearch</code> 显示文字查找图标。
+                    </li>
+                    <li><code>showFindBox()</code>（<strong class="example-control-reference" data-example-control="Tree1"
+                            title="标题栏中的节点查找">标题栏中的节点查找</strong>）：以标题栏工具为定位入口，打开并聚焦查找条。页面预先登记 <code>ClientModule.TreeFind</code> 加载查找脚本。</li>
+                </ul>
+            </section>
+        </th:block>
+    </body>
+
+</html>
