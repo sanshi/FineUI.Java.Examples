@@ -52,7 +52,7 @@ public class Main extends PageBase {
                     if ("移动首页".equals(text)) {
                         continue;
                     }
-                    menuSource.add(resolveNode(child));
+                    menuSource.add(buildMenuItem(child));
                 }
             }
         }
@@ -60,7 +60,7 @@ public class Main extends PageBase {
     }
 
     /** 递归把一个 XML 菜单节点转成菜单对象：有子节点 → 目录 {text, children}；否则 → 叶子 {text, navigateUrl}。 */
-    private Map<String, Object> resolveNode(Element node) {
+    private Map<String, Object> buildMenuItem(Element node) {
         Map<String, Object> menu = new LinkedHashMap<>();
         menu.put("text", attr(node, "Text"));
 
@@ -68,7 +68,7 @@ public class Main extends PageBase {
         if (!children.isEmpty()) {
             List<Map<String, Object>> subMenus = new ArrayList<>();
             for (Element sub : children) {
-                subMenus.add(resolveNode(sub));
+                subMenus.add(buildMenuItem(sub));
             }
             menu.put("children", subMenus);
         } else {
